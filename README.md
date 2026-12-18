@@ -48,3 +48,5 @@ The web edition is a playground. Do not depend on it for durable storage. File i
 [Report a bug](https://github.com/Sepzok/sepzok/issues/new/choose) or [propose a feature](proposals/README.md). Pull requests are for written proposals. Read [Contributing](CONTRIBUTING.md), [Governance](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues [privately](SECURITY.md).
 
 [MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt) · [Additional licenses](pocket-system/LICENSES.md) · [Trademarks](TRADEMARK.md) · [Changes](CHANGELOG.md)
+
+The MIT license covers first-party code, including the [drawing tools](pocket-system/vendor/sepzok-draw/) and [sample apps](pocket-system/vendor/sepzok-samples/). The voxel engine is absent from this distribution, although integration code remains. Third-party code, including llama.cpp, stable-diffusion.cpp, npm packages and Android libraries, retains its [own licenses](pocket-system/LICENSES.md).

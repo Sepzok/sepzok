@@ -6,7 +6,9 @@ install! 'cocoapods', :integrate_targets => false
 # BEGIN APPLE CHANNEL POD CONFIGS
 project 'Sepzok.xcodeproj',
   'Debug' => :debug,
-  'Release' => :release
+  'Release' => :release,
+  'Debug-ios-oss-x-sideload' => :debug,
+  'Release-ios-oss-x-sideload' => :release
 # END APPLE CHANNEL POD CONFIGS
 
 target 'Sepzok' do

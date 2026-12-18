@@ -16,8 +16,6 @@ object GeneratedContracts {
         "nearby-transfer" to setOf("available", "startSend", "startSendFiles", "startPick", "pickApp", "fulfillPick", "joinReceive", "startPresence", "stopPresence", "listPeers", "pickFiles", "offerToPeer", "respondOffer", "getStatus", "cancel"),
         "node-nearby" to setOf("available", "start", "startListen", "setExposed", "setDiscoverTransport", "setDiscoverChannels", "stop", "status", "probePeer", "peerGetJson", "shareLanStart", "shareLanStop", "shareLanStatus", "pushLanOrigins", "setPeerToken", "notePeer", "requestPair", "connect", "acceptPair", "setAutoConnect", "setPeerAffinity", "forgetPeer", "rejectPair", "requestMineClaim", "acceptMineClaim", "rejectMineClaim", "takeMineClaimResolved", "listOffers", "alignNow", "setMinePeer", "setMineSpaceApp", "setMineSpacePackages", "peerCatalog", "pullPackage", "pushPackage", "invokeAction", "hostCapabilities", "hostRpc", "hostSession", "setHostShare", "getHostShare", "grantLinkedStorage", "setStorage"),
         "orientation-bridge" to setOf("set", "clear"),
-        "points-quota" to setOf("ping"),
-        "points-subscription" to setOf("ping"),
         "shell-version" to setOf("getLocalVersion"),
         "speech-capture" to setOf("available", "start", "stop", "cancel", "snapshot", "oneshot", "level", "probe", "subscribe", "unsubscribe"),
     )
