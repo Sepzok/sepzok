@@ -1,0 +1,33 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "createRoom",
+      "caller": "host"
+    },
+    {
+      "name": "joinRoom",
+      "caller": "host"
+    },
+    {
+      "name": "getRoom",
+      "caller": "host"
+    },
+    {
+      "name": "send",
+      "caller": "host"
+    },
+    {
+      "name": "leave",
+      "caller": "host"
+    },
+    {
+      "name": "closeRoom",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

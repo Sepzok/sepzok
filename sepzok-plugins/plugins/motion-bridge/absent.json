@@ -1,0 +1,19 @@
+{
+  "default": {
+    "ok": false,
+    "status": 404,
+    "body": { "error": "当前安装包没有体感" }
+  },
+  "methods": {
+    "available": {
+      "ok": true,
+      "status": 200,
+      "body": {
+        "accelerometer": false,
+        "gyroscope": false,
+        "rotation": false,
+        "permission": "unsupported"
+      }
+    }
+  }
+}

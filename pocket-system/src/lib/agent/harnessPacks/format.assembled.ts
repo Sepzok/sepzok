@@ -1,0 +1,1 @@
+export const STUDIO_HARNESS_PACK_FORMAT = 'sepzap-studio-harness' as const

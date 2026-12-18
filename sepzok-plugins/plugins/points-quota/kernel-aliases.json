@@ -1,0 +1,32 @@
+[
+  {
+    "module": "src/lib/points/earnSources.ts",
+    "absent": "src/lib/points/earnSourcesAbsent.ts",
+    "implement": "web/lib/points/earnSources.ts"
+  },
+  {
+    "module": "src/lib/points/earnTopUpHelpers.ts",
+    "absent": "src/lib/points/earnTopUpHelpersAbsent.ts",
+    "implement": "web/lib/points/earnTopUpHelpers.ts"
+  },
+  {
+    "module": "src/lib/points/pointsAccount.ts",
+    "absent": "src/lib/points/pointsAccountAbsent.ts",
+    "implement": "web/lib/points/pointsAccount.ts"
+  },
+  {
+    "module": "src/lib/points/topUpPanel.ts",
+    "absent": "src/lib/points/topUpPanelAbsent.ts",
+    "implement": "web/lib/points/topUpPanel.ts"
+  },
+  {
+    "module": "src/lib/points/useEarnSourceTopUp.ts",
+    "absent": "src/lib/points/useEarnSourceTopUpAbsent.ts",
+    "implement": "web/lib/points/useEarnSourceTopUp.ts"
+  },
+  {
+    "module": "src/components/QuotaTopUpSheet.tsx",
+    "absent": "src/components/QuotaTopUpSheetAbsent.tsx",
+    "implement": "web/components/QuotaTopUpSheet.tsx"
+  }
+]

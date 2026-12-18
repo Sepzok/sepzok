@@ -1,0 +1,108 @@
+/* Hallmark · home-v3 · Studio · editorial */
+:root {
+  --paper: #fafaf8;
+  --ink: #1a1f18;
+  --muted: #6a7264;
+  --line: #e2e4dc;
+  --accent: #2f6b4f;
+  --surface: #ffffff;
+  --vvh: 100dvh;
+  --display: Georgia, "Songti SC", "Noto Serif SC", serif;
+  --body: "IBM Plex Sans", "PingFang SC", "Segoe UI", sans-serif;
+  --touch: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.45;
+}
+button { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+.app {
+  min-height: var(--vvh, 100dvh);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 16px;
+  align-content: center;
+}
+
+.brand {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.kicker { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.hero-card {
+  padding: 28px 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 12px;
+}
+
+.hero-card h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-style: normal;
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.cta {
+  min-height: var(--touch);
+  margin-top: 8px;
+  background: var(--accent);
+  color: #f4faf6;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.drawer-toggle, .text-btn {
+  min-height: var(--touch);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drawer { display: grid; gap: 8px; }
+.drawer[hidden] { display: none !important; }
+
+.drawer-actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.other {
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.other span { color: var(--muted); font-size: 0.8rem; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--ink); color: #fff;
+  padding: 10px 14px; border-radius: 4px; font-size: 0.88rem; max-width: 90vw;
+}
+.toast[hidden] { display: none !important; }

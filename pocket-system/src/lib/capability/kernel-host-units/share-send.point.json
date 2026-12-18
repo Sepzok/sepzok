@@ -1,0 +1,12 @@
+{
+  "id": "share-send",
+  "hostSpaces": [
+    {
+      "key": "shareSend",
+      "id": "share.send"
+    }
+  ],
+  "hostPluginKinds": [
+    "share"
+  ]
+}

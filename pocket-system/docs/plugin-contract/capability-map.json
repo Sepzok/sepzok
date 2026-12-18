@@ -1,0 +1,297 @@
+{
+  "capabilities": {
+    "activity.steps": {
+      "plugin": "step-counter",
+      "kind": "capability"
+    },
+    "ai.byok": {
+      "plugin": "ai-access-byok",
+      "kind": "capability"
+    },
+    "alarm.exact": {
+      "plugin": "alarm-exact",
+      "kind": "capability"
+    },
+    "alert.fullscreen": {
+      "plugin": "alert-fullscreen",
+      "kind": "capability"
+    },
+    "assetKits": {
+      "plugin": "asset-library",
+      "kind": "capability"
+    },
+    "cast.display": {
+      "plugin": "cast-display",
+      "kind": "capability"
+    },
+    "cleartextHttp": {
+      "plugin": "net-cleartext",
+      "kind": "capability"
+    },
+    "composition.input": {
+      "plugin": "composition-input",
+      "kind": "capability"
+    },
+    "create.3d": {
+      "plugin": "create-3d",
+      "kind": "capability"
+    },
+    "create.gameAssets": {
+      "plugin": "create-game-assets",
+      "kind": "capability"
+    },
+    "create.image": {
+      "plugin": "create-image",
+      "kind": "capability"
+    },
+    "create.video": {
+      "plugin": "create-video",
+      "kind": "capability"
+    },
+    "example.ping": {
+      "plugin": "example-ping",
+      "kind": "capability"
+    },
+    "fileImport.external": {
+      "plugin": "file-import",
+      "kind": "capability"
+    },
+    "fileImport.systemOpen": {
+      "plugin": "file-import-android",
+      "kind": "capability"
+    },
+    "gallery.wideRead": {
+      "plugin": "gallery-wide-read",
+      "kind": "capability"
+    },
+    "help.docs": {
+      "plugin": "help-docs",
+      "kind": "capability"
+    },
+    "help.illustrated": {
+      "plugin": "help-media",
+      "kind": "capability"
+    },
+    "installUnknown": {
+      "plugin": "install-unknown",
+      "kind": "capability"
+    },
+    "lan.rooms": {
+      "plugin": "lan-core",
+      "kind": "capability"
+    },
+    "location": {
+      "plugin": "device-position",
+      "kind": "capability"
+    },
+    "module.draw": {
+      "plugin": "module-draw",
+      "kind": "capability"
+    },
+    "module.play": {
+      "plugin": null,
+      "kind": "excluded"
+    },
+    "module.quoin": {
+      "plugin": null,
+      "kind": "excluded"
+    },
+    "module.voxel": {
+      "plugin": null,
+      "kind": "excluded"
+    },
+    "nearby.transfer": {
+      "plugin": "nearby-transfer",
+      "kind": "capability"
+    },
+    "node.base": {
+      "plugin": "node-base",
+      "kind": "capability"
+    },
+    "node.hosted": {
+      "plugin": "node-hosted",
+      "kind": "capability"
+    },
+    "node.linked": {
+      "plugin": "node-linked",
+      "kind": "capability"
+    },
+    "node.mesh": {
+      "plugin": "node-mesh",
+      "kind": "capability"
+    },
+    "node.mesh.actions": {
+      "plugin": "node-mesh-actions",
+      "kind": "capability"
+    },
+    "node.mesh.compute": {
+      "plugin": "node-mesh-compute",
+      "kind": "capability"
+    },
+    "node.mesh.data": {
+      "plugin": "node-mesh-data",
+      "kind": "capability"
+    },
+    "node.mesh.sensor": {
+      "plugin": "node-mesh-sensor",
+      "kind": "capability"
+    },
+    "node.mine": {
+      "plugin": "node-mine",
+      "kind": "capability"
+    },
+    "node.nearby": {
+      "plugin": "node-nearby",
+      "kind": "capability"
+    },
+    "ondevice.decision": {
+      "plugin": "ondevice-engine-laya",
+      "kind": "capability"
+    },
+    "ondevice.detect": {
+      "plugin": "ondevice-engine-ort",
+      "kind": "capability"
+    },
+    "ondevice.image": {
+      "plugin": "ondevice-engine-sdcpp",
+      "kind": "capability"
+    },
+    "ondevice.llm": {
+      "plugin": "ondevice-engine-llamacpp",
+      "kind": "capability"
+    },
+    "ondevice.modelDownload": {
+      "plugin": "ondevice-base",
+      "kind": "capability"
+    },
+    "ondevice.needle": {
+      "plugin": "ondevice-engine-needle",
+      "kind": "capability"
+    },
+    "ondevice.ocr": {
+      "plugin": "ondevice-engine-ort",
+      "kind": "capability"
+    },
+    "ondevice.speech": {
+      "plugin": "ondevice-engine-sherpa",
+      "kind": "capability"
+    },
+    "packApk": {
+      "plugin": "pack-apk",
+      "kind": "capability"
+    },
+    "player.boot": {
+      "plugin": "player-boot",
+      "kind": "capability"
+    },
+    "player.onDeviceShareImport": {
+      "plugin": "player-share-import",
+      "kind": "capability"
+    },
+    "points.quota": {
+      "plugin": "points-quota",
+      "kind": "capability"
+    },
+    "points.subscription": {
+      "plugin": "points-subscription",
+      "kind": "capability"
+    },
+    "speech.synthesis": {
+      "plugin": "speech-synthesis",
+      "kind": "capability"
+    },
+    "storage.manager": {
+      "plugin": "storage-manager",
+      "kind": "capability"
+    },
+    "web.search": {
+      "plugin": "web-search",
+      "kind": "capability"
+    }
+  },
+  "hostPlugins": {
+    "llm-local": "ai-access-byok",
+    "slm-chat-facade": "slm-reply",
+    "image-ondevice-sdcpp": "ondevice-engine-sdcpp",
+    "ocr-ondevice-rapid": "ondevice-engine-ort",
+    "video-edit-facade": "create-video",
+    "video-edit-media3": "create-video",
+    "create-image": "create-image",
+    "create-video": "create-video",
+    "create-3d": "create-3d",
+    "create-game-assets": "create-game-assets",
+    "detect-ondevice-ort": "ondevice-engine-ort",
+    "decision-ondevice-ort": "ondevice-engine-laya",
+    "llm-ondevice-llamacpp": "ondevice-engine-llamacpp",
+    "cloud-selfhost": "cloud-api",
+    "speech-mic": "speech-capture",
+    "speech-capture": "speech-capture",
+    "speech-ime": "composition-input",
+    "ime-pinyin": "composition-input",
+    "speech-asr-facade": "speech-capture",
+    "speech-asr-ondevice-light": "ondevice-engine-sherpa",
+    "speech-asr-ondevice-zh": "ondevice-engine-sherpa",
+    "speech-asr-ondevice-multilang": "ondevice-engine-sherpa",
+    "speech-tts-facade": "speech-synthesis",
+    "speech-synthesis": "speech-synthesis",
+    "speech-tts-system": "speech-tts-system",
+    "speech-tts-ondevice-xiaoya": "ondevice-engine-sherpa",
+    "speech-tts-ondevice-quality": "ondevice-engine-sherpa",
+    "speech-tts-ondevice-express": "ondevice-engine-sherpa",
+    "speech-tts-ondevice-instruct": "ondevice-engine-sherpa",
+    "web-search": "web-search",
+    "module-draw": "module-draw",
+    "module-voxel": null,
+    "device-bridge": "device-bridge",
+    "notify-remind": "alarm-exact",
+    "lan-core": "lan-core",
+    "node-base": "node-base",
+    "node-nearby": "node-nearby",
+    "node-mine": "node-mine",
+    "node-mesh": "node-mesh",
+    "node-mesh-compute": "node-mesh-compute",
+    "node-mesh-sensor": "node-mesh-sensor",
+    "node-mesh-data": "node-mesh-data",
+    "node-mesh-actions": "node-mesh-actions",
+    "node-linked": "node-linked",
+    "node-hosted": "node-hosted",
+    "cast-display": "cast-display",
+    "nearby-transfer": "nearby-transfer",
+    "storage-manager": "storage-manager",
+    "help-docs": "help-docs",
+    "cloud-api-online-settings": "cloud-api",
+    "points-quota": "points-quota",
+    "points-subscription": "points-subscription"
+  },
+  "kernelHostPlugins": [
+    "light-app-runtime",
+    "llm-chat-facade",
+    "image-ondevice-facade",
+    "ocr-ondevice-facade",
+    "detect-ondevice-facade",
+    "decision-ondevice-facade",
+    "cloud-api-facade",
+    "conn-http",
+    "conn-mcp",
+    "device-orientation",
+    "device-wake",
+    "device-haptic",
+    "device-media",
+    "device-activity",
+    "device-motion",
+    "device-gamepad",
+    "share-send",
+    "home-in-use"
+  ],
+  "androidSourceSets": {},
+  "androidSourceSetChannels": {
+    "fullCn": "android-cn-sideload",
+    "ossShare": "android-oss-x-sideload"
+  },
+  "unfinishedExcluded": [
+    "module.voxel",
+    "module.quoin",
+    "module.play"
+  ],
+  "residues": {}
+}

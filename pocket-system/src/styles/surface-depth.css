@@ -1,0 +1,86 @@
+/*
+ * Surface depth tokens — one shared language for "this block is a raised control / card / dialog".
+ *
+ * Why: a 1px border whose colour is nearly the same as both the fill and the page behind it
+ * (e.g. #e5e5e5 line on #ededed page around a #fff fill) does not separate anything. Depth comes from
+ * three cheap layers that work on any surface colour because they are alpha-based:
+ *   1. edge line   — a hairline that is clearly darker (light) / lighter (dark) than the surface it sits on
+ *   2. top light   — 1px inner highlight on the upper edge (reads as a lit lip)
+ *   3. drop shadow — short contact shadow + soft ambient shadow below
+ * Pressed controls swap the drop shadow for an inset shadow. Wells / inputs use the inset token.
+ *
+ * Usage: border-color: var(--edge-line); box-shadow: var(--depth-raised);  (see roles below)
+ * Do not paint an opaque white fill on translucent / wallpaper surfaces; the tokens are alpha-only so
+ * glass surfaces keep their own fill and only add the edge + lip + shadow.
+ * No color-mix / :has here (installed WebView floor is Chromium 97).
+ */
+:root {
+  /* raw ingredients (light) */
+  --edge-line: rgba(15, 23, 42, 0.16);
+  --edge-line-strong: rgba(15, 23, 42, 0.26);
+  --edge-line-soft: rgba(15, 23, 42, 0.09);
+  --edge-lip: rgba(255, 255, 255, 0.9);
+  --edge-lip-soft: rgba(255, 255, 255, 0.55);
+  --edge-shade-1: rgba(15, 23, 42, 0.07);
+  --edge-shade-2: rgba(15, 23, 42, 0.08);
+  --edge-shade-3: rgba(15, 23, 42, 0.16);
+  /* lit-from-above wash laid over a flat fill (background-image, keeps the fill colour) */
+  --depth-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  --depth-sheen-accent: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 55%);
+
+  /* roles */
+  /* small control: secondary button, chip, segment, icon button */
+  --depth-control: inset 0 1px 0 var(--edge-lip), 0 1px 1px var(--edge-shade-1), 0 1px 3px var(--edge-shade-2);
+  --depth-control-hover: inset 0 1px 0 var(--edge-lip), 0 1px 2px var(--edge-shade-2), 0 3px 8px var(--edge-shade-2);
+  --depth-control-pressed: inset 0 1px 2px var(--edge-shade-3);
+  /* Filled accent controls are flat: the fill separates them, the border matches the fill,
+     and press darkens the fill. none keeps every caller of this token off the old dark rim. */
+  --depth-primary: none;
+  --depth-primary-pressed: none;
+  /* card / tile / list block sitting on the page */
+  --depth-card: inset 0 1px 0 var(--edge-lip-soft), 0 1px 2px var(--edge-shade-1), 0 4px 14px var(--edge-shade-2);
+  --depth-card-hover: inset 0 1px 0 var(--edge-lip-soft), 0 2px 4px var(--edge-shade-2), 0 8px 22px var(--edge-shade-3);
+  /* dialog / sheet / popover floating above a scrim */
+  --depth-float: inset 0 1px 0 var(--edge-lip-soft), 0 2px 4px var(--edge-shade-1), 0 16px 44px rgba(15, 23, 42, 0.22);
+  /* text field, search well, code well, segmented track */
+  --depth-inset: inset 0 1px 2px rgba(15, 23, 42, 0.1), inset 0 0 0 1px rgba(15, 23, 42, 0.02);
+  /* nested block inside a card: no extra shadow, just a tone step + soft line */
+  --depth-well-fill: rgba(15, 23, 42, 0.035);
+  /* the one sunken field that holds a whole input row (composer, search bar); its children draw no box of their own */
+  --depth-well-field: rgba(15, 23, 42, 0.055);
+}
+
+[data-appearance='dark'],
+[data-skin='cobalt-dark'],
+[data-skin='plain-dark'],
+[data-skin='terminal-dark'],
+[data-skin='bloom'] {
+  --edge-line: rgba(255, 255, 255, 0.16);
+  --edge-line-strong: rgba(255, 255, 255, 0.26);
+  --edge-line-soft: rgba(255, 255, 255, 0.09);
+  --edge-lip: rgba(255, 255, 255, 0.12);
+  --edge-lip-soft: rgba(255, 255, 255, 0.07);
+  --edge-shade-1: rgba(0, 0, 0, 0.35);
+  --edge-shade-2: rgba(0, 0, 0, 0.3);
+  --edge-shade-3: rgba(0, 0, 0, 0.5);
+  --depth-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+  --depth-sheen-accent: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%);
+  --depth-float: inset 0 1px 0 var(--edge-lip), 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 48px rgba(0, 0, 0, 0.6);
+  --depth-inset: inset 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --depth-well-fill: rgba(255, 255, 255, 0.04);
+  --depth-well-field: rgba(255, 255, 255, 0.08);
+}
+
+/* Reduced chrome for users who ask for it: keep edge + lip, drop blur-radius shadows. */
+@media (prefers-contrast: more) {
+  :root {
+    --edge-line: rgba(15, 23, 42, 0.38);
+  }
+  [data-appearance='dark'],
+  [data-skin='cobalt-dark'],
+  [data-skin='plain-dark'],
+  [data-skin='terminal-dark'],
+  [data-skin='bloom'] {
+    --edge-line: rgba(255, 255, 255, 0.4);
+  }
+}

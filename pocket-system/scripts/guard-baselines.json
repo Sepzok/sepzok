@@ -1,0 +1,83 @@
+{
+  "check-e2e-hygiene": {
+    "forceClick": 13,
+    "swallowedAction": 26,
+    "unexplainedWait": 3,
+    "backdropRemoval": 2
+  },
+  "check-glass-style": {
+    "cardGlassOverlay": 0,
+    "inlinePaintLiterals": 12,
+    "paintLiterals": 413,
+    "paintedWithoutGlass": 0,
+    "primaryFillWiped": 0,
+    "ungatedBackdrop": 0
+  },
+  "check-host-token-reads": {
+    "directReads": 21,
+    "localCopies": 9
+  },
+  "check-import-cycles": {
+    "cyclicComponents": 1,
+    "filesInCycles": 51
+  },
+  "check-large-file-tests": {
+    "untestedLargeFiles": 0
+  },
+  "check-shared-helpers": {
+    "localCopies": 10
+  },
+  "check-test-registry": {
+    "knownRedTests": 4
+  },
+  "check-test-types": {
+    "testTypeErrors": 0
+  },
+  "check-ui-chrome": {
+    "nativeSelect": 0,
+    "windowDialogs": 0,
+    "pillRadius": 61,
+    "pillRadiusAdded": 4,
+    "opaqueWhitePanel": 4,
+    "opaqueWhitePanelAdded": 24,
+    "negativeInlineMargin": 0,
+    "fieldHintNodes": 18,
+    "fieldHintNodesAdded": 21,
+    "settingsPageIntro": 3,
+    "rawErrorMessageDisplay": 18,
+    "rawErrorMessageDisplayAdded": 35
+  },
+  "check-unused-i18n-keys": {
+    "unusedKeys": 0
+  },
+  "check-zh-calque": {
+    "这一页": 0,
+    "没做成": 0,
+    "没写成": 0,
+    "没画成": 0,
+    "没想成": 0,
+    "没改成": 0,
+    "没想出": 0,
+    "没读到": 0,
+    "没写上": 0,
+    "没发出去": 0,
+    "没装上": 0,
+    "没送出": 0,
+    "没清掉": 0,
+    "跑长": 0,
+    "水位": 0,
+    "读稿壳": 0,
+    "预览壳": 0,
+    "轻应用壳": 0,
+    "挂载壳": 0,
+    "安静简报": 0,
+    "模板货架": 0,
+    "应用货架": 0,
+    "联邦协议": 0,
+    "重生变体": 0,
+    "重生产品": 0,
+    "独立播放器": 0,
+    "播放器模板": 0,
+    "墙钟": 0
+  }
+}

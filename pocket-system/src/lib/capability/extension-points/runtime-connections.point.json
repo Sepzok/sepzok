@@ -1,0 +1,10 @@
+{
+  "id": "runtime-connections",
+  "runtimeFields": [
+    {
+      "name": "connections",
+      "module": "./connectionsRuntime.ts",
+      "export": "readConnections"
+    }
+  ]
+}

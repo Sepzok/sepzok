@@ -1,0 +1,9 @@
+{
+  "id": "camera",
+  "lightAppConnections": [
+    "sepzok-camera"
+  ],
+  "lightAppCapabilities": [
+    "camera_preview"
+  ]
+}

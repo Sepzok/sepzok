@@ -1,0 +1,224 @@
+/* Hallmark · component: side-rail-button · genre: modern-minimal · theme: host-tokens
+ * states: default · hover · focus · active · disabled · loading · error · success
+ * contrast: pass
+ * Douyin-style Studio rail: solid discs + SVG marks + caption chips over preview.
+ */
+.studio-side-rail {
+  position: absolute;
+  right: max(10px, var(--safe-right));
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.studio-side-rail.is-horizontal {
+  flex-direction: row;
+}
+
+.studio-side-rail.is-placed {
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+.studio-side-rail.is-vertical:not(.is-min).is-placed {
+  transform: translateY(calc(-100% + var(--rail-anchor, 52px)));
+}
+
+.studio-side-rail.is-horizontal:not(.is-min).is-placed {
+  transform: translateX(calc(-100% + var(--rail-anchor, 52px)));
+}
+
+.studio-body.is-dock-open .studio-side-rail.is-min:not(.is-placed) {
+  bottom: calc(var(--studio-dock-inset, 72px) + 12px);
+}
+
+.studio-side-rail.is-min:not(.is-placed) {
+  top: auto;
+  bottom: max(16px, calc(var(--safe-bottom) + 12px));
+  transform: none;
+}
+
+.studio-side-rail-btn,
+.studio-side-rail-min {
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--glass-ink);
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 48px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.studio-side-rail-min,
+.studio-side-rail-toggle {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.studio-side-rail-min.is-dragging,
+.studio-side-rail-toggle.is-dragging {
+  cursor: grabbing;
+}
+
+.studio-side-rail-disc {
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-card-border);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: var(--glass-ink);
+}
+
+.studio-side-rail-min .studio-side-rail-disc {
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--color-border));
+  background: var(--glass-card-bg);
+  color: var(--color-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent),
+    0 8px 20px color-mix(in srgb, var(--glass-ink) 16%, transparent);
+}
+
+.studio-side-rail-icon {
+  display: block;
+  flex: none;
+  margin: 0;
+}
+
+.studio-side-rail-caption {
+  max-width: 5.4em;
+  padding: 2px 7px;
+  border-radius: var(--glass-radius-pill);
+  border: 1px solid var(--glass-card-border);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--glass-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio-side-rail-min .studio-side-rail-caption {
+  background: var(--glass-card-bg);
+  color: var(--color-accent);
+  font-weight: 700;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--glass-ink) 14%, transparent);
+}
+
+.studio-side-rail-btn:hover .studio-side-rail-disc,
+.studio-side-rail-btn.is-hover .studio-side-rail-disc {
+  background-color: var(--glass-card-bg);
+  border-color: var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.studio-side-rail-min:hover .studio-side-rail-disc,
+.studio-side-rail-min.is-hover .studio-side-rail-disc {
+  background: var(--glass-card-bg);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+  color: var(--color-accent);
+}
+
+.studio-side-rail-btn:active .studio-side-rail-disc,
+.studio-side-rail-btn.is-active .studio-side-rail-disc,
+.studio-side-rail-min:active .studio-side-rail-disc,
+.studio-side-rail-min.is-active .studio-side-rail-disc {
+  transform: scale(0.94);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.studio-side-rail-btn:focus-visible,
+.studio-side-rail-btn.is-focus,
+.studio-side-rail-min:focus-visible,
+.studio-side-rail-min.is-focus {
+  outline: none;
+}
+
+.studio-side-rail-btn:focus-visible .studio-side-rail-disc,
+.studio-side-rail-btn.is-focus .studio-side-rail-disc,
+.studio-side-rail-min:focus-visible .studio-side-rail-disc,
+.studio-side-rail-min.is-focus .studio-side-rail-disc {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-side-rail-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.studio-side-rail-btn:disabled .studio-side-rail-disc {
+  transform: none;
+  box-shadow: none;
+}
+
+.studio-side-rail-btn.is-pressed .studio-side-rail-disc,
+.studio-side-rail-btn.is-success .studio-side-rail-disc,
+.studio-side-rail-min.is-pressed .studio-side-rail-disc {
+  color: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  background: var(--color-accent-soft);
+}
+
+.studio-side-rail-btn.is-awaiting .studio-side-rail-disc,
+.studio-side-rail-min.is-awaiting .studio-side-rail-disc {
+  color: var(--color-accent);
+  border-color: var(--color-accent-dim);
+  background: var(--color-accent-soft);
+}
+
+.studio-side-rail-btn.is-busy .studio-side-rail-disc,
+.studio-side-rail-btn.is-loading .studio-side-rail-disc,
+.studio-side-rail-min.is-busy .studio-side-rail-disc {
+  animation: studio-modify-pulse 1.4s ease-in-out infinite;
+}
+
+.studio-side-rail-btn[data-mark='stop'] .studio-side-rail-disc,
+.studio-side-rail-btn.is-error .studio-side-rail-disc {
+  color: var(--color-danger);
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-danger) 10%, var(--glass-card-bg));
+}
+
+.studio-side-rail-disc .studio-tab-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.studio-side-rail-more {
+  position: relative;
+  pointer-events: auto;
+}

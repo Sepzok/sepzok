@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_label">随造听写</string>
+    <string name="ime_hold">按住说话</string>
+    <string name="ime_listening">正在听…</string>
+    <string name="ime_working">正在识别…</string>
+    <string name="ime_empty">听写未识别，请再试一次</string>
+    <string name="ime_need_pack">请先在随造设置里下载语音识别</string>
+    <string name="ime_need_engine">请先在随造设置里安装语音引擎</string>
+    <string name="ime_need_app">打开随造，选用一个输入法应用</string>
+    <string name="ime_need_mic">请先允许麦克风</string>
+    <string name="ime_allow_mic">允许麦克风</string>
+    <string name="ime_open_app">打开随造</string>
+    <string name="ime_switch">其他键盘</string>
+    <string name="ime_key_delete">删除</string>
+    <string name="ime_key_shift">大写</string>
+    <string name="ime_key_enter">完成</string>
+    <string name="ime_action_go">前往</string>
+    <string name="ime_action_search">搜索</string>
+    <string name="ime_action_send">发送</string>
+    <string name="ime_action_next">下一步</string>
+    <string name="ime_action_previous">上一步</string>
+    <string name="ime_key_symbols">\?123</string>
+    <string name="ime_key_letters">ABC</string>
+    <string name="ime_key_space">空格</string>
+    <string name="ime_key_switch">切换</string>
+    <string name="ime_key_lang_zh">中</string>
+    <string name="ime_key_lang_en">英</string>
+    <string name="ime_secret_off">密码/PIN 请切换到系统键盘</string>
+    <string name="ime_error">识别失败，请再试</string>
+    <string name="ime_status_ready">按住说话，字会进当前输入框</string>
+</resources>

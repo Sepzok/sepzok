@@ -1,0 +1,12 @@
+{
+  "id": "device-wake",
+  "hostSpaces": [
+    {
+      "key": "deviceWake",
+      "id": "device.wake"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

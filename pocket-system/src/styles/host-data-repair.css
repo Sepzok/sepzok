@@ -1,0 +1,43 @@
+.host-data-repair-modal {
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.host-data-repair-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.host-data-repair-status,
+.host-data-repair-app,
+.host-data-repair-count {
+  margin: 0;
+}
+
+.host-data-repair-app {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--glass-ink);
+}
+
+.host-data-repair-count {
+  color: var(--glass-ink-muted);
+  font-size: 0.9em;
+}
+
+.host-data-repair-track {
+  height: 8px;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  border: 1px solid var(--glass-divider);
+  overflow: hidden;
+}
+
+.host-data-repair-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--glass-ink);
+  transition: width 120ms linear;
+}

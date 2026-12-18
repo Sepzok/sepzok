@@ -1,0 +1,29 @@
+{
+  "default": {
+    "ok": false,
+    "status": 501,
+    "body": {
+      "error": "当前安装包没有立体游戏素材下载。",
+      "code": "shipping_cap"
+    }
+  },
+  "methods": {
+    "available": {
+      "ok": true,
+      "status": 200,
+      "body": { "available": false, "installed": false, "downloading": false }
+    },
+    "cancel": {
+      "ok": true,
+      "status": 200,
+      "body": { "canceled": false }
+    },
+    "remove": {
+      "@action": "deleteRelative",
+      "@path": "asset-kits",
+      "ok": true,
+      "status": 200,
+      "body": { "removed": true }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>象棋残局馆</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="lobby">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="view view-lobby" id="view-lobby">
+      <header class="mast">
+        <div class="mast-text">
+          <p class="kicker">Lacquer</p>
+          <h1 class="brand">象棋残局馆</h1>
+          <p class="tagline">红先练习 · 棋谱只在本机</p>
+        </div>
+        <p class="badge" id="lobby-progress" aria-live="polite">通关 0/5</p>
+      </header>
+      <p class="lede">挑一局残局开练。点红方棋子，再点合法落点；黑方会自动应一着。</p>
+      <ul class="pos-list" id="pos-list" aria-label="残局列表"></ul>
+    </section>
+
+    <section class="view view-play" id="view-play" hidden>
+      <header class="play-bar">
+        <button type="button" class="btn btn-ghost btn-icon" id="btn-back" aria-label="返回大厅">返回</button>
+        <div class="play-titles">
+          <h1 class="play-title" id="pos-title">—</h1>
+          <p class="play-hint" id="pos-hint">—</p>
+        </div>
+        <p class="side-pill" id="side-label">红方行棋</p>
+      </header>
+      <div class="board-frame">
+        <canvas id="board" width="360" height="400" role="img" aria-label="象棋棋盘"></canvas>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-ghost" id="btn-undo">悔棋</button>
+        <button type="button" class="btn btn-ghost" id="btn-restart">重来</button>
+        <button type="button" class="btn btn-primary" id="btn-next" disabled>下一局</button>
+      </div>
+    </section>
+      <footer class="colophon">象棋残局练习 · pocket-xiangqi-drill-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

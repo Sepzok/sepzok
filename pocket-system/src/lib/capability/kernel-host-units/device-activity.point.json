@@ -1,0 +1,15 @@
+{
+  "id": "device-activity",
+  "lightAppConnections": [
+    "sepzok-activity"
+  ],
+  "hostSpaces": [
+    {
+      "key": "deviceActivity",
+      "id": "device.activity"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

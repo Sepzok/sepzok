@@ -1,0 +1,10 @@
+{
+  "apiVersion": "1",
+  "repos": [
+    {
+      "tier": "open",
+      "path": "../sepzok-plugins",
+      "commit": "ca2f87d170a8d3e8b871b5f1e4954358ecad8ea8"
+    }
+  ]
+}

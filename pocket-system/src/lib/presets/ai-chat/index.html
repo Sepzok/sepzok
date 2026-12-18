@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>AI 对话</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="top-main">
+        <p class="brand">Sepzok Chat</p>
+        <h1>AI 对话</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-quiet" id="btn-clear-seed" hidden>清除示例</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">新对话</button>
+      </div>
+    </header>
+
+    <div class="banner" id="api-banner" hidden role="status">
+      <p class="banner-title">宿主 AI 未就绪</p>
+      <p class="banner-body" id="api-banner-body"></p>
+    </div>
+
+    <div class="status-bar">
+      <p class="status" id="status" role="status" aria-live="polite">就绪</p>
+      <span class="pulse" id="pulse" hidden aria-hidden="true"></span>
+    </div>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <div class="suggest" id="suggest" hidden>
+      <button type="button" class="suggest-chip" data-prompt="用三句话介绍你能帮我做什么">能做什么</button>
+      <button type="button" class="suggest-chip" data-prompt="帮我把这段话改得更简洁：今天会议有点长，结论其实就三点。">润色示例</button>
+      <button type="button" class="suggest-chip" data-prompt="给我一个今日工作清单的模板（中文）">清单模板</button>
+    </div>
+
+    <form id="form" class="composer">
+      <div class="draft-thumbs" id="draft-thumbs" hidden></div>
+      <label class="sr-only" for="input">消息</label>
+      <textarea id="input" rows="1" placeholder="输入消息，可粘贴图片…" maxlength="4000"></textarea>
+      <input id="album-input" type="file" accept="image/*" multiple hidden tabindex="-1" aria-hidden="true" />
+      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden tabindex="-1" aria-hidden="true" />
+      <div class="composer-actions">
+        <div class="composer-attach">
+          <button type="button" class="btn btn-ghost" id="btn-album">相册</button>
+          <button type="button" class="btn btn-ghost" id="btn-camera">拍照</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-cancel" disabled>停止</button>
+        <button type="submit" class="btn btn-primary" id="btn-send">发送</button>
+      </div>
+    </form>
+  </div>
+  <script src="./voice-input.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

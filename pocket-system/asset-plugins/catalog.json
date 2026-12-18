@@ -1,0 +1,287 @@
+[
+  {
+    "id": "textures-hi",
+    "title": "PBR high (512)",
+    "global": "PocketWebGLAssetsHi",
+    "workspacePath": "lib/starterAssetsHi.js",
+    "bytes": 5670324,
+    "sha256": "ca80634e9f4689b2b104fdce54afbaaf7f08dcd1610ce53cfd3736e3fe7fc104",
+    "file": "modules/textures-hi.js",
+    "tags": [
+      "3d",
+      "texture",
+      "high"
+    ],
+    "builtin": false
+  },
+  {
+    "id": "vfx-kit",
+    "title": "VFX textures + burst",
+    "global": "PocketWebGLVfx",
+    "workspacePath": "lib/vfxKit.js",
+    "bytes": 2053328,
+    "sha256": "d245661c7807141c1a064ede4430b3f460668b2b14991e3da3f50d47b079c44c",
+    "file": "modules/vfx-kit.js",
+    "tags": [
+      "3d",
+      "vfx"
+    ],
+    "builtin": false
+  },
+  {
+    "id": "portrait-kit",
+    "title": "Half-body portraits",
+    "global": "PocketWebGLPortrait",
+    "workspacePath": "lib/portraitKit.js",
+    "bytes": 4912513,
+    "sha256": "5cdf696277adc7db12a294bbfe1c7bd3b5cbd2586841c436c50d9e129c29b15d",
+    "file": "modules/portrait-kit.js",
+    "tags": [
+      "2d",
+      "portrait"
+    ],
+    "builtin": false
+  },
+  {
+    "id": "cc0-pbr",
+    "title": "Poly Haven CC0 PBR",
+    "global": "PocketWebGLCc0Pbr",
+    "workspacePath": "lib/cc0Pbr.js",
+    "bytes": 22074081,
+    "sha256": "942b9a639aea828fe44535c5c22566668ba4cfd24fda0a6d53194bb667434d9b",
+    "file": "modules/cc0-pbr.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-hdri",
+    "title": "Poly Haven CC0 HDRI",
+    "global": "PocketWebGLCc0Hdri",
+    "workspacePath": "lib/cc0Hdri.js",
+    "bytes": 14234863,
+    "sha256": "93215393b0a57f3149ad982076e083ccd624924ee1cdfde26a5560a82636a031",
+    "file": "modules/cc0-hdri.js",
+    "tags": [
+      "3d",
+      "hdri",
+      "cc0",
+      "cloud"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/hdris",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-nature",
+    "title": "Poly Haven nature PBR",
+    "global": "PocketWebGLCc0PbrNature",
+    "workspacePath": "lib/cc0PbrNature.js",
+    "bytes": 16999805,
+    "sha256": "2c60c030b00a71998ce1188b1dc04d042303e19b1020a6d379acdc07759971c3",
+    "file": "modules/cc0-pbr-nature.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "nature"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-urban",
+    "title": "Poly Haven urban PBR",
+    "global": "PocketWebGLCc0PbrUrban",
+    "workspacePath": "lib/cc0PbrUrban.js",
+    "bytes": 7613356,
+    "sha256": "a8bba72516c530f541e9e37a7a3dbac77ee72883907f00eb4aa3d8f3aec3f0c2",
+    "file": "modules/cc0-pbr-urban.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "urban"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-interior",
+    "title": "Poly Haven interior PBR",
+    "global": "PocketWebGLCc0PbrInterior",
+    "workspacePath": "lib/cc0PbrInterior.js",
+    "bytes": 8845359,
+    "sha256": "2fda740dd323769b1f2f393ca4cb3f4ef15e09b5142e1df616fef4a0e7879eaf",
+    "file": "modules/cc0-pbr-interior.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "interior"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-scifi",
+    "title": "Poly Haven sci-fi PBR",
+    "global": "PocketWebGLCc0PbrScifi",
+    "workspacePath": "lib/cc0PbrScifi.js",
+    "bytes": 7005657,
+    "sha256": "4081202595241ebdf1f68ec1f23f84d16ae3dace5e79737688fe75166e220b7c",
+    "file": "modules/cc0-pbr-scifi.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "scifi"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-fantasy",
+    "title": "Poly Haven fantasy PBR",
+    "global": "PocketWebGLCc0PbrFantasy",
+    "workspacePath": "lib/cc0PbrFantasy.js",
+    "bytes": 15257466,
+    "sha256": "bb6f14cdcd95dd36fc497fd9120a1a3072f32a287447ea0212ecfd40c87602c3",
+    "file": "modules/cc0-pbr-fantasy.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "fantasy"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-horror",
+    "title": "Poly Haven horror PBR",
+    "global": "PocketWebGLCc0PbrHorror",
+    "workspacePath": "lib/cc0PbrHorror.js",
+    "bytes": 9852223,
+    "sha256": "d0d2140735e735c779d751c84d191b5e1c3b885438b921f55058af824e268ddc",
+    "file": "modules/cc0-pbr-horror.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "horror"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-arid",
+    "title": "Poly Haven arid/arctic PBR",
+    "global": "PocketWebGLCc0PbrArid",
+    "workspacePath": "lib/cc0PbrArid.js",
+    "bytes": 13778477,
+    "sha256": "b607a85bb69edec7254100d25e7383189eb227cc273d3b02fa3ccf669147072b",
+    "file": "modules/cc0-pbr-arid.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "arid"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-pbr-industrial",
+    "title": "Poly Haven industrial PBR",
+    "global": "PocketWebGLCc0PbrIndustrial",
+    "workspacePath": "lib/cc0PbrIndustrial.js",
+    "bytes": 9513104,
+    "sha256": "3913e91cf9850d3a3d2e1a3e236fbd5ebe312a3c517347c3fdafe4a7e7bee1c0",
+    "file": "modules/cc0-pbr-industrial.js",
+    "tags": [
+      "3d",
+      "texture",
+      "pbr",
+      "cc0",
+      "cloud",
+      "industrial"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/textures",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "cc0-hdri-world",
+    "title": "Poly Haven world HDRI",
+    "global": "PocketWebGLCc0HdriWorld",
+    "workspacePath": "lib/cc0HdriWorld.js",
+    "bytes": 87636212,
+    "sha256": "71fda53a1702123b346b71b449fa7315aca63e5596128a7ff4be198a3f064839",
+    "file": "modules/cc0-hdri-world.js",
+    "tags": [
+      "3d",
+      "hdri",
+      "cc0",
+      "cloud"
+    ],
+    "builtin": false,
+    "license": "CC0-1.0",
+    "sourceUrl": "https://polyhaven.com/hdris",
+    "attribution": "Poly Haven"
+  },
+  {
+    "id": "p3d-studio",
+    "title": "Sepzok 3D studio goldens",
+    "global": "PocketWebGLP3dStudio",
+    "workspacePath": "lib/p3dStudio.js",
+    "bytes": 45133878,
+    "sha256": "9dc7db7cfea72e90b348e32e5b81b37c5eb1e37345bdbbc5530d43f4cc0a6d05",
+    "file": "modules/p3d-studio.js",
+    "tags": [
+      "3d",
+      "p3d",
+      "studio",
+      "cloud"
+    ],
+    "builtin": false
+  }
+]

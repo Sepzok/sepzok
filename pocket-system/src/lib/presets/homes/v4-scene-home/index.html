@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>情景</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <p class="brand">随造</p>
+      <h1>今天想去哪</h1>
+      <p class="sub">按场景打开轻应用</p>
+    </header>
+
+    <section class="scenes" aria-label="情景">
+      <button type="button" class="scene" data-preset="zhuanchang">
+        <span class="label">出门前</span>
+        <strong>转场</strong>
+        <span class="desc">设好回来要做的事再走</span>
+      </button>
+      <button type="button" class="scene" data-preset="today-workbench">
+        <span class="label">工作时</span>
+        <strong>今日工作台</strong>
+        <span class="desc">待办、笔记、专注</span>
+      </button>
+      <button type="button" class="scene" data-action="last">
+        <span class="label">随手记</span>
+        <strong id="notes-name">最近用过的应用</strong>
+        <span class="desc" id="notes-desc">打开上次停留的地方</span>
+      </button>
+    </section>
+
+    <section class="more">
+      <h2>其它应用</h2>
+      <div id="more-list"></div>
+      <button type="button" class="ghost" id="btn-create">做新应用</button>
+      <button type="button" class="ghost" id="btn-edit-home">改首页</button>
+    </section>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

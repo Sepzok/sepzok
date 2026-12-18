@@ -1,0 +1,53 @@
+.first-run-invite {
+  position: fixed;
+  z-index: 40;
+  transform: translateX(-50%);
+  width: min(320px, calc(100vw - 32px));
+  grid-template-rows: minmax(0, auto) auto auto;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-decision-bg);
+  border: 1px solid var(--glass-decision-edge);
+  box-shadow: var(--glass-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.first-run-invite-text {
+  overflow: auto;
+  margin: 0;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  color: var(--glass-ink);
+}
+
+.first-run-invite-chip {
+  appearance: none;
+  border: 1px solid var(--glass-chip-border);
+  background-color: var(--glass-chip-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--glass-radius-seg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.first-run-invite-chip:active {
+  box-shadow: var(--glass-select-sm-shadow);
+}
+
+.first-run-invite-chip:focus-visible,
+.first-run-invite-dismiss:focus-visible {
+  outline: 3px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.first-run-invite-dismiss {
+  justify-self: center;
+}

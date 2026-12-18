@@ -1,0 +1,82 @@
+/** official.app tool names; keep in lockstep with toolsForStudioMode('app'). */
+export const OFFICIAL_APP_TOOL_NAMES = [
+  'list_files',
+  'read_file',
+  'grep_file',
+  'explore_readonly',
+  'write_file',
+  'edit_file',
+  'delete_file',
+  'set_meta',
+  'list_icons',
+  'search_icons',
+  'set_icon',
+  'list_platform_examples',
+  'read_platform_example',
+  'list_asset_kits',
+  'ensure_asset_module',
+  'list_art_media',
+  'ensure_art_media',
+  'install_generated_sprite',
+  'list_agent_workflows',
+  'read_agent_workflow',
+  'list_official_templates',
+  'read_official_template_file',
+  'search_harness_rules',
+  'read_harness_rule',
+  'list_direction_nodes',
+  'expand_direction_node',
+  'search_app_history',
+  'read_app_history',
+  'list_installed_apps',
+  'summarize_installed_app',
+  'list_app_storage',
+  'read_app_storage',
+  'run_data_migration',
+  'list_app_versions',
+  'restore_app_version',
+  'commit_app_version',
+  'fetch_web_page',
+  'update_task_brief',
+  'update_create_plan',
+  'update_app_spec',
+  'check_preview',
+  'interact_preview',
+  'run_tests',
+  'suggest_idea',
+  'update_idea',
+  'adopt_idea',
+  'ask_user',
+  'finish',
+]
+
+export const OFFICIAL_APP_PACK_MARKER = 'pocket-desktop-agent-kit: official.app'
+export const SYSTEM_PROMPT_MARKER = '<!-- pocket-desktop-agent-kit: system-prompt -->'
+export const OFFICIAL_APP_PACK_REL = 'studio/official.app.json'
+export const SYSTEM_PROMPT_REL = 'studio/system-prompt.md'
+
+export function buildDesktopOfficialAppPack() {
+  return {
+    format: 'sepzok-studio-harness',
+    version: 1,
+    id: 'official.app',
+    title: '轻应用',
+    domain: 'app',
+    workspace: 'light-app',
+    official: true,
+    hostMarker: OFFICIAL_APP_PACK_MARKER,
+    systemPromptFile: 'system-prompt.md',
+    systemPrompt: '见同目录 system-prompt.md。tools 是手机 Studio 白名单，不要在这里调用。',
+    tools: [...OFFICIAL_APP_TOOL_NAMES],
+    loop: {
+      requirePreview: true,
+      requireTests: 'after_usable',
+    },
+    desktop: {
+      toolLoop: false,
+      verifyCli: 'verify-app.mjs',
+      versionCli: 'version-app.mjs',
+      note: '无 Studio 工具环 / ask_user；验证用 node verify-app.mjs；版本用 node version-app.mjs list|commit|restore（与 Studio versions/ 同盘）。',
+    },
+  }
+}

@@ -1,0 +1,14 @@
+/* Split from index.css — styles/settings.css */
+@import '../lib/presets/shared/voice-listening.css';
+@import './settings/settings-stack-groups.css';
+@import './settings/settings-page-inset.css';
+@import './settings/settings-checkbox.css';
+@import './settings/settings-page-width.css';
+@import './settings/settings-model-blocks.css';
+@import './settings/settings-hub-nav.css';
+@import './settings/settings-wallpaper-crop.css';
+@import './settings/settings-row-chrome.css';
+@import './settings/settings-row-layout.css';
+@import './settings/settings-notice-layout.css';
+@import './settings/settings-glass.css';
+@import './settings/settings-icon-look.css';

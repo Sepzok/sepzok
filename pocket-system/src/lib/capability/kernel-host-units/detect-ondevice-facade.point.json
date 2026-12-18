@@ -1,0 +1,18 @@
+{
+  "id": "detect-ondevice-facade",
+  "lightAppConnections": [
+    "sepzok-detect"
+  ],
+  "lightAppCapabilities": [
+    "detect"
+  ],
+  "hostSpaces": [
+    {
+      "key": "visionDetect",
+      "id": "vision.detect"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

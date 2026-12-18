@@ -1,0 +1,13 @@
+// Generated from channel manifests. Do not edit.
+#include "../../Pods/Target Support Files/Pods-Sepzok/Pods-Sepzok.release-ios-oss-x-sideload.xcconfig"
+SEPZOK_CHANNEL_ID = ios-oss-x-sideload
+SEPZOK_PAGE_REGION = oss-x
+SEPZOK_LEGAL_PACK = en
+SEPZOK_CAPABILITIES = activity.steps ai.byok alarm.exact alert.fullscreen cast.display composition.input fileImport.external lan.rooms nearby.transfer node.mesh node.mine node.nearby speech.synthesis web.search
+SEPZOK_APP_GROUP = group.com.sepzok.app
+SEPZOK_KEYCHAIN_SECURE = app.sepzok.ios.secure
+SEPZOK_KEYCHAIN_CREDENTIALS_LEGACY = 
+SEPZOK_KEYCHAIN_SESSION_LEGACY = 
+SEPZOK_GATEWAY_QUEUE = app.sepzok.ios.gateway.stream
+SEPZOK_HOST_BUNDLE_ID = com.sepzok.app.oss.x
+INFOPLIST_FILE = $(PROJECT_DIR)/Generated/channels/ios-oss-x-sideload-Info.plist

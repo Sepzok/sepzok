@@ -1,0 +1,9 @@
+{
+  "methods": [
+    {
+      "name": "ping",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

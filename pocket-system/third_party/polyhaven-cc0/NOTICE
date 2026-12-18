@@ -1,0 +1,37 @@
+# Poly Haven CC0 assets (credit excerpt)
+
+Sources (CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/):
+
+PBR textures:
+- grass ← https://polyhaven.com/a/forest_ground_04
+- dirt ← https://polyhaven.com/a/dirt
+- sand ← https://polyhaven.com/a/sand_01
+- stone ← https://polyhaven.com/a/rock_wall
+- brick ← https://polyhaven.com/a/brick_wall_02
+- wood ← https://polyhaven.com/a/wood_floor
+- metal ← https://polyhaven.com/a/metal_plate
+- paint ← https://polyhaven.com/a/concrete_floor_02
+- roof ← https://polyhaven.com/a/roof_07
+- asphalt ← https://polyhaven.com/a/asphalt_02
+- snow ← https://polyhaven.com/a/snow_02
+- foliage ← https://polyhaven.com/a/moss_01
+- cobble ← https://polyhaven.com/a/cobblestone_floor_01
+- castle ← https://polyhaven.com/a/castle_brick_02_red
+- bark ← https://polyhaven.com/a/bark_willow_02
+- rust ← https://polyhaven.com/a/rusty_metal_02
+- tiles ← https://polyhaven.com/a/blue_floor_tiles_01
+
+HDRI (tonemapped JPG, resized for mobile):
+- day ← https://polyhaven.com/a/kloppenheim_06_puresky
+- sunset ← https://polyhaven.com/a/venice_sunset
+- night ← https://polyhaven.com/a/moonless_golf
+- studio ← https://polyhaven.com/a/studio_small_08
+- forest ← https://polyhaven.com/a/forest_slope
+- overcast ← https://polyhaven.com/a/kloofendal_48d_partly_cloudy
+- snow ← https://polyhaven.com/a/winter_evening
+
+License: https://polyhaven.com/license
+Credit appreciated but not required for the assets themselves.
+The resized images are not stored in this repository (`pbr/` and `hdri/` are gitignored). This file is the credit excerpt. Sepzok downloads the packs at runtime.
+
+Prepared: 2026-08-15T04:31:28.964Z

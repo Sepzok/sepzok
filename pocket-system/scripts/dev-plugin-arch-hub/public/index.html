@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>插件架构</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>插件架构</h1>
+      <nav class="tabs" data-testid="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="assembly" aria-selected="true">装配</button>
+        <button type="button" role="tab" data-tab="impact" aria-selected="false">变动影响</button>
+        <button type="button" role="tab" data-tab="progress" aria-selected="false">进度</button>
+      </nav>
+      <span id="stamp" class="stamp"></span>
+    </header>
+    <main id="view"><p class="meta">加载中…</p></main>
+    <p class="err" id="err" hidden></p>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

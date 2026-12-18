@@ -1,0 +1,29 @@
+{
+  "id": "speech-ondevice",
+  "gatewayBlockedSpaces": [
+    "speech.asr.ondevice-light",
+    "speech.asr.ondevice-zh",
+    "speech.asr.ondevice-multilang",
+    "speech.tts.ondevice-xiaoya",
+    "speech.tts.ondevice-quality",
+    "speech.tts.ondevice-express",
+    "speech.tts.ondevice-instruct"
+  ],
+  "runtimeFields": [
+    {
+      "name": "speechAsrPluginId",
+      "module": "./speechRuntime.ts",
+      "export": "readSpeechAsrPluginId"
+    },
+    {
+      "name": "speechTtsPluginId",
+      "module": "./speechRuntime.ts",
+      "export": "readSpeechTtsPluginId"
+    },
+    {
+      "name": "installedSpeechPackIds",
+      "module": "./speechRuntime.ts",
+      "export": "readInstalledSpeechPackIds"
+    }
+  ]
+}

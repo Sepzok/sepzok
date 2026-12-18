@@ -1,0 +1,23 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "create.video"
+  ],
+  "id": "create-video",
+  "bridgeRole": "video-edit",
+  "distribution": "open",
+  "platforms": ["android"],
+  "androidPackage": "app.sepzok.plugin.video",
+  "androidEntry": "app.sepzok.plugin.video.CreateVideoPlugin",
+  "channelRegistrars": [
+    {
+      "module": "./web/registerVideoEdit.ts",
+      "export": "registerVideoEditPlugins",
+      "order": 6
+    }
+  ]
+}

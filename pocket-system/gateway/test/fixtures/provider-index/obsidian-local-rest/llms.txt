@@ -1,0 +1,9 @@
+# Notes vault HTTP
+
+Named HTTP routes on this origin. Keys stay in the device gateway; do not put tokens in an app.
+
+- list_notes — GET /vault/
+- get_note — GET /vault/{path}
+- put_note — PUT /vault/{path} (confirm writes)
+
+Instance notes are listed at runtime through authorized routes. This file is not a dump of the vault.

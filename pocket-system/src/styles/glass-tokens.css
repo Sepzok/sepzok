@@ -1,0 +1,421 @@
+/*
+ * Glass tokens — 「清透玻璃」统一风格的令牌（docs/design/GLASS_STYLE.md）。
+ *
+ * 页面只读 --glass-* 变量，不散写色值。缺令牌先补这里再引用。
+ *
+ * 结构（同一元素 html 上叠加，后者覆盖前者）：
+ *   1. :root                      默认外观（hum / 浅色）的 flat 取值：底板略不透明，保证没有模糊时可读
+ *   2. html[data-backdrop-paint]  探测能画模糊（ok）后，底板放薄到文档取值，并给出 backdrop-filter 的值
+ *   3. html[data-skin=…]          其它内置浅色外观只换「身份」变量（文字 / 强调 / 底板色），不强染蓝色
+ *   4. 深色外观                   同一套变量名，取值参考备选 C；flat 与 ok 各一块
+ *   5. 用户皮肤                   仅在支持 color-mix 的 WebView 里，用皮肤自己的 --color-* 推导
+ *
+ * 毛玻璃：本文件只给 --glass-*-filter 的值；backdrop-filter 属性只允许写在
+ * html[data-backdrop-paint='ok'] 下的规则里（host-webview-compat.mdc）。
+ * 色值一律 rgba / rgb 通道：安装版 WebView 最低 Chromium 97，没有 color-mix。
+ * 通道变量写成 `r, g, b`，再用 rgba(var(--x), a) 取用。
+ *
+ * 禁止在面板底上使用不透明纯白；半透明白一律走 rgba(var(--glass-lift-rgb), a)。
+ */
+
+:root {
+  /* ── 身份：随外观变化的通道 / 色值 ───────────────────────────── */
+  --glass-ink-rgb: 24, 34, 47; /* #18222f 主文字 */
+  --glass-ink-muted-rgb: 75, 88, 107; /* #4b586b 次要 */
+  --glass-ink-faint-rgb: 90, 102, 121; /* #5a6679 弱 */
+  --glass-accent-rgb: 61, 109, 240; /* #3d6df0 主色 */
+  --glass-accent-hi: #3b6ae0; /* 渐变起点 */
+  --glass-accent-lo: #2853c8; /* 渐变终点 */
+  --glass-accent-ink: #2753d6; /* 选中字色 */
+  --glass-on-accent: #ffffff; /* 主色底上的文字 */
+  --glass-tint-rgb: 246, 249, 255; /* 浮层底板色 */
+  --glass-lift-rgb: 255, 255, 255; /* 控件 / 卡片提亮层（半透明白） */
+  --glass-shadow-rgb: 70, 90, 140; /* 阴影色 */
+
+  /* ── 文字 ─────────────────────────────────────────────── */
+  --glass-ink: rgb(var(--glass-ink-rgb));
+  --glass-ink-muted: rgb(var(--glass-ink-muted-rgb));
+  --glass-ink-faint: rgb(var(--glass-ink-faint-rgb));
+  /* 标签 / 面包屑 / 内容标签用字 */
+  --glass-ink-label: rgba(var(--glass-ink-rgb), 0.92);
+  /* 卡片正文 */
+  --glass-ink-body: rgba(var(--glass-ink-rgb), 0.82);
+  /* 输入框占位字 */
+  --glass-ink-placeholder: rgba(var(--glass-ink-rgb), 0.55);
+
+  /* ── 强调 ─────────────────────────────────────────────── */
+  --glass-accent: rgb(var(--glass-accent-rgb));
+  --glass-accent-gradient: linear-gradient(
+    180deg,
+    var(--glass-accent-hi),
+    var(--glass-accent-lo)
+  );
+  --glass-accent-soft: rgba(var(--glass-accent-rgb), 0.16); /* 选中底 */
+  --glass-accent-edge: rgba(var(--glass-accent-rgb), 0.5); /* 选中边 */
+  --glass-tag-bg: rgba(var(--glass-accent-rgb), 0.1);
+  --glass-tag-ink: var(--glass-accent-ink);
+  --glass-focus-ring: var(--glass-accent);
+
+  /* ── 浮层 ─────────────────────────────────────────────── */
+  --glass-sheet-bg: var(--glass-decision-bg);
+  --glass-sheet-edge: rgba(var(--glass-lift-rgb), 0.9); /* 顶边 1px */
+  --glass-sheet-shadow: 0 -10px 40px rgba(var(--glass-shadow-rgb), 0.18);
+  --glass-sheet-filter: blur(30px) saturate(1.5);
+  --glass-grab-bg: rgba(var(--glass-ink-rgb), 0.25);
+  --glass-divider: rgba(var(--glass-ink-rgb), 0.08);
+
+  /* ── 控件底：分段 / 步骤轨 / 输入 ──────────────────────────── */
+  --glass-control-bg: rgba(var(--glass-lift-rgb), 0.68);
+  --glass-control-border: rgba(var(--glass-lift-rgb), 0.8);
+  --glass-steps-bg: rgba(var(--glass-lift-rgb), 0.6);
+  --glass-ghost-bg: rgba(var(--glass-lift-rgb), 0.62);
+
+  /* ── 选中块 ───────────────────────────────────────────── */
+  --glass-select-bg: rgba(var(--glass-lift-rgb), 0.94); /* 模式分段 */
+  --glass-select-shadow: 0 2px 8px rgba(var(--glass-shadow-rgb), 0.15);
+  --glass-select-sm-bg: rgba(var(--glass-lift-rgb), 0.94); /* 次级分段 */
+  --glass-select-sm-shadow: 0 1px 5px rgba(var(--glass-shadow-rgb), 0.15);
+
+  /* ── 内容标签 / 面包屑 ──────────────────────────────────── */
+  --glass-chip-bg: rgba(var(--glass-lift-rgb), 0.7);
+  --glass-chip-border: rgba(var(--glass-lift-rgb), 0.85);
+  --glass-crumb-back-bg: rgba(var(--glass-lift-rgb), 0.7);
+  --glass-crumb-back-border: rgba(var(--glass-lift-rgb), 0.8);
+  --glass-crumb-current-bg: rgba(var(--glass-lift-rgb), 0.85);
+
+  /* ── 步骤序号圆（未选中） ────────────────────────────────── */
+  --glass-step-num-bg: rgba(var(--glass-ink-rgb), 0.08);
+
+  /* ── 卡片：创意卡 / 内容卡 ──────────────────────────────── */
+  --glass-card-bg: rgba(var(--glass-lift-rgb), 0.82);
+  --glass-card-border: rgba(var(--glass-lift-rgb), 0.9);
+  --glass-card-shadow: 0 8px 30px rgba(var(--glass-shadow-rgb), 0.16);
+  /* 决定面（协议闸、登录前同意）：实色、高对比，不透、不模糊。跟皮肤底板色走，不用半透明卡片。 */
+  --glass-decision-bg: rgb(var(--glass-tint-rgb));
+  --glass-decision-edge: rgba(var(--glass-ink-rgb), 0.12);
+
+  /* ── 主按钮：执行类 ─────────────────────────────────────── */
+  --glass-primary-bg: var(--glass-accent-gradient);
+  --glass-primary-ink: var(--glass-on-accent);
+  --glass-primary-shadow: 0 6px 16px rgba(var(--glass-accent-rgb), 0.4);
+  --glass-primary-height: 46px;
+  --glass-primary-min-width: 108px;
+
+  /* ── 输入条 / 提示小胶囊 ────────────────────────────────── */
+  --glass-composer-bg: rgba(var(--glass-lift-rgb), 0.78);
+  --glass-composer-border: rgba(var(--glass-lift-rgb), 0.9);
+  --glass-tip-bg: rgba(var(--glass-lift-rgb), 0.72);
+  --glass-tip-filter: blur(14px) saturate(1.4);
+
+  /* ── 圆角：面板 / 卡片 / 分段 / 胶囊 ─────────────────────── */
+  --glass-radius-sheet: 28px;
+  --glass-radius-card: 26px;
+  --glass-radius-seg: 12px; /* 次级分段轨与内块（内块 = 轨 − 3px 内边距） */
+  --glass-radius-seg-inner: 9px;
+  --glass-radius-pill: 999px;
+
+  /* ── 应用图标：默认外观（方案 B）。设置里可调，宿主启动时用设置值覆盖这三项。
+   *  取值须与 src/lib/hostLauncherIconLook.ts 的 DEFAULT_LAUNCHER_ICON_LOOK 一致（测试守卫）。 */
+  --icon-glyph-scale: 82%; /* 图形盒占底板的比例 */
+  --icon-shadow-k: 1; /* 阴影强度系数，0 = 无阴影 */
+  --icon-radius: 26%; /* 底板圆角，占边长 */
+
+  /* ── 字号：标题 / 正文 / 辅助，以及各控件用到的档 ──────────── */
+  --glass-font-title: 19px;
+  --glass-font-body: 15px;
+  --glass-font-small: 12px;
+  --glass-font-label: 14px; /* 面包屑、幽灵按钮 */
+  --glass-font-card-body: 14px;
+  --glass-font-primary: 16px;
+  --glass-font-tip: 13px; /* 提示文字不小于 13 */
+
+  /* ── 尺寸：同一行同职责控件同高同最小宽 ──────────────────── */
+  --glass-sheet-pad-x: 16px;
+  --glass-grab-width: 38px;
+  --glass-grab-height: 5px;
+  --glass-h-seg: 34px;
+  --glass-seg-item-min: 76px;
+  --glass-h-seg-sm: 32px;
+  --glass-seg-sm-item-min: 84px;
+  --glass-h-steps: 36px;
+  --glass-h-crumb: 34px;
+  --glass-h-chip: 42px;
+  --glass-chip-min-width: 68px;
+  --glass-h-ghost: 34px;
+  --glass-ghost-min-width: 70px;
+  --glass-action-width: 52px;
+  --glass-action-icon: 20px;
+  --glass-h-composer: 50px;
+  --glass-h-tip: 28px;
+
+  /* ── 壁纸：首页默认底 ──────────────────────────────────── */
+  --glass-wallpaper-blue: #b8d6ec;
+  --glass-wallpaper-lilac: #c9b6e6;
+  --glass-wallpaper-apricot: #f7d6b5;
+  --glass-wallpaper: radial-gradient(
+      60% 40% at 20% 78%,
+      var(--glass-wallpaper-lilac) 0,
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 40% at 90% 90%,
+      var(--glass-wallpaper-apricot) 0,
+      transparent 70%
+    ),
+    linear-gradient(170deg, var(--glass-wallpaper-blue), #dbe4f2 55%, #efe3e6);
+
+  /* ── 动效：控件状态过渡，300ms 内；reduced-motion 下由原子样式关闭 ── */
+  --glass-motion: 150ms ease;
+}
+
+/* ═══ 能画模糊：底板放薄到文档取值 ═══════════════════════════════ */
+html[data-backdrop-paint='ok'] {
+  --glass-sheet-bg: rgba(var(--glass-tint-rgb), 0.6);
+  --glass-sheet-edge: rgba(var(--glass-lift-rgb), 0.85);
+  --glass-control-bg: rgba(var(--glass-lift-rgb), 0.5);
+  --glass-control-border: rgba(var(--glass-lift-rgb), 0.7);
+  --glass-steps-bg: rgba(var(--glass-lift-rgb), 0.4);
+  --glass-ghost-bg: rgba(var(--glass-lift-rgb), 0.45);
+  --glass-select-bg: rgba(var(--glass-lift-rgb), 0.88);
+  --glass-select-sm-bg: rgba(var(--glass-lift-rgb), 0.9);
+  --glass-chip-bg: rgba(var(--glass-lift-rgb), 0.55);
+  --glass-chip-border: rgba(var(--glass-lift-rgb), 0.8);
+  --glass-crumb-back-bg: rgba(var(--glass-lift-rgb), 0.55);
+  --glass-crumb-back-border: rgba(var(--glass-lift-rgb), 0.75);
+  --glass-crumb-current-bg: rgba(var(--glass-lift-rgb), 0.75);
+  --glass-card-bg: rgba(var(--glass-lift-rgb), 0.62);
+  --glass-card-border: rgba(var(--glass-lift-rgb), 0.85);
+  --glass-composer-bg: rgba(var(--glass-lift-rgb), 0.6);
+  --glass-composer-border: rgba(var(--glass-lift-rgb), 0.85);
+  --glass-tip-bg: rgba(var(--glass-lift-rgb), 0.5);
+}
+
+/* ═══ 其它内置浅色外观：只换身份变量，底板与透明度沿用上面两层 ═══ */
+html[data-skin='cobalt'] {
+  --glass-ink-rgb: 15, 23, 42;
+  --glass-ink-muted-rgb: 72, 79, 94;
+  --glass-ink-faint-rgb: 90, 97, 111;
+  --glass-accent-rgb: 59, 130, 246;
+  --glass-accent-hi: #276bd5;
+  --glass-accent-lo: #1756b6;
+  --glass-accent-ink: #306bca;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 243, 246, 251;
+  --glass-shadow-rgb: 15, 23, 42;
+}
+html[data-skin='editorial'] {
+  --glass-ink-rgb: 26, 31, 24;
+  --glass-ink-muted-rgb: 82, 86, 80;
+  --glass-ink-faint-rgb: 100, 103, 98;
+  --glass-accent-rgb: 47, 107, 79;
+  --glass-accent-hi: #437b60;
+  --glass-accent-lo: #2f6b4f;
+  --glass-accent-ink: #275841;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 250, 250, 248;
+  --glass-shadow-rgb: 26, 31, 24;
+}
+html[data-skin='terminal'] {
+  --glass-ink-rgb: 15, 20, 18;
+  --glass-ink-muted-rgb: 73, 77, 76;
+  --glass-ink-faint-rgb: 92, 95, 94;
+  --glass-accent-rgb: 15, 143, 92;
+  --glass-accent-hi: #117c56;
+  --glass-accent-lo: #076343;
+  --glass-accent-ink: #0c754b;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 247, 247, 248;
+  --glass-shadow-rgb: 15, 20, 18;
+}
+html[data-skin='plain'] {
+  --glass-ink-rgb: 0, 0, 0;
+  --glass-ink-muted-rgb: 61, 61, 62;
+  --glass-ink-faint-rgb: 80, 80, 82;
+  --glass-accent-rgb: 141, 90, 50;
+  --glass-accent-hi: #906844;
+  --glass-accent-lo: #8d5a32;
+  --glass-accent-ink: #744a29;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 242, 242, 247;
+  --glass-shadow-rgb: 0, 0, 0;
+}
+
+/* ═══ 深色外观：同一套变量名，取值参考备选 C ═══════════════════════
+ * 深色 = 宿主默认外观的深色（hum + data-appearance=dark），以及自带深色的
+ * cobalt-dark / plain-dark / terminal-dark / bloom。
+ * 先给 flat（底板略不透明），再给 ok（放薄）；ok 块的优先级高于上面的浅色 ok 块。 */
+html[data-skin='hum'][data-appearance='dark'],
+html[data-skin='cobalt-dark'],
+html[data-skin='plain-dark'],
+html[data-skin='terminal-dark'],
+html[data-skin='bloom'] {
+  --glass-shadow-rgb: 0, 0, 0;
+  --glass-sheet-bg: var(--glass-decision-bg);
+  --glass-sheet-edge: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-sheet-shadow: 0 -10px 40px rgba(var(--glass-shadow-rgb), 0.6);
+  --glass-control-bg: rgba(var(--glass-lift-rgb), 0.09);
+  --glass-control-border: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-steps-bg: rgba(var(--glass-lift-rgb), 0.06);
+  --glass-ghost-bg: rgba(var(--glass-lift-rgb), 0.09);
+  --glass-select-bg: rgba(var(--glass-lift-rgb), 0.18);
+  --glass-select-shadow: 0 2px 8px rgba(var(--glass-shadow-rgb), 0.35);
+  --glass-select-sm-bg: rgba(var(--glass-lift-rgb), 0.18);
+  --glass-select-sm-shadow: 0 1px 5px rgba(var(--glass-shadow-rgb), 0.35);
+  --glass-chip-bg: rgba(var(--glass-lift-rgb), 0.08);
+  --glass-chip-border: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-crumb-back-bg: rgba(var(--glass-lift-rgb), 0.09);
+  --glass-crumb-back-border: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-crumb-current-bg: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-step-num-bg: rgba(var(--glass-ink-rgb), 0.12);
+  --glass-card-bg: rgba(var(--glass-lift-rgb), 0.1);
+  --glass-card-border: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-card-shadow: 0 12px 30px rgba(var(--glass-shadow-rgb), 0.45);
+  --glass-composer-bg: rgba(var(--glass-lift-rgb), 0.1);
+  --glass-composer-border: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-tip-bg: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-primary-shadow: 0 6px 16px rgba(var(--glass-accent-rgb), 0.35);
+  --glass-wallpaper: var(--color-bg);
+}
+html[data-backdrop-paint='ok'][data-skin='hum'][data-appearance='dark'],
+html[data-backdrop-paint='ok'][data-skin='cobalt-dark'],
+html[data-backdrop-paint='ok'][data-skin='plain-dark'],
+html[data-backdrop-paint='ok'][data-skin='terminal-dark'],
+html[data-backdrop-paint='ok'][data-skin='bloom'] {
+  --glass-sheet-bg: rgba(var(--glass-tint-rgb), 0.72);
+  --glass-sheet-edge: rgba(var(--glass-lift-rgb), 0.14);
+  --glass-control-bg: rgba(var(--glass-lift-rgb), 0.08);
+  --glass-control-border: rgba(var(--glass-lift-rgb), 0.1);
+  --glass-steps-bg: rgba(var(--glass-lift-rgb), 0.05);
+  --glass-ghost-bg: rgba(var(--glass-lift-rgb), 0.08);
+  --glass-select-bg: rgba(var(--glass-lift-rgb), 0.16);
+  --glass-select-sm-bg: rgba(var(--glass-lift-rgb), 0.16);
+  --glass-chip-bg: rgba(var(--glass-lift-rgb), 0.07);
+  --glass-chip-border: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-crumb-back-bg: rgba(var(--glass-lift-rgb), 0.08);
+  --glass-crumb-back-border: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-crumb-current-bg: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-card-bg: rgba(var(--glass-lift-rgb), 0.07);
+  --glass-card-border: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-composer-bg: rgba(var(--glass-lift-rgb), 0.08);
+  --glass-composer-border: rgba(var(--glass-lift-rgb), 0.12);
+  --glass-tip-bg: rgba(var(--glass-lift-rgb), 0.1);
+}
+
+/* 深色身份变量：hum 深色取备选 C；其余深色外观取各自皮肤色 */
+html[data-skin='hum'][data-appearance='dark'] {
+  --glass-ink-rgb: 232, 236, 245; /* #e8ecf5 */
+  --glass-ink-muted-rgb: 139, 148, 168; /* #8b94a8 */
+  --glass-ink-faint-rgb: 111, 120, 140; /* #6f788c */
+  --glass-accent-rgb: 124, 156, 255; /* #7c9cff */
+  --glass-accent-hi: #8fabff;
+  --glass-accent-lo: #6f90f5;
+  --glass-accent-ink: #b9c9ff;
+  --glass-on-accent: #0a1024;
+  --glass-tint-rgb: 19, 22, 29; /* #13161d */
+  --glass-wallpaper: #07080b;
+}
+html[data-skin='cobalt-dark'] {
+  --glass-ink-rgb: 232, 238, 246;
+  --glass-ink-muted-rgb: 180, 186, 197;
+  --glass-ink-faint-rgb: 163, 170, 182;
+  --glass-accent-rgb: 96, 165, 250;
+  --glass-accent-hi: #73b0fb;
+  --glass-accent-lo: #5a9beb;
+  --glass-accent-ink: #a8cefc;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 22, 31, 51;
+}
+html[data-skin='terminal-dark'] {
+  --glass-ink-rgb: 231, 242, 236;
+  --glass-ink-muted-rgb: 179, 190, 184;
+  --glass-ink-faint-rgb: 162, 173, 167;
+  --glass-accent-rgb: 61, 255, 168;
+  --glass-accent-hi: #54ffb2;
+  --glass-accent-lo: #39f09e;
+  --glass-accent-ink: #94ffcf;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 22, 32, 28;
+}
+html[data-skin='plain-dark'] {
+  --glass-ink-rgb: 255, 255, 255;
+  --glass-ink-muted-rgb: 198, 198, 199;
+  --glass-ink-faint-rgb: 180, 180, 181;
+  --glass-accent-rgb: 228, 180, 131;
+  --glass-accent-hi: #e7bd92;
+  --glass-accent-lo: #d6a97b;
+  --glass-accent-ink: #f0d6bb;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 28, 28, 30;
+}
+html[data-skin='bloom'] {
+  --glass-ink-rgb: 242, 234, 221;
+  --glass-ink-muted-rgb: 193, 184, 173;
+  --glass-ink-faint-rgb: 177, 168, 158;
+  --glass-accent-rgb: 231, 138, 69;
+  --glass-accent-hi: #ea985b;
+  --glass-accent-lo: #d98241;
+  --glass-accent-ink: #f2bf99;
+  --glass-on-accent: var(--color-btn-fg);
+  --glass-tint-rgb: 45, 33, 29;
+}
+
+/* ═══ 用户皮肤（user_…）：只有它自己的 --color-*，没有通道可用 ═════
+ * 支持 color-mix 的 WebView 里，主色 / 文字 / 底板都从皮肤变量推导，
+ * 明暗都成立；更老的 WebView 保持上面的默认浅色玻璃。 */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  html[data-skin^='user_'] {
+    --glass-ink: var(--color-text);
+    --glass-ink-muted: color-mix(in srgb, var(--color-text) 78%, transparent);
+    --glass-ink-faint: color-mix(in srgb, var(--color-text) 66%, transparent);
+    --glass-ink-label: var(--color-text);
+    --glass-ink-body: color-mix(in srgb, var(--color-text) 84%, transparent);
+    --glass-ink-placeholder: color-mix(in srgb, var(--color-text) 55%, transparent);
+    --glass-accent: var(--color-accent);
+    --glass-accent-gradient: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-accent) 80%, rgba(255, 255, 255, 1)),
+      var(--color-accent)
+    );
+    --glass-accent-soft: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    --glass-accent-edge: color-mix(in srgb, var(--color-accent) 50%, transparent);
+    --glass-tag-bg: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    --glass-accent-ink: color-mix(in srgb, var(--color-accent) 70%, var(--color-text));
+    --glass-on-accent: var(--color-btn-fg);
+    --glass-primary-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 40%, transparent);
+    --glass-sheet-bg: var(--glass-decision-bg);
+    --glass-sheet-edge: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-sheet-shadow: 0 -10px 40px color-mix(in srgb, var(--color-text) 20%, transparent);
+    --glass-grab-bg: color-mix(in srgb, var(--color-text) 25%, transparent);
+    --glass-divider: color-mix(in srgb, var(--color-text) 8%, transparent);
+    --glass-control-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+    --glass-control-border: color-mix(in srgb, var(--color-text) 8%, transparent);
+    --glass-steps-bg: color-mix(in srgb, var(--color-text) 5%, transparent);
+    --glass-ghost-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+    --glass-select-bg: color-mix(in srgb, var(--color-bg-panel) 94%, transparent);
+    --glass-select-shadow: 0 2px 8px color-mix(in srgb, var(--color-text) 18%, transparent);
+    --glass-select-sm-bg: color-mix(in srgb, var(--color-bg-panel) 94%, transparent);
+    --glass-select-sm-shadow: 0 1px 5px color-mix(in srgb, var(--color-text) 18%, transparent);
+    --glass-chip-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+    --glass-chip-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-crumb-back-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+    --glass-crumb-back-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-crumb-current-bg: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-step-num-bg: color-mix(in srgb, var(--color-text) 12%, transparent);
+    --glass-card-bg: color-mix(in srgb, var(--color-bg-panel) 90%, transparent);
+    --glass-card-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-card-shadow: 0 8px 30px color-mix(in srgb, var(--color-text) 16%, transparent);
+    --glass-decision-bg: var(--color-bg-panel);
+    --glass-decision-edge: color-mix(in srgb, var(--color-text) 12%, transparent);
+    --glass-composer-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+    --glass-composer-border: color-mix(in srgb, var(--color-text) 10%, transparent);
+    --glass-tip-bg: color-mix(in srgb, var(--color-bg-panel) 78%, transparent);
+    --glass-wallpaper: var(--color-bg);
+  }
+  html[data-backdrop-paint='ok'][data-skin^='user_'] {
+    --glass-sheet-bg: color-mix(in srgb, var(--color-bg-panel) 62%, transparent);
+    --glass-select-bg: color-mix(in srgb, var(--color-bg-panel) 88%, transparent);
+    --glass-select-sm-bg: color-mix(in srgb, var(--color-bg-panel) 88%, transparent);
+    --glass-card-bg: color-mix(in srgb, var(--color-bg-panel) 66%, transparent);
+    --glass-tip-bg: color-mix(in srgb, var(--color-bg-panel) 55%, transparent);
+  }
+}

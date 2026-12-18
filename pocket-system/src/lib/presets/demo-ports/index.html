@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>场景端口</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">场景端口</p>
+        <p class="tagline">emit 资料或读取 pending</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="port-jack" aria-hidden="true"></div>
+      <p class="stage-kicker">发出</p>
+      <h1 class="stage-title">material.ready</h1>
+      <p class="stage-lead">向端口 emit 资料，或读取 pending 输入。无桥时诚实失败；宿主可能弹出选择器。</p>
+      <label class="field-label" for="title">资料标题</label>
+      <input id="title" value="示例资料" autocomplete="off" maxlength="80" />
+      <label class="field-label" for="text" style="margin-top:12px">正文</label>
+      <textarea id="text" rows="4">端口发出演示</textarea>
+      <button type="button" class="btn btn-primary btn-block" id="btn-emit" style="margin-top:14px">emit material.ready</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">接收</p>
+      <h2 class="stage-title" style="font-size:1.2rem">pending / 结果</h2>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-pending">读取 pending</button>
+      <pre class="result" id="out" style="margin-top:12px">尚未操作</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有端口记录。</p>
+    </section>
+    <footer class="colophon">场景端口 · sepzok.ports · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

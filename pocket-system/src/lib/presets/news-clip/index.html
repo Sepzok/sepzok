@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e8eef8" />
+  <title>剪报匣</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">CLIPPER</p>
+        <p class="brand">剪报匣</p>
+        <p class="tagline">本地收藏 · 标签筛选 · 随时回读</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-open-add">添加</button>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div class="search-bar">
+      <label class="sr-only" for="search">搜索</label>
+      <input id="search" class="field search-field" type="search" placeholder="搜索标题、链接、备注或标签" autocomplete="off" />
+    </div>
+
+    <p class="field-label" id="tag-label">标签筛选</p>
+    <div class="chips" id="tag-filters" role="group" aria-labelledby="tag-label"></div>
+
+    <p class="count" id="count">0 条剪报</p>
+    <ul class="clip-list" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">剪报匣是空的</p>
+      <p class="empty-lead">点右上角「添加」，粘贴标题与链接。支持标签筛选与搜索。</p>
+    </div>
+
+    <button type="button" class="btn btn-quiet btn-block" id="btn-clear-demo">清除演示数据</button>
+    <footer class="colophon">剪报匣 · 数据前缀 pocket-news-clip- · 仅本机</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-labelledby="sheet-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title" class="sheet-title">添加剪报</h2>
+      <button type="button" class="btn btn-ghost" id="btn-close-add">关闭</button>
+    </div>
+    <form id="add-form" class="sheet-form" novalidate>
+      <label class="field-label" for="title">标题</label>
+      <input id="title" class="field" type="text" maxlength="120" placeholder="例如：一篇值得回头读的文章" required autocomplete="off" />
+
+      <label class="field-label" for="url">链接</label>
+      <input id="url" class="field" type="url" maxlength="500" placeholder="https://" required autocomplete="off" inputmode="url" />
+
+      <label class="field-label" for="note">备注（可选）</label>
+      <textarea id="note" class="field field-area" rows="3" maxlength="200" placeholder="一句话说明为什么收藏"></textarea>
+
+      <p class="field-label" id="form-tags-label">标签</p>
+      <div class="chips" id="form-tags" role="group" aria-labelledby="form-tags-label">
+        <button type="button" class="chip" data-tag="阅读">阅读</button>
+        <button type="button" class="chip" data-tag="工具">工具</button>
+        <button type="button" class="chip" data-tag="设计">设计</button>
+        <button type="button" class="chip" data-tag="资讯">资讯</button>
+      </div>
+
+      <p class="form-error" id="form-error" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="btn-save">保存到本地</button>
+    </form>
+  </aside>
+
+  <script src="./main.js"></script>
+</body>
+</html>

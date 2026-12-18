@@ -1,0 +1,15 @@
+{
+  "id": "device-media",
+  "lightAppConnections": [
+    "sepzok-media"
+  ],
+  "hostSpaces": [
+    {
+      "key": "deviceMedia",
+      "id": "device.media"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

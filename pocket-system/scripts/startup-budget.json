@@ -1,0 +1,7 @@
+{
+  "relativeRatio": 1.3,
+  "relativeSlackMs": 200,
+  "absoluteCapMs": 2000,
+  "samples": 9,
+  "channels": ["android-oss-sideload", "android-oss-x-sideload"]
+}

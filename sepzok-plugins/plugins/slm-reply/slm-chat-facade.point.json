@@ -1,0 +1,12 @@
+{
+  "id": "slm-chat-facade",
+  "gatewayBlockedSpaces": ["chat.reply"],
+  "lightAppConnections": ["sepzok-reply"],
+  "hostSpaces": [
+    {
+      "key": "chatReply",
+      "id": "chat.reply"
+    }
+  ],
+  "hostPluginKinds": ["llm-provider"]
+}

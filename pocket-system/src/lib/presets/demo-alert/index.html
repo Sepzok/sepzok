@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>全屏唤起</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">全屏唤起</p>
+        <p class="tagline">沉浸打断，把人拉回现场</p>
+      </div>
+      <span class="pill" id="cap-pill" aria-live="polite">能力检测</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage" aria-labelledby="alert-title">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">唤起</p>
+      <h1 id="alert-title" class="stage-title">立即或延后</h1>
+      <p class="stage-lead">与托盘通知不同：全屏打断更强。调度前看 capabilities；只用 sepzok.alert。</p>
+      <p class="field-label" id="dur-label">延后时长</p>
+      <div class="dur-row" id="delay-chips" role="group" aria-labelledby="dur-label">
+        <button type="button" class="chip" data-ms="10000">10 秒</button>
+        <button type="button" class="chip is-active" data-ms="20000">20 秒</button>
+        <button type="button" class="chip" data-ms="60000">1 分钟</button>
+      </div>
+      <label class="field-label" for="title">标题</label>
+      <input id="title" class="field" value="回来开工" autocomplete="off" maxlength="80" />
+      <label class="field-label" for="body">正文</label>
+      <input id="body" class="field" value="全屏唤起：该回到当前任务了" autocomplete="off" maxlength="160" />
+      <div class="btn-row spaced">
+        <button type="button" class="btn btn-primary" id="btn-present">立即全屏</button>
+        <button type="button" class="btn btn-ghost" id="btn-schedule">延后调度</button>
+      </div>
+      <button type="button" class="btn btn-danger btn-block spaced-top" id="btn-cancel">取消全部</button>
+    </section>
+    <section class="stage" aria-labelledby="log-title">
+      <p class="stage-kicker">结果</p>
+      <h2 id="log-title" class="stage-title stage-title-sm">操作记录</h2>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有操作记录。</p>
+    </section>
+    <footer class="colophon">全屏唤起 · sepzok.alert · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

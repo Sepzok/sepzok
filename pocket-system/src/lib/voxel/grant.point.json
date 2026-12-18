@@ -1,0 +1,11 @@
+{
+  "id": "voxel-grant",
+  "runtimeFields": [
+    {
+      "name": "voxelGranted",
+      "module": "./grantRuntime.ts",
+      "export": "readVoxelGranted",
+      "optional": true
+    }
+  ]
+}

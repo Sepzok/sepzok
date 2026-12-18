@@ -1,0 +1,20 @@
+/** Open bundles have no official shelf host. */
+export const OFFICIAL_PRIMARY = { tcbEnvId: '', apiBase: '', hostingBase: '' }
+export const OFFICIAL_LEGACY = { tcbEnvId: '', apiBase: '', hostingBase: '' }
+export const OFFICIAL_API_BASE = ''
+export const OFFICIAL_HOSTING_BASE = ''
+export const OFFICIAL_TCB_ENV_ID = ''
+export const OFFICIAL_APP_UPDATE_MANIFEST_URL = ''
+export const OFFICIAL_STORE_UPDATE_MANIFEST_URL = ''
+export const OFFICIAL_ASSET_KITS_BASE = ''
+export const OFFICIAL_ASSET_KIT_MODULES_BASE = ''
+export const OFFICIAL_ONDEVICE_MODELS_BASE = ''
+export const OFFICIAL_LLM_PACKS_BASE = ''
+export const OFFICIAL_SPEECH_PACKS_BASE = ''
+export const OFFICIAL_IMAGE_PACKS_BASE = ''
+export const OFFICIAL_DETECT_PACKS_BASE = ''
+export const OFFICIAL_DECISION_PACKS_BASE = ''
+export const OFFICIAL_HOST_WALLPAPERS_BASE = ''
+export const OFFICIAL_HELP_DOC_ASSETS_BASE = ''
+export const OFFICIAL_DISPLAY_ONLINE_URL = ''
+export const OFFICIAL_SITE_HOME_URL = ''

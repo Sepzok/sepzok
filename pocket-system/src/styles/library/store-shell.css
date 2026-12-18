@@ -1,0 +1,537 @@
+/*
+ * 商店 · 外壳（清透玻璃，docs/design/GLASS_STYLE.md）
+ * 页面容器、顶栏图标、分类条、提示条、批量条、空态、对话列表。
+ * 只读 --glass-* 变量，不写色值；模糊只在 html[data-backdrop-paint='ok'] 下。
+ * 页面底仍是宿主底板（状态栏同色，见 hostStatusBarFill 合同），玻璃落在卡片与控件上。
+ * Chromium 97 可用：没有 :has()、容器查询、@layer、color-mix。
+ */
+
+.library-store,
+.store-official {
+  /* 列表行卡片圆角 = 大卡片圆角收一档（与首页快捷卡、发现页同一档）。 */
+  --store-row-radius: calc(var(--glass-radius-card) - 8px);
+  --store-btn-min-width: 84px;
+}
+
+.library-store {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: var(--space-3);
+}
+
+.store-official {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ── 顶栏图标：搜索 / 更多，圆形幽灵底，打开时用主色柔底 ───────────── */
+.library-store .host-page-head .library-search-toggle,
+.library-store .host-page-head .action-menu-icon-trigger.btn {
+  border-radius: var(--glass-radius-pill);
+  color: var(--glass-ink);
+  transition: background-color var(--glass-motion), color var(--glass-motion);
+}
+
+.library-store .host-page-head .library-search-toggle:active,
+.library-store .host-page-head .action-menu-icon-trigger.btn:active {
+  opacity: 1;
+  background-color: var(--glass-ghost-bg);
+}
+
+.library-store .host-page-head .library-search-toggle.is-open {
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+}
+
+.library-store .host-page-head .library-search-toggle:focus-visible,
+.library-store .host-page-head .action-menu-icon-trigger.btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 顶栏文字按钮（编辑 / 完成）：幽灵胶囊，完成用主色字。 */
+.library-store .host-head-text-btn {
+  min-width: var(--glass-ghost-min-width);
+  min-height: var(--glass-h-ghost);
+  padding: 0 14px;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-label);
+  font-weight: 600;
+}
+
+.library-store .host-head-text-btn.is-done {
+  color: var(--glass-accent-ink);
+}
+
+.library-store .host-head-text-btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+}
+
+/* 新建对话：主按钮胶囊，整行宽，高度与主按钮同档。 */
+.library-store .chats-compose.btn {
+  box-sizing: border-box;
+  min-height: var(--glass-primary-height);
+  height: var(--glass-primary-height);
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--glass-primary-ink);
+  font-size: var(--glass-font-primary);
+  font-weight: 600;
+}
+
+.library-store .chats-compose.btn:hover:not(:disabled),
+.library-store .chats-compose.btn:active:not(:disabled) {
+  border: 0;
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+  color: var(--glass-primary-ink);
+  box-shadow: var(--glass-primary-shadow);
+}
+
+.library-store .chats-compose.btn:active:not(:disabled) {
+  opacity: 0.9;
+  transform: none;
+}
+
+.library-store .chats-compose.btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── 工具条（对话列表 / 归档上方的标题行） ───────────────────────── */
+.store-utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 16px;
+}
+
+.store-utility-label {
+  min-width: 0;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+  font-weight: 600;
+}
+
+.store-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── 提示行与说明 ──────────────────────────────────────────────── */
+.store-shelf-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.store-shelf-hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+  line-height: 1.45;
+}
+
+.store-official-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.store-official-tools .store-row-subtitle {
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+}
+
+/* ── 分类条：glass-chip 档，横向吸附，右端渐隐不裁字 ──────────────── */
+.library-category-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 28px 4px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.library-category-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.library-store.host-page .library-category-chips {
+  margin: 0;
+  padding: 8px 44px 12px 16px;
+  scroll-padding-inline-start: 16px;
+}
+
+.library-category-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--glass-h-chip);
+  min-width: var(--glass-chip-min-width);
+  max-width: 8rem;
+  margin: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  scroll-snap-align: start;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-chip-bg);
+  color: var(--glass-ink-label);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+html[data-backdrop-paint='ok'] .library-category-chip {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.library-category-chip.active,
+.library-category-chip[aria-selected='true'] {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+  font-weight: 600;
+}
+
+.library-category-chip:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 弹窗里的分类选择：换行排布，不横滚、不渐隐。 */
+.modal-category-chips,
+.library-store.host-page .modal-category-chips {
+  flex-wrap: wrap;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  overflow-x: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ── 更新提示条与批量条 ─────────────────────────────────────────── */
+.library-update-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--store-row-radius);
+  background-color: var(--glass-card-bg);
+  box-shadow: 0 4px 16px rgba(var(--glass-shadow-rgb), 0.12);
+}
+
+html[data-backdrop-paint='ok'] .library-update-hint,
+html[data-backdrop-paint='ok'] .library-batch-bar {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.library-update-hint-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--glass-ink-body);
+  font-size: var(--glass-font-card-body);
+  line-height: 1.4;
+}
+
+.library-batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 16px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  box-shadow: 0 6px 20px rgba(var(--glass-shadow-rgb), 0.12);
+  color: var(--glass-ink);
+  font-size: var(--glass-font-label);
+}
+
+.library-batch-bar .btn {
+  min-height: 44px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--glass-accent-ink);
+}
+
+.library-batch-bar .btn:hover:not(:disabled),
+.library-batch-bar .btn:active:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  transform: none;
+}
+
+.library-batch-bar .btn-danger {
+  color: var(--color-danger);
+}
+
+/* ── 按钮：同一角色同高同最小宽，不随字数缩放 ───────────────────── */
+.store-row-action .btn,
+.library-app-detail-actions .btn,
+.store-shelf-hint-row > .btn,
+.library-update-hint > .btn {
+  box-sizing: border-box;
+  height: var(--glass-h-ghost);
+  min-height: var(--glass-h-ghost);
+  min-width: var(--store-btn-min-width);
+  max-width: 100%;
+  padding: 0 14px;
+  /* 不设 overflow：btn-sm 的 44px 点击区在 ::after 上，裁切后只剩 34px。 */
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+  font-weight: 500;
+  line-height: 1;
+  transform: none;
+}
+
+.store-row-action .btn:hover:not(:disabled),
+.store-row-action .btn:active:not(:disabled),
+.library-app-detail-actions .btn:hover:not(:disabled),
+.library-app-detail-actions .btn:active:not(:disabled),
+.store-shelf-hint-row > .btn:hover:not(:disabled),
+.store-shelf-hint-row > .btn:active:not(:disabled),
+.library-update-hint > .btn:hover:not(:disabled),
+.library-update-hint > .btn:active:not(:disabled) {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-ghost-bg);
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.store-row-action .btn.btn-primary,
+.library-app-detail-actions .btn.btn-primary,
+.store-row-action .btn.btn-primary:hover:not(:disabled),
+.store-row-action .btn.btn-primary:active:not(:disabled),
+.library-app-detail-actions .btn.btn-primary:hover:not(:disabled),
+.library-app-detail-actions .btn.btn-primary:active:not(:disabled) {
+  border-color: transparent;
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--glass-primary-ink);
+  font-weight: 600;
+}
+
+.store-row-action .btn.btn-danger,
+.library-app-detail-actions .btn.btn-danger {
+  color: var(--color-danger);
+}
+
+.store-row-action .btn:disabled,
+.store-row-action .btn[data-state='loading'],
+.library-app-detail-actions .btn:disabled,
+.library-app-detail-actions .btn[data-state='loading'] {
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+.store-row-action .btn:focus-visible,
+.library-app-detail-actions .btn:focus-visible,
+.store-shelf-hint-row > .btn:focus-visible,
+.library-update-hint > .btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 行内「更多」图标按钮：幽灵圆，高度与同行按钮齐。 */
+.store-row-action .action-menu-icon-trigger.btn,
+.library-app-detail-actions .action-menu-icon-trigger.btn {
+  width: var(--glass-h-ghost);
+  min-width: var(--glass-h-ghost);
+  height: var(--glass-h-ghost);
+  min-height: var(--glass-h-ghost);
+  padding: 0;
+  border-color: transparent;
+  color: var(--glass-ink-muted);
+}
+
+/* ── 空态：玻璃卡，不用灰块或虚线框 ──────────────────────────── */
+.store-shelf-empty-wrap,
+.library-store .empty-state,
+.store-official .empty-state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--store-row-radius);
+  background-color: var(--glass-card-bg);
+  box-shadow: 0 4px 16px rgba(var(--glass-shadow-rgb), 0.12);
+  color: var(--glass-ink-muted);
+  text-align: center;
+}
+
+/* 回收站 / 搜索无结果：与行卡片同样留 16px 边距，不贴页边。 */
+.library-store .empty-state {
+  margin: 8px 16px;
+}
+
+html[data-backdrop-paint='ok'] .store-shelf-empty-wrap,
+html[data-backdrop-paint='ok'] .library-store .empty-state,
+html[data-backdrop-paint='ok'] .store-official .empty-state {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.store-shelf-empty,
+.library-store .empty-state p,
+.store-official .empty-state p {
+  margin: 0;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-body);
+  line-height: 1.45;
+}
+
+.library-store .host-empty {
+  margin: 16px;
+  padding: 24px 16px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--store-row-radius);
+  background-color: var(--glass-card-bg);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-body);
+}
+
+/* ── 对话列表：一张玻璃卡里分行，行内不再铺不透明底 ──────────────── */
+.library-store .host-list-flush {
+  margin: 8px 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--store-row-radius);
+  background-color: var(--glass-card-bg);
+  box-shadow: 0 4px 16px rgba(var(--glass-shadow-rgb), 0.12);
+}
+
+/* 对话列表已是一张卡：空态与「已删除」入口不再套第二层卡。 */
+.library-store .host-list-flush .host-empty {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+html[data-backdrop-paint='ok'] .library-store .host-list-flush {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.library-store .host-list-flush .host-row {
+  background-color: transparent;
+  border-bottom-color: var(--glass-divider);
+  color: var(--glass-ink);
+}
+
+.library-store .host-list-flush .host-row-title {
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+}
+
+.library-store .host-list-flush .host-row-sub,
+.library-store .host-list-flush .host-row-time {
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+}
+
+.library-store .host-list-flush .in-use-draft-row {
+  background-color: var(--glass-accent-soft);
+}
+
+.library-store .host-list-flush .host-row:active {
+  background-color: var(--glass-ghost-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-category-chip,
+  .library-store .host-page-head .library-search-toggle,
+  .library-store .host-page-head .action-menu-icon-trigger.btn {
+    transition: none;
+  }
+}
+
+.library-batch-bar.archive-selection-bar {
+  flex: none;
+  gap: 4px;
+  padding: 4px 8px 4px 14px;
+  border-radius: var(--glass-radius-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-selection-bar [role='status'] {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.archive-selection-bar .btn {
+  padding-inline: 8px;
+}
+
+.archive-selection-bar .btn:not(.btn-danger) {
+  background: var(--glass-accent-soft);
+}
+
+@media (max-width: 359px) {
+  .archive-selection-bar .btn {
+    padding-inline: 4px;
+  }
+
+  .archive-selection-bar [role='status'] {
+    font-size: var(--glass-font-caption);
+  }
+
+  .store-utility-actions {
+    justify-content: flex-end;
+    gap: 0;
+  }
+}

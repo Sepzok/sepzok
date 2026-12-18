@@ -1,0 +1,108 @@
+/* Page-level inset lives on .settings-subpage-body / .settings-groups only.
+   The stack never adds its own, so every settings page has the same width. */
+.page.settings-page .settings-stack {
+  box-sizing: border-box;
+  padding-inline: 0;
+}
+
+.page.settings-page .settings-stack > .field-hint,
+.page.settings-page .settings-stack > .settings-subsection,
+.page.settings-page .settings-stack > .settings-page-intro {
+  padding-inline: 0;
+}
+
+.page.settings-page .settings-stack > .settings-group,
+.page.settings-page .settings-stack > .settings-group-card {
+  margin-inline: 0;
+}
+
+.page.discover-page .settings-stack {
+  box-sizing: border-box;
+}
+
+.page.discover-page .settings-stack > .settings-group,
+.page.discover-page .settings-stack > .settings-group-card {
+  margin-inline: 0;
+}
+
+.settings-advanced {
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  padding: var(--space-3) var(--space-4);
+  background: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.settings-disclosure {
+  margin-top: var(--space-3);
+}
+
+.settings-disclosure > summary {
+  cursor: pointer;
+  min-height: var(--touch);
+  display: flex;
+  align-items: flex-start;
+  list-style: none;
+  user-select: none;
+}
+
+.settings-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-advanced > summary {
+  cursor: pointer;
+  min-height: var(--touch);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  list-style: none;
+  font-weight: 600;
+  user-select: none;
+}
+
+.settings-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-advanced > summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: transform 0.15s ease;
+}
+
+.settings-advanced[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.65em;
+}
+
+.settings-advanced-body {
+  margin-top: var(--space-2);
+}
+
+.settings-advanced-body > .field-hint {
+  padding-inline: 0;
+}
+
+.settings-effort-stack {
+  gap: var(--space-2);
+}
+
+.settings-subsection {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--glass-ink-muted);
+}
+

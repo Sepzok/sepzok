@@ -1,0 +1,39 @@
+{
+  "familyId": "minicpm5",
+  "titleKey": "settings.ondevice.family.minicpm5",
+  "hintKey": "settings.ondevice.family.minicpm5Hint",
+  "order": 12,
+  "variants": [
+    {
+      "id": "minicpm5-2b",
+      "catalogOrder": 70,
+      "kind": "text",
+      "titleKey": "settings.ondevice.model.minicpm5_2b",
+      "summaryKey": "settings.ondevice.model.minicpm5_2b.summary",
+      "promptFamily": "minicpm5_chatml",
+      "emptyThinkPrefill": true,
+      "capabilityTier": "high",
+      "license": "Apache-2.0",
+      "minTotalRamMb": 6500,
+      "minAvailMb": 2500,
+      "kvPerTokenKb": 8,
+      "context": [
+        { "minTotalRamMb": 12000, "nCtx": 4096 },
+        { "minTotalRamMb": 8000, "nCtx": 1024 },
+        { "nCtx": 512 }
+      ],
+      "modelScopeId": "OpenBMB/MiniCPM5-2B-GGUF",
+      "studioEligible": true,
+      "shortContext": true,
+      "settings": true,
+      "files": [
+        {
+          "path": "MiniCPM5-2B-Q4_K_M.gguf",
+          "role": "llm",
+          "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "sizeBytes": 1561318368
+        }
+      ]
+    }
+  ]
+}

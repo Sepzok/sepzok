@@ -1,0 +1,10 @@
+/* Shared overlay stack + ContextSheet geometry (import from index.css and context-sheet.css). */
+:root {
+  /* --vvh already excludes keyboard space consumed by viewport resizing. */
+  --overlay-height: calc(var(--vvh, 100vh) - var(--ime-bottom, 0px));
+  --z-context-sheet: 70;
+  /* In-sheet studio modals sit above the sheet, below app-wide confirm dialogs. */
+  --z-modal-studio-im: 80;
+  --z-modal: 90;
+  --context-sheet-height: min(84%, 720px);
+}

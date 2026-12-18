@@ -1,0 +1,15 @@
+{
+  "id": "speech-mic",
+  "gatewayBlockedSpaces": [
+    "speech.mic"
+  ],
+  "hostSpaces": [
+    {
+      "key": "speechMic",
+      "id": "speech.mic"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>首页小组件</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">今日计数</p>
+        <p class="tagline">先加到应用库，首页才会出现卡片</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="board" aria-labelledby="today-label">
+      <p class="board-kicker" id="today-label">今日</p>
+      <p class="board-num" id="count">0</p>
+      <p class="board-unit">次</p>
+      <p class="board-note" id="note">还没有记过</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-plus">加一</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-reset">清零</button>
+    </section>
+    <footer class="colophon">首页小组件 · 只存在这台手机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e7f3f4" />
+  <title>一口水</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Glacier</p>
+        <h1 class="brand">一口水</h1>
+        <p class="tagline">按杯记下 · 今日进度 · 只存本机</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-goal">目标</button>
+    </header>
+
+    <section class="hero" aria-labelledby="today-label">
+      <p class="hero-kicker" id="today-label">今天</p>
+      <p class="hero-count"><strong id="count">0</strong><span id="goal-label"> / 8 杯</span></p>
+      <p class="hero-ml" id="ml-label">约 0 ml</p>
+      <div class="glasses" id="glasses" role="list" aria-label="今日杯子"></div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-sip">再喝一杯</button>
+      <button type="button" class="link-btn" id="btn-undo">撤掉最后一杯</button>
+    </section>
+
+    <section class="week-panel" aria-labelledby="week-label">
+      <div class="section-head">
+        <h2 id="week-label" class="section-label">近七日</h2>
+        <p class="hint" id="week-hint">点选查看</p>
+      </div>
+      <div class="week" id="week" role="list"></div>
+    </section>
+
+    <footer class="colophon">一口水 · pocket-water-sip-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="goal-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="goal-title" class="sheet-title">每日目标</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close">关闭</button>
+      </div>
+      <p class="field-label" id="goal-step-label">杯数</p>
+      <div class="stepper" role="group" aria-labelledby="goal-step-label">
+        <button type="button" class="step-btn" id="goal-minus" aria-label="减少目标">−</button>
+        <span class="step-val" id="goal-val">8</span>
+        <button type="button" class="step-btn" id="goal-plus" aria-label="增加目标">+</button>
+      </div>
+      <p class="hint">按 250 ml 一杯估算。改目标只影响今天之后的进度条。</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-save-goal">记下目标</button>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

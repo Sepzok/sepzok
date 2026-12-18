@@ -1,0 +1,9 @@
+{
+  "id": "mesh-actions",
+  "hostSpaces": [
+    {
+      "key": "nodeMeshActions",
+      "id": "node.mesh.actions"
+    }
+  ]
+}

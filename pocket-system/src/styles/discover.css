@@ -1,0 +1,264 @@
+/* Discover page in 「清透玻璃」 (docs/design/GLASS_STYLE.md).
+ *
+ * The page is an elevated host sheet (no wallpaper of its own), so it keeps the
+ * sheet colour and only adds soft accent washes low on the page for the glass
+ * to sit on. Everything that floats on it reads --glass-* tokens: a glass pin
+ * for title / actions / search and glass-chip tier action chips.
+ * backdrop-filter only under the paint probe; the flat tier keeps the rgba
+ * plates. Sample cards live in home-remix-embed.css; the built-in shelf reuses
+ * the store styles (library/store-*.css). */
+
+/* Washes are painted on the page box (not its content), so they stay put while
+   the list scrolls. They start below the pin so the top matches the sheet and
+   the status-bar strip. Selector beats the host-page sheet fill. */
+.host-launcher-app > .page.host-page.discover-page {
+  background-image:
+    radial-gradient(
+      70% 30% at 8% 100%,
+      rgba(var(--glass-accent-rgb), 0.16) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      56% 26% at 100% 64%,
+      rgba(var(--glass-accent-rgb), 0.08) 0,
+      transparent 72%
+    );
+}
+
+/* ── Pin: title row, actions and search stay put while the list scrolls ───── */
+
+/* safe-area-exempt: .discover-pin .app-shell 已垫顶，粘性标题不再加一段安全区 */
+.discover-pin {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  border-bottom: 1px solid var(--glass-divider);
+  background-color: var(--glass-sheet-bg);
+}
+
+html[data-backdrop-paint='ok'] .discover-pin {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+.discover-page .host-page-head {
+  padding: 8px 16px;
+}
+
+.discover-page .host-page-title {
+  font-size: var(--glass-font-title);
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.discover-page .page-back,
+.discover-page .host-page-head-actions .library-search-toggle {
+  box-sizing: border-box;
+  height: var(--glass-h-ghost);
+  min-height: var(--glass-h-ghost);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-label);
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+.discover-page .page-back {
+  min-width: var(--glass-ghost-min-width);
+  padding: 0 14px 0 8px;
+  font-size: var(--glass-font-label);
+}
+
+.discover-page .page-back:hover {
+  background-color: var(--glass-ghost-bg);
+}
+
+.discover-page .page-back:active,
+.discover-page .host-page-head-actions .library-search-toggle:active {
+  opacity: 0.8;
+  transform: none;
+}
+
+.discover-page .host-page-head-actions .library-search-toggle {
+  width: var(--glass-h-ghost);
+  min-width: var(--glass-h-ghost);
+}
+
+.discover-page .host-page-head-actions .library-search-toggle.is-open {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+}
+
+.discover-page .page-back:focus-visible,
+.discover-page .host-page-head-actions .library-search-toggle:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Action chips: glass-chip tier, scroll sideways, snap to a whole chip, fade at
+   the trailing edge so no label is cut mid-character. The end padding keeps the
+   last chip clear of the fade when scrolled to the end. */
+.discover-pin-actions {
+  display: flex;
+  gap: 8px;
+  padding: 2px 28px 12px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline-start: 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.discover-pin-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.discover-pin-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--glass-h-chip);
+  min-width: var(--glass-chip-min-width);
+  max-width: 12rem;
+  margin: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-chip-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+html[data-backdrop-paint='ok'] .discover-pin-btn {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.discover-pin-btn:hover:not(:disabled) {
+  border-color: var(--glass-accent-edge);
+  box-shadow: none;
+}
+
+.discover-pin-btn:active:not(:disabled) {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  background-image: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.discover-pin-btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.discover-pin-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── Search slot: glass input, soft focus ring ───────────────────────────── */
+
+.discover-page .library-search-panel {
+  padding: 0 16px 12px;
+}
+
+.discover-page .library-apps-search-field {
+  box-sizing: border-box;
+  min-height: var(--glass-h-composer);
+  border: 1px solid var(--glass-composer-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-composer-bg);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: border-color var(--glass-motion), box-shadow var(--glass-motion);
+}
+
+html[data-backdrop-paint='ok'] .discover-page .library-apps-search-field {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.discover-page .library-apps-search-field:focus-within {
+  border-color: var(--glass-accent-edge);
+  box-shadow: 0 0 0 3px rgba(var(--glass-accent-rgb), 0.2);
+}
+
+.discover-page .library-apps-search-field-icon {
+  height: var(--glass-h-composer);
+  color: var(--glass-ink-muted);
+}
+
+.discover-page .library-apps-search-input {
+  height: calc(var(--glass-h-composer) - 2px);
+  color: var(--glass-ink);
+}
+
+.discover-page .library-apps-search-input::placeholder {
+  color: var(--glass-ink-placeholder);
+}
+
+.discover-page .library-apps-search-clear {
+  height: calc(var(--glass-h-composer) - 2px);
+  border-radius: var(--glass-radius-pill);
+  color: var(--glass-ink-muted);
+}
+
+.discover-page .library-apps-search-cancel {
+  color: var(--glass-accent-ink);
+  font-size: var(--glass-font-body);
+}
+
+/* ── Built-in shelf (OfficialAppsPanel) inside the page ────────────────────
+ * Rows, buttons, empty card and detail card come from library/store-*.css
+ * unchanged. Only what depends on being embedded in this page stays here. */
+
+/* Kept: the store page gets its gutter from .library-store.host-page; here the
+   panel sits straight in the page box, so it brings its own 16px gutter and the
+   room under the last row for the dock. */
+.discover-page .store-official {
+  padding: 12px 16px calc(var(--space-5) + 8px);
+}
+
+/* Kept: the chip row bleeds out of that gutter so it scrolls edge to edge, and
+   its first chip lines up with the 16px gutter again. The store page does the
+   same with its own page rule (.library-store.host-page .library-category-chips,
+   which is not an ancestor of this panel here). Gap, snap and fade come from
+   the store rule. */
+.discover-page .library-category-chips {
+  margin: 0 -16px;
+  padding: 2px 44px 4px 16px;
+  scroll-padding-inline-start: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discover-page .page-back,
+  .discover-page .host-page-head-actions .library-search-toggle,
+  .discover-pin-btn,
+  .discover-page .library-apps-search-field {
+    transition: none;
+  }
+}

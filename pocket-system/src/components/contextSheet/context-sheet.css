@@ -1,0 +1,249 @@
+/* Shared ContextSheet: single-layer bottom sheet over a live scene.
+ * Tokens: --context-sheet-head / --context-sheet-foot (measured on panel).
+ * Peek of the scene comes from the backdrop padding-top band.
+ * Surface language: clear glass (docs/design/GLASS_STYLE.md). Colour, radius and
+ * shadow read --glass-* from styles/glass-tokens.css; blur only when the
+ * backdrop probe says ok (see the html[data-backdrop-paint='ok'] rule below). */
+@import './context-sheet-tokens.css';
+
+.context-sheet-backdrop {
+  position: fixed;
+  top: var(--vv-offset-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--vvh, 100dvh);
+  /* Above .root-host-chat (60). */
+  z-index: var(--z-context-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  /* Dimmed peek of the scene above the sheet. */
+  padding-top: calc(
+    var(--space-4, 16px) + var(--safe-top, env(safe-area-inset-top, 0px))
+  );
+  background: color-mix(in srgb, var(--color-scrim, #000) 36%, transparent);
+  /* Keyboard only. A safe-area gap here shows scrim under the flat bottom. */
+  padding-bottom: var(--ime-bottom, 0px);
+}
+
+.context-sheet-panel {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 100%;
+  /* Fixed height: content scrolls inside, the window never resizes with it. */
+  height: var(--context-sheet-height);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: var(--glass-radius-sheet, 28px) var(--glass-radius-sheet, 28px) 0 0;
+  border: 0;
+  border-top: 1px solid var(--glass-sheet-edge);
+  /* Home indicator stays inside the plate so the flat edge meets the screen. */
+  padding-bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
+  background-color: var(--glass-sheet-bg);
+  box-shadow: var(--glass-sheet-shadow);
+  color: var(--glass-ink);
+  overflow: hidden;
+  --context-sheet-head: 0px;
+  --context-sheet-foot: 0px;
+}
+
+/* Blur only after the probe saw paint; otherwise the rgba plate alone stays. */
+html[data-backdrop-paint='ok'] .context-sheet-panel {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+/* Keyboard covers the home indicator; the backdrop lift already clears it. */
+html.keyboard-open .context-sheet-panel {
+  padding-bottom: 0;
+}
+
+/* Grab bar: first flex item of the panel, above the head row. */
+.context-sheet-panel::before {
+  content: '';
+  flex: 0 0 auto;
+  width: var(--glass-grab-width, 38px);
+  height: var(--glass-grab-height, 5px);
+  margin: 8px auto 4px;
+  border-radius: 3px;
+  background-color: var(--glass-grab-bg);
+}
+
+.context-sheet-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  min-height: 52px;
+  padding: 6px 8px 6px 16px;
+}
+
+.context-sheet-head-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.context-sheet-title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.context-sheet-head-trail {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.context-sheet-head-trail .host-page-head-action {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius, 8px);
+}
+
+.context-sheet-dismiss {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--glass-radius-pill);
+  cursor: pointer;
+}
+
+.context-sheet-dismiss:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.context-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.context-sheet-foot {
+  flex: 0 0 auto;
+  padding: 8px 14px 12px;
+  border-top: 1px solid var(--glass-divider);
+}
+
+/* Foot peer tabs — glass mode segment: pill track + lifted selected block */
+.context-sheet-foot-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  border: 1px solid var(--glass-control-border);
+}
+
+.context-sheet-foot-tab {
+  flex: 1 1 0;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 4.5rem;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  box-shadow: none;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.context-sheet-foot-tab.is-active,
+.context-sheet-foot-tab[aria-selected='true'] {
+  background-color: var(--glass-select-bg);
+  box-shadow: var(--glass-select-shadow);
+  color: var(--glass-ink);
+  font-weight: 600;
+  transition: box-shadow var(--glass-motion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-sheet-foot-tab.is-active,
+  .context-sheet-foot-tab[aria-selected='true'] {
+    transition: none;
+  }
+}
+
+.context-sheet-foot-tab:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.context-sheet-foot-tab:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.context-sheet-foot-tab-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.context-sheet-foot-tab-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Keep the composer and dismissal controls in view on short screens. */
+html.compact-overlays .context-sheet-backdrop {
+  padding-top: var(--safe-top, 0px);
+}
+
+html.compact-overlays .context-sheet-panel {
+  height: 100%;
+}
+
+html.compact-overlays .context-sheet-panel::before {
+  display: none;
+}
+
+html.compact-overlays .context-sheet-head {
+  min-height: 40px;
+  padding-block: 0;
+}
+
+html.compact-overlays .context-sheet-head-main {
+  max-height: 44px;
+  overflow: auto;
+}
+
+html.compact-overlays .context-sheet-foot {
+  padding-block: 2px;
+}

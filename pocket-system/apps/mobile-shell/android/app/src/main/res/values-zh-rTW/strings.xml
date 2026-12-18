@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicit TW label for CN store multi-language checklist; brand name unchanged. -->
+    <string name="app_name">随造</string>
+</resources>

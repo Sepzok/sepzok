@@ -1,0 +1,48 @@
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4
+ * macrostructure: Stamp slip
+ * theme: Postmark indigo
+ */
+:root {
+  --color-bg: oklch(96% 0.025 265);
+  --color-bg-2: oklch(92% 0.035 260);
+  --color-ink: oklch(24% 0.05 265);
+  --color-muted: oklch(46% 0.03 265);
+  --color-line: oklch(84% 0.03 260);
+  --color-accent: oklch(42% 0.14 265);
+  --color-accent-ink: oklch(99% 0.01 265);
+  --color-surface: oklch(99% 0.01 265);
+  --color-input: oklch(98% 0.012 265);
+  --color-warn: oklch(48% 0.1 70);
+  --color-warn-soft: oklch(95% 0.04 85);
+  --color-danger: oklch(48% 0.14 25);
+  --color-ok: oklch(42% 0.1 160);
+  --color-ok-soft: oklch(95% 0.03 160);
+  --color-shadow: oklch(24% 0.05 265 / 0.1);
+  --space-md: 16px; --space-lg: 24px;
+  --radius-md: 14px; --radius-lg: 8px; --radius-pill: 999px;
+  --touch: 44px; --vvh: 100dvh;
+  --font-display: "Avenir Next Condensed", "PingFang SC", sans-serif;
+  --font-body: "Avenir Next", "PingFang SC", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow-x:clip;color:var(--color-ink);font-family:var(--font-body);font-size:16px;line-height:1.5;background:radial-gradient(circle at 88% 8%,oklch(93% 0.04 265),transparent 42%),linear-gradient(180deg,var(--color-bg),var(--color-bg-2));-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+textarea{width:100%;border:1px dashed var(--color-accent);border-radius:var(--radius-md);padding:10px 14px;background:var(--color-input);min-height:var(--touch);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.app{min-height:var(--vvh);max-width:440px;margin:0 auto;padding:calc(var(--space-md) + var(--safe-t, env(safe-area-inset-top, 0px))) var(--space-md) calc(var(--space-lg) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-md)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.brand{margin:0;font-family:var(--font-display);font-weight:750;font-size:clamp(1.55rem,5vw,2rem);letter-spacing:-.03em;line-height:1.15;font-style:normal;overflow-wrap:anywhere;min-width:0}
+.tagline{margin:4px 0 0;color:var(--color-muted);font-size:.9rem}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:1px solid var(--color-line);background:var(--color-surface);font-size:.78rem;font-weight:650;align-self:start}
+.pill.is-ok{color:var(--color-ok);background:var(--color-ok-soft)}
+.pill.is-err{color:var(--color-danger)}
+.banner{padding:12px 14px;border-radius:var(--radius-md);border:1px solid color-mix(in oklab,var(--color-warn) 40%,var(--color-line));background:var(--color-warn-soft);color:var(--color-warn);font-size:.9rem}
+.banner[hidden],.toast[hidden]{display:none!important}
+.toast{position:sticky;top:calc(8px + var(--safe-t, env(safe-area-inset-top, 0px)));z-index:40;padding:12px 14px;border-radius:var(--radius-md);background:var(--color-ink);color:var(--color-accent-ink)}
+.toast.is-ok{background:var(--color-ok)}.toast.is-err{background:var(--color-danger)}
+.stage{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg) var(--space-md);box-shadow:0 14px 36px var(--color-shadow)}
+.stage-kicker{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)}
+.stage-title{margin:0;font-family:var(--font-display);font-weight:750;font-size:clamp(1.25rem,4vw,1.55rem);font-style:normal}
+.stage-lead{margin:8px 0 16px;color:var(--color-muted);font-size:.9rem}
+.field-label{display:block;margin:0 0 8px;font-weight:650}
+.colophon{margin:0;text-align:center;color:var(--color-muted);font-size:.78rem}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>待办库</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">待办库</p>
+        <p class="tagline">存在我的服务上，客户端可共用</p>
+      </div>
+      <span class="pill" id="cap-pill">未就绪</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">列表</p>
+      <h1 class="stage-title">云端待办</h1>
+      <p class="stage-lead">写入我的服务上的声明式函数 KV。分享码只含函数 id，不含服务地址。</p>
+      <label class="field-label" for="todo-input">新待办</label>
+      <input id="todo-input" type="text" maxlength="120" placeholder="例如：买牛奶" autocomplete="off" data-testid="cloud-todo-store-input" />
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn btn-primary" id="btn-add" data-testid="cloud-todo-store-add">添加</button>
+        <button type="button" class="btn btn-ghost" id="btn-refresh">刷新</button>
+      </div>
+      <ul class="todo-list" id="todo-list"></ul>
+      <p class="empty" id="todo-empty">还没有待办。</p>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">分享</p>
+      <h2 class="stage-title" style="font-size:1.15rem">给客户端</h2>
+      <pre class="result" id="share-text" data-testid="cloud-todo-store-share">—</pre>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn btn-primary" id="btn-copy-share" data-testid="cloud-todo-store-copy-share">复制分享文本</button>
+      </div>
+    </section>
+    <footer class="colophon">待办库 · 我的服务 · rpc + KV</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

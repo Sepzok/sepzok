@@ -1,0 +1,12 @@
+{
+  "id": "conn-mcp",
+  "hostSpaces": [
+    {
+      "key": "mcp",
+      "id": "capability.mcp"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

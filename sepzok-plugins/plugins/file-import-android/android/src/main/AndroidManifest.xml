@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity
+            android:name="app.sepzok.runtime.MainActivity"
+            tools:node="merge">
+            <intent-filter android:label="@string/share_import_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/share_import_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/share_import_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/share_import_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.sepzok.json" />
+                <data android:pathPattern=".*\\..*\\.sepzok.json" />
+                <data android:pathPattern=".*\\..*\\..*\\.sepzok.json" />
+                <data android:pathPattern=".*\\.sepzod.json" />
+                <data android:pathPattern=".*\\..*\\.sepzod.json" />
+                <data android:pathPattern=".*\\..*\\..*\\.sepzod.json" />
+                <data android:pathPattern=".*\\.suyzoy.json" />
+                <data android:pathPattern=".*\\..*\\.suyzoy.json" />
+                <data android:pathPattern=".*\\..*\\..*\\.suyzoy.json" />
+                <data android:pathPattern=".*\\.sepzap.json" />
+                <data android:pathPattern=".*\\..*\\.sepzap.json" />
+                <data android:pathPattern=".*\\..*\\..*\\.sepzap.json" />
+                <data android:pathPattern=".*\\.sepzok.json" />
+                <data android:pathPattern=".*\\..*\\.sepzok.json" />
+                <data android:pathPattern=".*\\..*\\..*\\.sepzok.json" />
+                <data android:pathPattern=".*\\.sepzok.json" />
+                <data android:pathPattern=".*\\..*\\.sepzok.json" />
+                <data android:pathPattern=".*\\.p2a.json" />
+                <data android:pathPattern=".*\\..*\\.p2a.json" />
+                <data android:pathPattern=".*\\.p2d.json" />
+                <data android:pathPattern=".*\\..*\\.p2d.json" />
+                <data android:pathPattern=".*\\.pplay" />
+                <data android:pathPattern=".*\\..*\\.pplay" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

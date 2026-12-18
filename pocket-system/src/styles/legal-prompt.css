@@ -1,0 +1,98 @@
+.legal-prompt {
+  position: fixed;
+  inset: var(--vv-offset-top, 0px) 0 auto;
+  height: var(--overlay-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(20px + var(--safe-top, env(safe-area-inset-top, 0px)))
+    calc(16px + var(--safe-right, env(safe-area-inset-right, 0px)))
+    calc(20px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)))
+    calc(16px + var(--safe-left, env(safe-area-inset-left, 0px)));
+  background: rgb(0 0 0 / 0.45);
+  box-sizing: border-box;
+}
+
+.legal-prompt-card {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: calc(var(--space-4) + 8px) var(--space-4) var(--space-4);
+  background-color: var(--glass-decision-bg);
+  background-image: none;
+  border: 1px solid var(--glass-decision-edge);
+  border-radius: var(--glass-radius-sheet);
+  box-shadow: var(--glass-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.legal-prompt-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--glass-ink);
+  text-align: center;
+}
+
+.legal-prompt-lead,
+.legal-prompt-docs,
+.legal-prompt-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--glass-ink-muted);
+}
+
+.legal-prompt-docs {
+  white-space: normal;
+}
+
+.legal-prompt-body {
+  display: grid;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow: auto;
+}
+
+.legal-prompt-actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.legal-prompt-actions .btn {
+  min-height: var(--glass-primary-height);
+  width: 100%;
+  text-align: center;
+}
+
+
+html.compact-overlays .legal-prompt {
+  padding-block: max(4px, var(--safe-top, 0px)) max(4px, var(--safe-bottom, 0px));
+}
+
+html.compact-overlays .legal-prompt-card {
+  gap: 4px;
+  padding-block: 6px;
+}
+
+html.compact-overlays .legal-prompt-actions {
+  flex-direction: row;
+  margin-top: 0;
+}
+
+html.compact-overlays .legal-prompt-actions .btn {
+  min-width: 0;
+  white-space: normal;
+  padding-inline: 4px;
+}

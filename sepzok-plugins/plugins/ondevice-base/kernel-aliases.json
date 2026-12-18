@@ -1,0 +1,10 @@
+[
+  {
+    "module": "src/lib/storageManager/native.ts",
+    "absent": "src/lib/storageManager/nativeAbsent.ts"
+  },
+  {
+    "module": "src/lib/onDeviceHostBridge.ts",
+    "absent": "src/lib/onDeviceHostBridgeAbsent.ts"
+  }
+]

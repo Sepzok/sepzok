@@ -1,0 +1,25 @@
+platform :ios, '16.0'
+# The project keeps its own script phases and channel configurations. With integration off
+# CocoaPods writes no resource lists, so post_install writes one list per configuration.
+install! 'cocoapods', :integrate_targets => false
+
+# BEGIN APPLE CHANNEL POD CONFIGS
+project 'Sepzok.xcodeproj',
+  'Debug' => :debug,
+  'Release' => :release
+# END APPLE CHANNEL POD CONFIGS
+
+target 'Sepzok' do
+end
+
+post_install do |installer|
+  integrator = Pod::Installer::UserProjectIntegrator::TargetIntegrator
+  installer.aggregate_targets.each do |target|
+    next unless target.includes_resources?
+    script_path = target.copy_resources_script_relative_path
+    target.resource_paths_by_config.each do |config, resource_paths|
+      File.write(target.copy_resources_script_input_files_path(config), ([script_path] + resource_paths).join("\n"))
+      File.write(target.copy_resources_script_output_files_path(config), integrator.resource_output_paths(resource_paths).join("\n"))
+    end
+  end
+end

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>中英互译</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">中英互译</p>
+        <p class="tagline">选方向，点翻译</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">原文</p>
+      <h1 class="stage-title">译这一段</h1>
+      <p class="stage-lead">设置里没有单独一项。选方向，点翻译。没准备好会说明，不会假装已经译好。</p>
+      <div class="chips" id="dir-row" role="tablist" aria-label="方向">
+        <button type="button" class="chip is-active" data-from="auto" data-to="en">自动 → 英</button>
+        <button type="button" class="chip" data-from="zh" data-to="en">中 → 英</button>
+        <button type="button" class="chip" data-from="en" data-to="zh">英 → 中</button>
+      </div>
+      <label class="field-label" for="src">要译的字</label>
+      <textarea id="src" rows="4" maxlength="400" autocomplete="off">今天天气不错。</textarea>
+      <button type="button" class="btn btn-primary btn-block" id="btn-go">翻译</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">译文</p>
+      <p class="result" id="out">还没有译。</p>
+    </section>
+    <footer class="colophon">中英互译 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

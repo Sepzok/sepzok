@@ -1,0 +1,94 @@
+/* Hallmark · home-v2 · Cobalt · modern-minimal */
+:root {
+  --paper: #f6f7f9;
+  --ink: #121826;
+  --muted: #5b6578;
+  --line: #d8dee8;
+  --accent: #2557d6;
+  --surface: #ffffff;
+  --vvh: 100dvh;
+  --font: "Space Grotesk", "IBM Plex Sans", "PingFang SC", "Segoe UI", sans-serif;
+  --touch: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.4;
+}
+button { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+.app {
+  min-height: var(--vvh, 100dvh);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.brand { margin: 0; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; }
+.top h1 { margin: 4px 0 0; font-size: 1.55rem; font-weight: 700; }
+.icon-btn {
+  min-height: var(--touch); padding: 0 12px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--surface); font-weight: 600; font-size: 0.85rem;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.linkish {
+  min-height: var(--touch);
+  padding: 0 8px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.dash { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dash-card {
+  min-height: 84px; padding: 16px; border-radius: 8px;
+  background: var(--ink); color: #f4f6fb; text-align: left; display: grid; gap: 4px;
+}
+.dash-card span { color: #aeb8cc; font-size: 0.85rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  min-height: 108px; padding: 14px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  text-align: left; display: grid; align-content: space-between; gap: 8px;
+}
+.tile strong { font-size: 1rem; overflow-wrap: anywhere; }
+.tile span { color: var(--muted); font-size: 0.78rem; }
+.tile.dashed {
+  border-style: dashed; color: var(--accent); font-weight: 600;
+  place-items: center; text-align: center;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--ink); color: #fff;
+  padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; max-width: 90vw;
+}
+.toast[hidden] { display: none !important; }

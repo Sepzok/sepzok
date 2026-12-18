@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>陪学小测本</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="list">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Lesson Desk</p>
+        <h1 class="brand">陪学小测本</h1>
+        <p class="tagline" id="page-sub">题库 · 本机保存</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-back" hidden>返回</button>
+    </header>
+
+    <section class="view view-list" id="view-list">
+      <p class="lede">家长出题、孩子作答。题目与解析只保存在这台设备。</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-new-quiz">新建小测</button>
+      <ul class="quiz-list" id="quiz-list"></ul>
+      <div class="empty" id="list-empty">
+        <p class="empty-title">题库还是空的</p>
+        <p class="empty-lead">先建一套小测，录入题干、选项与解析。作答记录只在本机。</p>
+      </div>
+      <footer class="colophon">陪学小测本 · pocket-tutor-quiz-* · 离线可用</footer>
+    </section>
+
+    <section class="view view-edit" id="view-edit" hidden>
+      <label class="field-label" for="quiz-title">小测名称</label>
+      <input id="quiz-title" class="field" type="text" maxlength="60" placeholder="例如：四年级分数复习" autocomplete="off" />
+      <div class="edit-toolbar">
+        <h2 class="section-label">题目</h2>
+        <button type="button" class="btn btn-secondary" id="btn-add-q">加一题</button>
+      </div>
+      <div id="questions" class="q-editor-list"></div>
+      <p class="form-error" id="edit-error" hidden></p>
+      <div class="sticky-actions">
+        <button type="button" class="btn btn-ghost" id="btn-delete-quiz">删除整套</button>
+        <button type="button" class="btn btn-primary" id="btn-save-quiz">保存</button>
+      </div>
+    </section>
+
+    <section class="view view-run" id="view-run" hidden>
+      <p class="progress" id="run-progress">1 / 1</p>
+      <article class="run-card">
+        <h2 class="run-stem" id="run-stem">—</h2>
+        <div class="opt-list" id="run-options" role="group" aria-label="选项"></div>
+      </article>
+    </section>
+
+    <section class="view view-feedback" id="view-feedback" hidden>
+      <div class="feedback-badge" id="feedback-badge">正确</div>
+      <h2 class="section-title" id="feedback-title">解析</h2>
+      <p class="feedback-body" id="feedback-body"></p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-next">下一题</button>
+    </section>
+
+    <section class="view view-summary" id="view-summary" hidden>
+      <div class="summary-card">
+        <p class="summary-kicker">本轮结果</p>
+        <p class="summary-score" id="summary-score">0 / 0</p>
+        <p class="summary-note" id="summary-note">—</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-retry">再测一次</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-summary-back">回题库</button>
+    </section>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

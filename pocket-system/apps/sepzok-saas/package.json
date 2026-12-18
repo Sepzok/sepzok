@@ -1,0 +1,16 @@
+{
+  "name": "sepzok-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "sepzok-saas": "./bin.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/connectionCode.test.mjs test/deferred-pair-accept.test.mjs test/desk-adopt-contract.test.mjs test/flowdocBridgeProxy.test.mjs test/home.test.mjs test/host-mesh-gate.test.mjs test/lanHost.test.mjs test/loopbackProxy.test.mjs test/pageTicket.test.mjs test/pair-inbox.test.mjs test/phoneHostRegistry.test.mjs test/phoneModulePolicy.test.mjs test/rateLimit.test.mjs test/spaceNavMenus.test.mjs test/spaceOpen.test.mjs test/spacePhoneUi.test.mjs test/supervisor.test.mjs test/worker-claim-permit.test.mjs test/worker-control-host.test.mjs test/worker-lock.test.mjs test/worker-mine-share.test.mjs test/worker-rate.http.test.mjs test/worker-space-auth.http.test.mjs test/worker-sticky-port.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "draw-grant",
+  "runtimeFields": [
+    {
+      "name": "drawGranted",
+      "module": "./grantRuntime.ts",
+      "export": "readDrawGranted"
+    }
+  ]
+}

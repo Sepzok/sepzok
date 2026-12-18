@@ -1,0 +1,8 @@
+{
+  "familyId": "gemma3n-vl",
+  "titleKey": "settings.ondevice.family.gemma3nVl",
+  "hintKey": "settings.ondevice.family.gemma3nVlHint",
+  "order": 20,
+  "reserved": [{ "id": "gemma3n-e2b-vl" }],
+  "variants": []
+}

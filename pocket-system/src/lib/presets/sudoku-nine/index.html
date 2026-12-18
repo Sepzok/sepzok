@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e8eef3" />
+  <title>数独九宫</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Indigo Paper</p>
+        <h1 class="brand">数独九宫</h1>
+        <p class="tagline">九宫填数 · 冲突会标出</p>
+      </div>
+      <dl class="dials">
+        <div class="dial">
+          <dt>时</dt>
+          <dd id="timer">0:00</dd>
+        </div>
+        <div class="dial">
+          <dt>最佳</dt>
+          <dd id="best">—</dd>
+        </div>
+      </dl>
+    </header>
+
+    <p class="field-label" id="diff-label">难度</p>
+    <div class="chip-row" id="diff-row" role="group" aria-labelledby="diff-label">
+      <button type="button" class="chip is-on" data-diff="easy">容易</button>
+      <button type="button" class="chip" data-diff="medium">中等</button>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="board" id="board" role="grid" aria-label="数独盘"></div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">点一格，再点数字</p>
+
+    <div class="pad" id="pad" role="group" aria-label="数字键">
+      <button type="button" class="pad-key" data-n="1">1</button>
+      <button type="button" class="pad-key" data-n="2">2</button>
+      <button type="button" class="pad-key" data-n="3">3</button>
+      <button type="button" class="pad-key" data-n="4">4</button>
+      <button type="button" class="pad-key" data-n="5">5</button>
+      <button type="button" class="pad-key" data-n="6">6</button>
+      <button type="button" class="pad-key" data-n="7">7</button>
+      <button type="button" class="pad-key" data-n="8">8</button>
+      <button type="button" class="pad-key" data-n="9">9</button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-notes" aria-pressed="false">笔记关</button>
+      <button type="button" class="btn btn-ghost" id="btn-clear">清空格</button>
+      <button type="button" class="btn btn-ghost" id="btn-check">查冲突</button>
+      <button type="button" class="btn btn-primary" id="btn-new">新题</button>
+    </div>
+    <footer class="colophon">数独九宫 · pocket-sudoku-nine-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sepzok.com/schemas/channel.json",
+  "title": "Sepzok distribution channel",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "platform", "distribution", "plugins"],
+  "properties": {
+    "id": { "type": "string" },
+    "platform": { "type": "string" },
+    "region": { "type": "string" },
+    "tier": { "type": "string" },
+    "channel": { "type": "string" },
+    "applicationId": { "type": "string" },
+    "versionSuffix": { "type": "string" },
+    "distribution": { "enum": ["open", "commercial"] },
+    "localeFallback": { "enum": ["zh-CN", "en"] },
+    "localeGate": { "enum": ["off", "full", "other"] },
+    "desktopDownloadUrl": { "type": "string" },
+    "homeDockVoice": { "enum": ["on", "off"] },
+    "cloudRegion": { "enum": ["cn", "global"] },
+    "cloudProvider": { "enum": ["cloudbase", "supabase", "none"] },
+    "preferOfficial": { "enum": ["own", "cloud"] },
+    "plugins": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "capabilities": {
+      "description": "Optional recorded snapshot of the capability cells derived from plugins. Derivation is the source; when present, each entry must match it.",
+      "type": "object",
+      "additionalProperties": { "enum": ["on", "off"] }
+    },
+    "residues": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 2
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fullManifest": { "type": "string" },
+        "fullExtraRes": { "type": "array", "items": { "type": "string" } },
+        "storeExtraRes": { "type": "array", "items": { "type": "string" } },
+        "devResFirst": { "type": "string" },
+        "devShareManifest": { "type": "string" },
+        "embedPackTemplate": { "type": "boolean" },
+        "updateHost": { "type": "string" }
+      }
+    }
+  }
+}

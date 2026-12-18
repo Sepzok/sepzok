@@ -1,0 +1,88 @@
+/* Cloud, linked tiles, and share-scope sheet. Loaded right after in-use-home.css. */
+/* Cloud / linked app tiles use shared .apps-icon-grid + AppsIconCell (home). */
+.cloud-home-panel .apps-icon-grid,
+.linked-home-panel .apps-icon-grid {
+  padding-inline: 0;
+}
+
+.cloud-home-section-title {
+  margin: 20px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--glass-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cloud-home-process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cloud-home-process-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  font-size: 13px;
+}
+
+.cloud-home-process-status {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.cloud-home-error {
+  color: var(--color-danger, #b00020);
+  font-size: 13px;
+}
+
+.mine-share-scope-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mine-share-scope-option {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: var(--touch, 44px);
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+  box-shadow: 0 4px 16px rgba(var(--glass-shadow-rgb), 0.12);
+  color: var(--glass-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mine-share-scope-option.is-on {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--glass-card-border));
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  background-image: none;
+  box-shadow: none;
+}
+
+.mine-share-scope-peers {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mine-share-scope-empty {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--glass-ink-muted);
+  line-height: 1.45;
+}
+

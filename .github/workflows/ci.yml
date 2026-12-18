@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: pocket-system
+
+jobs:
+  tree-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: pocket-system/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: pocket-system/e2e
+      - run: npm run build:oss-x
+      - run: npm run plugin:manifests
+      - run: SEPZOK_PLUGIN_LOCK_VERIFY=1 npm run plugin:check
+      - run: npm run plugin:test
+      - run: npm run check:kernel-boot
+      - run: npm run agent:test
+      - run: npm run lint

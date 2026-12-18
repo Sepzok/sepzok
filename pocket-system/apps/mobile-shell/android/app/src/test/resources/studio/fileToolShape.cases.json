@@ -1,0 +1,26 @@
+[
+  {
+    "arguments": "{\"path\":\"index.html\",\"contents\":\"\"}",
+    "expectRejectKind": "empty_contents"
+  },
+  {
+    "arguments": "{\"path\":\"a.js\",\"contents\":\"   \\n\"}",
+    "expectRejectKind": "empty_contents"
+  },
+  {
+    "arguments": "{\"path\":\"d.js\",\"chars\":12}",
+    "expectRejectKind": "chars_only"
+  },
+  {
+    "arguments": "{\"path\":\"index.html\",\"_compressed\":true,\"_note\":\"正文已从对话历史压缩，不是文件原文。\"}",
+    "expectRejectKind": "compressed_stub"
+  },
+  {
+    "arguments": "{\"path\":\"ok.js\",\"contents\":\"export const x = 1\\n\"}",
+    "expectRejectKind": null
+  },
+  {
+    "arguments": "{\"path\":\"missing.js\"}",
+    "expectRejectKind": "missing_contents"
+  }
+]

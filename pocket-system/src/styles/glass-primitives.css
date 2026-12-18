@@ -1,0 +1,634 @@
+/*
+ * Glass primitives — 「清透玻璃」原子样式（docs/design/GLASS_STYLE.md）。
+ * 令牌在 glass-tokens.css；这里只读 --glass-* 变量，不写色值。
+ *
+ * 角色（相邻控件按职责分档，同一族里权重不同）：
+ *   .glass-sheet    浮层面板           .glass-grab      拖拽条
+ *   .glass-decision  决策面（浮在内容上的实面，读 --glass-decision-*）
+ *   .glass-seg      模式分段（胶囊轨） .glass-seg--sm   次级分段（圆角矩形，小一档）
+ *   .glass-steps    带序号步骤条        .glass-crumb     面包屑
+ *   .glass-chip     可选内容标签        .glass-card      卡片
+ *   .glass-action   图标加文字轻操作    .glass-primary   渐变胶囊主按钮
+ *   .glass-ghost    幽灵胶囊按钮        .glass-composer  输入条
+ *   .glass-tip      提示小胶囊
+ *
+ * 状态类：.is-on（选中）、.is-disabled（淡显，原生 disabled / aria-disabled 同效）。
+ * 选中也认 aria-selected / aria-pressed / aria-current / aria-checked 为 true。
+ *
+ * 尺寸由角色决定，不随字数缩放：同高同最小宽，文字过长在盒内截断
+ * （button-size-stable.mdc）。需要省略号的文字放进带 __label 的子元素。
+ *
+ * Chromium 97 可用：没有 :has()、容器查询、@layer、color-mix。
+ * backdrop-filter 只写在 html[data-backdrop-paint='ok'] 之下。
+ */
+
+/* ── 共用：按钮复位与键盘焦点 ─────────────────────────────── */
+.glass-seg > button,
+.glass-steps > button,
+.glass-chip,
+.glass-action,
+.glass-primary,
+.glass-ghost,
+.glass-crumb__back,
+.glass-composer__add {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.glass-seg > button:focus-visible,
+.glass-steps > button:focus-visible,
+.glass-chip:focus-visible,
+.glass-action:focus-visible,
+.glass-primary:focus-visible,
+.glass-ghost:focus-visible,
+.glass-crumb__back:focus-visible,
+.glass-composer__add:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── 浮层面板 ─────────────────────────────────────────────── */
+.glass-sheet {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0 var(--glass-sheet-pad-x) 14px;
+  border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
+  border: 0;
+  border-top: 1px solid var(--glass-sheet-edge);
+  background-color: var(--glass-sheet-bg);
+  box-shadow: var(--glass-sheet-shadow);
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+}
+
+html[data-backdrop-paint='ok'] .glass-sheet {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+/* ── 拖拽条 ───────────────────────────────────────────────── */
+.glass-grab {
+  flex: none;
+  width: var(--glass-grab-width);
+  height: var(--glass-grab-height);
+  margin: 8px auto 4px;
+  border-radius: 3px;
+  background-color: var(--glass-grab-bg);
+}
+
+/* ── 模式分段（对话 / 制作）：胶囊轨 + 选中块 ────────────────── */
+.glass-seg {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  color: var(--glass-ink-muted);
+}
+
+.glass-seg > button,
+.glass-seg > span {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: var(--glass-seg-item-min);
+  height: var(--glass-h-seg);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  color: inherit;
+  font-size: var(--glass-font-body);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--glass-motion), color var(--glass-motion),
+    box-shadow var(--glass-motion);
+}
+
+.glass-seg > .is-on,
+.glass-seg > [aria-selected='true'],
+.glass-seg > [aria-pressed='true'],
+.glass-seg > [aria-checked='true'] {
+  background-color: var(--glass-select-bg);
+  box-shadow: var(--glass-select-shadow);
+  color: var(--glass-ink);
+  font-weight: 600;
+}
+
+.glass-seg svg,
+.glass-seg__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── 次级分段（应用 / 游戏）：圆角矩形，比模式分段小一档 ─────── */
+.glass-seg--sm {
+  gap: 0;
+  border-radius: var(--glass-radius-seg);
+}
+
+.glass-seg--sm > button,
+.glass-seg--sm > span {
+  min-width: var(--glass-seg-sm-item-min);
+  height: var(--glass-h-seg-sm);
+  padding: 0 10px;
+  border-radius: var(--glass-radius-seg-inner);
+  gap: 4px;
+}
+
+.glass-seg--sm > .is-on,
+.glass-seg--sm > [aria-selected='true'],
+.glass-seg--sm > [aria-pressed='true'],
+.glass-seg--sm > [aria-checked='true'] {
+  background-color: var(--glass-select-sm-bg);
+  box-shadow: var(--glass-select-sm-shadow);
+}
+
+/* ── 步骤条：带序号的胶囊轨 ────────────────────────────────── */
+.glass-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-steps-bg);
+  color: var(--glass-ink-faint);
+}
+
+.glass-steps > button,
+.glass-steps > a,
+.glass-steps > span {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--glass-h-steps);
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  color: inherit;
+  font-size: var(--glass-font-body);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--glass-motion), color var(--glass-motion);
+}
+
+.glass-steps__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--glass-step-num-bg);
+  color: inherit;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color var(--glass-motion), color var(--glass-motion);
+}
+
+.glass-steps__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-steps > .is-on,
+.glass-steps > [aria-selected='true'],
+.glass-steps > [aria-current='step'],
+.glass-steps > [aria-current='true'] {
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+  font-weight: 600;
+}
+
+.glass-steps > .is-on .glass-steps__num,
+.glass-steps > [aria-selected='true'] .glass-steps__num,
+.glass-steps > [aria-current='step'] .glass-steps__num,
+.glass-steps > [aria-current='true'] .glass-steps__num {
+  background-color: var(--glass-accent);
+  color: var(--glass-on-accent);
+}
+
+.glass-steps > .is-disabled,
+.glass-steps > [disabled],
+.glass-steps > [aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── 面包屑：圆形返回 + 路径 + 当前层白胶囊 ────────────────── */
+.glass-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: var(--glass-h-crumb);
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+}
+
+.glass-crumb__back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--glass-h-crumb);
+  height: var(--glass-h-crumb);
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--glass-crumb-back-border);
+  border-radius: 50%;
+  background-color: var(--glass-crumb-back-bg);
+  color: inherit;
+}
+
+.glass-crumb__back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.glass-crumb__item {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-crumb__sep {
+  flex: none;
+  font-style: normal;
+  opacity: 0.5;
+}
+
+.glass-crumb__current {
+  flex: 0 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 5px 12px;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-crumb-current-bg);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 可选内容标签 ─────────────────────────────────────────── */
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--glass-chip-min-width);
+  max-width: 100%;
+  height: var(--glass-h-chip);
+  padding: 0 18px;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-chip-bg);
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-body);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+.glass-chip.is-on,
+.glass-chip[aria-pressed='true'],
+.glass-chip[aria-checked='true'] {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+  font-weight: 600;
+}
+
+.glass-chip.is-disabled,
+.glass-chip[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────────── */
+.glass-decision {
+  box-sizing: border-box;
+  border: 1px solid var(--glass-decision-edge);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-decision-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+}
+
+.glass-card {
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+}
+
+.glass-card__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--glass-font-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.glass-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.glass-card__tag {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-tag-bg);
+  color: var(--glass-tag-ink);
+  font-size: var(--glass-font-small);
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-card__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 10px 0 0;
+  overflow: hidden;
+  color: var(--glass-ink-body);
+  font-size: var(--glass-font-card-body);
+  line-height: 1.6;
+}
+
+.glass-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+/* ── 轻操作：图标加文字，宽度统一 ──────────────────────────── */
+.glass-action {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: var(--glass-action-width);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--glass-ink-faint);
+  font-size: var(--glass-font-small);
+  line-height: 1.25;
+}
+
+.glass-action > svg,
+.glass-action__icon {
+  flex: none;
+  width: var(--glass-action-icon);
+  height: var(--glass-action-icon);
+}
+
+.glass-action__label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-action:active {
+  color: var(--glass-ink);
+}
+
+.glass-action.is-on,
+.glass-action[aria-pressed='true'] {
+  color: var(--glass-accent-ink);
+}
+
+.glass-action.is-disabled,
+.glass-action[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── 主按钮：渐变胶囊，靠右 ────────────────────────────────── */
+.glass-primary {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--glass-primary-height);
+  min-width: var(--glass-primary-min-width);
+  max-width: 100%;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-primary-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--glass-primary-ink);
+  font-size: var(--glass-font-primary);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.glass-primary > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.glass-primary__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-primary:active {
+  opacity: 0.9;
+}
+
+.glass-primary.is-disabled,
+.glass-primary[disabled] {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ── 幽灵按钮：半透明胶囊（运行、次要动作） ─────────────────── */
+.glass-ghost {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: var(--glass-h-ghost);
+  min-width: var(--glass-ghost-min-width);
+  max-width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-label);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.glass-ghost > svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+
+.glass-ghost.is-disabled,
+.glass-ghost[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── 输入条：始终是真实输入框，右侧添加按钮槽 ────────────────── */
+.glass-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--glass-h-composer);
+  padding: 0 8px 0 18px;
+  border: 1px solid var(--glass-composer-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-composer-bg);
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+  transition: border-color var(--glass-motion);
+}
+
+.glass-composer:focus-within {
+  border-color: var(--glass-accent-edge);
+}
+
+.glass-composer__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.glass-composer__input::placeholder {
+  color: var(--glass-ink-placeholder);
+  opacity: 1;
+}
+
+.glass-composer__add {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--glass-ink-placeholder);
+}
+
+.glass-composer__add svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ── 提示小胶囊：字号不小于 13 ─────────────────────────────── */
+.glass-tip {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--glass-h-tip);
+  padding: 0 12px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-tip-bg);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+  line-height: calc(var(--glass-h-tip) - 2px);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-backdrop-paint='ok'] .glass-tip {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+/* ── 减少动效：状态过渡全关 ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .glass-seg > button,
+  .glass-seg > span,
+  .glass-steps > button,
+  .glass-steps > a,
+  .glass-steps > span,
+  .glass-steps__num,
+  .glass-chip,
+  .glass-composer {
+    transition: none;
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#dceee4" />
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Arcade Mint</p>
+        <h1 class="brand">贪吃蛇</h1>
+        <p class="tagline">撞墙出局 · 本机最高</p>
+      </div>
+      <div class="hud">
+        <p class="hud-box">分 <strong id="score">0</strong></p>
+        <p class="hud-box">最高 <strong id="best">0</strong></p>
+      </div>
+    </header>
+
+    <div class="field-wrap">
+      <div class="field" id="field" role="grid" aria-label="轨道"></div>
+    </div>
+
+    <p class="hint" id="status">滑动或用方向钮 · 撞墙或咬到自己即止</p>
+
+    <div class="dpad" aria-label="方向">
+      <button type="button" class="btn btn-pad" id="btn-up">上</button>
+      <div class="dpad-mid">
+        <button type="button" class="btn btn-pad" id="btn-left">左</button>
+        <button type="button" class="btn btn-pad" id="btn-right">右</button>
+      </div>
+      <button type="button" class="btn btn-pad" id="btn-down">下</button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary btn-block" id="btn-new">新局</button>
+    </div>
+    <footer class="colophon">贪吃蛇 · pocket-snake-lane-* · 离线</footer>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-card" role="dialog" aria-labelledby="over-title" aria-modal="true">
+        <p class="overlay-kicker">本局结束</p>
+        <h2 class="overlay-title" id="over-title">撞墙了</h2>
+        <p class="overlay-lead" id="over-lead">—</p>
+        <button type="button" class="btn btn-primary btn-block" id="btn-over-new">再来</button>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

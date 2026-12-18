@@ -1,0 +1,6 @@
+{
+  "keyboardSources": [
+    "KeyboardViewController.swift",
+    "ImeStore.swift"
+  ]
+}

@@ -1,0 +1,26 @@
+export const nodeNearbyZh: Record<string, string> = {
+  'library.runStore.bridgeTimeout': '设备响应超时，请稍后再试',
+  'library.runStore.bridgeError': '数据同步异常',
+  'library.runStore.markFrequent': '设为常用设备',
+  'library.runStore.autoConnect': '信任后自动连接',
+  'settings.hostPlugin.nodeNearby.summary': '蓝牙与局域网发现，以及副本传输。',
+  'settings.hostPlugin.nodeNearby.title': '附近发现',
+  'settings.mineDevices.sensorDeny': '拒绝',
+  'settings.mineDevices.confirmCancel': '不是',
+  'settings.mineDevices.nameLabel': '设备名称',
+  'settings.mineDevices.namePlaceholder': '例如：书房的电脑',
+  'chrome.home.discoverModeScan': '扫码连接',
+  'chrome.home.discoverModeLan': '局域网发现',
+  'chrome.home.discoverModeBle': '蓝牙发现',
+  'library.runStore.unavailable': '互联服务尚未就绪',
+  'settings.mineDevices.confirmJoin': '确认加入',
+  'settings.mineDevices.syncBoundary':
+    '本机已有的应用保持不变。之后设为共用的应用，才会在两台设备间同步更新。',
+  'settings.mineDevices.confirmBody':
+    '请只选择你本人的手机或电脑。如果选了他人的设备，对方也能看到共用的内容。',
+  'settings.mineDevices.confirmTitle': '这是你自己的设备吗？',
+  'chrome.home.discoverTransportBle': '蓝牙',
+  'settings.node.nearby.unavailable': '当前设备不支持附近发现',
+  'settings.node.nearby.ble': '蓝牙发现',
+  'settings.node.nearby.lan': '局域网发现',
+}

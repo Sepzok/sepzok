@@ -1,0 +1,46 @@
+{
+  "id": "shell-tabs",
+  "gatewayBlockedSpaces": [
+    "ui.shell.tabs",
+    "ui.shell.nav",
+    "ui.tab.home",
+    "ui.tab.library",
+    "ui.tab.discover",
+    "ui.tab.settings",
+    "ui.tab.app"
+  ],
+  "hostSpaces": [
+    {
+      "key": "uiShellTabs",
+      "id": "ui.shell.tabs"
+    },
+    {
+      "key": "uiShellNav",
+      "id": "ui.shell.nav"
+    },
+    {
+      "key": "uiTabHome",
+      "id": "ui.tab.home"
+    },
+    {
+      "key": "uiTabLibrary",
+      "id": "ui.tab.library"
+    },
+    {
+      "key": "uiTabDiscover",
+      "id": "ui.tab.discover"
+    },
+    {
+      "key": "uiTabSettings",
+      "id": "ui.tab.settings"
+    },
+    {
+      "key": "uiTabApp",
+      "id": "ui.tab.app"
+    }
+  ],
+  "hostPluginKinds": [
+    "shell-tab",
+    "shell-nav"
+  ]
+}

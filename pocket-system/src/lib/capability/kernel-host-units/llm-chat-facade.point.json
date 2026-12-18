@@ -1,0 +1,21 @@
+{
+  "id": "llm-chat-facade",
+  "gatewayBlockedSpaces": [
+    "llm.chat"
+  ],
+  "lightAppConnections": [
+    "sepzok-llm"
+  ],
+  "lightAppCapabilities": [
+    "chat_completions"
+  ],
+  "hostSpaces": [
+    {
+      "key": "llmChat",
+      "id": "llm.chat"
+    }
+  ],
+  "hostPluginKinds": [
+    "llm-provider"
+  ]
+}

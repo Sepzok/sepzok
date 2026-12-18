@@ -1,0 +1,26 @@
+{
+  "id": "chat-ondevice",
+  "gatewayBlockedSpaces": [
+    "chat.ondevice"
+  ],
+  "runtimeFields": [
+    {
+      "name": "installedLlmModelIds",
+      "module": "./llmModelsRuntime.ts",
+      "export": "readInstalledLlmModelIds"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "chatOnDevice",
+      "id": "chat.ondevice"
+    },
+    {
+      "key": "llmOnDevice",
+      "id": "chat.ondevice"
+    }
+  ],
+  "hostPluginKinds": [
+    "llm-provider"
+  ]
+}

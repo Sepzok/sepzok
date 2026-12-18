@@ -1,0 +1,29 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "start",
+      "caller": "host"
+    },
+    {
+      "name": "status",
+      "caller": "host"
+    },
+    {
+      "name": "http",
+      "caller": "host"
+    },
+    {
+      "name": "takeIncoming",
+      "caller": "host"
+    },
+    {
+      "name": "stop",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

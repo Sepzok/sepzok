@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_label">Sepzok Dictation</string>
+    <string name="ime_hold">Hold to talk</string>
+    <string name="ime_listening">Listening…</string>
+    <string name="ime_working">Recognizing…</string>
+    <string name="ime_empty">Didn’t catch that. Try again.</string>
+    <string name="ime_need_pack">Download speech recognition in Sepzok settings first</string>
+    <string name="ime_need_engine">Install the speech engine in Sepzok settings first</string>
+    <string name="ime_need_app">Open Sepzok and choose a keyboard app</string>
+    <string name="ime_need_mic">Allow the microphone first</string>
+    <string name="ime_allow_mic">Allow microphone</string>
+    <string name="ime_open_app">Open Sepzok</string>
+    <string name="ime_switch">Other keyboard</string>
+    <string name="ime_key_delete">Delete</string>
+    <string name="ime_key_shift">Shift</string>
+    <string name="ime_key_enter">Done</string>
+    <string name="ime_action_go">Go</string>
+    <string name="ime_action_search">Search</string>
+    <string name="ime_action_send">Send</string>
+    <string name="ime_action_next">Next</string>
+    <string name="ime_action_previous">Previous</string>
+    <string name="ime_key_symbols">\?123</string>
+    <string name="ime_key_letters">ABC</string>
+    <string name="ime_key_space">Space</string>
+    <string name="ime_key_switch">Switch</string>
+    <string name="ime_key_lang_zh">中</string>
+    <string name="ime_key_lang_en">EN</string>
+    <string name="ime_secret_off">Switch to the system keyboard for password/PIN</string>
+    <string name="ime_error">Recognition failed. Try again.</string>
+    <string name="ime_status_ready">Hold to talk. Text goes into this field.</string>
+</resources>

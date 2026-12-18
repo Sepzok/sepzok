@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f3f6fb" />
+    <script>
+      if (location.hostname === 'appassets.androidplatform.net') {
+        document.documentElement.classList.add('android-shell')
+      }
+      ;(function () {
+        var skins = {
+          plain: { scheme: 'light', color: '#f2f2f7' },
+          'plain-dark': { scheme: 'dark', color: '#000000' },
+          hum: { scheme: 'light', color: '#ededed' },
+          cobalt: { scheme: 'light', color: '#f3f6fb' },
+          'cobalt-dark': { scheme: 'dark', color: '#0b1220' },
+          editorial: { scheme: 'light', color: '#fafaf8' },
+          bloom: { scheme: 'dark', color: '#2a221c' },
+          terminal: { scheme: 'light', color: '#f7f7f8' },
+          'terminal-dark': { scheme: 'dark', color: '#0b1210' },
+        }
+        var homeMap = {
+          'sepzap-home-v1': 'hum',
+          'sepzap-home-v2': 'cobalt',
+          'sepzap-home-v3': 'editorial',
+          'sepzap-home-v4': 'bloom',
+          'sepzap-home-v5': 'terminal',
+          'sepzap-home-v6': 'terminal-dark',
+          'sepzok-home-v1': 'hum',
+          'sepzod-home-v1': 'hum',
+          'sepzod-home-v2': 'cobalt',
+          'sepzod-home-v3': 'editorial',
+          'sepzod-home-v4': 'bloom',
+          'sepzod-home-v5': 'terminal',
+          'sepzod-home-v6': 'terminal-dark',
+        }
+        function hostGet(k) {
+          var cur = 'sepzok.'
+          var prev = 'sepzod.'
+          var rest = k
+          if (k.indexOf(cur) === 0) rest = k.slice(cur.length)
+          else if (k.indexOf(prev) === 0) rest = k.slice(prev.length)
+          try {
+            var v = localStorage.getItem(cur + rest)
+            if (v != null) return v
+            var old = localStorage.getItem(prev + rest)
+            if (old == null) return localStorage.getItem(k)
+            localStorage.setItem(cur + rest, old)
+            localStorage.removeItem(prev + rest)
+            return old
+          } catch (e) { return null }
+        }
+        var skin = 'cobalt'
+        var conf = skins.cobalt
+        var userTokens = null
+        try {
+          var foucRaw = hostGet('sepzok.skin.fouc.v1')
+          if (foucRaw) {
+            var fouc = JSON.parse(foucRaw)
+            if (fouc && typeof fouc.id === 'string') {
+              skin = fouc.id
+              conf = {
+                scheme: fouc.colorScheme === 'dark' ? 'dark' : 'light',
+                color: typeof fouc.themeColor === 'string' ? fouc.themeColor : conf.color,
+              }
+              if (fouc.tokens && typeof fouc.tokens === 'object') userTokens = fouc.tokens
+            }
+          }
+          var raw = hostGet('sepzok.skin.v1')
+          if (raw && skins[raw]) {
+            skin = raw
+            conf = skins[raw]
+            userTokens = null
+          } else if (raw && String(raw).indexOf('user_') === 0) {
+            skin = raw
+            if (!userTokens || (foucRaw && JSON.parse(foucRaw).id !== raw)) {
+              /* keep fouc tokens if id matches; else scheme/color from fouc only */
+            }
+          } else if (!foucRaw) {
+            var homeId = hostGet('sepzok.activeHomeAppId')
+            if (homeId && homeMap[homeId]) {
+              skin = homeMap[homeId]
+              conf = skins[skin]
+            }
+          }
+        } catch (e) {}
+        if (skins[skin]) conf = skins[skin]
+        var appearance = 'light'
+        try {
+          var ap = hostGet('sepzok.hostAppearance.v1')
+          if (ap === 'light' || ap === 'dark' || ap === 'system') appearance = ap
+          else if (hostGet('sepzok.theme.v1') === 'dark') appearance = 'dark'
+          else if (hostGet('sepzok.theme.v1') === 'light') appearance = 'light'
+        } catch (e2) {}
+        var resolved
+        if (appearance === 'dark') resolved = 'dark'
+        else if (appearance === 'light') resolved = 'light'
+        else {
+          var nativeScheme = ''
+          try {
+            var android = window.SepzodAndroid || window.SepzapAndroid
+            var ios = window.SepzodIos || window.SepzapIos
+            if (android && typeof android.systemColorScheme === 'function') {
+              nativeScheme = android.systemColorScheme()
+            } else if (ios && typeof ios.systemColorScheme === 'function') {
+              nativeScheme = ios.systemColorScheme()
+            }
+          } catch (e3) {}
+          if (nativeScheme === 'dark' || nativeScheme === 'light') resolved = nativeScheme
+          else if (
+            location.hostname === 'appassets.androidplatform.net' ||
+            location.hostname === 'appassets.sepzok.runtime' ||
+            location.hostname === 'appassets.sepzod.runtime'
+          ) {
+            /* Installed app: WebView matchMedia follows the app theme, not the phone. */
+            resolved = 'light'
+          } else {
+            resolved =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          }
+        }
+        document.documentElement.dataset.appearance = resolved
+        if (skin === 'hum') {
+          conf = { scheme: resolved, color: resolved === 'dark' ? '#111111' : '#ededed' }
+        } else if (skin === 'plain' || skin === 'plain-dark') {
+          skin = resolved === 'dark' ? 'plain-dark' : 'plain'
+          conf = skins[skin]
+        } else if (skin === 'cobalt' || skin === 'cobalt-dark') {
+          skin = resolved === 'dark' ? 'cobalt-dark' : 'cobalt'
+          conf = skins[skin]
+        } else if (skin === 'terminal' || skin === 'terminal-dark') {
+          skin = resolved === 'dark' ? 'terminal-dark' : 'terminal'
+          conf = skins[skin]
+        }
+        document.documentElement.dataset.skin = skin
+        document.documentElement.style.colorScheme = conf.scheme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', conf.color)
+        if (userTokens && skin.indexOf('user_') === 0) {
+          var keys = Object.keys(userTokens)
+          var body = ''
+          for (var i = 0; i < keys.length; i++) {
+            body += keys[i] + ':' + userTokens[keys[i]] + ';'
+          }
+          var style = document.createElement('style')
+          style.id = 'pocket-user-skin'
+          style.textContent = "[data-skin='" + skin + "']{" + body + '}'
+          document.head.appendChild(style)
+        }
+      })()
+    </script>
+    <meta
+      name="description"
+      content="随造 — 本地优先的 AI 轻应用运行时。用自然语言生成，模型请求由你选择的服务商处理。"
+    />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>随造</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>能力调用</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">能力调用</p>
+        <p class="tagline">列出授权连接并尝试 invoke</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">网关</p>
+      <h1 class="stage-title">连接状态</h1>
+      <p class="stage-lead">未配对时诚实报错。勿硬编码密钥；示例调用 pocket-llm / chat_completions。</p>
+      <div class="conn"><span class="conn-dot" id="conn-dot"></span><span id="conn-text">检测中…</span></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-list">列出能力</button>
+        <button type="button" class="btn btn-ghost" id="btn-ping">invoke 示例</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">结果</p>
+      <h2 class="stage-title" style="font-size:1.2rem">返回与记录</h2>
+      <pre class="result" id="out" style="margin-top:12px">尚未调用</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有调用记录。</p>
+    </section>
+    <footer class="colophon">能力调用 · sepzok.capability · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

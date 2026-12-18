@@ -1,0 +1,282 @@
+/* Companion keys (any package) and the create keys: two tabs in the head, steps under it. Loaded with the light-app package, after studio.css. */
+.sepzok-companion-key,
+.studio-create-open-chat,
+.studio-create-open-plan,
+.studio-create-open-idea,
+.studio-create-open-preview,
+.studio-create-open-run {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  align-self: center;
+  justify-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.studio-im-bubble-page-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 6px 0 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg-panel));
+  box-shadow: var(--depth-inset);
+  pointer-events: auto;
+}
+
+.studio-im-bubble-page-actions.is-bubble {
+  margin-inline-start: 2px;
+}
+
+.studio-im-bubble-page-actions .sepzok-companion-key,
+.studio-im-bubble-page-actions .studio-create-open-chat,
+.studio-im-bubble-page-actions .studio-create-open-idea,
+.studio-im-bubble-page-actions .studio-create-open-plan,
+.studio-im-bubble-page-actions .studio-create-open-preview,
+.studio-im-bubble-page-actions .studio-create-open-run {
+  /* Tab-bar layout: icon over label. Five keys must fit a phone width. */
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 52px;
+  height: 52px;
+  padding: 4px 2px 9px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+}
+
+.studio-im-bubble-page-actions .sepzok-companion-key[aria-pressed='true'],
+.studio-im-bubble-page-actions .studio-create-open-chat[aria-pressed='true'],
+.studio-im-bubble-page-actions .studio-create-open-idea[aria-pressed='true'],
+.studio-im-bubble-page-actions .studio-create-open-plan[aria-pressed='true'],
+.studio-im-bubble-page-actions .studio-create-open-preview[aria-pressed='true'],
+.studio-im-bubble-page-actions .studio-create-open-run[aria-pressed='true'] {
+  background-color: var(--color-bg-panel);
+  background-image: var(--depth-sheen);
+  box-shadow: var(--depth-control);
+  color: var(--color-text);
+}
+
+.studio-im-bubble-page-actions .studio-create-open-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.studio-create-open-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.studio-create-open-chat:disabled,
+.studio-create-open-plan:disabled,
+.studio-create-open-idea:disabled,
+.studio-create-open-preview:disabled,
+.studio-create-open-run:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.studio-create-open-chat[aria-pressed='true'],
+.studio-create-process-dock .studio-im-process-head[aria-pressed='true'] {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.studio-create-open-chat:focus-visible,
+.studio-create-open-plan:focus-visible,
+.studio-create-open-idea:focus-visible,
+.studio-create-open-preview:focus-visible,
+.studio-create-open-run:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-create-plan-floor {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 24px;
+}
+
+.studio-create-idea-floor {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+/* The face fills whatever the fixed-height sheet leaves above the foot; the
+   phone scales to that box instead of forcing a taller one and being clipped. */
+.studio-create-preview-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-create-preview-modal-body .studio-create-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Progress: finished steps, the current step, steps ahead. */
+.studio-im-bubble-page-actions [data-progress] {
+  position: relative;
+}
+
+.studio-im-bubble-page-actions [data-progress]::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.studio-im-bubble-page-actions [data-progress='done']::after {
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.studio-im-bubble-page-actions [data-progress='current']::after {
+  background: var(--color-accent);
+}
+
+.studio-im-bubble-page-actions [data-progress='done'] {
+  color: color-mix(in srgb, var(--color-accent) 70%, var(--color-text-muted));
+}
+
+.studio-im-bubble-page-actions [data-progress='current'] {
+  color: var(--color-accent);
+}
+
+.studio-im-bubble-page-actions [data-progress='current'] .studio-create-open-label {
+  font-weight: 700;
+}
+
+.studio-im-bubble-page-actions [data-progress='todo'] {
+  color: color-mix(in srgb, var(--color-text-muted) 80%, transparent);
+}
+
+.studio-im-bubble-page-actions [data-progress='current'][aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+/*
+ * The create sheet's three strips read the glass roles in glass-primitives.css:
+ *   tabs   -> .glass-seg    (chat / make)
+ *   steps  -> .glass-steps  (numbered: idea / plan / preview / history)
+ *   head   -> .glass-ghost  (run: an action on the work, not a step of it)
+ * Only the key reset and hit areas live here. Visual height follows the glass
+ * tokens; the tap area is extended to 40px with ::before so touch stays easy.
+ */
+.sepzok-companion-commands.is-tabs > .sepzok-companion-key,
+.sepzok-companion-commands.is-steps > .sepzok-companion-key,
+.sepzok-companion-commands.is-head > .sepzok-companion-key {
+  flex-direction: row;
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: 0;
+  margin: 0;
+  box-shadow: none;
+  /* The glass roles clip their keys; the ::before tap area must stay hittable. */
+  overflow: visible;
+}
+
+.sepzok-companion-commands.is-head > .sepzok-companion-key {
+  align-self: center;
+}
+
+.sepzok-companion-commands.is-tabs > .sepzok-companion-key::before,
+.sepzok-companion-commands.is-steps > .sepzok-companion-key::before,
+.sepzok-companion-commands.is-head > .sepzok-companion-key::before {
+  content: '';
+  position: absolute;
+  inset: -3px 0;
+}
+
+.sepzok-companion-commands.is-tabs .studio-create-open-label,
+.sepzok-companion-commands.is-steps .studio-create-open-label,
+.sepzok-companion-commands.is-head .studio-create-open-label {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* Tabs: the two places. The sliding block (studio-create-motion.css) is the
+   selected look, so the key itself stays flat. */
+.sepzok-companion-commands.is-tabs {
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Steps: one numbered rail under the head, inset like the sheet content. */
+.sepzok-companion-commands.is-steps {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  margin: 2px var(--glass-sheet-pad-x, 16px) 0;
+}
+
+.sepzok-companion-commands.is-steps > .sepzok-companion-key {
+  font-weight: 500;
+}
+
+/* Head action: fixed footprint whatever the label. */
+.sepzok-companion-commands.is-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sepzok-companion-commands.is-head > .sepzok-companion-key.glass-ghost {
+  gap: 4px;
+  min-width: var(--glass-ghost-min-width);
+  height: var(--glass-h-ghost);
+  padding: 0 12px;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-label);
+}
+
+.sepzok-companion-key.glass-ghost:disabled {
+  cursor: default;
+}

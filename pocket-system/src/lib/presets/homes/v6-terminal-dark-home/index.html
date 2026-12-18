@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>制作台 · 暗色</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">SEPZAP · STUDIO</p>
+        <h1>制作台</h1>
+      </div>
+      <button type="button" class="ghost" id="btn-edit-home">改首页</button>
+    </header>
+
+    <section class="focus" aria-label="继续">
+      <p class="kicker" id="kicker">继续</p>
+      <h2 id="focus-name">加载中…</h2>
+      <p class="meta" id="focus-meta"></p>
+      <div class="focus-actions">
+        <button type="button" class="primary" id="btn-open">打开</button>
+        <button type="button" class="ghost" id="btn-studio">Studio</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>全部应用</h2>
+        <button type="button" class="linkish" id="btn-new">做新应用</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

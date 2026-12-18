@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>中英互译</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="title-row">
+        <div class="title-block">
+          <p class="badge">ATLAS</p>
+          <h1>中英互译</h1>
+        </div>
+        <button type="button" class="btn btn-quiet" id="btn-clear-seed" hidden>清除示例</button>
+      </div>
+      <p class="lede">双语双栏。选方向，点翻译。</p>
+    </header>
+
+    <div class="dir-bar">
+      <div class="seg" role="group" aria-label="翻译方向">
+        <button type="button" class="seg-btn is-on" id="dir-zh-en" aria-pressed="true">中文 → 英文</button>
+        <button type="button" class="seg-btn" id="dir-en-zh" aria-pressed="false">英文 → 中文</button>
+      </div>
+      <button type="button" class="btn btn-swap" id="btn-swap" title="交换两侧文字">交换</button>
+    </div>
+
+    <div class="status-row">
+      <p class="status" id="status" role="status" aria-live="polite">就绪</p>
+      <span class="pulse" id="pulse" hidden aria-hidden="true"></span>
+    </div>
+
+    <div class="bilingual" id="bilingual">
+      <section class="lang-pane src-pane" aria-labelledby="src-lang">
+        <div class="lang-head">
+          <h2 id="src-lang">中文</h2>
+          <span class="meta" id="src-count">0 字</span>
+        </div>
+        <textarea id="src" placeholder="输入原文…" rows="10"></textarea>
+      </section>
+
+      <section class="lang-pane out-pane" aria-labelledby="out-lang">
+        <div class="lang-head">
+          <h2 id="out-lang">英文</h2>
+          <button type="button" class="btn btn-quiet" id="btn-copy" disabled>复制译文</button>
+        </div>
+        <div class="out" id="out" aria-live="polite">
+          <p class="placeholder" id="out-placeholder">译文显示在此。</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="foot-actions">
+      <button type="button" class="btn btn-primary" id="btn-go">翻译</button>
+      <button type="button" class="btn btn-ghost" id="btn-cancel" disabled>取消</button>
+      <button type="button" class="btn btn-quiet" id="btn-clear">清空</button>
+    </div>
+      <footer class="colophon">中英互译 · pocket-ai-translate-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "speech-asr-cloud",
+  "gatewayBlockedSpaces": [
+    "speech.asr.cloud"
+  ],
+  "hostSpaces": [
+    {
+      "key": "speechAsrCloud",
+      "id": "speech.asr.cloud"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

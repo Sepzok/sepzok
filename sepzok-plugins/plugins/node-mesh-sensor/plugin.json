@@ -1,0 +1,15 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "node.mesh.sensor"
+  ],
+  "id": "node-mesh-sensor",
+  "distribution": "open",
+  "requires": [
+    "node-mesh"
+  ]
+}

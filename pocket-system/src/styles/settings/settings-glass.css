@@ -1,0 +1,275 @@
+/* Settings page, glass layer. Scoped to .page.settings-page because .btn / .field-input /
+   .notice / .page-back are shared with surfaces that are not part of this restyle.
+   Tokens and rules: docs/design/GLASS_STYLE.md. No blur here: settings cards sit on a flat
+   wash, there is nothing behind them to frost, and blur belongs to the floating layers. */
+
+/* Grouped settings pages (shell class and `.page.settings-page`) share one sheet color. The wallpaper sheet rule,
+   the safe strips and the studio alias in host-chrome.css read --host-sheet-bg; the default on .app-shell is elevated. */
+.app-shell.settings-surface,
+.page.settings-page {
+  --host-sheet-bg: var(--color-bg);
+}
+
+/* Page: keeps the opaque appearance background (no wallpaper bleed), plus a faint accent wash
+   under the header. The wash is transparent at the very top so the status-bar fill meets the
+   page without a seam. */
+/* The wallpaper rule in host-chrome.css resets the background shorthand at the same specificity;
+   this sheet loads later, so the wash is repeated under that selector to survive it. */
+.page.settings-page,
+html[data-host-wallpaper] .page.settings-page {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0,
+    var(--glass-accent-soft) 120px,
+    transparent 360px
+  );
+  background-repeat: no-repeat;
+}
+
+/* Top bar: transparent, same ghost back button as the other glass pages. */
+.page.settings-page .host-page-head {
+  background: transparent;
+  padding-block: 8px;
+}
+
+.page.settings-page .host-page-title {
+  font-size: var(--glass-font-title);
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.page.settings-page .page-back {
+  box-sizing: border-box;
+  height: var(--glass-h-ghost);
+  min-height: var(--glass-h-ghost);
+  min-width: var(--glass-ghost-min-width);
+  padding: 0 14px 0 8px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+.page.settings-page .page-back:hover {
+  background-color: var(--glass-ghost-bg);
+}
+
+.page.settings-page .page-back:active {
+  opacity: 0.8;
+  transform: none;
+}
+
+.page.settings-page .page-back:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Fields: a glass slot, soft accent edge and ring on focus.
+   Grouped login rows keep the clear input inside the card; they are not a second slot. */
+.page.settings-page .field .field-input,
+.page.settings-page .field .field-textarea,
+.page.settings-page select.field-input {
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+  box-shadow: none;
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+}
+
+.page.settings-page .field .field-input::placeholder,
+.page.settings-page .field .field-textarea::placeholder,
+.page.settings-page .form-field-row .field-input::placeholder {
+  color: var(--glass-ink-placeholder);
+}
+
+.page.settings-page .field .field-input:focus-visible,
+.page.settings-page .field .field-textarea:focus-visible {
+  outline: none;
+  border-color: var(--glass-accent-edge);
+  box-shadow: 0 0 0 3px var(--glass-accent-soft);
+}
+
+.page.settings-page .field label {
+  font-size: var(--glass-font-small);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--glass-ink-muted);
+}
+
+.page.settings-page .field-hint {
+  font-size: var(--glass-font-small);
+  color: var(--glass-ink-muted);
+}
+
+/* Buttons: default is the secondary (ghost) role, .btn-primary is the one primary per row,
+   .btn-danger tints text and edge only. One height per role, so a row never mixes sizes. */
+.page.settings-page .btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+  font-weight: 600;
+}
+
+.page.settings-page .btn:hover:not(:disabled) {
+  border-color: var(--glass-control-border);
+  background-color: var(--glass-ghost-bg);
+  box-shadow: none;
+}
+
+.page.settings-page .btn:active:not(:disabled) {
+  transform: none;
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+.page.settings-page .btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.page.settings-page .btn.btn-primary {
+  border-color: transparent;
+  background-image: none;
+  background: var(--glass-primary-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--glass-primary-ink);
+}
+
+.page.settings-page .btn.btn-primary:hover:not(:disabled),
+.page.settings-page .btn.btn-primary:active:not(:disabled) {
+  border-color: transparent;
+  background: var(--glass-primary-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--glass-primary-ink);
+}
+
+.page.settings-page .btn.btn-primary:disabled:not([data-state='loading']) {
+  border-color: transparent;
+  background: var(--glass-divider);
+  box-shadow: none;
+  color: var(--glass-ink-faint);
+  opacity: 1;
+}
+
+.page.settings-page .btn.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.page.settings-page .btn.btn-danger {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.page.settings-page .btn.btn-sm {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--glass-font-label);
+}
+
+/* Notices: a glass plate with a weak edge; state is carried by the text color. */
+.page.settings-page .notice,
+.page.settings-page .banner {
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-seg);
+  background: var(--glass-card-bg);
+  box-shadow: none;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-label);
+}
+
+.page.settings-page .notice.is-ok {
+  border-color: var(--glass-accent-edge);
+  color: var(--glass-accent-ink);
+}
+
+.page.settings-page .notice.is-warn {
+  border-color: var(--color-warn-border);
+  background: var(--glass-card-bg);
+  color: var(--color-warn);
+}
+
+.page.settings-page .notice.is-error,
+.page.settings-page .banner.error {
+  border-color: var(--color-danger-border);
+  background: var(--glass-card-bg);
+  color: var(--color-danger);
+}
+
+/* Profile card on the account page and other standalone nav-like cards. */
+.page.settings-page .settings-profile-card {
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  background-image: none;
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+  transition: background-color var(--glass-motion);
+}
+
+.page.settings-page .settings-profile-card:hover {
+  background-color: var(--glass-card-bg);
+  background-image: none;
+  border-color: var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.page.settings-page .settings-profile-card:active {
+  background-color: var(--glass-divider);
+}
+
+.page.settings-page .settings-profile-card:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.page.settings-page .settings-profile-card.settings-profile-in-group,
+.page.settings-page .settings-profile-card.settings-profile-in-group:hover {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Model picker opened from settings: glass sheet. Cards inside drop their shadow because
+   .modal-body clips overflow and would cut it into a visible rectangle. */
+.modal.dialogue-model-picker-modal {
+  border: 1px solid var(--glass-sheet-edge);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-sheet-bg);
+  box-shadow: var(--glass-sheet-shadow);
+}
+
+html[data-backdrop-paint='ok'] .modal.dialogue-model-picker-modal {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+.dialogue-model-picker-modal .modal-header h2 {
+  font-size: var(--glass-font-body);
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.dialogue-model-picker-modal .settings-group-card {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.settings-page .btn,
+  .page.settings-page .page-back,
+  .page.settings-page .settings-profile-card {
+    transition: none;
+  }
+}

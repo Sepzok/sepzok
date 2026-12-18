@@ -1,0 +1,15 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "node.mesh.data"
+  ],
+  "id": "node-mesh-data",
+  "distribution": "open",
+  "requires": [
+    "node-mesh"
+  ]
+}

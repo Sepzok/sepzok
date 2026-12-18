@@ -1,0 +1,20 @@
+{
+  "id": "account",
+  "gatewayBlockedSpaces": [
+    "account.session",
+    "ui.accountGate"
+  ],
+  "hostSpaces": [
+    {
+      "key": "accountSession",
+      "id": "account.session"
+    },
+    {
+      "key": "uiAccountGate",
+      "id": "ui.accountGate"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

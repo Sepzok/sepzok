@@ -1,0 +1,30 @@
+.studio-create-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--glass-card-bg);
+  color: var(--glass-ink);
+  z-index: 2;
+}
+
+.studio-create-sheet-body .bubble.is-selected {
+  outline: 2px solid var(--color-accent);
+}
+
+.studio-create-sheet-style {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.studio-create-sheet-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3);
+}

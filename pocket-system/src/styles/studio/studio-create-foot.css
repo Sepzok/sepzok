@@ -1,0 +1,318 @@
+.studio-create-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  padding-inline: 4px;
+  box-sizing: border-box;
+  /* The row is full width. Empty gaps must not cover the idea spot. */
+  pointer-events: none;
+}
+
+.studio-create-sheet-actions > * {
+  pointer-events: auto;
+}
+
+.studio-create-sheet-actions.is-empty {
+  display: none;
+}
+
+.studio-create-sheet-actions > .studio-im-bubble-page-actions {
+  flex: 1 0 100%;
+  min-width: 0;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.studio-create-sheet-actions > .studio-message-actions,
+.studio-create-sheet-actions > .studio-ask-hud,
+.studio-create-sheet-actions > .studio-continue-bar,
+.studio-create-sheet-actions > .host-action-bar {
+  flex: 1 0 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+.studio-create-sheet-actions > .studio-create-im-actions.has-cascade {
+  display: grid;
+  flex: 1 0 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+/* Full command bar (not the lone iterate chip): own row so Actions can center. */
+.studio-create-sheet-actions
+  > .studio-create-im-actions:not(.is-iterate-opener):not(.has-cascade) {
+  flex: 1 0 100%;
+  min-width: 0;
+  width: auto;
+  padding-bottom: 0;
+}
+
+/* Chrome chips (Actions / reveal / iterate / plan foot): hug content, share a row. */
+.studio-create-sheet-actions > .studio-create-foot-confirm,
+.studio-create-sheet-actions > .studio-create-composer-reveal,
+.studio-create-sheet-actions > .studio-create-im-actions.is-iterate-opener,
+.studio-create-sheet-actions > .studio-create-plan-foot-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.studio-create-sheet-actions > .studio-create-composer-reveal .btn,
+.studio-create-sheet-actions > .studio-create-foot-confirm > .btn,
+.studio-create-sheet-actions
+  > .studio-create-im-actions.is-iterate-opener
+  .studio-create-im-commands
+  > .btn,
+.studio-create-sheet-actions > .studio-create-plan-foot-actions .btn {
+  min-width: 5.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Reserved composer band on the plan face: a reminder, same footprint as the input. */
+.studio-create-composer-slot {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.studio-create-composer-slot.is-plan-band {
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-height: 84px;
+}
+
+.studio-create-plan-pick-hint {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.studio-create-plan-foot-actions {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.studio-create-plan-foot-actions[hidden],
+.studio-create-plan-foot-actions:empty {
+  display: none;
+}
+
+/* Confirm opener + floating panel (no modal backdrop). */
+.studio-create-foot-confirm {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.create-plan-auto-make-wait-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.create-plan-auto-make-wait-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--wait-progress, 0) * 100%);
+  background: color-mix(in srgb, var(--glass-card-bg) 22%, transparent);
+  pointer-events: none;
+  transition: width 0.2s linear;
+}
+
+
+.studio-create-foot-confirm-panel {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  max-height: min(50vh, 360px, calc(var(--overlay-height) - 16px));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-decision-edge);
+  border-radius: var(--radius);
+  background-color: var(--glass-decision-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.studio-create-foot-confirm-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex: 0 0 auto;
+}
+
+.studio-create-foot-confirm-title {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--glass-ink);
+}
+
+.studio-create-foot-confirm-close {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.studio-create-foot-confirm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.studio-create-auto-make-ask {
+  width: 100%;
+  min-width: 0;
+}
+
+.studio-create-foot-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.studio-create-foot-confirm-actions > .btn {
+  width: 100%;
+  box-sizing: border-box;
+  height: var(--touch);
+  min-height: var(--touch);
+  max-height: var(--touch);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio-create-foot-confirm-actions .studio-create-auto-make-remember {
+  width: 100%;
+  margin: 0;
+}
+
+.studio-create-foot-confirm-question {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--glass-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-foot-confirm-ask .studio-ask-options {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.studio-create-foot-confirm-ask .studio-ask-options .btn {
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  min-height: var(--touch);
+  max-height: none;
+  padding: 10px 12px;
+  white-space: normal;
+  text-align: start;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.4;
+}
+
+.studio-create-foot-confirm-ask .studio-ask-options .choice-reply {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* Only the scrollable plan gives way to the floating notice. */
+.studio-create-peer-page.is-plan-page {
+  margin-bottom: var(--studio-plan-notice-inset, 0px);
+}
+
+.studio-create-foot-float > .studio-create-auto-make-status:not(.studio-create-foot-stop) {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-decision-bg);
+  border-color: var(--glass-decision-edge);
+  box-shadow: var(--glass-select-shadow);
+}
+
+.studio-create-auto-make-status-text {
+  display: grid;
+  gap: 2px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--glass-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.studio-create-auto-make-status-text strong {
+  color: var(--glass-ink);
+  font-weight: 600;
+}
+
+.studio-create-auto-make-status-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.studio-create-auto-make-status-actions .btn {
+  min-height: 36px;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-auto-make-status-actions .btn:last-child {
+  background: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+}

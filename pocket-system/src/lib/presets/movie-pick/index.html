@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f6efe4" />
+  <title>今晚看</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="stub">
+      <div class="stub-perf" aria-hidden="true"></div>
+      <div class="stub-body">
+        <p class="kicker">Admit One</p>
+        <h1 class="brand">今晚看</h1>
+        <p class="tagline" id="summary">片单 0 · 未抽 0</p>
+        <p class="seat" id="seat">A 排 · 本地票根</p>
+      </div>
+    </header>
+
+    <button type="button" class="draw" id="btn-draw">抽出一部</button>
+    <p class="picked" id="picked" hidden>
+      <span class="picked-k">今晚这一部</span>
+      <span class="picked-t" id="picked-title">—</span>
+    </p>
+
+    <div class="section-head">
+      <h2 class="section-label">片单</h2>
+      <button type="button" class="link-btn" id="btn-reset">重置已抽</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">片单是空的</p>
+      <p class="empty-lead">加几部想看的，再抽出一部。数据只在本机。</p>
+    </div>
+
+    <button type="button" class="btn btn-ghost btn-block" id="btn-add">加一部</button>
+    <footer class="colophon">今晚看 · pocket-movie-pick-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="sheet-title" class="sheet-title">加一部</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close">关闭</button>
+      </div>
+      <div id="sheet-form">
+        <label class="field-label" for="film-title">片名</label>
+        <input id="film-title" class="field" type="text" maxlength="40" placeholder="如：花样年华" autocomplete="off" />
+        <label class="field-label" for="film-note">备注（可空）</label>
+        <input id="film-note" class="field" type="text" maxlength="40" placeholder="导演或想看的理由" autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-block" id="btn-save">放进片单</button>
+      </div>
+      <div id="sheet-confirm" hidden>
+        <p class="confirm-lead" id="confirm-lead">去掉这部？</p>
+        <div class="confirm-row">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-no">留下</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-yes">去掉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

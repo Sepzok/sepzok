@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4efe4" />
+  <title>节奏点</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-phase="idle">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <p class="kicker">Concert Ivory</p>
+      <h1 class="brand">节奏点</h1>
+      <p class="tagline">墨条下落 · 过线点键 · 约三十秒</p>
+    </header>
+
+    <div class="hud">
+      <p class="hud-item">分 <strong id="score">0</strong></p>
+      <p class="hud-item">连击 <strong id="combo">0</strong></p>
+      <p class="hud-item">最佳 <strong id="best">0</strong></p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="staff" aria-hidden="true"></div>
+      <div class="lanes" id="lanes"></div>
+      <div class="hit-line" id="hit-line" aria-hidden="true"></div>
+      <div class="overlay" id="overlay">
+        <p class="overlay-kicker" id="overlay-kicker">谱面就绪</p>
+        <p class="overlay-title" id="overlay-title">点键接住墨条</p>
+        <button type="button" class="btn btn-primary" id="btn-start">开始</button>
+      </div>
+    </div>
+
+    <div class="keys" id="keys" role="group" aria-label="四键">
+      <button type="button" class="key" data-lane="0"><span>一</span></button>
+      <button type="button" class="key" data-lane="1"><span>二</span></button>
+      <button type="button" class="key" data-lane="2"><span>三</span></button>
+      <button type="button" class="key" data-lane="3"><span>四</span></button>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">墨条落到细线时点对应键</p>
+    <footer class="colophon">节奏点 · pocket-piano-tap-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

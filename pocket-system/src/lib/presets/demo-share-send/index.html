@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>发出分享</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">发出分享</p>
+        <p class="tagline">统一出口，交给系统分享</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">撰写</p>
+      <h1 class="stage-title">分享一段文本</h1>
+      <p class="stage-lead">经 sepzok.share.send 发出。勿绕过宿主直接调 navigator.share。</p>
+      <label class="field-label" for="text">分享文本</label>
+      <textarea id="text" rows="6" maxlength="4000"></textarea>
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="btn-send">分享</button>
+        <button type="button" class="btn btn-ghost" id="btn-sample">填入示例</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">结果</p>
+      <h2 class="stage-title" style="font-size:1.2rem">出口记录</h2>
+      <pre class="result" id="out" style="margin-top:12px">等待分享…</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有分享记录。</p>
+    </section>
+    <footer class="colophon">发出分享 · sepzok.share.send · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

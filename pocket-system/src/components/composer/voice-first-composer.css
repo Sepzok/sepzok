@@ -1,0 +1,440 @@
+/* Split from index.css — components/composer/voice-first-composer.css */
+@import '../../lib/presets/shared/voice-listening.css';
+
+.voice-first-composer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.voice-first-open-settings {
+  appearance: none;
+  -webkit-appearance: none;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.voice-first-open-settings:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.voice-first-open-settings:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.voice-first-open-settings:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.voice-first-composer,
+.voice-first-composer-box {
+  --composer-icon-size: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'input trail';
+  align-items: center;
+  column-gap: 2px;
+  row-gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  padding: 4px 6px 4px 18px;
+  min-height: var(--glass-h-composer);
+  /* 清透玻璃输入条：一条半透明胶囊装下整行，里面的输入框不画框。
+     边框宽度恒为 1px，聚焦只换颜色与外圈，键盘弹出和聚焦时尺寸不跳。 */
+  border: 1px solid var(--glass-composer-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-composer-bg);
+  color: var(--glass-ink);
+  box-shadow: none;
+  transition: border-color var(--glass-motion), box-shadow var(--glass-motion);
+  position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.voice-first-composer-box.has-lead {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'lead input trail';
+  padding-left: 8px;
+}
+
+.voice-first-composer-box.is-voice {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'lead input trail';
+}
+
+.voice-first-composer-box.is-voice:not(.has-lead) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'input trail';
+}
+
+.voice-first-composer-box.is-multiline {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'input input'
+    'lead trail';
+  align-items: end;
+  border-radius: 24px;
+  padding: 8px 8px 6px 18px;
+}
+
+.voice-first-composer-box.is-multiline:not(.has-lead) {
+  grid-template-areas:
+    'input input'
+    'trail trail';
+}
+
+.voice-first-composer-box:focus-within {
+  outline: none;
+  border-color: var(--glass-accent-edge);
+  box-shadow: 0 0 0 3px var(--glass-accent-soft);
+}
+
+.voice-first-composer-box .voice-first-composer-input.field-textarea {
+  color: var(--glass-ink);
+}
+
+.voice-first-composer-box .voice-first-composer-input.field-textarea::placeholder {
+  color: var(--glass-ink-placeholder);
+  opacity: 1;
+}
+
+.voice-first-composer-lead {
+  grid-area: lead;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.voice-first-composer-trail {
+  grid-area: trail;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  flex: 0 0 auto;
+}
+
+.voice-first-composer-box.is-multiline .voice-first-composer-lead {
+  justify-self: start;
+}
+
+.voice-first-composer-box.is-multiline .voice-first-composer-trail {
+  justify-self: end;
+}
+
+.voice-first-composer-lead .studio-composer-icon.btn,
+.voice-first-composer-lead .voice-first-composer-camera {
+  appearance: none;
+  min-width: var(--composer-icon-size);
+  min-height: var(--composer-icon-size);
+  width: var(--composer-icon-size);
+  height: var(--composer-icon-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  border-radius: var(--glass-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.voice-first-composer-lead .studio-composer-icon.btn:hover:not(:disabled),
+.voice-first-composer-lead .voice-first-composer-camera:hover:not(:disabled) {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.voice-first-composer-lead .studio-composer-icon.btn:disabled,
+.voice-first-composer-lead .voice-first-composer-camera:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.voice-first-composer-box .voice-first-composer-send,
+.voice-first-composer-box .studio-composer-send {
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: var(--composer-icon-size);
+  margin: 0;
+  padding: 0 10px;
+  border-radius: var(--glass-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.voice-first-composer-box .studio-composer-field-close {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: var(--composer-icon-size);
+  height: var(--composer-icon-size);
+  min-width: var(--composer-icon-size);
+  min-height: var(--composer-icon-size);
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+}
+
+.voice-first-composer-box .studio-composer-input.field-textarea {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 4px;
+}
+
+.voice-first-composer-box .studio-composer-plus,
+.voice-first-composer-box .library-compose-plus {
+  display: inline-flex;
+}
+
+.voice-first-composer-box .studio-composer-icon.btn,
+.voice-first-composer-box .studio-composer-plus .btn,
+.voice-first-composer-box .library-compose-plus .btn {
+  min-width: var(--composer-icon-size);
+  min-height: var(--composer-icon-size);
+  width: var(--composer-icon-size);
+  height: var(--composer-icon-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  border-radius: var(--glass-radius-pill);
+}
+
+.voice-first-composer-box .studio-composer-icon.btn:hover:not(:disabled),
+.voice-first-composer-box .studio-composer-plus .btn:hover:not(:disabled),
+.voice-first-composer-box .library-compose-plus .btn:hover:not(:disabled) {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+/* 添加按钮在输入条右侧：半透明圆钮；麦克风 / 键盘保持无框图标。 */
+.voice-first-composer-box .studio-composer-plus .btn,
+.voice-first-composer-box .library-compose-plus .btn {
+  border: 1px solid var(--glass-control-border);
+  background-color: var(--glass-control-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink);
+}
+
+.voice-first-composer-box .studio-composer-plus .btn:hover:not(:disabled),
+.voice-first-composer-box .library-compose-plus .btn:hover:not(:disabled) {
+  background-color: var(--glass-select-sm-bg);
+  box-shadow: none;
+}
+
+.voice-first-composer-box .studio-composer-plus .btn:active:not(:disabled),
+.voice-first-composer-box .library-compose-plus .btn:active:not(:disabled) {
+  background-image: none;
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+.voice-activity-bars {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 5px;
+  height: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.voice-activity-bar {
+  width: 3px;
+  height: 100%;
+  border-radius: var(--glass-radius-pill);
+  background: color-mix(in srgb, var(--color-text) 46%, transparent);
+  transform: scaleY(0.08);
+  transform-origin: center bottom;
+  transition: transform 70ms linear;
+}
+
+.voice-first-hold.is-recording .voice-activity-bar,
+.voice-first-hold.is-busy .voice-activity-bar {
+  background: color-mix(in srgb, var(--glass-on-accent) 88%, transparent);
+}
+
+.voice-activity-bars.is-hot .voice-activity-bar {
+  background: var(--color-warn, #f0c14b);
+}
+
+.voice-first-hold-label {
+  position: relative;
+  z-index: 1;
+}
+
+.voice-first-composer.is-text .voice-first-composer-input,
+.voice-first-composer.is-text .field-textarea {
+  grid-area: input;
+}
+
+.voice-first-composer-toggle {
+  appearance: none;
+  flex: 0 0 auto;
+  width: var(--composer-icon-size);
+  height: var(--composer-icon-size);
+  min-width: var(--composer-icon-size);
+  min-height: var(--composer-icon-size);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.voice-first-composer-toggle:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.voice-first-composer-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.voice-first-composer-toggle:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.voice-first-composer-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.voice-first-composer-box .voice-first-composer-input.field-textarea,
+.voice-first-composer.is-text .field-textarea {
+  box-shadow: none;
+  box-sizing: border-box;
+  grid-area: input;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  max-height: min(9.5rem, 36vh);
+  margin: 0;
+  padding: 8px 4px;
+  overflow-y: auto;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: pre-wrap;
+  line-height: 1.4;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.voice-first-composer-box.is-native-menu .voice-first-composer-input.field-textarea,
+.voice-first-composer.is-text.is-native-menu .field-textarea {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.voice-first-composer-box .voice-first-composer-input.field-textarea:focus-visible,
+.voice-first-composer.is-text .field-textarea:focus-visible {
+  outline: none;
+}
+
+.voice-first-composer-box.is-field-listening {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
+}
+
+.voice-first-composer-box.is-field-listening.is-recording {
+  background: color-mix(
+    in srgb,
+    var(--color-danger, #c0392b) 10%,
+    var(--color-bg)
+  );
+}
+
+.voice-first-composer-box > .voice-activity-bars {
+  grid-area: input;
+}
+
+.voice-first-hold {
+  appearance: none;
+  grid-area: input;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.voice-first-hold:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg-panel));
+}
+
+.voice-first-hold.is-recording,
+.voice-first-hold.is-busy {
+  background: var(--color-danger, #c0392b);
+  color: var(--glass-on-accent);
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger, #c0392b) 22%, transparent);
+  animation: pocket-voice-hold-pulse 1.2s ease infinite;
+}
+
+.voice-first-hold.is-preparing {
+  background: color-mix(in srgb, var(--color-warn, #b8860b) 16%, var(--color-bg-panel));
+  color: var(--color-warn, #b8860b);
+  letter-spacing: 0.04em;
+}
+
+.voice-first-hold:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.voice-first-composer.is-compact .voice-first-hold {
+  min-height: 44px;
+}

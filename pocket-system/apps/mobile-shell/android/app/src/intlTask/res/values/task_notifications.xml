@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="task_keepalive_channel_name">Ongoing tasks</string>
+    <string name="task_keepalive_channel_desc">Shows progress while a task continues in the background.</string>
+    <string name="task_keepalive_title_studio">Building your app</string>
+    <string name="task_keepalive_title_stream">Generating a response</string>
+    <string name="task_keepalive_title_app">Running your app</string>
+    <string name="task_keepalive_default_text">Tap to return to Sepzok</string>
+</resources>

@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "rows": [
+    {
+      "id": "chat.reply",
+      "shareClass": "compute",
+      "consent": "none",
+      "sessionFreeMethods": [],
+      "delivery": "initiator",
+      "transport": "rpc",
+      "route": "localFirst",
+      "blobFields": []
+    },
+    {
+      "id": "vision.ocr",
+      "shareClass": "compute",
+      "consent": "none",
+      "sessionFreeMethods": [],
+      "delivery": "initiator",
+      "transport": "rpc",
+      "route": "localFirst",
+      "blobFields": []
+    },
+    {
+      "id": "image.generate",
+      "shareClass": "compute",
+      "consent": "none",
+      "sessionFreeMethods": [],
+      "delivery": "initiator",
+      "transport": "rpc",
+      "route": "localFirst",
+      "blobFields": [{ "field": "pngBase64", "contentType": "image/png" }]
+    },
+    {
+      "id": "speech.asr",
+      "shareClass": "compute",
+      "consent": "none",
+      "sessionFreeMethods": [],
+      "delivery": "initiator",
+      "transport": "rpc",
+      "route": "localFirst",
+      "blobFields": []
+    },
+    {
+      "id": "speech.tts",
+      "shareClass": "compute",
+      "consent": "none",
+      "sessionFreeMethods": [],
+      "delivery": "initiator",
+      "transport": "rpc",
+      "route": "localFirst",
+      "blobFields": [{ "field": "audioBase64", "contentType": "audio/mpeg" }]
+    },
+    {
+      "id": "speech.mic",
+      "shareClass": "sensor",
+      "consent": "gesture",
+      "sessionFreeMethods": ["available", "status"],
+      "delivery": "initiator",
+      "transport": "session",
+      "route": "localDefaultSwitchable",
+      "blobFields": [{ "field": "audioBase64", "contentType": "audio/wav" }]
+    },
+    {
+      "id": "device.camera",
+      "shareClass": "sensor",
+      "consent": "gesture",
+      "sessionFreeMethods": ["available", "status"],
+      "delivery": "initiator",
+      "transport": "session",
+      "route": "localDefaultSwitchable",
+      "blobFields": [{ "field": "imageBase64", "contentType": "image/jpeg" }]
+    },
+    {
+      "id": "session.data",
+      "shareClass": "session",
+      "consent": "confirm",
+      "sessionFreeMethods": [],
+      "delivery": "chosen",
+      "transport": "rpc",
+      "route": "includeLocalInPick",
+      "blobFields": []
+    }
+  ]
+}

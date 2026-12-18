@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3ead6" />
+  <title>字幕条</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <p class="kicker">Leader 08</p>
+      <h1 class="brand">字幕条</h1>
+      <p class="tagline">四十个字以内 · 三种底 · 素材一拍即走</p>
+    </header>
+
+    <section class="film" aria-labelledby="preview-label">
+      <div class="sprocket" aria-hidden="true"></div>
+      <div class="gate">
+        <p class="gate-label" id="preview-label">预览窗</p>
+        <div class="footage" id="footage">
+          <div class="caption" id="caption-preview">写下字幕</div>
+        </div>
+      </div>
+      <div class="sprocket" aria-hidden="true"></div>
+    </section>
+
+    <section class="composer" aria-labelledby="text-label">
+      <label class="field-label" id="text-label" for="caption-text">字幕正文</label>
+      <input id="caption-text" class="field" type="text" maxlength="40" placeholder="最多 40 个字" autocomplete="off" />
+      <p class="char-count"><span id="char-count">0</span>/40</p>
+
+      <p class="field-label" id="style-label">样式</p>
+      <div class="chip-row" id="style-chips" role="group" aria-labelledby="style-label"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-copy">复制正文</button>
+        <button type="button" class="btn btn-primary" id="btn-save">收入片单</button>
+      </div>
+    </section>
+
+    <section class="favs" aria-labelledby="fav-label">
+      <div class="row-head">
+        <h2 id="fav-label" class="section-label">片单</h2>
+        <p class="hint" id="fav-count">0 条</p>
+      </div>
+      <ul class="fav-list" id="list"></ul>
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title">片单是空的</p>
+        <p class="empty-lead">写好字幕，点「收入片单」。清空后不会再种示例。</p>
+      </div>
+    </section>
+
+    <footer class="colophon">字幕条 · pocket-caption-strip-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="confirm-title" class="sheet-title">剪掉这条？</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-confirm-no">留下</button>
+      </div>
+      <p class="confirm-lead" id="confirm-lead">删除后不能恢复。</p>
+      <button type="button" class="btn btn-danger btn-block" id="btn-confirm-yes">剪掉</button>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "id": "wave8-deformer-keyforms",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Deformer Keyform Fixture",
+      "meshLevel": "grid",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [{ "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 }],
+      "parts": [
+        {
+          "id": "face",
+          "bone": "root",
+          "texture": "textures/face.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 1,
+          "mesh": {
+            "cols": 2,
+            "rows": 2,
+            "weights": [
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }]
+            ]
+          }
+        }
+      ]
+    },
+    "params": {
+      "gazeH": {
+        "min": -30,
+        "max": 30,
+        "default": 0,
+        "role": "lookX",
+        "bind": [],
+        "keyforms": [
+          {
+            "value": -30,
+            "deformers": {
+              "face": {
+                "points": [
+                  [-0.1, 0],
+                  [0.9, 0],
+                  [-0.1, 1],
+                  [0.9, 1]
+                ]
+              }
+            }
+          },
+          {
+            "value": 0,
+            "deformers": {
+              "face": {
+                "points": [
+                  [0, 0],
+                  [1, 0],
+                  [0, 1],
+                  [1, 1]
+                ]
+              }
+            }
+          },
+          {
+            "value": 30,
+            "deformers": {
+              "face": {
+                "points": [
+                  [0.1, 0],
+                  [1.1, 0],
+                  [0.1, 1],
+                  [1.1, 1]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "bow": {
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "bind": [],
+        "keyforms": [
+          {
+            "value": 0,
+            "deformers": {
+              "face": {
+                "points": [
+                  [0, 0],
+                  [1, 0],
+                  [0, 1],
+                  [1, 1]
+                ]
+              }
+            }
+          },
+          {
+            "value": 1,
+            "deformers": {
+              "face": {
+                "points": [
+                  [0, 0.15],
+                  [1, 0.15],
+                  [0, 1],
+                  [1, 1]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "deformers": [
+      {
+        "id": "face",
+        "type": "warp",
+        "cols": 1,
+        "rows": 1,
+        "points": [
+          [0, 0],
+          [1, 0],
+          [0, 1],
+          [1, 1]
+        ],
+        "targets": ["face"]
+      }
+    ],
+    "motions": {},
+    "textures": { "textures/face.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "rest-no-warp-offset",
+      "evaluate": {},
+      "expect": [
+        { "path": "parts.face.bindVerts.0.x", "approx": -20, "eps": 0.05 },
+        { "path": "parts.face.bindVerts.0.y", "approx": 20, "eps": 0.05 }
+      ]
+    },
+    {
+      "id": "look-max-shifts-local-x",
+      "evaluate": { "params": { "gazeH": 30 } },
+      "expect": [
+        { "path": "parts.face.bindVerts.0.x", "approx": -16, "eps": 0.08 },
+        { "path": "parts.face.bindVerts.0.y", "approx": 20, "eps": 0.08 }
+      ]
+    },
+    {
+      "id": "look-mid-interpolates",
+      "evaluate": { "params": { "gazeH": 15 } },
+      "expect": [{ "path": "parts.face.bindVerts.0.x", "approx": -18, "eps": 0.08 }]
+    },
+    {
+      "id": "look-and-bow-add",
+      "evaluate": { "params": { "gazeH": 30, "bow": 1 } },
+      "expect": [
+        { "path": "parts.face.bindVerts.0.x", "approx": -16, "eps": 0.1 },
+        { "path": "parts.face.bindVerts.0.y", "approx": 26, "eps": 0.1 }
+      ]
+    }
+  ]
+}

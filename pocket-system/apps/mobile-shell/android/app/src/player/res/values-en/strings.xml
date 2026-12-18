@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POCKET_PLAYER_LABEL_PLACEHOLDER_XXXXXX</string>
+    <string name="share_import_label">Open</string>
+    <string name="call_alert_kicker">Alert</string>
+    <string name="call_alert_default_title">Alert</string>
+    <string name="app_update_install_permission">Install unknown apps permission denied. Allow installs first.</string>
+    <string name="ime_label">Dictation</string>
+    <string name="ime_need_pack">Download speech recognition in settings first</string>
+    <string name="ime_need_engine">Install the speech engine in settings first</string>
+    <string name="ime_need_app">Choose a keyboard app first</string>
+    <string name="ime_open_app">Open app</string>
+    <string name="remind_default_body">Tap to return</string>
+</resources>

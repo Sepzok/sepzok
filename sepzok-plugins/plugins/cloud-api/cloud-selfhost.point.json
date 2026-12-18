@@ -1,0 +1,15 @@
+{
+  "id": "cloud-selfhost",
+  "gatewayBlockedSpaces": [
+    "cloud.selfhost"
+  ],
+  "hostSpaces": [
+    {
+      "key": "cloudSelfhost",
+      "id": "cloud.selfhost"
+    }
+  ],
+  "hostPluginKinds": [
+    "cloud-api"
+  ]
+}

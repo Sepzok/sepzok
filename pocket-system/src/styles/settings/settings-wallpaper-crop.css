@@ -1,0 +1,181 @@
+/* safe-area-exempt: .wallpaper-crop 裁切层铺满，顶栏 .wallpaper-crop-bar-top 已消费 --safe-top */
+.wallpaper-crop {
+  --wallpaper-crop-bg: #121212;
+  --wallpaper-crop-fg: #f5f5f5;
+  position: fixed;
+  inset: var(--vv-offset-top, 0px) 0 auto;
+  height: var(--overlay-height);
+  z-index: 80;
+  background: var(--wallpaper-crop-bg);
+  color: var(--wallpaper-crop-fg);
+}
+
+.wallpaper-crop-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.wallpaper-crop-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+.wallpaper-crop-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.wallpaper-crop-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  z-index: 1;
+  padding-inline: var(--space-4);
+}
+
+.wallpaper-crop-bar-top {
+  top: 0;
+  justify-content: flex-start;
+  padding-top: max(var(--safe-top, 0px), var(--space-3));
+}
+
+.wallpaper-crop-bar-bottom {
+  bottom: 0;
+  justify-content: stretch;
+  padding-bottom: max(var(--safe-bottom, 0px), var(--space-3));
+}
+
+.wallpaper-crop-bar-bottom .btn {
+  width: 100%;
+}
+
+.wallpaper-crop .btn-ghost {
+  color: var(--wallpaper-crop-fg);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.settings-action-row {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--touch);
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.settings-action-row.is-danger, .settings-action-row.is-danger .settings-section-title {
+  color: var(--color-danger, #c0392b);
+}
+
+.settings-action-row.is-selected {
+  background: var(--glass-accent-soft);
+}
+
+.settings-action-row:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .settings-action-row:hover:not(:disabled) {
+    background: var(--glass-divider);
+  }
+}
+
+.settings-action-row:active:not(:disabled) {
+  background: var(--glass-divider);
+}
+
+.settings-action-row:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+}
+
+.settings-choice-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--touch);
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.settings-choice-spacer {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.settings-nav-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  color: var(--glass-accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.settings-nav-main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.settings-nav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.settings-nav-main > .settings-section-title {
+  flex: none;
+}
+
+.settings-nav-preview {
+  margin-top: 0;
+  padding-right: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+

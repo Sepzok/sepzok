@@ -1,0 +1,56 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "id": "ai-preset-deepseek",
+  "distribution": "open",
+  "platforms": ["android", "ios", "macos"],
+  "slots": [
+    "ai.preset"
+  ],
+  "preset": {
+    "default": true,
+    "providerId": "byok_deepseek",
+    "name": "DeepSeek",
+    "baseUrl": "https://api.deepseek.com/v1",
+    "hostIncludes": "api.deepseek.com",
+    "protocol": "chat_completions",
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "defaultModel": "deepseek-flash",
+    "visionModel": "deepseek-flash",
+    "proModel": "deepseek-v4-pro",
+    "aliases": {
+      "deepseek-chat": "deepseek-flash",
+      "deepseek-reasoner": "deepseek-flash",
+      "deepseek-v4-flash": "deepseek-flash",
+      "deepseek-v4-flash-vision-exp": "deepseek-flash"
+    }
+  },
+  "channelRegistrars": [
+    {
+      "module": "./web/register.ts",
+      "export": "registerEngine",
+      "order": 70
+    }
+  ],
+  "legacyIds": [
+    {
+      "kind": "officialTemplate",
+      "from": "deepseek-live-skin",
+      "to": "reference-skin"
+    },
+    {
+      "kind": "userSkin",
+      "from": "user_deepseek_live_skin",
+      "to": "user_reference_skin"
+    }
+  ],
+  "androidPackage": "app.sepzok.plugin.deepseek",
+  "androidEntry": "app.sepzok.plugin.deepseek.DeepSeekPresetPlugin"
+}

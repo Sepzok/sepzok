@@ -1,0 +1,54 @@
+[
+  {
+    "name": "expand_direction_node",
+    "arguments": "{}",
+    "expectSafe": true
+  },
+  {
+    "name": "read_file",
+    "arguments": "{\"path\":\"a.js\"}",
+    "expectSafe": true
+  },
+  {
+    "name": "grep_file",
+    "arguments": "{\"path\":\"a.js\"}",
+    "expectSafe": true
+  },
+  {
+    "name": "summarize_installed_app",
+    "arguments": "{}",
+    "expectSafe": true
+  },
+  {
+    "name": "set_meta",
+    "arguments": "{\"name\":\"a\"}",
+    "expectSafe": false
+  },
+  {
+    "name": "run_tests",
+    "arguments": "{}",
+    "expectSafe": false
+  },
+  {
+    "name": "mystery_tool",
+    "arguments": "{}",
+    "expectSafe": false
+  },
+  {
+    "name": "write_file",
+    "arguments": "{\"path\":\"a.html\"}",
+    "expectSafe": true
+  },
+  {
+    "name": "write_file",
+    "arguments": "{\"path\":\"a.html\"}",
+    "inFlightPaths": ["a.html"],
+    "expectSafe": false
+  },
+  {
+    "name": "write_file",
+    "arguments": "{\"path\":\"b.css\"}",
+    "inFlightPaths": ["a.html"],
+    "expectSafe": true
+  }
+]

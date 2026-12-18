@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>到点提醒</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">到点提醒</p>
+        <p class="tagline">选好时长，到点轻声叫你</p>
+      </div>
+      <span class="pill" id="perm-pill" aria-live="polite">权限未知</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage" aria-labelledby="sched-title">
+      <p class="stage-kicker">调度</p>
+      <h1 id="sched-title" class="stage-title">多久后提醒？</h1>
+      <p class="stage-lead">芯片选时长和类型。短暂会自动关掉；常驻留在通知栏，直到点开或划掉。</p>
+      <div class="clock-face" id="delay-face" aria-hidden="true">30s</div>
+      <p class="field-label" id="dur-label">时长</p>
+      <div class="dur-row" id="delay-chips" role="group" aria-labelledby="dur-label">
+        <button type="button" class="chip" data-ms="10000">10 秒</button>
+        <button type="button" class="chip is-active" data-ms="30000">30 秒</button>
+        <button type="button" class="chip" data-ms="60000">1 分钟</button>
+        <button type="button" class="chip" data-ms="300000">5 分钟</button>
+      </div>
+      <p class="field-label" id="mode-label">类型</p>
+      <div class="dur-row" id="mode-chips" role="group" aria-labelledby="mode-label">
+        <button type="button" class="chip is-active" data-mode="brief">短暂关掉</button>
+        <button type="button" class="chip" data-mode="persist">留在通知栏</button>
+      </div>
+      <label class="field-label" for="title">提醒标题</label>
+      <input id="title" class="field" value="该起来动一动" autocomplete="off" maxlength="80" />
+      <label class="field-label" for="body">正文</label>
+      <input id="body" class="field" value="到点看看待办，别再刷了" autocomplete="off" maxlength="160" />
+      <div class="btn-row spaced">
+        <button type="button" class="btn btn-ghost" id="btn-perm">请求权限</button>
+        <button type="button" class="btn btn-primary" id="btn-schedule">下发提醒</button>
+      </div>
+      <button type="button" class="btn btn-danger btn-block spaced-top" id="btn-cancel">取消全部提醒</button>
+    </section>
+    <section class="stage log-stage" aria-labelledby="log-title">
+      <p class="stage-kicker">记录</p>
+      <h2 id="log-title" class="stage-title stage-title-sm">即将到来</h2>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有调度记录。</p>
+    </section>
+    <footer class="colophon">到点提醒 · 本地调度 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

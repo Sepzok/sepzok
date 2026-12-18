@@ -1,0 +1,479 @@
+/* 随造服务 | 自带：顶两格 + 下方内容（对草图） */
+.settings-segmented-choice {
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+  overflow: hidden;
+}
+
+.settings-segmented-choice-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.settings-segmented-choice-tab {
+  appearance: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-2);
+  min-height: var(--touch);
+  border: 0;
+  border-inline-end: 1px solid var(--glass-divider);
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion), color var(--glass-motion);
+}
+
+.settings-segmented-choice-tab:last-child {
+  border-inline-end: 0;
+}
+
+.settings-segmented-choice-tab.is-active {
+  color: var(--glass-accent-ink);
+  background: var(--glass-accent-soft);
+}
+
+.settings-segmented-choice-tab:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+}
+
+.settings-segmented-choice-body {
+  padding: var(--space-3) var(--space-4);
+}
+
+.prefer-cloud-panel {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.settings-group-card > .prefer-cloud-panel {
+  padding: var(--space-3) var(--space-4);
+}
+
+.modal .prefer-official-cloud-choice .settings-group-title {
+  padding-inline: 0;
+}
+
+.prefer-cloud-status {
+  margin: 0;
+  font-size: var(--glass-font-label);
+  color: var(--glass-ink);
+}
+
+.prefer-cloud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.prefer-cloud-action {
+  appearance: none;
+  margin: 0;
+  padding: 8px 14px;
+  min-height: 44px;
+  min-width: 5.5rem;
+  border: 1px solid var(--glass-divider);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--glass-motion), background-color var(--glass-motion);
+}
+
+.prefer-cloud-action-secondary {
+  background-color: transparent;
+  background-image: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.prefer-cloud-action:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.settings-segmented-choice-body > .settings-group {
+  margin: 0;
+}
+
+.settings-segmented-choice-body > .settings-group .settings-group-card {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dialogue-model-picker-modal .dialogue-model-picker-body {
+  max-height: min(70vh, 32rem);
+  overflow: auto;
+}
+
+.settings-group-card > .legal-consent-row,
+.settings-group-card > .experience-consent-row {
+  align-items: flex-start;
+}
+
+.settings-group-card > .legal-consent-row > .legal-consent-checkbox,
+.settings-group-card > .experience-consent-row > .legal-consent-checkbox {
+  margin-top: 3px;
+}
+
+.settings-group-card > .field,
+.settings-group-card > .settings-check-row,
+.settings-group-card > .settings-action-row,
+.settings-group-card > .settings-form-span-full,
+.settings-group-card > .settings-disclosure {
+  padding: var(--space-3) var(--space-4);
+}
+
+.settings-group-card > .settings-disclosure > .settings-action-row,
+.settings-group-card > .settings-disclosure > .field,
+.settings-group-card > .settings-disclosure > .form-field-group-wrap {
+  padding-inline: 0;
+}
+
+.settings-group-card > .form-field-group-wrap {
+  padding: var(--space-3) var(--space-4);
+}
+
+.settings-group-card > .settings-actions {
+  padding: var(--space-3);
+}
+
+.settings-auth-switch {
+  display: flex;
+  justify-content: center;
+}
+
+.settings-group-card > .settings-auth-switch {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+.settings-stack > .legal-consent-row,
+.settings-stack > .settings-check-row {
+  padding-inline: var(--space-4);
+}
+
+.settings-nav-row {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--glass-card-border);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  border-radius: var(--glass-radius-card);
+  padding: var(--space-3) var(--space-4);
+  min-height: 52px;
+  cursor: pointer;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion);
+}
+
+.settings-nav-row:disabled,
+.settings-choice-row:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .settings-nav-row:hover:not(:disabled),
+  .settings-choice-row:hover:not(:disabled) {
+    background-color: var(--glass-divider);
+  }
+}
+
+.settings-nav-row:active:not(:disabled),
+.settings-choice-row:active:not(:disabled),
+.settings-nav-row.is-pressed:not(:disabled) {
+  background-color: var(--glass-divider);
+}
+
+.settings-nav-row:focus-visible,
+.settings-choice-row:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+}
+
+.settings-nav-leading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 2px;
+  color: var(--glass-ink-muted);
+}
+
+/* Settings root hubs: plain neutral glyph in a fixed slot, so row text starts at the same x in any language. */
+.settings-root-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--glass-ink-muted);
+}
+
+.settings-nav-row.has-leading .settings-nav-main {
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings-nav-row.has-leading .settings-nav-leading {
+  margin-top: 0;
+}
+
+/* Chevron and value sit on the row's middle line, whether the row has one text line or two. */
+.settings-nav-row .settings-section-head {
+  align-items: center;
+}
+
+.settings-nav-trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.settings-nav-row .settings-section-chevron {
+  align-self: center;
+  margin-top: 0;
+}
+
+.settings-nav-detail {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--glass-font-body);
+  color: var(--glass-ink-muted);
+  text-align: right;
+}
+
+.wallpaper-preview {
+  margin: 0 0 var(--space-3);
+  overflow: hidden;
+  border-radius: var(--glass-radius-card);
+  border: 1px solid var(--glass-control-border);
+  background: var(--glass-control-bg);
+  aspect-ratio: 9 / 16;
+  max-height: min(52vh, 28rem);
+  width: min(100%, calc(min(52vh, 28rem) * 9 / 16));
+  margin-inline: auto;
+}
+
+.wallpaper-preview-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.wallpaper-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.wallpaper-preset {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  overflow: hidden;
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  aspect-ratio: 9 / 16;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wallpaper-preset:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.wallpaper-preset.is-selected {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--glass-primary-shadow);
+}
+
+.wallpaper-preset-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.wallpaper-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wallpaper-actions .btn {
+  width: 100%;
+}
+
+
+/* Keep the title and both value lines in place as the catalog and quota arrive. */
+.settings-group-card .settings-nav-row.ai-model-row {
+  min-height: 62px;
+  padding-block: 8px;
+}
+
+.settings-group-card .settings-nav-row.ai-service-row {
+  min-height: 50px;
+  padding-block: 8px;
+}
+
+.settings-nav-row:is(.ai-model-row, .ai-service-row) .settings-nav-leading {
+  width: 30px;
+  height: 30px;
+  color: var(--glass-accent-ink);
+  background-color: var(--glass-accent-soft);
+  border-radius: var(--glass-radius-seg);
+}
+
+.settings-nav-row:is(.ai-model-row, .ai-service-row) .settings-section-head {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.settings-nav-row:is(.ai-model-row, .ai-service-row) .settings-nav-main {
+  flex: 0 0 auto;
+  max-width: 55%;
+  gap: var(--space-2);
+}
+
+.settings-nav-row:is(.ai-model-row, .ai-service-row) .settings-nav-trailing {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.ai-row-value {
+  display: grid;
+  min-width: 0;
+  text-align: right;
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+  line-height: 1.35;
+}
+
+.ai-row-value > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-row-value small {
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-small);
+}
+
+.ai-row-value.is-action {
+  color: var(--glass-accent-ink);
+}
+
+@media (max-width: 379px) {
+  .page.settings-page .settings-nav-bar:lang(en) {
+    grid-template-columns: 74px minmax(0, 1fr) 74px;
+    padding-inline: var(--space-3);
+    column-gap: 4px;
+  }
+
+  .page.settings-page .settings-nav-bar-title:lang(en) {
+    font-size: 17px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* On small screens English labels and service names need their own lines. */
+@media (max-width: 419px) {
+  .settings-group-card .settings-nav-row.ai-service-row:lang(en) {
+    min-height: 62px;
+  }
+
+  .settings-nav-row:is(.ai-model-row, .ai-service-row):lang(en) .settings-section-head {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px var(--space-2);
+  }
+
+  :is(.ai-model-row, .ai-service-row):lang(en) .settings-nav-main,
+  :is(.ai-model-row, .ai-service-row):lang(en) .settings-nav-trailing {
+    display: contents;
+  }
+
+  :is(.ai-model-row, .ai-service-row):lang(en) .settings-nav-leading,
+  :is(.ai-model-row, .ai-service-row):lang(en) .settings-nav-chevron {
+    grid-row: 1 / 3;
+  }
+
+  :is(.ai-model-row, .ai-service-row):lang(en) .settings-nav-chevron {
+    grid-column: 3;
+  }
+
+  :is(.ai-model-row, .ai-service-row):lang(en) .ai-row-value {
+    grid-column: 2;
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--glass-font-tip);
+    text-align: start;
+    align-items: baseline;
+  }
+
+  .ai-model-row:lang(en) .ai-row-value small {
+    padding-inline-start: var(--space-2);
+    border-inline-start: 1px solid var(--glass-divider);
+  }
+
+  :is(.ai-model-row, .ai-service-row):lang(en) .ai-row-value:not(.is-action) {
+    color: var(--glass-ink-muted);
+  }
+}
+
+.modal-backdrop[data-layer='ai-model-sheet'] {
+  align-content: end;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+}
+
+.modal-backdrop[data-layer='ai-model-sheet'] .modal {
+  max-height: 100%;
+}
+
+.dialogue-model-picker-modal .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

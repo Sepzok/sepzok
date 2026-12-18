@@ -1,0 +1,17 @@
+{
+  "protocol": "open-app",
+  "version": 1,
+  "package_key": "oap.e2e.hello",
+  "package_version": "1.0.0",
+  "name": "OAP 验收问候",
+  "entry": "index.html",
+  "files": {
+    "index.html": "<!doctype html><html><head><meta charset=\"utf-8\"><title>OAP Hello</title></head><body><h1 data-testid=\"oap-hello-root\">OAP Hello</h1></body></html>"
+  },
+  "capabilities": {
+    "open": true,
+    "install": false,
+    "handoff": false,
+    "invoke": false
+  }
+}

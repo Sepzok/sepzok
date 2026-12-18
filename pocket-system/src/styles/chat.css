@@ -1,0 +1,573 @@
+/* Shared conversation bubble chrome — used by VoiceChat, Project, Studio. */
+
+.chat-bubble-block {
+  display: flex;
+  flex-direction: column;
+  max-width: 95%;
+  min-width: 0;
+}
+
+.chat-bubble-block.is-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.chat-bubble-block.is-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.chat-bubble-block .bubble {
+  max-width: 100%;
+  align-self: stretch;
+}
+
+.bubble {
+  --bubble-pad-x: var(--space-3);
+  --bubble-radius: 16px;
+  position: relative;
+  max-width: 95%;
+  padding: var(--space-3) var(--bubble-pad-x);
+  border-radius: var(--bubble-radius);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+/* 清透玻璃：我方气泡是浅强调色块，对方气泡是半透明玻璃卡。
+   两者都只读 --glass-*，没有不透明的灰 / 白底。 */
+.bubble-user {
+  align-self: flex-end;
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-ink);
+  border: 0;
+}
+
+.bubble-assistant {
+  align-self: flex-start;
+  background-color: var(--glass-card-bg);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: 0 2px 10px rgba(var(--glass-shadow-rgb), 0.1);
+  transition: box-shadow var(--glass-motion);
+}
+
+.bubble-body {
+  min-width: 0;
+}
+
+.bubble-body-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.bubble-body-clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  white-space: normal;
+}
+
+/* Markdown bodies contain block children; -webkit-box clamping clips them
+   mid-element. A fixed preview height keeps tables/code/images intact. */
+.bubble-markdown-clamp {
+  max-height: 7.2em;
+  overflow: hidden;
+}
+
+/* Markdown rendering for assistant bubbles (code, tables, links). */
+.chat-md {
+  white-space: normal;
+}
+
+.chat-md > *:first-child {
+  margin-top: 0;
+}
+
+.chat-md > *:last-child {
+  margin-bottom: 0;
+}
+
+.chat-md p {
+  margin: 0.5em 0;
+}
+
+.chat-md h1,
+.chat-md h2,
+.chat-md h3,
+.chat-md h4,
+.chat-md h5,
+.chat-md h6 {
+  margin: 0.7em 0 0.4em;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.chat-md ul,
+.chat-md ol {
+  margin: 0.5em 0;
+  padding-left: 1.25em;
+}
+
+.chat-md li {
+  margin: 0.15em 0;
+}
+
+.chat-md li > p {
+  margin: 0.15em 0;
+}
+
+.chat-md blockquote {
+  margin: 0.5em 0;
+  padding-left: 0.8em;
+  border-left: 3px solid var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+.chat-md hr {
+  margin: 0.8em 0;
+  border: none;
+  border-top: 1px solid var(--color-text-muted);
+}
+
+.chat-md a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.chat-md code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.chat-md pre {
+  margin: 0.6em 0;
+  padding: 0.6em 0.75em;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.chat-md pre code {
+  padding: 0;
+  background: none;
+}
+
+.chat-md-table-wrap {
+  margin: 0.6em 0;
+  overflow-x: auto;
+}
+
+.chat-md-table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.chat-md-table th,
+.chat-md-table td {
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--color-text-muted);
+  text-align: left;
+}
+
+.chat-md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* One fold control, pinned bottom-trailing for collapsed + expanded. */
+.bubble[data-fold] {
+  padding-bottom: calc(var(--space-3) + 44px);
+}
+
+.chat-bubble-fold-toggle {
+  appearance: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.chat-bubble-fold-toggle:hover {
+  color: var(--color-accent);
+}
+
+.chat-bubble-fold-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.chat-message-actions,
+.studio-message-actions {
+  margin-top: 10px;
+}
+
+.chat-bubble-meta-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 4px;
+  /* 与气泡正文左缘对齐：说明字不贴在气泡外沿。 */
+  padding-inline: var(--space-3);
+  min-width: 0;
+}
+
+.chat-bubble-meta-leading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.chat-bubble-meta-stamp {
+  font-size: var(--glass-font-small);
+  line-height: 1.3;
+  color: var(--glass-ink-faint);
+  white-space: nowrap;
+}
+
+/* Plan A subtle AIGC mark (sparkle + short label), shared by home / studio / node. */
+.ai-generated-badge.ai-generated-badge--subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--glass-ink-faint);
+  opacity: 0.85;
+  font-size: var(--glass-font-small);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ai-generated-badge-sparkle {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+}
+
+.chat-bubble-meta-row .chat-bubble-feedback {
+  margin-top: 0;
+  padding-inline: 0;
+  flex: 0 0 auto;
+}
+
+.chat-bubble-block.has-external-meta .bubble {
+  margin-bottom: 0;
+}
+
+.chat-bubble-feedback {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  padding-inline: 2px;
+}
+
+.chat-bubble-feedback-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.chat-bubble-feedback-btn:hover,
+.chat-bubble-feedback-btn.is-active {
+  color: var(--color-accent);
+}
+
+.chat-bubble-feedback-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.chat-timeline-earlier,
+.chat-timeline-retry {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.chat-timeline-retry {
+  padding: 8px 12px;
+}
+
+/* 更早对话的入口在时间线顶部独占一行，居中，跟分隔线同一层。 */
+.chat-timeline-earlier {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.chat-segment-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  color: var(--glass-ink-faint);
+  font-size: var(--glass-font-small);
+}
+
+.chat-segment-line::before,
+.chat-segment-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--glass-divider);
+}
+
+.chat-segment-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.chat-segment-title {
+  font-weight: 500;
+}
+
+.chat-segment-time {
+  opacity: 0.8;
+}
+
+/* 首页对话并入创作：来源折叠在上，分隔线接创作内容。 */
+.chat-origin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chat-origin-toggle {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.chat-origin-toggle-title {
+  font-weight: 500;
+}
+
+.chat-origin-toggle-hint {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chat-origin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.72;
+}
+
+.chat-origin-cleared {
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* 页头右侧操作（首页「新对话」）：放在三列网格的第三列，靠右。 */
+.host-page-head-end {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.host-page-head-action {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 首页对话里「已开始创作」留痕：居中一行，给出打开创作的入口。 */
+.chat-handoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.chat-handoff-action {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.chat-timeline-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  padding: 0 12px;
+}
+
+.chat-timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-timeline-row {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* Waiting-for-reply placeholder bubble (home chat and any thread that shows a pending reply). */
+.chat-pending-reply {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+}
+
+.chat-pending-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chat-pending-dots > i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: chat-pending-dot 1.2s ease-in-out infinite;
+}
+
+.chat-pending-dots > i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.chat-pending-dots > i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes chat-pending-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-pending-dots > i {
+    animation: none;
+    opacity: 0.7;
+  }
+}

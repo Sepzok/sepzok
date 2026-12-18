@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>首选方向</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app is-wide" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">横屏舞台</p>
+        <p class="tagline">首选方向由宿主强制</p>
+      </div>
+      <span class="pill" id="cap-pill">landscape</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">舞台</p>
+      <h1 class="stage-title">按横屏舞台布局</h1>
+      <p class="stage-lead">本模板声明 preferredOrientation=landscape。宿主强制旋转；勿在 iframe 内调用 screen.orientation.lock。</p>
+      <div class="stage-panel" id="stage">
+        <div>
+          <strong>逻辑舞台</strong>
+          <div class="hud" id="out">测量中…</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-measure">重新测量舞台</button>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有测量记录。</p>
+    </section>
+    <footer class="colophon">首选方向 · preferredOrientation · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

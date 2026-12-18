@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#efe4d2" />
+  <title>黑白棋</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast">
+      <div>
+        <p class="kicker">Paulownia</p>
+        <h1 class="brand">黑白棋</h1>
+        <p class="tagline">八路翻转 · 人机或双人 · 只在本机</p>
+      </div>
+      <div class="scores">
+        <p class="score-box">黑 <strong id="black">2</strong></p>
+        <p class="score-box">白 <strong id="white">2</strong></p>
+      </div>
+    </header>
+    <div class="chip-row" id="mode-row">
+      <button type="button" class="chip is-on" data-mode="ai">对人机</button>
+      <button type="button" class="chip" data-mode="hot">双人同机</button>
+    </div>
+    <p class="hint" id="status">黑棋先走 · 点合法格</p>
+    <div class="board" id="board" role="grid" aria-label="棋盘"></div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-new">新局</button>
+    </div>
+    <p class="record" id="record">胜 0 · 负 0</p>
+    <footer class="colophon">黑白棋 · pocket-reversi-local-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

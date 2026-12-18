@@ -1,0 +1,15 @@
+{
+  "id": "device-gamepad",
+  "lightAppConnections": [
+    "sepzok-gamepad"
+  ],
+  "hostSpaces": [
+    {
+      "key": "deviceGamepad",
+      "id": "gamepad.bridge"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

@@ -1,0 +1,290 @@
+/*
+ * 商店 · 应用详情（清透玻璃）
+ * 一张玻璃卡：头部（图标、名称、副标题）→ 可折叠说明 → 操作区 →（能力与联动）→（高级查看）。
+ * 折叠开关固定在卡片右上角，展开收起时位置不动。只读 --glass-* 变量，没有容器查询。
+ */
+
+.library-app-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+}
+
+html[data-backdrop-paint='ok'] .library-app-detail {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.library-store.host-page .library-app-detail {
+  margin: 8px 16px 24px;
+}
+
+/* ── 头部 ─────────────────────────────────────────────────────── */
+.store-detail-hero {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.store-detail-hero-head {
+  --store-icon: 64px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  /* 给右上角的折叠开关预留位置：有没有开关，标题换行都一样。 */
+  padding-right: 40px;
+}
+
+.library-app-detail-hero-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.library-app-detail-title {
+  margin: 0;
+  color: var(--glass-ink);
+  font-family: var(--font-display);
+  font-size: var(--glass-font-title);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.store-detail-subtitle {
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.store-detail-hero .store-tag {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.store-detail-hero .store-tags {
+  flex-wrap: wrap;
+}
+
+.library-app-detail-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--glass-ink-body);
+  font-size: var(--glass-font-body);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.library-app-detail-desc.is-open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.store-detail-fold {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 触控区够 44px，不撑大视觉尺寸。 */
+.store-detail-fold::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.store-detail-fold svg {
+  transition: transform var(--glass-motion);
+}
+
+.store-detail-fold[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.store-detail-fold:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.library-app-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-detail-hero .library-app-detail-actions > .btn {
+  min-height: 44px;
+  height: auto;
+  padding: 6px 12px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.store-detail-hero .library-app-detail-actions .action-menu-icon-trigger.btn {
+  width: 44px;
+  height: 44px;
+}
+
+.store-detail-hero .library-app-detail-actions > .btn-primary {
+  flex: 1 0 var(--glass-primary-min-width);
+  max-width: 240px;
+  font-size: var(--glass-font-primary);
+}
+
+.store-detail-hero .library-app-detail-actions > .store-detail-reset,
+.library-app-detail-actions.store-detail-updates > .btn {
+  border-color: transparent;
+  background-color: var(--glass-step-num-bg);
+  color: var(--glass-ink-muted);
+}
+
+.library-app-detail-actions.store-detail-updates {
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-divider);
+}
+
+.library-app-detail-actions.store-detail-updates > .btn {
+  padding: 0 12px;
+  font-size: var(--glass-font-tip);
+}
+
+/* ── 能力与联动：并入详情卡，用分隔线而不是再套一层卡 ───────────── */
+.library-app-detail .library-app-capability-panel {
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--glass-divider);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.library-app-detail .library-app-cap-blocking {
+  margin: 0 0 10px;
+  font-size: var(--glass-font-tip);
+  line-height: 1.5;
+}
+
+/* ── 高级查看 ─────────────────────────────────────────────────── */
+.library-app-detail-inspect {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-divider);
+}
+
+.library-app-detail-tabs.glass-seg {
+  justify-self: start;
+}
+
+.library-app-detail-pane {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.library-app-detail-key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.library-app-detail-key {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-chip-bg);
+  color: var(--glass-ink-label);
+  font: inherit;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--glass-font-small);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+.library-app-detail-key.active,
+.library-app-detail-key[aria-selected='true'] {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+}
+
+.library-app-detail-key:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.library-app-detail-pre {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+  color: var(--glass-ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--glass-font-small);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: min(50vh, 24rem);
+}
+
+/* 读取中 / 无内容：占一行固定高，内容出现时下方不跳。 */
+.library-app-detail-empty {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-card-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-detail-fold svg,
+  .library-app-detail-key {
+    transition: none;
+  }
+}

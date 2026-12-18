@@ -1,0 +1,20 @@
+{
+  "id": "agent-companion",
+  "hostSpaces": [
+    {
+      "key": "uiCompanionPage",
+      "id": "ui.companionPage"
+    },
+    {
+      "key": "uiQuickCommands",
+      "id": "ui.quickCommands"
+    },
+    {
+      "key": "uiAgentCompanion",
+      "id": "ui.agentCompanion"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

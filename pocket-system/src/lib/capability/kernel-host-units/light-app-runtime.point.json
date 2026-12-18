@@ -1,0 +1,16 @@
+{
+  "id": "light-app-runtime",
+  "gatewayBlockedSpaces": [
+    "runtime.light-app"
+  ],
+  "hostSpaces": [
+    {
+      "key": "lightApp",
+      "id": "runtime.light-app"
+    }
+  ],
+  "hostPluginKinds": [
+    "light-app-runtime",
+    "light-app-instance"
+  ]
+}

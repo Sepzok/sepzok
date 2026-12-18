@@ -1,0 +1,766 @@
+{
+  "format": "sepzap-studio-loop-fixture",
+  "version": 1,
+  "systemPrompt": "You are a Studio helper. Use tools when editing files.",
+  "cases": [
+    {
+      "id": "qa-turbo",
+      "tier": "turbo",
+      "maxTurns": 2,
+      "contextCharBudget": 240,
+      "userPrompt": "What is 2+2?",
+      "history": [
+        { "role": "user", "content": "AAAA_PADDING_FOR_TRIM_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" },
+        { "role": "assistant", "content": "BBBB_PADDING_FOR_TRIM_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }
+      ],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["ask_user", "finish"],
+      "llm": [
+        {
+          "content": "4",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": false
+      }
+    },
+    {
+      "id": "qa-standard",
+      "tier": "standard",
+      "maxTurns": 3,
+      "contextCharBudget": 400,
+      "userPrompt": "Name one primary color.",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["ask_user", "finish"],
+      "llm": [
+        {
+          "content": "Red.",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": false
+      }
+    },
+    {
+      "id": "mutate-standard",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "Add a heading Hello",
+      "history": [],
+      "files": { "index.html": "<!doctype html><html><body></body></html>" },
+      "tools": ["write_file", "check_preview", "finish"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_write",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"hello.html\",\"content\":\"<!doctype html><html><body><h1>Hello</h1></body></html>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_preview",
+              "type": "function",
+              "function": {
+                "name": "check_preview",
+                "arguments": "{}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_finish",
+              "type": "function",
+              "function": {
+                "name": "finish",
+                "arguments": "{\"summary\":\"Added heading\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 3,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "wrotePath": "hello.html"
+      }
+    },
+    {
+      "id": "ask-turbo",
+      "tier": "turbo",
+      "maxTurns": 4,
+      "contextCharBudget": 4000,
+      "userPrompt": "Pick a layout",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["ask_user", "finish"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_ask",
+              "type": "function",
+              "function": {
+                "name": "ask_user",
+                "arguments": "{\"question\":\"要横排还是竖排？\",\"options\":[\"横排\",\"竖排\"],\"purpose\":\"choice\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "awaiting_user",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true
+      }
+    },
+    {
+      "id": "turn-cap-turbo",
+      "tier": "turbo",
+      "maxTurns": 1,
+      "contextCharBudget": 4000,
+      "userPrompt": "Keep editing",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["write_file", "finish"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_write_cap",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"note.txt\",\"content\":\"x\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "effort_cap",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "wrotePath": "note.txt",
+        "files": { "note.txt": "x" }
+      }
+    },
+    {
+      "id": "length-continue",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "q",
+      "history": [],
+      "files": { "index.html": "<p></p>" },
+      "tools": ["finish"],
+      "llm": [
+        { "content": "half", "tool_calls": [], "finish_reason": "length" },
+        { "content": "done", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": false,
+        "userHintKind": "length_continue"
+      }
+    },
+    {
+      "id": "app-nudge-then-finish",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "做个记账",
+      "history": [],
+      "files": {},
+      "tools": ["write_file", "check_preview", "finish"],
+      "skipEndCheck": false,
+      "runEndCheck": true,
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>ok</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "p1",
+              "type": "function",
+              "function": { "name": "check_preview", "arguments": "{}" }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "列表做好了",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "finish",
+                "arguments": "{\"summary\":\"可以记一笔了\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 4,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "userHintKind": "nudge_finish",
+        "forceFinishTools": true,
+        "files": { "index.html": "<p>ok</p>" }
+      }
+    },
+    {
+      "id": "app-force-then-accept-prose",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "做个记账",
+      "history": [],
+      "files": {},
+      "tools": ["write_file", "check_preview", "finish"],
+      "skipEndCheck": false,
+      "runEndCheck": true,
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>ok</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "p1",
+              "type": "function",
+              "function": { "name": "check_preview", "arguments": "{}" }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "列表做好了",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "这些已经写好了",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 4,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "userHintKind": "nudge_finish",
+        "forceFinishTools": true
+      }
+    },
+    {
+      "id": "app-question-awaits",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "做个记账",
+      "history": [],
+      "files": {},
+      "tools": ["write_file", "check_preview", "finish", "ask_user"],
+      "skipEndCheck": false,
+      "runEndCheck": true,
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>ok</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "p1",
+              "type": "function",
+              "function": { "name": "check_preview", "arguments": "{}" }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "要横屏还是竖屏？",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "awaiting_user",
+        "turns": 3,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "files": { "index.html": "<p>ok</p>" }
+      }
+    },
+    {
+      "id": "page-prose-retry-then-write",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "写一页",
+      "history": [],
+      "files": {},
+      "tools": ["write_file"],
+      "workspaceTag": "page",
+      "packId": "official.page",
+      "retryNoToolTextOnce": true,
+      "llm": [
+        {
+          "content": "<html>方案</html>",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>page</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "好了", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 3,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "userHintKind": "page_retry",
+        "files": { "index.html": "<p>page</p>" }
+      }
+    },
+    {
+      "id": "minicpm-prose-retry-then-write",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "写独立页",
+      "history": [],
+      "files": {},
+      "tools": ["write_file"],
+      "workspaceTag": "app",
+      "packId": "official.standalone",
+      "retryNoToolTextOnce": true,
+      "llm": [
+        {
+          "content": "<html>方案</html>",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>mini</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "好了", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 3,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "userHintKind": "page_retry",
+        "files": { "index.html": "<p>mini</p>" }
+      }
+    },
+    {
+      "id": "page-prose-retry-then-error",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "写一页",
+      "history": [],
+      "files": { "index.html": "<p></p>" },
+      "tools": ["write_file"],
+      "workspaceTag": "page",
+      "packId": "official.page",
+      "retryNoToolTextOnce": true,
+      "llm": [
+        {
+          "content": "<html>方案</html>",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "<html>还是方案</html>",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": false,
+        "userHintKind": "page_retry",
+        "errorKind": "page_need_tool"
+      }
+    },
+    {
+      "id": "parallel-writes",
+      "packId": "official.app",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "add files",
+      "history": [],
+      "files": {},
+      "tools": ["write_file"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>h</p>\"}"
+              }
+            },
+            {
+              "id": "w2",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"styles.css\",\"contents\":\"p{}\"}"
+              }
+            },
+            {
+              "id": "w3",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"main.js\",\"contents\":\"void 0\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "done", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "files": {
+          "index.html": "<p>h</p>",
+          "styles.css": "p{}",
+          "main.js": "void 0"
+        }
+      }
+    },
+    {
+      "id": "same-path-serial",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 8000,
+      "userPrompt": "rewrite",
+      "history": [],
+      "files": {},
+      "tools": ["write_file"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "a",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>one</p>\"}"
+              }
+            },
+            {
+              "id": "b",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>two</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "done", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "files": { "index.html": "<p>two</p>" }
+      }
+    },
+    {
+      "id": "preview-job-inject",
+      "packId": "official.app",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "preview",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["check_preview"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "p1",
+              "type": "function",
+              "function": { "name": "check_preview", "arguments": "{}" }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "done", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "files": { "index.html": "<!doctype html><title>ok</title>" }
+      }
+    },
+    {
+      "id": "live-inject",
+      "tier": "standard",
+      "maxTurns": 8,
+      "contextCharBudget": 4000,
+      "userPrompt": "write",
+      "history": [],
+      "files": {},
+      "tools": ["write_file"],
+      "pullLive": ["再大一点"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "arguments": "{\"path\":\"index.html\",\"contents\":\"<p>one</p>\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        { "content": "done", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "messageContains": "再大一点",
+        "files": { "index.html": "<p>one</p>" }
+      }
+    },
+    {
+      "id": "ask-then-resume",
+      "tier": "turbo",
+      "maxTurns": 4,
+      "contextCharBudget": 4000,
+      "userPrompt": "Pick a layout",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["ask_user", "finish"],
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_ask",
+              "type": "function",
+              "function": {
+                "name": "ask_user",
+                "arguments": "{\"question\":\"要横排还是竖排？\",\"options\":[\"横排\",\"竖排\"],\"purpose\":\"choice\"}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "resumeUserPrompt": "横排",
+      "resumeLlm": [
+        { "content": "已按横排改好", "tool_calls": [], "finish_reason": "stop" }
+      ],
+      "expect": {
+        "endReason": "awaiting_user",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "files": { "index.html": "<!doctype html><title>ok</title>" }
+      },
+      "expectResume": { "endReason": "finished", "turns": 1 }
+    },
+    {
+      "id": "app-qa-no-nudge",
+      "tier": "turbo",
+      "maxTurns": 2,
+      "contextCharBudget": 4000,
+      "userPrompt": "记账怎么存",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["write_file", "check_preview", "finish"],
+      "skipEndCheck": false,
+      "runEndCheck": true,
+      "llm": [
+        {
+          "content": "列表做好了",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 1,
+        "systemSurvivesTrim": true,
+        "toolCallShape": false
+      }
+    },
+    {
+      "id": "unknown-tool-continues",
+      "tier": "turbo",
+      "maxTurns": 4,
+      "contextCharBudget": 4000,
+      "userPrompt": "做个标题",
+      "history": [],
+      "files": { "index.html": "<!doctype html><title>ok</title>" },
+      "tools": ["write_file", "finish"],
+      "skipEndCheck": true,
+      "llm": [
+        {
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "call_unknown",
+              "type": "function",
+              "function": {
+                "name": "not_a_real_tool",
+                "arguments": "{}"
+              }
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "content": "改用正式工具继续",
+          "tool_calls": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "expect": {
+        "endReason": "finished",
+        "turns": 2,
+        "systemSurvivesTrim": true,
+        "toolCallShape": true,
+        "messageContains": "未知工具",
+        "files": { "index.html": "<!doctype html><title>ok</title>" }
+      }
+    }
+  ]
+}

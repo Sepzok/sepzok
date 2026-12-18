@@ -1,0 +1,76 @@
+{
+  "id": "wave4-expressions",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Expression Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "jaw", "parent": "root", "x": 0, "y": 8, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "mouth",
+          "bone": "jaw",
+          "texture": "textures/mouth.png",
+          "width": 24,
+          "height": 16,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 2
+        }
+      ]
+    },
+    "params": {
+      "mouthOpen": {
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "bind": [{ "part": "mouth", "prop": "scale.y", "scale": 1 }]
+      },
+      "eyeSquint": {
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "bind": []
+      }
+    },
+    "expressions": [
+      { "id": "grin", "fade": 0.15, "params": { "mouthOpen": 0.35, "eyeSquint": 0.6 } }
+    ],
+    "motions": {
+      "sway": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 1,
+        "loop": true,
+        "tracks": [{ "target": "param", "id": "mouthOpen", "keys": [[0, 0.1], [1, 0.1]] }]
+      }
+    },
+    "textures": { "textures/mouth.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "expression-overlays-motion",
+      "evaluate": { "motion": "sway", "time": 0, "expression": "grin" },
+      "expect": [
+        { "path": "params.mouthOpen", "approx": 0.35, "eps": 0.02 },
+        { "path": "params.eyeSquint", "approx": 0.6, "eps": 0.02 },
+        { "path": "parts.mouth.scaleY", "approx": 0.35, "eps": 0.02 }
+      ]
+    },
+    {
+      "id": "no-expression-keeps-motion",
+      "evaluate": { "motion": "sway", "time": 0 },
+      "expect": [
+        { "path": "params.mouthOpen", "approx": 0.1, "eps": 0.02 },
+        { "path": "params.eyeSquint", "eq": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3ead8" />
+  <title>成语接龙</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="intro">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="seal" aria-hidden="true">接</div>
+      <div class="mast-text">
+        <p class="kicker">家长陪学</p>
+        <h1 class="brand">成语接龙</h1>
+        <p class="tagline" id="page-sub">末字开头 · 八轮一局</p>
+      </div>
+    </header>
+
+    <section class="view" id="view-intro">
+      <p class="lede">给家长和孩子一起读。上一句的末字，就是下一句的开头。每轮三个选项里只有一句接得上；选完有一句简短释义，方便讲给孩子听。成绩只记在这台设备，没有社交榜。</p>
+      <div class="stat-row">
+        <p class="stat"><span class="stat-k">本机最长连对</span><strong id="best-streak">0</strong></p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-start">开始陪学</button>
+      <footer class="colophon">成语接龙 · pocket-idiom-chain-* · 离线</footer>
+    </section>
+
+    <section class="view" id="view-play" hidden>
+      <p class="progress" id="progress">1 / 8</p>
+      <article class="paper">
+        <p class="paper-k">上一句</p>
+        <h2 class="idiom" id="current">——</h2>
+        <p class="paper-hint" id="link-hint">下一句须以「—」字开头</p>
+      </article>
+      <p class="field-label" id="choice-label">请选下一句</p>
+      <div class="choices" id="choices" role="group" aria-labelledby="choice-label"></div>
+    </section>
+
+    <section class="view" id="view-explain" hidden>
+      <div class="badge" id="explain-badge">接上了</div>
+      <h2 class="section-title" id="explain-word">——</h2>
+      <p class="explain-body" id="explain-body"></p>
+      <p class="explain-note" id="explain-note"></p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-next">下一轮</button>
+    </section>
+
+    <section class="view" id="view-summary" hidden>
+      <div class="summary-card">
+        <p class="summary-kicker">本局结束</p>
+        <p class="summary-score" id="summary-score">0 / 8</p>
+        <p class="summary-note" id="summary-note">—</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-again">再来一局</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-home">回说明</button>
+    </section>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "format": "sepzok-app",
+  "version": 1,
+  "exportedAt": "2026-12-19T00:00:00.000Z",
+  "app": {
+    "name": "Counter · 计数器",
+    "description": "Local counter. No network or model required.",
+    "entry": "index.html",
+    "files": {
+      "index.html": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Counter</title><style>body{background:#103842;color:#fff;font:18px system-ui;text-align:center;padding:12vh 10px}output{display:block;font-size:72px;margin:24px}button{border:0;border-radius:12px;background:#84eed3;color:#103842;padding:15px 24px;font-size:22px;margin:5px}</style><h1>Counter · 计数器</h1><output id=n>0</output><button id=plus>+1</button><button id=zero>Reset · 清零</button><script src='main.js'></script></html>",
+      "main.js": "const count = document.querySelector('#n');document.querySelector('#plus').onclick=()=>count.value=String(Number(count.value)+1);document.querySelector('#zero').onclick=()=>count.value='0'"
+    }
+  }
+}

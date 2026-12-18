@@ -1,0 +1,9 @@
+{
+  "id": "nearby",
+  "hostSpaces": [
+    {
+      "key": "nodeNearby",
+      "id": "node.nearby"
+    }
+  ]
+}

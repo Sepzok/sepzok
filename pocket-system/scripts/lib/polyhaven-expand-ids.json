@@ -1,0 +1,458 @@
+{
+  "pbrExtra": [
+    {
+      "id": "asphalt_3",
+      "ph": "asphalt_03",
+      "bucket": "ground"
+    },
+    {
+      "id": "asphalt_snow",
+      "ph": "asphalt_snow",
+      "bucket": "ground"
+    },
+    {
+      "id": "baseball_playgro",
+      "ph": "baseball_playground",
+      "bucket": "ground"
+    },
+    {
+      "id": "bicolour_gravel",
+      "ph": "bicolour_gravel",
+      "bucket": "ground"
+    },
+    {
+      "id": "brown_mud",
+      "ph": "brown_mud",
+      "bucket": "ground"
+    },
+    {
+      "id": "brushed_concrete",
+      "ph": "brushed_concrete",
+      "bucket": "ground"
+    },
+    {
+      "id": "burned_ground",
+      "ph": "burned_ground_01",
+      "bucket": "ground"
+    },
+    {
+      "id": "ceramic_roof",
+      "ph": "ceramic_roof_01",
+      "bucket": "ground"
+    },
+    {
+      "id": "clay_floor",
+      "ph": "clay_floor_001",
+      "bucket": "ground"
+    },
+    {
+      "id": "coast_sand",
+      "ph": "coast_sand_04",
+      "bucket": "ground"
+    },
+    {
+      "id": "anti_slip",
+      "ph": "anti_slip_concrete",
+      "bucket": "wall"
+    },
+    {
+      "id": "asbestos_sheet",
+      "ph": "asbestos_sheet",
+      "bucket": "wall"
+    },
+    {
+      "id": "asphalt_floor",
+      "ph": "asphalt_floor",
+      "bucket": "wall"
+    },
+    {
+      "id": "beige_wall",
+      "ph": "beige_wall_001",
+      "bucket": "wall"
+    },
+    {
+      "id": "blue_plaster",
+      "ph": "blue_plaster_wall",
+      "bucket": "wall"
+    },
+    {
+      "id": "brushed_concrete_3",
+      "ph": "brushed_concrete_03",
+      "bucket": "wall"
+    },
+    {
+      "id": "chipped_concrete",
+      "ph": "chipped_concrete",
+      "bucket": "wall"
+    },
+    {
+      "id": "clay_block",
+      "ph": "clay_block_wall",
+      "bucket": "wall"
+    },
+    {
+      "id": "american_walnut",
+      "ph": "american_walnut_veneer",
+      "bucket": "wood"
+    },
+    {
+      "id": "angli_veneer",
+      "ph": "angli_veneer",
+      "bucket": "wood"
+    },
+    {
+      "id": "ash_veneer",
+      "ph": "ash_veneer",
+      "bucket": "wood"
+    },
+    {
+      "id": "bamboo_veneer",
+      "ph": "bamboo_veneer",
+      "bucket": "wood"
+    },
+    {
+      "id": "bamboo_wall",
+      "ph": "bamboo_wall",
+      "bucket": "wood"
+    },
+    {
+      "id": "bark_bluegum",
+      "ph": "bark_bluegum",
+      "bucket": "wood"
+    },
+    {
+      "id": "bark_brown",
+      "ph": "bark_brown_01",
+      "bucket": "wood"
+    },
+    {
+      "id": "bark_platanus",
+      "ph": "bark_platanus",
+      "bucket": "wood"
+    },
+    {
+      "id": "blue_metal",
+      "ph": "blue_metal_plate",
+      "bucket": "metal"
+    },
+    {
+      "id": "box_profile",
+      "ph": "box_profile_metal_sheet",
+      "bucket": "metal"
+    },
+    {
+      "id": "container_side",
+      "ph": "container_side",
+      "bucket": "metal"
+    },
+    {
+      "id": "corrugated_iron",
+      "ph": "corrugated_iron",
+      "bucket": "metal"
+    },
+    {
+      "id": "factory_wall",
+      "ph": "factory_wall",
+      "bucket": "metal"
+    },
+    {
+      "id": "green_metal",
+      "ph": "green_metal_rust",
+      "bucket": "metal"
+    },
+    {
+      "id": "metal_grate",
+      "ph": "metal_grate_rusty",
+      "bucket": "metal"
+    },
+    {
+      "id": "metal_plate",
+      "ph": "metal_plate_02",
+      "bucket": "metal"
+    },
+    {
+      "id": "broken_wall",
+      "ph": "broken_wall",
+      "bucket": "rock"
+    },
+    {
+      "id": "brown_mud_rocks",
+      "ph": "brown_mud_rocks_01",
+      "bucket": "rock"
+    },
+    {
+      "id": "clean_pebbles",
+      "ph": "clean_pebbles",
+      "bucket": "rock"
+    },
+    {
+      "id": "cliff_side",
+      "ph": "cliff_side",
+      "bucket": "rock"
+    },
+    {
+      "id": "coast_sand_3",
+      "ph": "coast_sand_03",
+      "bucket": "rock"
+    },
+    {
+      "id": "cobblestone_1",
+      "ph": "cobblestone_01",
+      "bucket": "rock"
+    },
+    {
+      "id": "cobblestone_2",
+      "ph": "cobblestone_02",
+      "bucket": "rock"
+    },
+    {
+      "id": "cobblestone_3",
+      "ph": "cobblestone_03",
+      "bucket": "rock"
+    },
+    {
+      "id": "bi_stretch",
+      "ph": "bi_stretch",
+      "bucket": "fabric"
+    },
+    {
+      "id": "brown_leather",
+      "ph": "brown_leather",
+      "bucket": "fabric"
+    },
+    {
+      "id": "caban",
+      "ph": "caban",
+      "bucket": "fabric"
+    },
+    {
+      "id": "cotton_jersey",
+      "ph": "cotton_jersey",
+      "bucket": "fabric"
+    },
+    {
+      "id": "crepe_georgette",
+      "ph": "crepe_georgette",
+      "bucket": "fabric"
+    },
+    {
+      "id": "brick_4",
+      "ph": "brick_4",
+      "bucket": "brick"
+    },
+    {
+      "id": "brick_crosswalk",
+      "ph": "brick_crosswalk",
+      "bucket": "brick"
+    },
+    {
+      "id": "brick_floor",
+      "ph": "brick_floor",
+      "bucket": "brick"
+    },
+    {
+      "id": "brick_gravel",
+      "ph": "brick_gravel",
+      "bucket": "brick"
+    },
+    {
+      "id": "brick_moss",
+      "ph": "brick_moss_001",
+      "bucket": "brick"
+    },
+    {
+      "id": "brick_pavement",
+      "ph": "brick_pavement",
+      "bucket": "brick"
+    },
+    {
+      "id": "anti_skid",
+      "ph": "anti_skid_tiles",
+      "bucket": "roof"
+    },
+    {
+      "id": "bitumen",
+      "ph": "bitumen",
+      "bucket": "roof"
+    },
+    {
+      "id": "brown_floor",
+      "ph": "brown_floor_tiles",
+      "bucket": "roof"
+    },
+    {
+      "id": "checkered_paveme",
+      "ph": "checkered_pavement_tiles",
+      "bucket": "roof"
+    },
+    {
+      "id": "clay_roof",
+      "ph": "clay_roof_tiles",
+      "bucket": "roof"
+    },
+    {
+      "id": "concrete_tile",
+      "ph": "concrete_tile_facade",
+      "bucket": "roof"
+    },
+    {
+      "id": "asphalt_1",
+      "ph": "asphalt_01",
+      "bucket": "road"
+    },
+    {
+      "id": "asphalt_4",
+      "ph": "asphalt_04",
+      "bucket": "road"
+    },
+    {
+      "id": "asphalt_5",
+      "ph": "asphalt_05",
+      "bucket": "road"
+    },
+    {
+      "id": "asphalt_6",
+      "ph": "asphalt_06",
+      "bucket": "road"
+    },
+    {
+      "id": "ceiling_interior",
+      "ph": "ceiling_interior",
+      "bucket": "other"
+    },
+    {
+      "id": "dry_decay",
+      "ph": "dry_decay_leaves",
+      "bucket": "other"
+    },
+    {
+      "id": "floor_pebbles",
+      "ph": "floor_pebbles_01",
+      "bucket": "other"
+    },
+    {
+      "id": "flour",
+      "ph": "flour",
+      "bucket": "other"
+    },
+    {
+      "id": "crepe_satin",
+      "ph": "crepe_satin",
+      "bucket": "fabric"
+    }
+  ],
+  "hdriExtra": [
+    {
+      "id": "aarfontein_dusk",
+      "ph": "aarfontein_dusk"
+    },
+    {
+      "id": "alps_field",
+      "ph": "alps_field"
+    },
+    {
+      "id": "spruit_sunrise",
+      "ph": "spruit_sunrise"
+    },
+    {
+      "id": "pink_sunrise",
+      "ph": "pink_sunrise"
+    },
+    {
+      "id": "qwantani_noon",
+      "ph": "qwantani_noon"
+    },
+    {
+      "id": "studio_small",
+      "ph": "studio_small_03"
+    },
+    {
+      "id": "kiara_1",
+      "ph": "kiara_1_dawn"
+    },
+    {
+      "id": "chinese_garden",
+      "ph": "chinese_garden"
+    },
+    {
+      "id": "wide_street",
+      "ph": "wide_street_01"
+    },
+    {
+      "id": "secluded_beach",
+      "ph": "secluded_beach"
+    },
+    {
+      "id": "small_cathedral",
+      "ph": "small_cathedral"
+    },
+    {
+      "id": "night_bridge",
+      "ph": "night_bridge"
+    },
+    {
+      "id": "umhlanga_sunrise",
+      "ph": "umhlanga_sunrise"
+    },
+    {
+      "id": "evening_road",
+      "ph": "evening_road_01"
+    },
+    {
+      "id": "golden_gate",
+      "ph": "golden_gate_hills"
+    },
+    {
+      "id": "moonlit_golf",
+      "ph": "moonlit_golf"
+    },
+    {
+      "id": "photo_studio",
+      "ph": "photo_studio_loft_hall"
+    },
+    {
+      "id": "indoor_pool",
+      "ph": "indoor_pool"
+    },
+    {
+      "id": "autumn_forest",
+      "ph": "autumn_forest_04"
+    },
+    {
+      "id": "snowy_park",
+      "ph": "snowy_park_01"
+    },
+    {
+      "id": "urban_alley",
+      "ph": "urban_alley_01"
+    },
+    {
+      "id": "machine_shop",
+      "ph": "machine_shop_01"
+    },
+    {
+      "id": "brown_photostudi",
+      "ph": "brown_photostudio_02"
+    },
+    {
+      "id": "empty_warehouse",
+      "ph": "empty_warehouse_01"
+    },
+    {
+      "id": "railway_bridge",
+      "ph": "railway_bridge_02"
+    },
+    {
+      "id": "stadium_1",
+      "ph": "stadium_01"
+    },
+    {
+      "id": "adams_place",
+      "ph": "adams_place_bridge"
+    },
+    {
+      "id": "afrikaans_church",
+      "ph": "afrikaans_church_exterior"
+    }
+  ]
+}

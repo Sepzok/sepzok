@@ -1,0 +1,9 @@
+{
+  "id": "mesh-sensor",
+  "hostSpaces": [
+    {
+      "key": "nodeMeshSensor",
+      "id": "node.mesh.sensor"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "studio-harness",
+  "gatewayBlockedSpaces": [
+    "studio.harness"
+  ],
+  "hostSpaces": [
+    {
+      "key": "studioHarness",
+      "id": "studio.harness"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

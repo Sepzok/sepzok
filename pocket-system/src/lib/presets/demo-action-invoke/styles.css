@@ -1,0 +1,221 @@
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4
+ * macrostructure: Dispatch flag + route card
+ * theme: Dispatch Desk · accent: flag-red
+ */
+:root {
+  --color-bg: oklch(96.5% 0.008 250);
+  --color-bg-2: oklch(93% 0.012 250);
+  --color-ink: oklch(22% 0.03 250);
+  --color-muted: oklch(45% 0.025 250);
+  --color-line: oklch(84% 0.018 250);
+  --color-accent: oklch(48% 0.16 25);
+  --color-accent-ink: oklch(99% 0.01 250);
+  --color-surface: oklch(99% 0.004 250);
+  --color-input: oklch(98% 0.008 250);
+  --color-result: oklch(96% 0.012 250);
+  --color-ready: oklch(40% 0.08 155);
+  --color-ready-soft: oklch(95% 0.03 155);
+  --color-warn: oklch(46% 0.08 70);
+  --color-warn-soft: oklch(96% 0.03 85);
+  --color-danger: oklch(48% 0.14 25);
+  --color-danger-soft: oklch(95% 0.03 25);
+  --color-ok: oklch(40% 0.08 155);
+  --color-ok-soft: oklch(95% 0.03 155);
+  --color-rail: oklch(90% 0.01 250);
+  --color-shadow: oklch(22% 0.03 250 / 0.1);
+  --space-md: 16px;
+  --space-lg: 24px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --touch: 44px;
+  --vvh: 100dvh;
+  --font-display: "Avenir Next Condensed", "DIN Alternate", "PingFang SC", sans-serif;
+  --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 18px,
+      var(--color-rail) 18px 19px
+    ),
+    linear-gradient(180deg, var(--color-bg), var(--color-bg-2));
+  -webkit-tap-highlight-color: transparent;
+}
+button, textarea {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+textarea {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  background: var(--color-input);
+  min-height: var(--touch);
+  resize: vertical;
+}
+textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.app {
+  min-height: var(--vvh);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(var(--space-md) + var(--safe-t, env(safe-area-inset-top, 0px))) var(--space-md) calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-style: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tagline { margin: 4px 0 0; color: var(--color-muted); font-size: 0.9rem; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--color-muted);
+  white-space: nowrap;
+  align-self: start;
+}
+.pill.is-ok {
+  color: var(--color-ok);
+  border-color: color-mix(in oklab, var(--color-ok) 35%, var(--color-line));
+  background: var(--color-ok-soft);
+}
+.pill.is-err {
+  color: var(--color-danger);
+  border-color: color-mix(in oklab, var(--color-danger) 35%, var(--color-line));
+  background: var(--color-danger-soft);
+}
+.banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in oklab, var(--color-warn) 40%, var(--color-line));
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+  font-size: 0.9rem;
+}
+.banner[hidden], .toast[hidden], .pill[hidden] { display: none !important; }
+.toast {
+  position: sticky;
+  top: calc(8px + var(--safe-t, env(safe-area-inset-top, 0px)));
+  z-index: 40;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-accent-ink);
+  font-size: 0.9rem;
+  box-shadow: 0 10px 28px var(--color-shadow);
+}
+.toast.is-ok { background: var(--color-ok); }
+.toast.is-err { background: var(--color-danger); }
+.route-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 6px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+  box-shadow: 0 8px 24px var(--color-shadow);
+}
+.route-card.is-ready { border-left-color: var(--color-ready); }
+.route-card.is-blocked { border-left-color: var(--color-warn); }
+.route-kicker {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.route-card.is-ready .route-kicker { color: var(--color-ready); }
+.route-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+  letter-spacing: -0.02em;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.route-lead { margin: 8px 0 0; color: var(--color-muted); font-size: 0.95rem; }
+.compose {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+.field-label { display: block; margin: 0 0 8px; font-weight: 650; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  margin: 14px 0;
+}
+.btn-block { width: 100%; }
+.result {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-line);
+  background: var(--color-result);
+  overflow-wrap: anywhere;
+}
+.colophon { margin: 0; text-align: center; color: var(--color-muted); font-size: 0.78rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

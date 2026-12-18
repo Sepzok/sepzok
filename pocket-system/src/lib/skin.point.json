@@ -1,0 +1,22 @@
+{
+  "id": "skin",
+  "gatewayBlockedSpaces": [
+    "ui.skin"
+  ],
+  "runtimeFields": [
+    {
+      "name": "activeSkinId",
+      "module": "./skinRuntime.ts",
+      "export": "readActiveSkinId"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "uiSkin",
+      "id": "ui.skin"
+    }
+  ],
+  "hostPluginKinds": [
+    "skin"
+  ]
+}

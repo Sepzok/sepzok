@@ -1,0 +1,27 @@
+{
+  "id": "llm-local",
+  "gatewayBlockedSpaces": [
+    "llm.local"
+  ],
+  "runtimeFields": [
+    {
+      "name": "aiTransport",
+      "module": "./llmRuntime.ts",
+      "export": "readAiTransport"
+    },
+    {
+      "name": "hasLocalLlmKey",
+      "module": "./llmRuntime.ts",
+      "export": "readHasLocalLlmKey"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "llmLocal",
+      "id": "llm.local"
+    }
+  ],
+  "hostPluginKinds": [
+    "llm-provider"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "port": 18402,
+  "connections": [
+    {
+      "id": "pocket-llm",
+      "type": "http",
+      "provider": "openai_compat",
+      "enabled": false,
+      "label": "宿主 LLM（OpenAI 兼容）",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "defaultModel": "deepseek-v4-flash",
+      "credentialRef": "pocket-llm",
+      "routes": [
+        {
+          "name": "chat_completions",
+          "method": "POST",
+          "path": "/chat/completions",
+          "readOnly": true,
+          "confirmRequired": false,
+          "invokeStyle": "openai_chat"
+        }
+      ]
+    },
+    {
+      "id": "demo-http",
+      "type": "http",
+      "provider": "http",
+      "enabled": false,
+      "label": "示例 HTTP API",
+      "baseUrl": "https://httpbin.org",
+      "credentialRef": "",
+      "routes": [
+        {
+          "name": "get_ip",
+          "method": "GET",
+          "path": "/ip",
+          "readOnly": true,
+          "confirmRequired": false
+        }
+      ]
+    }
+  ],
+  "grants": []
+}

@@ -1,0 +1,27 @@
+/* Host styles — domain files. Add rules in the matching prefix file, not here. */
+@import './components/contextSheet/context-sheet-tokens.css';
+@import './styles/host-chrome.css';
+@import './styles/host-chrome-boot.css';
+@import './styles/surface-depth.css';
+@import './styles/glass-tokens.css';
+@import './styles/glass-primitives.css';
+@import './styles/host-overlay-sheets.css';
+@import './styles/voice-hold-cue.css';
+@import './styles/components.css';
+@import './styles/library.css';
+@import './styles/library-search.css';
+@import './styles/library-apps-done.css';
+@import './styles/remember-ask-card.css';
+@import './styles/chat.css';
+@import './styles/studio.css';
+@import './styles/preview-device.css';
+@import './components/composer/voice-first-composer.css';
+@import './styles/settings.css';
+@import './styles/settings-rows.css';
+@import './styles/settings-byok.css';
+@import './styles/settings-compat.css';
+@import './styles/settings-session-inspector.css';
+@import './styles/settings-auth.css';
+@import './styles/settings-plugins.css';
+@import './styles/settings-hint.css';
+@import './styles/shell-nav.css';

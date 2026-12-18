@@ -1,0 +1,12 @@
+{
+  "id": "composition-input",
+  "hostSpaces": [
+    {
+      "key": "imePinyin",
+      "id": "ime.pinyin"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

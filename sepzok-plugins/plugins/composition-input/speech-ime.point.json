@@ -1,0 +1,12 @@
+{
+  "id": "speech-ime",
+  "hostSpaces": [
+    {
+      "key": "speechIme",
+      "id": "speech.ime"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

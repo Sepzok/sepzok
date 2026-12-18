@@ -1,0 +1,85 @@
+{
+  "id": "wave6-lip",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Lip Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [{ "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 }],
+      "parts": [
+        {
+          "id": "lips",
+          "bone": "root",
+          "texture": "textures/lips.png",
+          "width": 28,
+          "height": 14,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 2
+        }
+      ]
+    },
+    "params": {
+      "mouthOpen": {
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "role": "mouth",
+        "bind": [{ "part": "lips", "prop": "scale.y", "scale": 1 }]
+      },
+      "mouthForm": { "min": 0, "max": 1, "default": 0, "bind": [] }
+    },
+    "lip": {
+      "visemes": {
+        "phonemeAh": { "mouthOpen": 0.9, "mouthForm": 0.2 },
+        "phonemeEe": { "mouthOpen": 0.25, "mouthForm": 0.85 },
+        "closed": { "mouthOpen": 0, "mouthForm": 0 }
+      },
+      "map": {
+        "啊": "phonemeAh",
+        "衣": "phonemeEe"
+      }
+    },
+    "motions": {},
+    "textures": { "textures/lips.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "viseme-ah",
+      "evaluate": { "viseme": "phonemeAh" },
+      "expect": [
+        { "path": "params.mouthOpen", "approx": 0.9, "eps": 0.01 },
+        { "path": "params.mouthForm", "approx": 0.2, "eps": 0.01 },
+        { "path": "viseme", "eq": "phonemeAh" }
+      ]
+    },
+    {
+      "id": "viseme-ee",
+      "evaluate": { "viseme": "phonemeEe" },
+      "expect": [
+        { "path": "params.mouthOpen", "approx": 0.25, "eps": 0.01 },
+        { "path": "params.mouthForm", "approx": 0.85, "eps": 0.01 }
+      ]
+    },
+    {
+      "id": "no-viseme-keeps-default",
+      "evaluate": {},
+      "expect": [
+        { "path": "params.mouthOpen", "eq": 0 },
+        { "path": "viseme", "eq": null }
+      ]
+    },
+    {
+      "id": "speech-maps-via-bundle-table",
+      "evaluate": { "speech": "说啊" },
+      "expect": [
+        { "path": "viseme", "eq": "phonemeAh" },
+        { "path": "params.mouthOpen", "approx": 0.9, "eps": 0.01 }
+      ]
+    }
+  ]
+}

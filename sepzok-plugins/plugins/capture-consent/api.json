@@ -1,0 +1,9 @@
+{
+  "methods": [
+    {
+      "name": "complete",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

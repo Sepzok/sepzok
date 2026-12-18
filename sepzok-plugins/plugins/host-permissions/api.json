@@ -1,0 +1,21 @@
+{
+  "methods": [
+    {
+      "name": "list",
+      "caller": "host"
+    },
+    {
+      "name": "status",
+      "caller": "host"
+    },
+    {
+      "name": "request",
+      "caller": "host"
+    },
+    {
+      "name": "openSettings",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

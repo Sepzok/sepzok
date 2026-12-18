@@ -1,0 +1,5 @@
+plugins/ai-preset-deepseek/apple/DeepSeekPreset.swift
+plugins/ai-protocol-anthropic/apple/AnthropicWire.swift
+plugins/ai-protocol-openai/apple/OpenAiWire.swift
+plugins/alarm-exact/macos/MacRemindCore.swift
+plugins/node-hosted/macos/CloudCapNode.swift

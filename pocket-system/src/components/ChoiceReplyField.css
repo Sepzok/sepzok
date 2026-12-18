@@ -1,0 +1,111 @@
+.choice-reply {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+
+.choice-reply-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.choice-reply-input.field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  height: 32px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+}
+
+.choice-reply-talk {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion);
+}
+
+.choice-reply-talk.is-live {
+  border-color: var(--glass-accent-edge);
+  color: var(--glass-accent-ink);
+  background: var(--glass-accent-soft);
+}
+
+.choice-reply-toggle,
+.choice-reply-submit {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--glass-control-border);
+  background-color: var(--glass-control-bg);
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  border-radius: var(--glass-radius-pill);
+  cursor: pointer;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion);
+}
+
+.choice-reply-toggle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.choice-reply-toggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.choice-reply-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.choice-reply-submit {
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.choice-reply-toggle:disabled,
+.choice-reply-submit:disabled,
+.choice-reply-talk:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.choice-reply-error {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-danger, #b42318);
+}

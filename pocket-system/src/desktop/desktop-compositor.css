@@ -1,0 +1,656 @@
+/* Mac desktop: full-page shell + auto/free-move phone frames + LauncherDock. */
+
+.mac-desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: grid;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* DSH Sepzok desktop iframe: fill the stage, do not spill past the embed. */
+html.dsh-desktop-embed,
+html.dsh-desktop-embed body,
+html.dsh-desktop-embed #root {
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+html.dsh-desktop-embed .mac-desktop {
+  min-height: 100%;
+  height: 100%;
+}
+
+.mac-desktop--dock-bottom {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mac-desktop--dock-left {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.mac-desktop--dock-right {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Running-apps rail: always trailing (right of stage). */
+.mac-desktop--dock-bottom.mac-desktop--has-run-rail {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.mac-desktop--dock-left.mac-desktop--has-run-rail {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.mac-desktop--dock-right.mac-desktop--has-run-rail {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.mac-desktop--dock-left .mac-desktop-dock-slot {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.mac-desktop--dock-right .mac-desktop-dock-slot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mac-desktop--dock-right.mac-desktop--has-run-rail .mac-desktop-dock-slot {
+  grid-column: 3;
+}
+
+.mac-desktop--dock-bottom.mac-desktop--has-run-rail .mac-desktop-dock-slot {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.mac-desktop--dock-left .mac-desktop-stage,
+.mac-desktop--dock-right .mac-desktop-stage {
+  grid-row: 1;
+}
+
+.mac-desktop--dock-left .mac-desktop-stage {
+  grid-column: 2;
+}
+
+.mac-desktop--dock-right .mac-desktop-stage {
+  grid-column: 1;
+}
+
+.mac-desktop--dock-bottom.mac-desktop--has-run-rail .mac-desktop-stage {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.mac-desktop-run-rail-slot {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  z-index: 40;
+  padding: 12px 8px;
+}
+
+.mac-desktop--dock-left.mac-desktop--has-run-rail .mac-desktop-run-rail-slot,
+.mac-desktop--dock-right.mac-desktop--has-run-rail .mac-desktop-run-rail-slot {
+  grid-row: 1;
+}
+
+.mac-desktop--dock-left.mac-desktop--has-run-rail .mac-desktop-run-rail-slot {
+  grid-column: 3;
+}
+
+.mac-desktop--dock-right.mac-desktop--has-run-rail .mac-desktop-run-rail-slot {
+  grid-column: 2;
+}
+
+.mac-desktop--dock-bottom.mac-desktop--has-run-rail .mac-desktop-run-rail-slot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mac-desktop-stage {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.mac-desktop--shell .mac-desktop-stage {
+  padding: 0;
+}
+
+.mac-desktop--run-grid .mac-desktop-stage {
+  padding: 16px 20px;
+}
+
+.mac-desktop-stage-full {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.mac-desktop-stage-full > * {
+  min-height: 100%;
+}
+
+/* Absolute canvas for phone frames (alias: mac-desktop-grid). */
+.mac-desktop-grid,
+.mac-desktop-canvas {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Transient home launcher popup (Dock Home); not a canvas slot.
+   Anchored to the dock side (left by default) and morphs from the Home icon. */
+.mac-desktop-home-launcher {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 20px 16px 20px 18px;
+  pointer-events: none;
+}
+
+.mac-desktop--dock-right .mac-desktop-home-launcher {
+  justify-content: flex-end;
+  padding: 20px 18px 20px 16px;
+}
+
+.mac-desktop--dock-bottom .mac-desktop-home-launcher {
+  /* Home is the leading dock slot — keep the phone near that corner. */
+  align-items: flex-end;
+  padding-bottom: 12px;
+}
+
+.mac-desktop-home-launcher--parked {
+  /* Keep real phone geometry so the springboard can lay out while warm.
+     Collapsing the box (hidden attribute / display none) left Home empty. */
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mac-desktop-home-launcher-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  /* Invisible hit target only — no dimming plate over the desktop. */
+  background: transparent;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.mac-desktop-home-launcher-phone {
+  position: relative;
+  z-index: 1;
+  /* Width/height set inline from maxFitDesktopPhoneFrame (390:844), same as run phones. */
+  max-width: 100%;
+  max-height: 100%;
+  flex: 0 0 auto;
+  pointer-events: auto;
+  transform: translate(0, 0) scale(1);
+  opacity: 1;
+  transform-origin: center center;
+  transition:
+    transform 320ms cubic-bezier(0.22, 0.82, 0.24, 1),
+    opacity 220ms ease;
+  /* Match .mac-desktop-phone — no extra frosted outline plate. */
+}
+
+/* Collapsed toward Dock Home (open start / close end). */
+.mac-desktop-home-launcher--from-icon .mac-desktop-home-launcher-phone {
+  transform: var(
+    --home-pop-closed-transform,
+    translate(-48px, 0) scale(0.06)
+  );
+  opacity: 0.28;
+}
+
+.mac-desktop-home-launcher--parked .mac-desktop-home-launcher-phone {
+  transform: var(
+    --home-pop-closed-transform,
+    translate(-48px, 0) scale(0.06)
+  );
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-desktop-home-launcher-phone {
+    transition: none;
+  }
+}
+
+/* Phone home stays 4-up; do not inherit full-page desktop 6-column springboard. */
+.mac-desktop-phone--home .apps-icon-grid,
+.mac-desktop-phone--home .cloud-home-app-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: none;
+  margin-inline: 0;
+  width: 100%;
+}
+
+/* Host chrome is viewport-sized; inside the phone it must fill the live surface. */
+.mac-desktop-phone--home .mac-desktop-phone-live .app-shell,
+.mac-desktop-phone--home .mac-desktop-phone-live .app-shell-immersive {
+  min-height: 100%;
+  max-height: 100%;
+  height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.mac-desktop-phone--home .mac-desktop-phone-live .shell-pager-host,
+.mac-desktop-phone--home .mac-desktop-phone-live .shell-pager,
+.mac-desktop-phone--home .mac-desktop-phone-live .shell-pager-track,
+.mac-desktop-phone--home .mac-desktop-phone-live .shell-pager-pane,
+.mac-desktop-phone--home .mac-desktop-phone-live .host-page {
+  height: 100%;
+  min-height: 0;
+}
+
+.mac-desktop-slot {
+  position: absolute;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 18px;
+  min-height: 0;
+  min-width: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+  /* Own layer so Home launcher morph does not repaint/jitter run phones. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.mac-desktop-slot.is-focused {
+  cursor: default;
+}
+
+.mac-desktop-slot.is-focused .mac-desktop-phone {
+  outline: 2px solid var(--color-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Warm phones stay visible but do not steal pointer; click focuses the slot. */
+.mac-desktop-slot:not(.is-focused) .mac-desktop-phone-live {
+  pointer-events: none;
+}
+
+.mac-desktop-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  /* Size comes from absolute frame (390:844); do not set aspect-ratio here. */
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-bg, #eef2f6);
+  border: 1px solid var(--edge-line-strong);
+  box-shadow: var(--depth-float);
+  container-type: size;
+  box-sizing: border-box;
+}
+
+/* Title bar: traffic lights + title + icon actions — outside the app surface. */
+.mac-desktop-phone-chrome {
+  flex: 0 0 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: color-mix(in srgb, var(--color-bg-panel, #fff) 92%, #d8dee8);
+  border-bottom: 1px solid var(--edge-line);
+}
+
+.mac-desktop-phone-chrome:active {
+  cursor: grabbing;
+}
+
+.mac-desktop-phone-chrome--park {
+  background: color-mix(in srgb, var(--color-bg-panel, #fff) 88%, #c9d2df);
+}
+
+.mac-desktop-traffic {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+.mac-desktop-traffic-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.mac-desktop-traffic-btn.is-close {
+  background: #ff5f57;
+  border-color: color-mix(in srgb, #ff5f57 70%, #000);
+}
+
+.mac-desktop-traffic-btn.is-min {
+  background: #febc2e;
+  border-color: color-mix(in srgb, #febc2e 70%, #000);
+}
+
+.mac-desktop-traffic-btn.is-zoom {
+  background: #28c840;
+  border-color: color-mix(in srgb, #28c840 70%, #000);
+}
+
+.mac-desktop-traffic-btn.is-zoom.is-zoomed {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #0a7a1e 55%, transparent);
+}
+
+.mac-desktop-traffic-btn:focus-visible {
+  outline: 2px solid var(--color-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.mac-desktop-phone-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mac-desktop-chrome-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  /* Fixed footprint (2×28 + gap) whether focused or parked. */
+  width: 58px;
+  min-width: 58px;
+  justify-content: flex-end;
+}
+
+.mac-desktop-chrome-actions.is-parked {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mac-desktop-chrome-action {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text, #0f172a);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  min-height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Fixed square so title width does not jump when actions appear. */
+.mac-desktop-chrome-action--icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid var(--edge-line-soft);
+  box-shadow: var(--depth-control);
+  background-color: color-mix(in srgb, var(--color-bg-panel, #fff) 55%, transparent);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.mac-desktop-chrome-action:hover {
+  background: color-mix(in srgb, var(--color-text, #0f172a) 8%, transparent);
+}
+
+.mac-desktop-chrome-action--icon:hover {
+  background-color: color-mix(in srgb, var(--color-bg-panel, #fff) 72%, transparent);
+}
+
+.mac-desktop-chrome-action--icon:active {
+  box-shadow: var(--depth-control-pressed);
+}
+
+.mac-desktop-chrome-action:focus-visible {
+  outline: 2px solid var(--color-accent, #2563eb);
+  outline-offset: 1px;
+}
+
+.mac-desktop-phone-live,
+.mac-desktop-phone-park {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mac-desktop-phone-live {
+  --vvh: 100cqh;
+}
+
+.mac-desktop-phone-live > * {
+  height: 100%;
+}
+
+/*
+ * DSH home phone: shell background is opaque and would hide html::before
+ * wallpaper. Re-paint the same --host-wallpaper inside the live surface so
+ * launcher icons sit on wallpaper like full-bleed home. Prefetch solid uses
+ * --host-wallpaper-fallback from the active preset; hydrated blobs use =1.
+ */
+html[data-host-wallpaper] .mac-desktop-phone--home {
+  background: transparent;
+}
+
+html[data-host-wallpaper] .mac-desktop-phone--home .mac-desktop-phone-live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--host-wallpaper);
+  background-size: cover;
+  background-position: center;
+}
+
+html[data-host-wallpaper='default'] .mac-desktop-phone--home .mac-desktop-phone-live::before {
+  background-color: var(--host-wallpaper-fallback);
+  background-image: var(--host-wallpaper);
+  filter: none;
+}
+
+html[data-host-wallpaper] .mac-desktop-phone--home .mac-desktop-phone-live > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mac-desktop-phone-park {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-bg-panel, #fff) 88%, transparent);
+  color: var(--color-text-muted, #64748b);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Resource pressure: run iframe unmounted; phone chrome stays. */
+.mac-desktop-phone-screen-off {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #0a0c10;
+  pointer-events: none;
+}
+
+.mac-desktop-host-tree-park {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Wrapper for LauncherDock — same chrome as mobile, placement only. */
+.mac-desktop-dock-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  z-index: 40;
+}
+
+.mac-desktop--dock-bottom .mac-desktop-dock-slot {
+  padding: 0 0 4px;
+}
+
+.mac-desktop--dock-left .mac-desktop-dock-slot,
+.mac-desktop--dock-right .mac-desktop-dock-slot {
+  padding: 12px 8px;
+  align-items: stretch;
+}
+
+/* Six slots when desktop home is prepended. */
+.mac-desktop .launcher-dock.launcher-dock--with-home {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* Side dock: same LauncherDock visuals, vertical stack. */
+.mac-desktop--dock-left .launcher-dock,
+.mac-desktop--dock-right .launcher-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 6px;
+  padding: 10px 8px;
+  width: auto;
+  max-width: 88px;
+  grid-template-columns: unset;
+}
+
+.mac-desktop--dock-left .launcher-dock-slot,
+.mac-desktop--dock-right .launcher-dock-slot {
+  width: 100%;
+}
+
+/* Right rail: same glass stack as side LauncherDock. */
+.mac-desktop-run-rail.launcher-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 6px;
+  padding: 10px 8px;
+  width: auto;
+  max-width: 88px;
+  grid-template-columns: unset;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+}
+
+.mac-desktop-run-rail .launcher-dock-slot {
+  width: 100%;
+  gap: 8px;
+}
+
+/* Current app: dock-style mark under the icon — no fill / outline overlay. */
+.mac-desktop-run-rail .mac-desktop-run-rail-slot.is-focused .launcher-dock-icon-wrap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #0f172a;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+html[data-host-wallpaper-tone='dark']
+  .mac-desktop-run-rail
+  .mac-desktop-run-rail-slot.is-focused
+  .launcher-dock-icon-wrap::after {
+  background: #f8fafc;
+}
+
+.mac-desktop-run-rail .mac-desktop-run-rail-slot.is-focused .launcher-dock-label {
+  font-weight: 700;
+}
+
+html.mac-shell,
+html.mac-shell body,
+html.mac-shell #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/*
+ * Full-page shell pages no longer host the springboard (home is the phone
+ * launcher). Keep 4-up if an apps grid appears on a shell surface.
+ */
+html.mac-shell .mac-desktop--shell .apps-icon-grid,
+.mac-desktop--shell .apps-icon-grid,
+html.mac-shell .mac-desktop--shell .cloud-home-app-grid,
+.mac-desktop--shell .cloud-home-app-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

@@ -1,0 +1,250 @@
+/* Send is the messenger mark every phone chat has: a filled disc that lights up
+   once there is something to send. A bare stroke arrow read as "collapse". */
+.host-chat-composer .host-chat-composer-send {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: var(--composer-icon-size, 40px);
+  height: var(--composer-icon-size, 40px);
+  min-width: var(--composer-icon-size, 40px);
+  min-height: var(--composer-icon-size, 40px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Circle, not a stadium pill: the chrome ratchet counts 999px pills. */
+  border-radius: 50%;
+  background: var(--glass-control-bg);
+  color: color-mix(in srgb, var(--color-text) 36%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.host-chat-composer .host-chat-composer-send:not(:disabled) {
+  background: var(--color-accent, #2563eb);
+  color: var(--glass-on-accent);
+}
+
+.host-chat-composer .host-chat-composer-send:not(:disabled):active {
+  filter: brightness(0.92);
+}
+
+.host-chat-composer .host-chat-composer-send:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.host-chat-composer .host-chat-composer-send:focus-visible {
+  outline: 2px solid var(--color-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.host-chat-composer .host-chat-composer-send:disabled {
+  cursor: default;
+}
+
+.host-chat-composer-error {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 0.85rem;
+  color: var(--color-danger, #c0392b);
+}
+
+.icon-reposition.host-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 8px;
+  gap: 0;
+  overflow: hidden;
+}
+
+.icon-reposition-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  z-index: 4;
+  padding: 8px 16px 4px;
+}
+
+.icon-reposition-cancel {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.icon-reposition-cancel:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.icon-reposition-tray {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 16px 4px;
+}
+
+.icon-reposition-parked {
+  width: 80px;
+}
+
+.icon-reposition-parked .apps-icon-hit {
+  touch-action: none;
+}
+
+.icon-reposition-parked .apps-icon-badge-wrap {
+  border-radius: var(--radius-panel);
+  box-shadow: 0 6px 16px color-mix(in srgb, #000 22%, transparent);
+  transform: scale(1.06);
+}
+
+.icon-reposition-parked.is-dragging {
+  visibility: hidden;
+}
+
+.icon-reposition-hit {
+  min-width: 0;
+}
+
+.icon-reposition-hit .apps-icon-cell {
+  width: 100%;
+}
+
+.icon-reposition-ghost {
+  position: fixed;
+  z-index: 20;
+  width: 80px;
+  pointer-events: none;
+  transform: translate(-50%, -58%) scale(1.08);
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, #000 30%, transparent));
+}
+
+.icon-reposition .apps-screen-pager {
+  flex: 1;
+  min-height: 0;
+}
+
+.icon-reposition-slot {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  border: 1.5px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
+  border-radius: var(--radius-panel);
+  background: transparent;
+}
+
+.icon-reposition-slot:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app-icon-picker-modal .modal-body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.app-icon-picker-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) 0;
+}
+
+.app-icon-picker-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.app-icon-picker-swatch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.app-icon-picker-swatch--ink {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+.app-icon-picker-swatch.is-selected {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px var(--glass-card-bg),
+    0 0 0 3px var(--color-accent);
+}
+
+.app-icon-picker-swatch:hover:not(:disabled),
+.app-icon-picker-swatch:focus-visible {
+  transform: scale(1.04);
+}
+
+.app-icon-picker-swatch:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app-icon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-height: min(52vh, 22rem);
+  overflow: auto;
+  overscroll-behavior: none;
+}
+
+.app-icon-picker-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: var(--space-2);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--radius);
+  background-color: var(--glass-control-bg);
+  color: var(--glass-ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-icon-picker-cell.is-selected {
+  border-color: var(--color-accent);
+  background-image: none;
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.app-icon-picker-cell:hover:not(:disabled),
+.app-icon-picker-cell:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.app-icon-picker-empty {
+  margin: 0;
+  color: var(--glass-ink-muted);
+}

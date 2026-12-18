@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>文案润色</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-main">
+        <p class="kicker">COPY DESK</p>
+        <h1>文案润色</h1>
+        <p class="lede">双栏改稿：左侧定语气，右侧流式出稿。密钥由宿主网关提供。</p>
+      </div>
+      <button type="button" class="btn btn-quiet" id="btn-clear-seed" hidden>清除示例</button>
+    </header>
+
+    <div class="banner" id="api-banner" hidden role="status">
+      <p class="banner-title">宿主 AI 未就绪</p>
+      <p class="banner-body" id="api-banner-body"></p>
+    </div>
+
+    <div class="status-row">
+      <p class="status" id="status" role="status" aria-live="polite">就绪</p>
+      <span class="pulse" id="pulse" hidden aria-hidden="true"></span>
+    </div>
+
+    <div class="split" id="split">
+      <section class="pane pane-src" aria-labelledby="src-label">
+        <div class="pane-head">
+          <h2 id="src-label">原文</h2>
+          <span class="meta" id="src-count">0 字</span>
+        </div>
+        <textarea id="src" placeholder="粘贴或输入待润色段落…" rows="10"></textarea>
+        <div class="tones" role="group" aria-label="语气">
+          <button type="button" class="chip is-on" data-tone="简洁" aria-pressed="true">简洁</button>
+          <button type="button" class="chip" data-tone="正式" aria-pressed="false">正式</button>
+          <button type="button" class="chip" data-tone="更口语" aria-pressed="false">更口语</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-go">开始润色</button>
+          <button type="button" class="btn btn-ghost" id="btn-cancel" disabled>取消</button>
+        </div>
+      </section>
+
+      <section class="pane pane-out" aria-labelledby="out-label">
+        <div class="pane-head">
+          <h2 id="out-label">润色结果</h2>
+          <button type="button" class="btn btn-quiet" id="btn-copy" disabled>复制结果</button>
+        </div>
+        <div class="out" id="out" aria-live="polite">
+          <p class="placeholder" id="out-placeholder">结果将在此逐字出现。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="history" aria-labelledby="hist-label">
+      <div class="hist-head">
+        <h2 id="hist-label">最近润色</h2>
+        <button type="button" class="btn btn-quiet" id="btn-clear-hist">清空</button>
+      </div>
+      <div class="hist-strip" id="hist-strip"></div>
+    </section>
+      <footer class="colophon">文案润色 · pocket-ai-rewrite-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

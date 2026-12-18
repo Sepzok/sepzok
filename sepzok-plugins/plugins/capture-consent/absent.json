@@ -1,0 +1,14 @@
+{
+  "default": {
+    "ok": false,
+    "status": 404,
+    "body": { "error": "当前安装包没有传感器采集确认" }
+  },
+  "methods": {
+    "complete": {
+      "ok": true,
+      "status": 200,
+      "body": { "allowed": false }
+    }
+  }
+}

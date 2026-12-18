@@ -1,0 +1,671 @@
+{
+  "format": "sepzap-loop-decide-cases",
+  "version": 1,
+  "cases": [
+    {
+      "id": "qa-finished",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "用本地存储即可",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": false
+      },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "qa-must-not-nudge",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": false
+      },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "app-mutate-first-nudge",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": false
+      },
+      "expectAction": "force_finish",
+      "expectHintContains": "立刻调用 finish"
+    },
+    {
+      "id": "app-mutate-first-must-not-finish",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": false
+      },
+      "forbidAction": "done"
+    },
+    {
+      "id": "app-mutate-second-accept-prose",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": true,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": false
+      },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "app-mutate-question-awaits",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "要横屏还是竖屏？",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": false
+      },
+      "expectAction": "awaiting_user"
+    },
+    {
+      "id": "skip-end-check-no-nudge",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "skipNudge": true
+      },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "page-first-prose-retry",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "page",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "<html>方案</html>",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": true,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": true
+      },
+      "expectAction": "page_retry"
+    },
+    {
+      "id": "minicpm2b-first-prose-retry-allows-fences",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "```html\\n<p></p>\\n```",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": true,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": true,
+        "packId": "official.suite"
+      },
+      "expectAction": "page_retry",
+      "expectHintContains": "围栏贴齐"
+    },
+    {
+      "id": "page-first-prose-must-not-finish",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "page",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "<html>方案</html>",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": true,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": true
+      },
+      "forbidAction": "done"
+    },
+    {
+      "id": "page-second-prose-error",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "page",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "<html>方案</html>",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": true,
+        "pageRetried": true,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": true
+      },
+      "expectAction": "error",
+      "expectKind": "page_need_tool"
+    },
+    {
+      "id": "length-continue",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "半截",
+        "finishReason": "length",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": false
+      },
+      "expectAction": "length_continue"
+    },
+    {
+      "id": "empty-with-files-error",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": false,
+        "assistantText": "",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": false,
+        "skipNudge": false
+      },
+      "expectAction": "error",
+      "expectKind": "no_answer_no_edit"
+    },
+    {
+      "id": "after-tools-ask-wins",
+      "fn": "decideAfterTools",
+      "input": { "awaiting": true, "finished": true, "atMaxTurns": false },
+      "expectAction": "awaiting_user"
+    },
+    {
+      "id": "after-tools-finish",
+      "fn": "decideAfterTools",
+      "input": { "awaiting": false, "finished": true, "atMaxTurns": false },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "after-tools-turn-cap",
+      "fn": "decideAfterTools",
+      "input": { "awaiting": false, "finished": false, "atMaxTurns": true },
+      "expectAction": "done",
+      "expectEndReason": "effort_cap"
+    },
+    {
+      "id": "after-tools-continue",
+      "fn": "decideAfterTools",
+      "input": { "awaiting": false, "finished": false, "atMaxTurns": false },
+      "expectAction": "continue"
+    },
+    {
+      "id": "after-tools-wait-confirm",
+      "fn": "decideAfterTools",
+      "input": {
+        "awaiting": false,
+        "finished": false,
+        "atMaxTurns": false,
+        "waitingConfirm": true
+      },
+      "expectAction": "done",
+      "expectEndReason": "finished"
+    },
+    {
+      "id": "after-tools-ask-beats-wait-confirm",
+      "fn": "decideAfterTools",
+      "input": {
+        "awaiting": true,
+        "finished": false,
+        "atMaxTurns": false,
+        "waitingConfirm": true
+      },
+      "expectAction": "awaiting_user"
+    },
+    {
+      "id": "question-detect",
+      "fn": "looksLikeUserQuestion",
+      "input": { "text": "要横屏还是竖屏？" },
+      "expectBool": true
+    },
+    {
+      "id": "question-reject-prose",
+      "fn": "looksLikeUserQuestion",
+      "input": { "text": "列表做好了" },
+      "expectBool": false
+    },
+    {
+      "id": "nudge-app-mutate",
+      "fn": "canNudgeFinish",
+      "input": {
+        "mutated": true,
+        "workspaceTag": "app",
+        "awaiting": false,
+        "finished": false
+      },
+      "expectBool": true
+    },
+    {
+      "id": "nudge-not-page",
+      "fn": "canNudgeFinish",
+      "input": {
+        "mutated": true,
+        "workspaceTag": "page",
+        "awaiting": false,
+        "finished": false
+      },
+      "expectBool": false
+    },
+    {
+      "id": "nudge-light-app-pack-workspace",
+      "fn": "canNudgeFinish",
+      "input": {
+        "mutated": true,
+        "workspaceTag": "light-app",
+        "awaiting": false,
+        "finished": false
+      },
+      "expectBool": true
+    },
+    {
+      "id": "retry-standalone-pack",
+      "fn": "deriveRetryNoToolTextOnce",
+      "input": {
+        "packId": "official.standalone",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": true
+    },
+    {
+      "id": "retry-suite-pack",
+      "fn": "deriveRetryNoToolTextOnce",
+      "input": {
+        "packId": "official.suite",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "retry-minicpm-pack",
+      "fn": "deriveRetryNoToolTextOnce",
+      "input": {
+        "packId": "official.minicpm",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": true
+    },
+    {
+      "id": "retry-minicpm2b-pack",
+      "fn": "deriveRetryNoToolTextOnce",
+      "input": {
+        "packId": "official.minicpm2b",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "suite-chat-salvage-previews",
+      "fn": "decideSuiteChatAfterReply",
+      "input": {
+        "locale": "zh-CN",
+        "salvaged": true,
+        "emptyStarter": false,
+        "truncated": false,
+        "lengthContinues": 0
+      },
+      "expectAction": "preview_and_finish"
+    },
+    {
+      "id": "suite-chat-truncated-continues",
+      "fn": "decideSuiteChatAfterReply",
+      "input": {
+        "locale": "zh-CN",
+        "salvaged": false,
+        "emptyStarter": true,
+        "truncated": true,
+        "lengthContinues": 0
+      },
+      "expectAction": "length_continue"
+    },
+    {
+      "id": "suite-chat-miss-stops",
+      "fn": "decideSuiteChatAfterReply",
+      "input": {
+        "locale": "zh-CN",
+        "salvaged": false,
+        "emptyStarter": true,
+        "truncated": false,
+        "lengthContinues": 0
+      },
+      "expectAction": "done_incomplete"
+    },
+    {
+      "id": "suite-chat-empty-shell-stops",
+      "fn": "decideSuiteChatAfterReply",
+      "input": {
+        "locale": "zh-CN",
+        "salvaged": true,
+        "emptyStarter": true,
+        "truncated": false,
+        "lengthContinues": 0
+      },
+      "expectAction": "done_incomplete"
+    },
+    {
+      "id": "suite-chat-followup-miss-stops",
+      "fn": "decideSuiteChatAfterReply",
+      "input": {
+        "locale": "zh-CN",
+        "salvaged": false,
+        "emptyStarter": false,
+        "truncated": false,
+        "lengthContinues": 0
+      },
+      "expectAction": "done_incomplete"
+    },
+    {
+      "id": "retry-not-official-app",
+      "fn": "deriveRetryNoToolTextOnce",
+      "input": { "packId": "official.app", "workspace": "light-app", "domain": "app" },
+      "expectBool": false
+    },
+    {
+      "id": "run-end-check-app",
+      "fn": "deriveRunEndCheck",
+      "input": { "packId": "official.app", "workspace": "light-app", "domain": "app" },
+      "expectBool": true
+    },
+    {
+      "id": "run-end-check-standalone",
+      "fn": "deriveRunEndCheck",
+      "input": {
+        "packId": "official.standalone",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "run-end-check-suite",
+      "fn": "deriveRunEndCheck",
+      "input": {
+        "packId": "official.suite",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "run-end-check-minicpm",
+      "fn": "deriveRunEndCheck",
+      "input": {
+        "packId": "official.minicpm",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "run-end-check-minicpm2b",
+      "fn": "deriveRunEndCheck",
+      "input": {
+        "packId": "official.minicpm2b",
+        "workspace": "light-app",
+        "domain": "app"
+      },
+      "expectBool": false
+    },
+    {
+      "id": "app-mutate-gates-not-ready-nudge",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "finishReady": false,
+        "skipNudge": false
+      },
+      "expectAction": "nudge_finish",
+      "expectHintContains": "任务尚未完成"
+    },
+    {
+      "id": "app-mutate-second-gates-not-ready-incomplete",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": true,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "finishReady": false,
+        "skipNudge": false
+      },
+      "expectAction": "done",
+      "expectEndReason": "incomplete"
+    },
+    {
+      "id": "app-mutate-first-force-must-not-finish",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "app",
+        "mutated": true,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "列表做好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "finishReady": true,
+        "skipNudge": false
+      },
+      "forbidAction": "done"
+    },
+    {
+      "id": "voxel-empty-island-prose-nudges-write",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "voxel",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "宫殿小岛搭好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": false,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "finishReady": false,
+        "skipNudge": false,
+        "packId": "official.voxel",
+        "emptyVoxelIsland": true
+      },
+      "expectAction": "nudge_finish",
+      "expectHintContains": "空白起始世界",
+      "forbidAction": "done"
+    },
+    {
+      "id": "voxel-empty-island-second-prose-incomplete",
+      "fn": "decideNoToolCalls",
+      "input": {
+        "locale": "zh-CN",
+        "workspaceTag": "voxel",
+        "mutated": false,
+        "hasFiles": true,
+        "hasAssistantText": true,
+        "assistantText": "宫殿小岛搭好了",
+        "finishReason": "stop",
+        "lengthContinues": 0,
+        "finishNudged": true,
+        "retryNoToolTextOnce": false,
+        "pageRetried": false,
+        "awaiting": false,
+        "finished": false,
+        "previewOk": true,
+        "finishReady": false,
+        "skipNudge": false,
+        "packId": "official.voxel",
+        "emptyVoxelIsland": true
+      },
+      "expectAction": "done",
+      "expectEndReason": "incomplete"
+    }
+  ]
+}

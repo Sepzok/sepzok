@@ -1,0 +1,9 @@
+{
+  "id": "mesh-data",
+  "hostSpaces": [
+    {
+      "key": "nodeMeshData",
+      "id": "node.mesh.data"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>分数绘本课</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">家长陪学 · 本地闯关</p>
+        <h1>分数绘本课</h1>
+      </div>
+      <div class="meta-stack">
+        <div class="progress-ring" aria-label="进度">
+          <span id="progress-text">0/0</span>
+        </div>
+        <p class="streak" id="streak" aria-live="polite">连对 0</p>
+      </div>
+    </header>
+
+    <p class="lede">看图选分数。适合家长带着孩子一起点选，进度保存在本机。</p>
+    <p class="tip" id="tip">—</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" id="lesson">
+      <p class="level-tag" id="level-tag">第 1 关</p>
+      <h2 id="prompt">—</h2>
+      <div class="visual" id="visual" aria-hidden="false"></div>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <section class="card result celebrate" id="result" hidden>
+      <p class="celebrate-kicker">全部通关</p>
+      <h2 id="result-title">本课完成</h2>
+      <p id="result-body">—</p>
+      <div class="celebrate-burst" aria-hidden="true"></div>
+      <div class="row">
+        <button type="button" class="btn" id="btn-again">再练一遍</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-progress">清除进度</button>
+      </div>
+    </section>
+
+    <p class="empty" id="empty" hidden>进度无法写入时仍可答题，但通关记录可能丢失。</p>
+
+    <div class="dialog" id="dialog" hidden>
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <h3 id="dialog-title">清除闯关进度？</h3>
+        <p class="dialog-body">将从第 1 关重新开始，连对也会清零。</p>
+        <div class="row">
+          <button type="button" class="btn btn-ghost" id="dialog-cancel">取消</button>
+          <button type="button" class="btn" id="dialog-ok">确认清除</button>
+        </div>
+      </div>
+    </div>
+      <footer class="colophon">分数原理闯关 · pocket-fraction-story-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

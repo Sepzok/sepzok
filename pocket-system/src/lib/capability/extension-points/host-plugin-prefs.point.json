@@ -1,0 +1,10 @@
+{
+  "id": "host-plugin-prefs",
+  "runtimeFields": [
+    {
+      "name": "isHostPluginUserEnabled",
+      "module": "./hostPluginPrefsRuntime.ts",
+      "export": "readIsHostPluginUserEnabled"
+    }
+  ]
+}

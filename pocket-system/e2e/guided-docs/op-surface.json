@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "attr": "data-op",
+  "aliases": ["data-guide-target"],
+  "nodes": [
+    {
+      "id": "dock.discover",
+      "match": { "selector": "[data-guide-target='discover-tab']" },
+      "roles": ["nav", "dock"],
+      "returnAfter": true
+    },
+    {
+      "id": "dock.settings",
+      "match": { "selector": "[data-guide-target='settings-tab']" },
+      "roles": ["nav", "dock"],
+      "returnAfter": true
+    },
+    {
+      "id": "dock.library",
+      "match": { "selector": "[data-guide-target='library-tab']" },
+      "roles": ["nav", "dock"],
+      "returnAfter": true
+    },
+    {
+      "id": "dock.project",
+      "match": { "selector": "[data-guide-target='dock-project']" },
+      "roles": ["nav", "dock", "primary"],
+      "returnAfter": true
+    },
+    {
+      "id": "soft.library-shelf",
+      "match": { "selector": ".library-store .shelf-card, .library-store [data-shelf-id]" },
+      "roles": ["soft"]
+    },
+    {
+      "id": "soft.settings-row",
+      "match": { "selector": ".settings-group-card a, .settings-group-card button, .settings-nav-row" },
+      "roles": ["soft"]
+    },
+    {
+      "id": "chrome.new-chat",
+      "match": { "selector": "[data-guide-target='new-chat']" },
+      "roles": ["nav", "primary"]
+    },
+    {
+      "id": "chrome.back",
+      "match": { "role": "button", "name": ["返回", "Back"] },
+      "roles": ["nav", "return"]
+    },
+    {
+      "id": "gate.legal-offline",
+      "match": { "role": "button", "name": ["不同意", "Disagree"], "waitHidden": "[data-testid=\"legal-prompt\"]" },
+      "roles": ["gate", "dismiss"]
+    },
+    {
+      "id": "gate.legal-agree",
+      "match": { "role": "button", "name": ["同意", "Agree"] },
+      "roles": ["gate", "dismiss"]
+    },
+    {
+      "id": "gate.cloudbase-confirm",
+      "match": { "role": "button", "name": ["确定访问", "Confirm access"] },
+      "roles": ["gate", "dismiss"]
+    },
+    {
+      "id": "online.mine.paste-connect",
+      "match": { "selector": "[data-testid='online.mine.paste-connect']" },
+      "roles": ["soft"]
+    },
+    {
+      "id": "online.mine.confirm-add",
+      "match": { "selector": "[data-testid='online.mine.confirm-add']" },
+      "roles": ["soft", "primary"]
+    },
+    {
+      "id": "online.mine.show-qr",
+      "match": { "selector": "[data-testid='online.mine.show-qr']" },
+      "roles": ["soft"]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "host-dock-tabs",
+      "steps": [
+        "dock.discover",
+        "dock.settings",
+        "dock.library",
+        "dock.project"
+      ]
+    },
+    {
+      "id": "host-library-open",
+      "steps": ["dock.library"]
+    },
+    {
+      "id": "host-settings-speech",
+      "steps": ["dock.settings"]
+    }
+  ]
+}

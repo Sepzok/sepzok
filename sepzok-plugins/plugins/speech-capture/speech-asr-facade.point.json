@@ -1,0 +1,21 @@
+{
+  "id": "speech-asr-facade",
+  "gatewayBlockedSpaces": [
+    "speech.asr"
+  ],
+  "lightAppConnections": [
+    "sepzok-speech"
+  ],
+  "lightAppCapabilities": [
+    "speech_recognize"
+  ],
+  "hostSpaces": [
+    {
+      "key": "speechAsr",
+      "id": "speech.asr"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "nativeLlmEngines": [
+    {
+      "packId": "needle-engine-ondevice",
+      "titleKey": "settings.ondevice.actionEngine",
+      "modelRole": "tool",
+      "version": "needle2",
+      "archive": "sepzap-needle-needle2-arm64.tar.bz2",
+      "bytes": 14765564,
+      "sha256": "1f5bd2f010a9c040979b25b177884a551ab72b9a71f4505e3bca0d0b1b6db2dd",
+      "minAvailMb": 80
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "wave7-clip-deform-mesh",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Deform Clip Mesh Fixture",
+      "meshLevel": "grid",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "lid", "parent": "root", "x": 0, "y": 10, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "lidMask",
+          "bone": "lid",
+          "texture": "textures/lid.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 2,
+          "cutout": [
+            [0.2, 0.2],
+            [0.8, 0.2],
+            [0.8, 0.8],
+            [0.2, 0.8]
+          ]
+        },
+        {
+          "id": "iris",
+          "bone": "root",
+          "texture": "textures/iris.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 1,
+          "clip": { "mask": "lidMask" },
+          "cutout": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1]
+          ]
+        },
+        {
+          "id": "cloth",
+          "bone": "root",
+          "texture": "textures/cloth.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 0,
+          "mesh": {
+            "verts": [
+              [-20, 20],
+              [20, 20],
+              [20, -20],
+              [-20, -20]
+            ],
+            "indices": [0, 1, 2, 0, 2, 3],
+            "uvs": [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+              [0, 1]
+            ],
+            "weights": [
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "root", "w": 1 }],
+              [{ "bone": "lid", "w": 1 }],
+              [{ "bone": "lid", "w": 1 }]
+            ]
+          }
+        }
+      ]
+    },
+    "params": {},
+    "deformers": [
+      {
+        "id": "faceWarp",
+        "type": "warp",
+        "cols": 1,
+        "rows": 1,
+        "points": [
+          [0, 0],
+          [1, 0],
+          [0, 1],
+          [1, 1]
+        ],
+        "targets": ["cloth"]
+      }
+    ],
+    "motions": {
+      "liftLid": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 1,
+        "loop": true,
+        "tracks": [{ "target": "bone", "id": "lid", "prop": "y", "keys": [[0, 0], [0.5, 16], [1, 0]] }]
+      }
+    },
+    "textures": {
+      "textures/lid.png": "data:image/png;base64,AA==",
+      "textures/iris.png": "data:image/png;base64,AA==",
+      "textures/cloth.png": "data:image/png;base64,AA=="
+    }
+  },
+  "cases": [
+    {
+      "id": "free-mesh-skins",
+      "evaluate": { "motion": "liftLid", "time": 0.5 },
+      "expect": [
+        { "path": "parts.cloth.verts.2.y", "notZero": true },
+        { "path": "bones.lid.y", "approx": 26, "eps": 0.05 }
+      ]
+    },
+    {
+      "id": "clip-center-inside-mask",
+      "evaluate": {},
+      "expect": [
+        {
+          "clipContains": { "part": "iris", "point": [0, 10], "inside": true }
+        }
+      ]
+    },
+    {
+      "id": "clip-far-outside-mask",
+      "evaluate": {},
+      "expect": [
+        {
+          "clipContains": { "part": "iris", "point": [80, 80], "inside": false }
+        }
+      ]
+    }
+  ]
+}

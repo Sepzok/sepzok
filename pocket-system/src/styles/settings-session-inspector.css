@@ -1,0 +1,304 @@
+/* Session inspector. Loaded immediately after settings.css. */
+.session-inspector-summary-card {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+}
+
+.session-inspector-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.session-inspector-item {
+  padding: var(--space-3);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.session-inspector-summary {
+  cursor: pointer;
+  min-height: var(--touch);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-start;
+  gap: var(--space-2);
+  list-style: none;
+  user-select: none;
+}
+
+.session-inspector-summary::-webkit-details-marker {
+  display: none;
+}
+
+.session-inspector-summary-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.session-inspector-summary-main strong {
+  font-size: 0.95rem;
+}
+
+.session-inspector-summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  align-self: flex-start;
+  grid-column: 2;
+  grid-row: 1;
+  transition: transform 0.15s ease;
+}
+
+.session-inspector-item[open] > .session-inspector-summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.65em;
+}
+
+.session-inspector-body {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.session-inspector-send {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.session-inspector-send .btn {
+  width: 100%;
+  white-space: normal;
+}
+
+.session-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.session-inspector-grid dt {
+  font-size: 0.75rem;
+  color: var(--glass-ink-muted);
+}
+
+.session-inspector-grid dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+}
+
+.session-inspector-grid-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .session-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.session-inspector-transcript-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--glass-ink-muted);
+  margin-bottom: var(--space-1);
+}
+
+.session-inspector-turns,
+.session-inspector-error-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.session-inspector-turns li,
+.session-inspector-error-list li {
+  display: grid;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.session-inspector-turn-error,
+.session-inspector-error-list li {
+  padding: var(--space-2);
+  border-radius: var(--glass-radius-seg);
+  background: color-mix(in srgb, var(--color-danger, #c0392b) 8%, transparent);
+}
+
+.session-inspector-error-count {
+  color: var(--color-danger, #c0392b);
+  font-size: 0.85rem;
+}
+
+.session-inspector-role {
+  font-size: 0.75rem;
+  color: var(--glass-ink-muted);
+}
+
+.session-inspector-detail {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.75rem;
+  color: var(--glass-ink-muted);
+  font-family: inherit;
+}
+
+.session-inspector-file-body {
+  margin: 0;
+}
+
+.session-inspector-file-body-summary {
+  cursor: pointer;
+  min-height: var(--touch);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-start;
+  gap: var(--space-2);
+  list-style: none;
+  user-select: none;
+  font-size: 0.75rem;
+  color: var(--glass-ink-muted);
+}
+
+.session-inspector-file-body-summary::-webkit-details-marker {
+  display: none;
+}
+
+.session-inspector-file-body-summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.4em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  align-self: flex-start;
+  grid-column: 2;
+  grid-row: 1;
+  transition: transform 0.15s ease;
+}
+
+.session-inspector-file-body[open] > .session-inspector-file-body-summary::after {
+  transform: rotate(225deg);
+}
+
+.harness-rule-edit {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.harness-audience-tag {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-seg);
+  color: var(--glass-ink-muted);
+  vertical-align: middle;
+}
+
+.harness-audience-picker {
+  position: relative;
+}
+
+.harness-audience-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+  color: var(--glass-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.harness-audience-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.harness-audience-trigger.is-compact {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.studio-harness-cat {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.studio-harness-cat:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.studio-harness-cat-empty {
+  margin: 0;
+  padding: 0 0 var(--space-2);
+}
+
+.harness-audience-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 10rem;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-decision-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.harness-audience-option {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--glass-radius-seg);
+  background: transparent;
+  color: var(--glass-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.harness-audience-option.is-active,
+.harness-audience-option:hover {
+  background: var(--glass-card-bg);
+}

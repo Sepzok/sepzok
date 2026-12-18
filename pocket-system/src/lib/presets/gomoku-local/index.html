@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f2ebe0" />
+  <title>五子棋同机</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="menu">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="view view-menu" id="view-menu">
+      <header class="mast">
+        <p class="kicker">Grid Stone</p>
+        <h1 class="brand">五子棋同机</h1>
+        <p class="tagline">15×15 · 人机或双人 · 只在本机</p>
+      </header>
+      <div class="stats" aria-live="polite">
+        <p class="stat"><span class="stat-k">胜</span><span id="stat-win">0</span></p>
+        <p class="stat"><span class="stat-k">负</span><span id="stat-lose">0</span></p>
+        <p class="stat"><span class="stat-k">平</span><span id="stat-draw">0</span></p>
+      </div>
+      <p class="field-label" id="mode-label">对局模式</p>
+      <div class="chip-row" id="mode-row" role="group" aria-labelledby="mode-label">
+        <button type="button" class="chip is-on" data-mode="ai">人机（你执黑）</button>
+        <button type="button" class="chip" data-mode="hotseat">双人同机</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-start">开局</button>
+      <footer class="colophon">五子棋 · pocket-gomoku-local-* · 离线</footer>
+    </section>
+
+    <section class="view view-play" id="view-play" hidden>
+      <header class="play-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-menu">菜单</button>
+        <div class="turn-box">
+          <p class="turn-label" id="turn-label">黑方行棋</p>
+          <p class="turn-mode" id="turn-mode">人机</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-undo">悔棋</button>
+      </header>
+      <div class="board-wrap">
+        <canvas id="board" width="360" height="360" role="img" aria-label="五子棋盘"></canvas>
+      </div>
+      <p class="status" id="status" aria-live="polite">点空位落子</p>
+      <div class="toolbar">
+        <button type="button" class="btn btn-ghost" id="btn-restart">再来</button>
+        <button type="button" class="btn btn-primary" id="btn-hint" hidden>提示</button>
+      </div>
+    </section>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+/*
+ * 商店 · 应用行 / 卡片（清透玻璃）
+ * 官方货架行、归档应用行共用同一套：图标方块、名称单行省略、弱色副文字、标签、操作区。
+ * 只读 --glass-* 变量；模糊只在 html[data-backdrop-paint='ok'] 下；没有容器查询。
+ */
+
+.store-row-list {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.store-shelf-group {
+  display: grid;
+  gap: 10px;
+}
+
+.store-shelf-group-title {
+  margin: 12px 0 2px 4px;
+  color: var(--glass-ink-faint);
+  font-size: var(--glass-font-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.store-shelf-group:first-child .store-shelf-group-title {
+  margin-top: 0;
+}
+
+/* ── 行卡片 ───────────────────────────────────────────────────── */
+.store-row {
+  --store-icon: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 12px;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--store-row-radius);
+  background-color: var(--glass-card-bg);
+  box-shadow: 0 4px 16px rgba(var(--glass-shadow-rgb), 0.12);
+  color: var(--glass-ink);
+}
+
+html[data-backdrop-paint='ok'] .store-row {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+/* 操作区在名称下方整行：官方货架（主按钮 + 次按钮）。 */
+.store-row--stack.has-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.store-row.is-selected {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+}
+
+/* 虚拟列表每行占位 72px：卡片 64px + 下边距 8px，滚动位置按行高推算才不漂。 */
+.virtual-host-list-row > .store-row {
+  --store-icon: 48px;
+  height: 64px;
+  min-height: 64px;
+  margin: 0 16px 8px;
+  padding: 8px 10px 8px 8px;
+}
+
+.store-row-main {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--glass-radius-seg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.store-row-main:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── 图标方块：与首页图标同圆角比例与投影 ───────────────────────── */
+.store-row-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--store-icon);
+  height: var(--store-icon);
+  overflow: hidden;
+  border-radius: var(--icon-radius, 26%);
+  background-color: var(--glass-accent-soft);
+  box-shadow: var(--depth-icon);
+  color: var(--glass-accent-ink);
+}
+
+.store-row-icon-badge {
+  width: var(--store-icon) !important;
+  height: var(--store-icon) !important;
+  border-radius: var(--icon-radius, 26%);
+  overflow: hidden;
+}
+
+.store-row-icon-letter {
+  font-family: var(--font-display);
+  font-size: calc(var(--store-icon) * 0.4);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+/* 多选勾：玻璃圆，选中变主色。整行本来可点，勾只是状态。 */
+.library-select-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin: 0 10px;
+  /* 浅色卡片上圈要看得见：用弱墨色描边，不靠与卡片同色的控件边。 */
+  border: 1.5px solid rgba(var(--glass-ink-faint-rgb), 0.55);
+  border-radius: var(--glass-radius-pill);
+  background-color: transparent;
+  color: var(--glass-primary-ink);
+  font: inherit;
+  font-size: var(--glass-font-label);
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion);
+}
+
+.library-select-toggle.is-on {
+  border-color: transparent;
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+}
+
+/* ── 文字 ─────────────────────────────────────────────────────── */
+.store-row-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.store-row-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-row-subtitle {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-tip);
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 归档行副文字只留一行，卡片高度固定。 */
+.virtual-host-list-row .store-row-subtitle {
+  -webkit-line-clamp: 1;
+}
+
+/* ── 标签：一行，超出截断；状态用弱色圆角矩形，不和按钮同形 ─────── */
+.store-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.store-tag {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 8px;
+  overflow: hidden;
+  border-radius: var(--glass-radius-seg-inner);
+  background-color: var(--glass-tag-bg);
+  color: var(--glass-tag-ink);
+  font-size: var(--glass-font-small);
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-tag--status {
+  flex: none;
+  background-color: var(--glass-step-num-bg);
+  color: var(--glass-ink-muted);
+}
+
+/* ── 操作区 ───────────────────────────────────────────────────── */
+.store-row-action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* 官方货架：次按钮在左，主按钮靠右，两个同高同最小宽。 */
+.store-row-action-stack {
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.store-row-action-stack .btn.store-try {
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-select-toggle {
+    transition: none;
+  }
+}
+
+/* VirtualHostList already includes the row spacing in its 72px stride. */
+.store-row-list[data-virtual-host-list] {
+  gap: 0;
+  flex: none;
+}
+
+.store-row.is-selecting .library-select-toggle {
+  margin: 0;
+}
+
+.virtual-host-list-row > .store-row.is-selecting {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+
+.store-row.is-selecting .store-row-main {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  height: 100%;
+  padding-inline: 12px;
+  gap: 10px;
+}

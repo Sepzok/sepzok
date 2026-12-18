@@ -1,0 +1,1 @@
+export const STUDIO_HARNESS_FACADE_ID = 'studio-harness-facade'

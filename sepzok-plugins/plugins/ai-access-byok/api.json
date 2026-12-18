@@ -1,0 +1,17 @@
+{
+  "methods": [
+    {
+      "name": "listProviders",
+      "caller": "host"
+    },
+    {
+      "name": "saveKey",
+      "caller": "host"
+    },
+    {
+      "name": "test",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

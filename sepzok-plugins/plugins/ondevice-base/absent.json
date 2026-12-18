@@ -1,0 +1,7 @@
+{
+  "default": {
+    "ok": false,
+    "status": 501,
+    "body": { "error": "当前安装包没有本机模型管理", "code": "ondevice_base_missing" }
+  }
+}

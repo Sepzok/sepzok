@@ -1,0 +1,8 @@
+{
+  "lib": "libsepzok_image.so",
+  "sdcppRev": "be0e34480dad",
+  "ndk": "27.2.12479018",
+  "abi": "arm64-v8a",
+  "sha256": "d31eec0ad1072a71ecb8683490eebe96d0ef4f10b14ca4207e4f3f85233bd840",
+  "builtAt": "2026-09-11T10:58:05Z"
+}

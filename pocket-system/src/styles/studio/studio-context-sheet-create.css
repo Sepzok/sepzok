@@ -1,0 +1,322 @@
+/* Create IM: single ContextSheet-style layer; studio preview scene stays visible in the peek band. */
+
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full) {
+  /* Flex so the sheet can sit on the bottom while the scene fills above. */
+  min-height: 0;
+}
+
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding-top: calc(
+    var(--space-4, 16px) + var(--safe-top, env(safe-area-inset-top, 0px))
+  );
+  /* Uniform scrim over the peek (scheme A — system sheet seam). */
+  background: color-mix(in srgb, var(--color-scrim, #000) 36%, transparent);
+}
+
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)
+  .studio-create-sheet {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  order: 2;
+  align-self: stretch;
+}
+
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)
+  .studio-body {
+  order: 1;
+  flex: 1 1 auto;
+  padding-top: calc(
+    var(--space-4, 16px) + var(--safe-top, env(safe-area-inset-top, 0px))
+  );
+}
+
+/* Clear-glass sheet (docs/design/GLASS_STYLE.md): translucent tint, 1px lit
+   top edge, soft lift. Blur is added only where the paint probe says it
+   works; without it the flat token values keep the sheet readable. */
+.studio-create-sheet.base-chat-create {
+  /* Same fixed height as every context sheet: pages scroll inside, the window
+     does not grow or shrink with live messages. */
+  flex: 0 0 auto;
+  height: var(--context-sheet-height);
+  max-height: 100%;
+  margin-top: auto;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid var(--glass-sheet-edge);
+  border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
+  box-shadow: var(--glass-sheet-shadow);
+  background: var(--glass-sheet-bg);
+  color: var(--glass-ink);
+}
+
+html[data-backdrop-paint='ok'] .studio-create-sheet.base-chat-create {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+/* Drag bar and collapse handle in one: a tap folds the sheet to the app. */
+.studio-create-sheet-grabber {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 96px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.studio-create-sheet-grabber.is-handle {
+  cursor: pointer;
+}
+
+.studio-create-sheet-grabber.is-handle:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--glass-radius-pill);
+}
+
+.studio-create-sheet-grabber > .glass-grab {
+  margin: 0;
+}
+
+.studio.is-create-preview-full .studio-create-sheet.base-chat-create {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio-create-peer-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.studio-create-peer-page[hidden] {
+  display: none !important;
+}
+
+.studio-create-sheet .sepzok-companion-chrome .sepzok-companion-page-modal,
+.studio-create-sheet .sepzok-companion-chrome .sepzok-companion-page {
+  display: none !important;
+}
+
+.studio-create-plan-archive-subface {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg-panel, var(--color-bg));
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.studio-create-plan-archive-subface-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.studio-create-plan-archive-subface-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.studio-create-plan-archive-subface-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px 12px;
+}
+
+.studio-create-plan-pin {
+  position: relative;
+}
+/* History face: section bands (plan versions, app versions), rows tap to open. */
+.studio-create-history {
+  position: relative;
+  min-height: 100%;
+  padding-bottom: var(--space-4, 16px);
+}
+
+.studio-create-history-band {
+  padding-block: var(--space-2, 8px);
+}
+
+.studio-create-history-band + .studio-create-history-band {
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.studio-create-history-label {
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-4, 16px) var(--space-1, 4px);
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+
+.studio-create-history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio-create-history-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--space-4, 16px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.studio-create-history-row:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.studio-create-history-row:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+.studio-create-history-row-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-create-history-row-meta {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.studio-create-history-empty {
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.studio-create-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: var(--space-2, 8px) var(--space-4, 16px) var(--space-1, 4px);
+}
+
+.studio-create-history-head .studio-create-history-label {
+  padding: 0;
+}
+
+.studio-create-history-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-create-history-cap-hint {
+  margin: 0;
+  padding: 4px var(--space-4, 16px) 6px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.studio-create-history-subface-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.studio-create-history-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.studio-create-history-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.studio-create-history-diff-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-create-history-diff-heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.studio-create-history-diff-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-create-history-diff-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+.studio-create-history-diff-item.is-added {
+  color: var(--color-success, #16a34a);
+}
+
+.studio-create-history-diff-item.is-removed {
+  color: var(--color-danger, #dc2626);
+}
+
+.studio-create-history-diff-delta {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}

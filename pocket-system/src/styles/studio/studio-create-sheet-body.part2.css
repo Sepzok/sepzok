@@ -1,0 +1,206 @@
+.studio-create-sheet-body .create-guide-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.studio-create-sheet-body .studio-ask-hud {
+  margin-top: var(--space-3);
+}
+
+.studio-create-sheet-foot .studio-ask-hud {
+  margin-top: 0;
+}
+
+.studio-create-sheet-foot {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2) max(var(--space-4), var(--safe-right, 0px))
+    max(var(--space-3), var(--safe-bottom, 0px))
+    max(var(--space-4), var(--safe-left, 0px));
+  border-top: 0;
+  background: transparent;
+  position: relative;
+  z-index: 7;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+  /* Foot paints above the idea sheet. Its padding must not eat that sheet's taps. */
+  pointer-events: none;
+}
+
+.studio-create-sheet-foot > *:not(.studio-create-sheet-actions) {
+  pointer-events: auto;
+}
+
+.studio-create-sheet-foot > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Transient notes and prompts: out of flow, painted over the face above the
+   foot. Showing or hiding them must not change face or foot height. */
+.studio-create-foot-float {
+  position: absolute;
+  /* Pad the transparent lane generously so child --glass-card-shadow ambient
+     (0 16px 44px) fades naturally instead of being clipped into a square
+     shadow silhouette by overflow-y: auto (lane stays pointer-events: none). */
+  left: calc(max(var(--space-4), var(--safe-left, 0px)) - 24px);
+  right: calc(max(var(--space-4), var(--safe-right, 0px)) - 24px);
+  bottom: calc(100% + var(--space-2) - 40px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 40vh;
+  padding: 16px 24px 48px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  /* The container is only a lane. Each block is its own card, so a lone
+     stop button never sits inside an empty card. */
+  pointer-events: none;
+}
+
+.studio-create-foot-float > * {
+  pointer-events: auto;
+}
+
+.studio-create-foot-float > *:not(.studio-create-foot-stop) {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  color: var(--glass-ink);
+  box-shadow: var(--glass-card-shadow);
+  box-sizing: border-box;
+}
+
+/* Notice defaults add bottom margin; the float lane already gaps its cards. */
+.studio-create-foot-float > .notice {
+  margin: 0;
+}
+
+.studio-create-foot-float > .studio-create-foot-stop {
+  align-self: flex-end;
+}
+
+/* Stop: a calm tinted key with a stop glyph, not a red-outlined slab. Only the
+   glyph and label carry the danger colour. */
+.studio-create-foot-float > .studio-create-foot-stop .btn,
+.studio-create-foot-float > .studio-create-foot-stop button,
+.studio-create-plan-live-bar-stop .btn,
+.studio-create-plan-live-bar-stop button {
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 22%, var(--color-border));
+  border-radius: var(--glass-radius-seg);
+  background: color-mix(in srgb, var(--color-danger) 7%, var(--glass-decision-bg));
+  color: var(--color-danger);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+}
+
+.studio-create-foot-float > .studio-create-foot-stop .btn::before,
+.studio-create-plan-live-bar-stop .btn::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.studio-create-foot-float > .studio-create-foot-stop .btn:hover:not(:disabled),
+.studio-create-plan-live-bar-stop .btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  background: color-mix(in srgb, var(--color-danger) 12%, var(--glass-decision-bg));
+}
+
+.studio-create-foot-float:empty {
+  display: none;
+}
+
+.studio-create-foot-float > * {
+  margin: 0;
+}
+
+.studio-create-foot-float .studio-continue-bar {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* One compact row: message on the left, actions on the right. */
+.studio-create-foot-float .studio-continue-hint {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.studio-create-foot-float .studio-continue-bar > .host-action-bar {
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: auto;
+  margin: 0;
+}
+
+.studio-create-foot-float .studio-continue-bar > .host-action-bar > * {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding-inline: var(--space-4);
+}
+
+.studio-create-composer-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.create-preview-commands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.studio-create-sheet-foot .studio-composer-bar,
+.studio-create-sheet-foot .voice-first-composer-box {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* The band of the running app above the sheet is a control: tap it to
+   collapse the sheet and use the app. Sits under the sheet, over the app. */
+.studio-create-reveal {
+  position: absolute;
+  /* Same band as the ::before scrim (z-index 1, pointer-events none). Stay
+     under the sheet (z-index 2) so the panel keeps its own taps. */
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--context-sheet-height, min(84%, 720px));
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: #1a1410;
+  color: #f4efe4;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  overflow: hidden;
+}
+canvas.game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.hud-left {
+  position: absolute;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hearts {
+  display: flex;
+  gap: 6px;
+}
+.hearts img {
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  background: rgba(18, 14, 10, 0.55);
+  border: 1px solid rgba(232, 196, 96, 0.45);
+  border-radius: 8px;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.coin-icon {
+  width: 28px;
+  height: 28px;
+}
+.talk {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(520px, 92vw);
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 10px 14px 12px;
+  background: rgba(12, 16, 22, 0.82);
+  border: 2px solid #e8c460;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+.talk-por {
+  width: 96px;
+  height: 126px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 196, 96, 0.55);
+  flex: 0 0 auto;
+}
+.talk-name {
+  font-size: 15px;
+  color: #f0d78a;
+  margin-bottom: 4px;
+}
+.talk-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #f4efe4;
+}
+.hint {
+  position: fixed;
+  left: 50%;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: rgba(244, 239, 228, 0.72);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.error {
+  position: fixed;
+  inset: 16px;
+  z-index: 5;
+  background: #2a1010;
+  color: #ffc9c9;
+  padding: 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}

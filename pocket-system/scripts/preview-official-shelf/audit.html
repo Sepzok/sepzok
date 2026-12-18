@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>线上架 DOM 检验</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    #report { padding: 16px 20px 40px; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+    th, td { border: 1px solid #ddd6c8; padding: 8px 10px; text-align: left; font-size: 13px; vertical-align: top; }
+    th { background: #f3eee4; }
+    .fail { color: #8a1f1f; font-weight: 700; }
+    .ok { color: #1f6b3a; }
+    iframe { position: absolute; left: -9999px; width: 375px; height: 812px; border: 0; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <p class="kicker">Official shelf QA</p>
+      <h1>DOM / 首屏检验</h1>
+    </div>
+  </header>
+  <div id="report">正在加载 28 个应用…</div>
+  <script src="./audit.js"></script>
+</body>
+</html>

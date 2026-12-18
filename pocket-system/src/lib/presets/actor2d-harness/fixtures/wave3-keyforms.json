@@ -1,0 +1,66 @@
+{
+  "id": "wave3-keyforms",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Keyform Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "neck", "parent": "root", "x": 0, "y": 24, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "face",
+          "bone": "neck",
+          "texture": "textures/face.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.5,
+          "depth": 1
+        }
+      ]
+    },
+    "params": {
+      "gazeH": {
+        "min": -1,
+        "max": 1,
+        "default": 0,
+        "role": "lookX",
+        "bind": [],
+        "keyforms": [
+          { "value": -1, "bones": { "neck": { "rotation": -20 } } },
+          { "value": 0, "bones": { "neck": { "rotation": 0 } } },
+          { "value": 1, "bones": { "neck": { "rotation": 20 } } }
+        ]
+      }
+    },
+    "motions": {},
+    "textures": { "textures/face.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "mid-keyform-halfway",
+      "evaluate": { "params": { "gazeH": 0.5 } },
+      "expect": [
+        { "path": "params.gazeH", "approx": 0.5, "eps": 0.001 },
+        { "path": "bones.neck.rotation", "approx": 10, "eps": 0.05 }
+      ]
+    },
+    {
+      "id": "keyform-at-min",
+      "evaluate": { "params": { "gazeH": -1 } },
+      "expect": [{ "path": "bones.neck.rotation", "approx": -20, "eps": 0.05 }]
+    },
+    {
+      "id": "keyform-at-default",
+      "evaluate": {},
+      "expect": [{ "path": "bones.neck.rotation", "approx": 0, "eps": 0.05 }]
+    }
+  ]
+}

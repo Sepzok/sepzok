@@ -1,0 +1,48 @@
+# Poly Haven CC0 world packs (credit excerpt)
+
+Sources (CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/):
+
+Genre PBR packs (extra to core cc0-pbr):
+- nature: Nature / survival PBR (leaves, forestfl, gpath, mud, gravel, rface, pine, lgrass, cliff, mrock)
+- urban: Urban / modern PBR (asph3, bpave, cwall, plaster, rdamaged, cob4, pbrick, casph, cpave, wasph)
+- interior: Interior / cozy PBR (hparq, marble, itiles, lred, fpat, bleath, lamfl, dcarp, kwood, gtile)
+- scifi: Sci-fi / space PBR (mplate2, bmetal, mgrate, fwall, ciron, cside, pshut, cpanel, rtile, moon)
+- fantasy: Fantasy / medieval PBR (cbrick, mred, mwood, mbrick, cobf, mswall, thatch, monast, cbricks, jstone)
+- horror: Horror / decay PBR (rust3, dplast, crackc, dtiles, rshut, burned, dconc, rpaint, bbrick, mcob)
+- arid: Arid / arctic / coast PBR (rsand, sblocks, crackg, drymud, snow3, snow1, csand, oldss, asnow, lsand)
+- industrial: Industrial / racing PBR (rustm, atrack, pitlane, fbrick, ciron2, rcoarse, cwall7, wiron, bitumen, hacked)
+
+HDRI world (extra to core cc0-hdri):
+- autumn (nature)
+- storm (nature)
+- workshop (horror)
+- hangar (scifi)
+- studio2 (interior)
+- bamboo (fantasy)
+- vault (urban)
+- coast (arid)
+- farm (nature)
+- church (fantasy)
+- meadow (nature)
+- museum (industrial)
+- ring (urban)
+- bath (interior)
+- parking (horror)
+- fort (fantasy)
+- alps (nature)
+- spruit (nature)
+- garden (fantasy)
+- street (urban)
+- beach (arid)
+- cathedral (fantasy)
+- bridge (urban)
+- sunrise (nature)
+- hills (nature)
+- golf (nature)
+- loft (interior)
+- pool (interior)
+
+License: https://polyhaven.com/license
+The resized images are not stored in this repository (`pbr/` and `hdri/` are gitignored). This file is the credit excerpt. `index.json` records pack counts only. Sepzok downloads the packs at runtime.
+
+Prepared: 2026-08-15T16:25:05.698Z

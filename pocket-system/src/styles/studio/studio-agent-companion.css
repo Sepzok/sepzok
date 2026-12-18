@@ -1,0 +1,125 @@
+.sepzok-companion-chrome {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 12px;
+}
+.sepzok-companion-chrome.is-modal {
+  margin: 0;
+  position: absolute;
+  /* Cover the create head so it dims with the scrim; leave the foot
+     (plan confirm / four keys / composer) clear and clickable. */
+  top: 0;
+  right: 0;
+  bottom: var(--studio-create-foot, 0px);
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sepzok-companion-page {
+  border-radius: var(--radius-chrome);
+  border: 1px solid var(--glass-card-border);
+  padding: 10px 12px;
+  background-color: color-mix(in srgb, var(--glass-sheet-bg) 90%, transparent);
+  box-shadow: var(--glass-card-shadow);
+}
+.sepzok-companion-page-modal {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-scrim) 36%, transparent);
+  /* Dim the head band; keep the sheet below it (+ gap) so the rounded
+     top still reads as a layer. */
+  padding: calc(var(--studio-create-head, 0px) + var(--space-4, 16px)) 0 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: 0;
+}
+.sepzok-companion-page-modal-panel {
+  pointer-events: auto;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--glass-decision-bg);
+  padding: 12px 14px 16px;
+  border-top: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  display: flex;
+  flex-direction: column;
+  height: var(--context-sheet-height);
+}
+
+/*
+ * Plan page modal. A content-height panel leaves the chapter scrollport
+ * indefinite, so `.studio-plan-chapter { min-height: 100% }` resolves to auto
+ * and every chapter piles into one screen. The plan page is a paged document:
+ * fill the modal so one chapter is one screen (studio-showcase.css).
+ */
+.sepzok-companion-page-modal[data-page-id='light-app-plan']
+  > .sepzok-companion-page-modal-panel {
+  height: 100%;
+}
+
+.sepzok-companion-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.sepzok-companion-page-head-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sepzok-companion-page-head-trail {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.sepzok-companion-page-body {
+  margin-top: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sepzok-companion-chrome.is-fullscreen {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.sepzok-companion-page-fullscreen {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--color-bg);
+}
+.sepzok-companion-page-fullscreen-panel {
+  pointer-events: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  padding: 12px 14px 16px;
+}
+.sepzok-companion-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

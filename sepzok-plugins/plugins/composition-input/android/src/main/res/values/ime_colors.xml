@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everyday QWERTY — same paint as src/lib/mascot/tokens.ts -->
+    <color name="ime_qwerty_dough">#fff9ed</color>
+    <color name="ime_qwerty_tile">#fde4bf</color>
+    <color name="ime_qwerty_stroke">#5c3a24</color>
+    <color name="ime_qwerty_eye">#1a1a1a</color>
+    <color name="ime_qwerty_panel">#f6efe3</color>
+    <color name="ime_qwerty_key_press">#efe0c4</color>
+    <color name="ime_qwerty_special">#f3d7a8</color>
+    <color name="ime_qwerty_special_press">#e8c48a</color>
+    <color name="ime_qwerty_shift_on">#f0c98a</color>
+    <color name="ime_qwerty_enter">#5c3a24</color>
+    <color name="ime_qwerty_enter_press">#4a2e1c</color>
+    <color name="ime_qwerty_ink">#5c3a24</color>
+    <color name="ime_qwerty_muted">#8a6a50</color>
+    <color name="ime_qwerty_enter_ink">#fff9ed</color>
+    <color name="ime_secret_ink">#1c1c1e</color>
+    <color name="ime_secret_muted">#6e6e78</color>
+    <color name="ime_secret_enter_ink">#ffffff</color>
+</resources>

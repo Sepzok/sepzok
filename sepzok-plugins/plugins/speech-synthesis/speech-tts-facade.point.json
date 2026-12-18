@@ -1,0 +1,18 @@
+{
+  "id": "speech-tts-facade",
+  "gatewayBlockedSpaces": [
+    "speech.tts"
+  ],
+  "lightAppCapabilities": [
+    "speech_synthesis"
+  ],
+  "hostSpaces": [
+    {
+      "key": "speechTts",
+      "id": "speech.tts"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

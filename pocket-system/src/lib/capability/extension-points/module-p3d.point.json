@@ -1,0 +1,22 @@
+{
+  "id": "module-p3d",
+  "gatewayBlockedSpaces": [
+    "module.p3d"
+  ],
+  "runtimeFields": [
+    {
+      "name": "p3dGranted",
+      "module": "./p3dRuntime.ts",
+      "export": "readP3dGranted"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "p3d",
+      "id": "module.p3d"
+    }
+  ],
+  "hostPluginKinds": [
+    "host-module"
+  ]
+}

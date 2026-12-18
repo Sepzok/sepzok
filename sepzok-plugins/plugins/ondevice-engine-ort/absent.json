@@ -1,0 +1,11 @@
+{
+  "routes": [
+    { "prefix": "ocr/", "bridge": "ocr" },
+    { "prefix": "detect/", "bridge": "detect" }
+  ],
+  "default": {
+    "ok": false,
+    "status": 400,
+    "body": { "error": "未知方法：{{method}}" }
+  }
+}

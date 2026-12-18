@@ -1,0 +1,180 @@
+{
+  "models": [
+    {
+      "id": "sepzok.home",
+      "title": "随造首页",
+      "fields": [
+        { "name": "name", "type": "char", "title": "名称", "required": true }
+      ]
+    },
+    {
+      "id": "sepzok.light_app",
+      "title": "轻应用",
+      "fields": [
+        { "name": "name", "type": "char", "title": "名称", "required": true }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "sepzok.action_phone",
+      "title": "手机视图",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-phone"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_desktop",
+      "title": "桌面视图",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-desktop"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_node",
+      "title": "随造节点",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-node"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_enter_studio",
+      "title": "进入创作页",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-studio"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_discover",
+      "title": "发现",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-discover"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_settings",
+      "title": "设置",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-settings"],
+      "domain": []
+    },
+    {
+      "id": "sepzok.action_workspace",
+      "title": "编程工作台",
+      "res_model": "sepzok.home",
+      "view_mode": ["sepzok-desktop"],
+      "domain": []
+    }
+  ],
+  "menus": [
+    {
+      "id": "sepzok.menu_root",
+      "title": "随造",
+      "parent": null,
+      "sequence": 1,
+      "actionId": null
+    },
+    {
+      "id": "sepzok.menu_phone",
+      "title": "手机视图",
+      "parent": "sepzok.menu_root",
+      "sequence": 10,
+      "actionId": "sepzok.action_phone"
+    },
+    {
+      "id": "sepzok.menu_desktop",
+      "title": "桌面视图",
+      "parent": "sepzok.menu_root",
+      "sequence": 20,
+      "actionId": "sepzok.action_desktop"
+    },
+    {
+      "id": "sepzok.menu_node",
+      "title": "随造节点",
+      "parent": "sepzok.menu_root",
+      "sequence": 30,
+      "actionId": "sepzok.action_node"
+    },
+    {
+      "id": "sepzok.menu_create",
+      "title": "创建",
+      "parent": "sepzok.menu_root",
+      "sequence": 40,
+      "actionId": null
+    },
+    {
+      "id": "sepzok.menu_enter_studio",
+      "title": "进入创作页",
+      "parent": "sepzok.menu_create",
+      "sequence": 10,
+      "actionId": "sepzok.action_enter_studio"
+    },
+    {
+      "id": "sepzok.menu_discover",
+      "title": "发现",
+      "parent": "sepzok.menu_root",
+      "sequence": 50,
+      "actionId": "sepzok.action_discover"
+    },
+    {
+      "id": "sepzok.menu_settings",
+      "title": "设置",
+      "parent": "sepzok.menu_root",
+      "sequence": 60,
+      "actionId": "sepzok.action_settings"
+    },
+    {
+      "id": "sepzok.menu_workspace",
+      "title": "编程工作台",
+      "parent": "sepzok.menu_root",
+      "sequence": 65,
+      "actionId": "sepzok.action_workspace"
+    },
+    {
+      "id": "sepzok.menu_actions",
+      "title": "动作",
+      "parent": "sepzok.menu_root",
+      "sequence": 70,
+      "actionId": null
+    }
+  ],
+  "model_access": [
+    {
+      "id": "sepzok.access_home_user",
+      "model": "sepzok.home",
+      "group": "base.group_user",
+      "read": true,
+      "write": false,
+      "create": false,
+      "unlink": false
+    },
+    {
+      "id": "sepzok.access_home_system",
+      "model": "sepzok.home",
+      "group": "base.group_system",
+      "read": true,
+      "write": true,
+      "create": true,
+      "unlink": true
+    },
+    {
+      "id": "sepzok.access_light_app_user",
+      "model": "sepzok.light_app",
+      "group": "base.group_user",
+      "read": true,
+      "write": false,
+      "create": false,
+      "unlink": false
+    },
+    {
+      "id": "sepzok.access_light_app_system",
+      "model": "sepzok.light_app",
+      "group": "base.group_system",
+      "read": true,
+      "write": true,
+      "create": true,
+      "unlink": true
+    }
+  ],
+  "record_rules": []
+}

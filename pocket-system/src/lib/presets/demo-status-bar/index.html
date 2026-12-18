@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>状态栏主题</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">状态栏主题</p>
+        <p class="tagline">颜色跟随 themeColor</p>
+      </div>
+      <span class="pill" id="cap-pill">预览</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">预览</p>
+      <h1 class="stage-title">本页背景与主题色连续</h1>
+      <p class="stage-lead">状态栏颜色跟随应用 themeColor / colorScheme。勿从 iframe 调系统 UI；须包元数据声明。</p>
+      <div class="phone-bar" id="bar-label">STATUS BAR</div>
+      <div class="preview-body">
+        <p style="margin:0 0 8px;font-weight:700">本地色板预览</p>
+        <p class="tagline" id="theme-hint" style="margin:0">themeColor #0b6e4f · colorScheme dark</p>
+      </div>
+      <p class="field-label">点选色板</p>
+      <div class="swatches" id="swatches" role="group" aria-label="主题色">
+        <button type="button" class="swatch is-on" data-color="#0b6e4f" data-scheme="dark" style="background:#0b6e4f" aria-label="青绿"></button>
+        <button type="button" class="swatch" data-color="#1d3557" data-scheme="dark" style="background:#1d3557" aria-label="深蓝"></button>
+        <button type="button" class="swatch" data-color="#f4f6fa" data-scheme="light" style="background:#f4f6fa" aria-label="浅色"></button>
+        <button type="button" class="swatch" data-color="#7c2d12" data-scheme="dark" style="background:#7c2d12" aria-label="赭石"></button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-note">记下说明</button>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有记录。</p>
+    </section>
+    <footer class="colophon">状态栏主题 · themeColor · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "publicSiteOrigin": "https://sepzok.com",
+  "legalPaths": {
+    "privacy-policy": "/legal/zh-CN/privacy-policy.html",
+    "user-agreement": "/legal/zh-CN/user-agreement.html",
+    "close-account": "/account-delete.html",
+    "privacy-rights": "/privacy-rights.en.html",
+    "do-not-sell": "/do-not-sell.en.html"
+  }
+}

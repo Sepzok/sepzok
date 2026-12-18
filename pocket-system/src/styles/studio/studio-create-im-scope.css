@@ -1,0 +1,318 @@
+.studio-create-im-scope-tabs {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+  padding: 3px;
+  background: var(--glass-control-bg);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.studio-create-im-cascade.is-kit .studio-create-im-scope-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.studio-create-im-scope-tab {
+  appearance: none;
+  margin: 0;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 10px;
+  position: relative;
+  overflow: visible;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.studio-create-im-scope-tab::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.studio-create-im-scope-tab[aria-selected='true'] {
+  background-color: var(--glass-card-bg);
+  color: var(--glass-ink);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.studio-create-im-scope-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2px 12px;
+  min-width: 0;
+  padding: 0 0 6px;
+  overflow: visible;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.studio-create-im-scope-pick-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.studio-create-im-scope-pick-kicker {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 650;
+  color: var(--glass-ink-muted);
+  user-select: none;
+}
+
+.studio-create-im-scope-pick {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  min-height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.studio-create-im-scope-pick.is-bundle .studio-create-im-scope-pick-go {
+  font-weight: 700;
+}
+
+.studio-create-im-scope-pick-parent,
+.studio-create-im-scope-pick-sep {
+  flex: 0 0 auto;
+  color: var(--glass-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.studio-create-im-scope-pick-sep {
+  margin: 0 2px;
+}
+
+.studio-create-im-scope-pick-go,
+.studio-create-im-scope-pick-clear {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.studio-create-im-scope-pick-go {
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--glass-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.studio-create-im-scope-pick-go:has(+ .studio-create-im-scope-pick-clear) {
+  padding-right: 2px;
+}
+
+.studio-create-im-scope-pick-clear {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.studio-create-im-scope-pick-clear::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.studio-create-im-scope-pick-go:hover,
+.studio-create-im-scope-pick-clear:hover {
+  color: var(--glass-ink);
+}
+
+.studio-create-im-scope-pick-go:focus-visible,
+.studio-create-im-scope-pick-clear:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-create-im-scope-body {
+  display: grid;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.studio-create-im-scope-body.has-lower {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 0;
+  gap: 8px;
+}
+
+.studio-create-im-multi {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.studio-create-im-multi:hover {
+  color: var(--glass-ink);
+}
+
+.studio-create-im-multi:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-create-im-multi:active {
+  transform: scale(0.97);
+}
+
+.studio-create-im-multi[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.studio-create-im-commands {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--touch);
+  padding: 2px 0 0;
+  align-items: stretch;
+}
+
+/* Size the row from the tallest wrapped label on the first WebKit layout. */
+.studio-create-im-commands.host-action-bar:not(.is-iterate-opener) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.studio-create-im-commands.host-action-bar > .btn {
+  min-width: 0;
+  padding: 6px;
+  font-size: var(--glass-font-label);
+}
+
+.studio-create-im-commands > .btn {
+  border-radius: 10px;
+}
+
+.studio-create-im-commands > .btn:not(.btn-primary) {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--color-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink);
+  font-weight: 650;
+}
+
+.studio-create-im-commands > .btn:not(.btn-primary):hover:not(:disabled) {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--color-hover);
+  box-shadow: none;
+}
+
+.studio-create-im-commands > .btn.btn-primary {
+  flex: 1 1 0;
+  font-weight: 650;
+}
+
+.studio-create-im-actions.is-iterate-opener {
+  width: auto;
+  padding: 0;
+}
+
+.studio-create-im-commands.is-iterate-opener {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0;
+  justify-content: stretch;
+}
+
+.studio-create-im-commands.is-iterate-opener > .btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.studio-create-im-actions.has-cascade .studio-create-im-commands {
+  padding-top: 8px;
+  border-top: 0;
+}
+
+.studio-create-im-choice.is-child,
+.studio-create-im-lane.is-child {
+  padding-left: 12px;
+  margin-left: 2px;
+  border-left: 2px solid
+    color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
+}
+
+.studio-create-im-choice-title {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--glass-ink-muted);
+}
+
+.studio-create-im-choice > .studio-create-im-choice-title {
+  flex: 0 0 100%;
+  width: auto;
+}

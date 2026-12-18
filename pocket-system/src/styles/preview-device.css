@@ -1,0 +1,651 @@
+/* Hallmark · component: preview-device-chrome · genre: modern-minimal
+ * states: default · hover · focus-visible · active · disabled · loading
+ * contrast: pass (face on bezel body)
+ * pre-emit: P4 H4 E5 S5 R4 V4 — product-still wow, not a muted gray mockup
+ */
+.preview-device-fit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.preview-device-scaled {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.preview-device,
+.preview-float-host {
+  /* Matte near-black chassis (Simulator-like); not silver metal. */
+  --preview-bezel-body: #141416;
+  --preview-bezel-ring: #2c2c30;
+  --preview-bezel-face: #f5f5f7;
+  --preview-bezel-press: #0e0e10;
+  --preview-bezel-metal-hi: #3a3a40;
+  --preview-bezel-metal-mid: #1c1c1f;
+  --preview-bezel-metal-lo: #0a0a0c;
+  --preview-bezel-spec-hi: rgba(255, 255, 255, 0.14);
+  --preview-bezel-spec-mid: rgba(255, 255, 255, 0.05);
+  --preview-bezel-spec-lo: rgba(0, 0, 0, 0.45);
+  --preview-bezel-shade: rgba(0, 0, 0, 0.55);
+  --preview-glass-hi: rgba(255, 255, 255, 0.16);
+  --preview-glass-well: rgba(0, 0, 0, 0.42);
+  --preview-island-face: #050506;
+  /* Soft ambient under the phone; rail buttons keep the tighter elev. */
+  --preview-device-elev: 0 10px 24px rgba(15, 18, 24, 0.1),
+    0 28px 56px rgba(15, 18, 24, 0.16);
+  --preview-float-elev: 0 8px 16px rgba(20, 22, 28, 0.14),
+    0 22px 44px rgba(20, 22, 28, 0.18);
+}
+
+.preview-device {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--glass-card-bg);
+}
+
+.preview-device.is-bezel {
+  --preview-bezel-visual-radius: 47px;
+  --preview-bezel-visual-ring: 10px;
+  overflow: visible;
+  background: var(--glass-card-bg);
+  box-shadow: var(--preview-device-elev);
+  border-radius: 47px;
+}
+
+.preview-device.is-plain {
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-card-bg);
+}
+
+.preview-device-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--glass-card-bg);
+  border-radius: inherit;
+}
+
+.preview-device.is-bezel .preview-device-stage {
+  box-shadow:
+    inset 0 0 0 0.5px var(--preview-glass-hi),
+    inset 0 0 0 1.5px var(--preview-glass-well);
+}
+
+.preview-device-stage .preview-frame,
+.preview-device-stage iframe,
+.preview-device-stage .preview-native-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.preview-device-chassis {
+  position: absolute;
+  inset: calc(-1 * var(--preview-bezel-visual-ring, 10px));
+  z-index: 0;
+  overflow: hidden;
+  border-radius: calc(
+    var(--preview-bezel-visual-radius, 47px) + var(--preview-bezel-visual-ring, 10px)
+  );
+  background: linear-gradient(
+    168deg,
+    var(--preview-bezel-metal-hi) 0%,
+    var(--preview-bezel-metal-mid) 22%,
+    var(--preview-bezel-body) 48%,
+    var(--preview-bezel-metal-lo) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--preview-bezel-spec-hi),
+    inset 0 -1px 1px var(--preview-bezel-shade),
+    0 0 0 0.5px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.preview-device-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--preview-bezel-spec-mid) 0%,
+    transparent 18%,
+    transparent 78%,
+    var(--preview-bezel-spec-lo) 100%
+  );
+  pointer-events: none;
+}
+
+.preview-device-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 126px;
+  height: 37px;
+  padding: 0 10px 0 0;
+  transform: translateX(-50%);
+  border-radius: 19px;
+  background: var(--preview-island-face);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.preview-device-island-lens {
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: radial-gradient(circle at 35% 30%, #4a5c78 0%, #1a2434 42%, #07080c 74%);
+  box-shadow: inset 0 0 0 1px rgba(90, 130, 190, 0.35);
+}
+
+.preview-device-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 4;
+  width: 134px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #1a1a1c;
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.preview-device-btns {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.preview-device-btn {
+  position: absolute;
+  /* Raised side keys: same family as the matte chassis, but a step lighter so they read. */
+  background: linear-gradient(180deg, #5a5a62 0%, #2e2e34 42%, #121214 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(0, 0, 0, 0.55);
+  border-radius: 1.5px;
+}
+
+/* Ring is 10px; keys sit 4px past the outer chassis edge. */
+.preview-device-btn.is-silent {
+  top: 148px;
+  left: -14px;
+  width: 4px;
+  height: 22px;
+}
+
+.preview-device-btn.is-vol-up {
+  top: 198px;
+  left: -14px;
+  width: 4px;
+  height: 42px;
+}
+
+.preview-device-btn.is-vol-down {
+  top: 248px;
+  left: -14px;
+  width: 4px;
+  height: 42px;
+}
+
+.preview-device-btn.is-power {
+  top: 220px;
+  right: -14px;
+  left: auto;
+  width: 4px;
+  height: 64px;
+}
+
+.preview-device-keyboard {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: var(--preview-keyboard-inset, 280px);
+  background: #d8dbe0;
+  pointer-events: none;
+}
+
+.preview-device[data-preview-pointer='coarse'] :is(button, a, [role='button']):hover {
+  /* Preview is a phone frame: hover is not the primary state. */
+}
+
+.preview-float-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.preview-float-host.is-create-stage {
+  --preview-device-elev: 0 12px 28px rgba(15, 18, 24, 0.1),
+    0 40px 72px rgba(15, 18, 24, 0.18);
+  --preview-float-elev: 0 2px 4px rgba(20, 22, 28, 0.12),
+    0 16px 28px rgba(20, 22, 28, 0.14),
+    0 48px 80px rgba(20, 22, 28, 0.2);
+  background: radial-gradient(
+    ellipse 58% 46% at 48% 34%,
+    var(--glass-card-bg) 0%,
+    color-mix(in srgb, var(--glass-card-bg) 62%, var(--glass-card-bg)) 36%,
+    var(--color-bg) 78%
+  );
+}
+
+.preview-float {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.preview-float.is-pip {
+  pointer-events: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  cursor: grab;
+  touch-action: none;
+}
+
+.preview-float.is-pip .preview-float-stage {
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+/* Chassis sits outside the glass; ring thickness is --preview-bezel-visual-ring. */
+.preview-float-scene-wrap.is-bezel-host {
+  box-sizing: border-box;
+  border-radius: var(--preview-bezel-visual-radius);
+  background: transparent;
+  box-shadow: var(--preview-device-elev);
+  overflow: visible;
+}
+
+.preview-float-scene-wrap.is-bezel-host > .preview-device-island {
+  top: calc(10px * var(--preview-device-scale, 1));
+  z-index: 4;
+  width: calc(126px * var(--preview-device-scale, 1));
+  height: calc(37px * var(--preview-device-scale, 1));
+  padding-right: calc(10px * var(--preview-device-scale, 1));
+  border-radius: calc(19px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host > .preview-device-island .preview-device-island-lens {
+  width: calc(11px * var(--preview-device-scale, 1));
+  height: calc(11px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host > .preview-device-home {
+  bottom: calc(8px * var(--preview-device-scale, 1));
+  z-index: 4;
+  width: calc(134px * var(--preview-device-scale, 1));
+  height: calc(5px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device-btn.is-silent {
+  top: calc(148px * var(--preview-device-scale, 1));
+  left: calc(-14px * var(--preview-device-scale, 1));
+  width: calc(4px * var(--preview-device-scale, 1));
+  height: calc(22px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device-btn.is-vol-up {
+  top: calc(198px * var(--preview-device-scale, 1));
+  left: calc(-14px * var(--preview-device-scale, 1));
+  width: calc(4px * var(--preview-device-scale, 1));
+  height: calc(42px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device-btn.is-vol-down {
+  top: calc(248px * var(--preview-device-scale, 1));
+  left: calc(-14px * var(--preview-device-scale, 1));
+  width: calc(4px * var(--preview-device-scale, 1));
+  height: calc(42px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device-btn.is-power {
+  top: calc(220px * var(--preview-device-scale, 1));
+  right: calc(-14px * var(--preview-device-scale, 1));
+  width: calc(4px * var(--preview-device-scale, 1));
+  height: calc(64px * var(--preview-device-scale, 1));
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device.is-bezel,
+.preview-float-scene-wrap.is-bezel-host .preview-device.is-plain {
+  box-shadow: none;
+  border-radius: 47px;
+  background: var(--glass-card-bg);
+}
+
+.preview-float-scene-wrap.is-bezel-host .preview-device-stage,
+.preview-float-scene-wrap.is-bezel-host .preview-device-stage iframe,
+.preview-float-scene-wrap.is-bezel-host .preview-device-stage .preview-frame {
+  border-radius: inherit;
+}
+
+.preview-float.is-inspect {
+  box-sizing: border-box;
+  align-items: flex-start;
+  overflow: visible;
+}
+
+.preview-float.is-inspect .preview-float-stage {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* Clip the page on the screen; keep overflow visible here so the outer ring paints. */
+.preview-float.is-inspect .preview-float-scene-wrap.is-bezel-host {
+  overflow: visible;
+}
+
+.preview-float.is-inspect.is-gutter-end {
+  flex-direction: row;
+}
+
+.preview-float.is-inspect.is-gutter-bottom {
+  flex-direction: column;
+}
+
+.preview-float.is-full {
+  pointer-events: auto;
+  inset: 0;
+  width: auto;
+  height: auto;
+  flex-direction: column;
+  border-radius: 0;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.preview-float-collapsed {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  pointer-events: auto;
+  box-shadow: none;
+}
+
+.preview-float-collapsed[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.preview-float-rail-slot {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.preview-float.is-gutter-end .preview-float-rail-slot {
+  flex-direction: column;
+}
+
+.preview-float.is-gutter-bottom .preview-float-rail-slot {
+  flex-direction: row;
+}
+
+.preview-float-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 4px;
+  min-width: 0;
+}
+
+.preview-float-rail-btn.btn {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  flex: 0 0 auto;
+  border-color: var(--preview-bezel-ring);
+  border-radius: 12px;
+  background: var(--preview-bezel-body);
+  color: var(--preview-bezel-face);
+  box-shadow: var(--preview-float-elev);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.preview-float-rail-btn.btn:hover:not(:disabled) {
+  border-color: var(--preview-bezel-ring);
+  background: var(--preview-bezel-ring);
+  color: var(--preview-bezel-face);
+}
+
+.preview-float-rail-btn.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.preview-float-rail-btn.btn:active:not(:disabled) {
+  background: var(--preview-bezel-press);
+  color: var(--preview-bezel-face);
+}
+
+.preview-float-rail-btn.btn:disabled,
+.preview-float-rail-btn.btn[data-state='loading'] {
+  opacity: 0.55;
+}
+
+.preview-float.is-gutter-bottom .preview-float-rail {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+}
+
+.preview-float.is-gutter-bottom .preview-float-rail-btn.btn {
+  width: auto;
+  flex: 1 1 0;
+}
+
+.preview-float-composer {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.preview-float.is-gutter-end {
+  flex-wrap: wrap;
+}
+
+.preview-float.is-gutter-end .preview-float-composer {
+  flex-basis: 100%;
+}
+
+.preview-float-full-exit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.preview-float-full-exit .preview-float-rail {
+  flex-direction: row;
+  padding: 0;
+}
+
+.preview-float-stage,
+.preview-float-rail-slot {
+  pointer-events: auto;
+}
+
+.preview-float-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-float-trial-hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-warn-border);
+  background: var(--glass-decision-bg);
+  color: var(--color-warn);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+  /* Banner must not block preview / test taps; only the dismiss control is live. */
+  pointer-events: none;
+}
+
+.preview-float-trial-hint-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.preview-float-trial-hint-dismiss {
+  flex: 0 0 auto;
+  appearance: none;
+  margin: -4px -2px -4px 0;
+  padding: 4px 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.preview-float-trial-hint-dismiss:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Create test tip: host margin under the phone, not over the glass/iframe. */
+.preview-float-host.is-create-stage > .preview-float-trial-hint.is-stage-below {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: auto;
+  bottom: 12px;
+  z-index: 40;
+}
+
+.preview-float.is-full .preview-float-stage {
+  height: 100%;
+}
+
+.preview-float-scene-wrap {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+.preview-float-screen {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  overflow: clip;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-card-bg);
+}
+
+/* Keep the phone chrome animating; do not paint the live trial while it scales. */
+.preview-float.is-origin-motion:not(.is-create-stage) .preview-float-screen {
+  visibility: hidden;
+}
+
+.preview-float-scene-wrap.is-bezel-host > .preview-float-screen {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 0.5px var(--preview-glass-hi),
+    inset 0 0 0 1.5px var(--preview-glass-well);
+}
+
+.preview-float-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform-origin: top left;
+}
+
+.preview-float-scene-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  zoom: 1;
+}
+
+.preview-native-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}

@@ -1,0 +1,31 @@
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4
+ * macrostructure: Playfield card
+ * theme: Recess blue
+ */
+:root {
+  --color-bg: oklch(96% 0.025 230);
+  --color-bg-2: oklch(91% 0.04 225);
+  --color-ink: oklch(24% 0.04 240);
+  --color-muted: oklch(45% 0.03 230);
+  --color-line: oklch(84% 0.03 230);
+  --color-accent: oklch(45% 0.12 250);
+  --color-accent-ink: oklch(99% 0.01 230);
+  --color-surface: oklch(99% 0.01 230);
+  --color-shadow: oklch(24% 0.04 240 / 0.12);
+  --space-md: 16px; --space-lg: 24px;
+  --radius-lg: 18px; --radius-pill: 999px;
+  --vvh: 100dvh;
+  --font-display: "Avenir Next Condensed", "PingFang SC", sans-serif;
+  --font-body: "Avenir Next", "PingFang SC", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow-x:clip;color:var(--color-ink);font-family:var(--font-body);font-size:16px;line-height:1.5;background:linear-gradient(180deg,var(--color-bg),var(--color-bg-2));-webkit-tap-highlight-color:transparent}
+.app{min-height:var(--vvh);max-width:440px;margin:0 auto;padding:calc(var(--space-md) + var(--safe-t, env(safe-area-inset-top, 0px))) var(--space-md) calc(var(--space-lg) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.brand{margin:0;font-family:var(--font-display);font-weight:750;font-size:clamp(1.55rem,5vw,2rem);letter-spacing:-.03em;line-height:1.15;font-style:normal;overflow-wrap:anywhere;min-width:0}
+.tagline{margin:4px 0 0;color:var(--color-muted);font-size:.9rem}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:1px solid var(--color-line);background:var(--color-surface);font-size:.78rem;font-weight:650;align-self:start}
+.lead{margin:0;color:var(--color-muted);font-size:.9rem}
+.stage{border-radius:var(--radius-lg);overflow:hidden;border:2px solid var(--color-ink);background:var(--color-surface);box-shadow:0 12px 0 oklch(78% 0.04 230);min-height:180px}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.colophon{margin:0;text-align:center;color:var(--color-muted);font-size:.78rem}

@@ -1,0 +1,38 @@
+/* One scrollport: the thread list. Body must not also scroll, or the last
+   bubbles sit under the in-flow composer and cannot be scrolled fully into view. */
+.host-chat-context-sheet .context-sheet-body {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.host-chat-context-sheet .host-root-voice-chat-sheet,
+.host-chat-context-sheet .voice-chat-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  height: 100%;
+}
+
+.host-chat-context-sheet .host-chat-thread-scroll-wrap {
+  flex: 1;
+  min-height: 0;
+}
+
+.host-chat-context-sheet .host-chat-thread-list {
+  /* Measured foot height on the panel; keeps scrollIntoView / focus clear of the bar. */
+  scroll-padding-bottom: max(16px, var(--context-sheet-foot, 0px));
+}
+
+.host-chat-context-sheet .host-chat-sheet-foot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.host-chat-context-sheet .host-chat-sheet-head-slot,
+.host-chat-context-sheet .host-chat-sheet-foot-slot {
+  display: contents;
+}

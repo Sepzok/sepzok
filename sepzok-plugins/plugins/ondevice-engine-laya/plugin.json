@@ -1,0 +1,56 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "provides": [
+    "ondevice.decision"
+  ],
+  "id": "ondevice-engine-laya",
+  "distribution": "open",
+  "platforms": ["android"],
+  "requires": [
+    "ondevice-base",
+    "ondevice-engine-ort"
+  ],
+  "androidPackage": "app.sepzok.plugin.laya",
+  "androidEntry": "app.sepzok.plugin.laya.LayaEnginePlugin",
+  "ondeviceEngines": [
+    {
+      "slotBackendId": "decision-ondevice-ort",
+      "backendId": "ort",
+      "modality": "decision",
+      "format": "onnx",
+      "nativeChannel": "decisionRpc",
+      "requiresKernelFacade": true,
+      "kernelFacadeId": "decision-ondevice-facade",
+      "slotId": "decision.ondevice",
+      "catalog": {
+        "groupId": "decision",
+        "groupOrder": 17,
+        "order": 11,
+        "facadeOrder": 10,
+        "settingsPage": "modules",
+        "manageMode": "conditional"
+      }
+    }
+  ],
+  "legacyIds": [
+    { "kind": "hostApi", "from": "sepzok.laya", "to": "sepzok.decision" },
+    { "kind": "hostApi", "from": "pocket.laya", "to": "sepzok.decision" },
+    { "kind": "hostApi", "from": "zaoget.laya", "to": "sepzok.decision" },
+    { "kind": "hostApi", "from": "sepzap.laya", "to": "sepzok.decision" },
+    { "kind": "connectionId", "from": "sepzok-laya", "to": "sepzok-decision" },
+    { "kind": "connectionId", "from": "pocket-laya", "to": "sepzok-decision" },
+    { "kind": "connectionId", "from": "zaoget-laya", "to": "sepzok-decision" },
+    { "kind": "connectionId", "from": "sepzap-laya", "to": "sepzok-decision" }
+  ],
+  "channelRegistrars": [
+    {
+      "module": "./web/registerDecisionOnDevice.ts",
+      "export": "registerDecisionOnDevicePlugins",
+      "order": 50
+    }
+  ]
+}

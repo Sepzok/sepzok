@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AAA 贴图质检</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-main">
+      <h1>AAA 贴图质检</h1>
+      <p class="sub">Poly Haven CC0 · 品类包 · 点开看 albedo / normal / rough + 球体光照</p>
+    </div>
+    <div id="status" class="status">加载清单…</div>
+  </header>
+  <nav class="chips" id="chips" aria-label="品类"></nav>
+  <main class="layout">
+    <section class="grid-wrap">
+      <div id="grid" class="grid"></div>
+    </section>
+    <aside class="detail" id="detail" hidden>
+      <div class="detail-head">
+        <div>
+          <h2 id="d-title"></h2>
+          <p id="d-meta" class="meta"></p>
+        </div>
+        <button type="button" class="btn" id="d-close">关闭</button>
+      </div>
+      <div class="maps">
+        <figure><img id="d-albedo" alt="albedo" /><figcaption>albedo</figcaption></figure>
+        <figure><img id="d-normal" alt="normal" /><figcaption>normal</figcaption></figure>
+        <figure><img id="d-rough" alt="rough" /><figcaption>rough</figcaption></figure>
+      </div>
+      <div class="sphere-wrap">
+        <canvas id="sphere" width="420" height="420"></canvas>
+        <p class="hint">MeshStandardMaterial · 旋转查看接缝与光照</p>
+      </div>
+      <label class="notes-label">质检笔记
+        <textarea id="d-notes" rows="3" placeholder="接缝 / 烘焙阴影 / 品类不符 / 重复…"></textarea>
+      </label>
+    </aside>
+  </main>
+  <script src="../../src/lib/presets/webgl-shared/three.min.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

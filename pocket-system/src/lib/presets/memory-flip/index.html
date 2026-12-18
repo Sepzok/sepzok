@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#1a1520" />
+  <title>翻牌配对</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast">
+      <div>
+        <p class="kicker">Night Orchard</p>
+        <h1 class="brand">翻牌配对</h1>
+        <p class="tagline">记位置 · 配对翻开 · 本机记录</p>
+      </div>
+      <div class="hud" aria-live="polite">
+        <p class="hud-item">步数 <strong id="moves">0</strong></p>
+        <p class="hud-item">用时 <strong id="timer">0:00</strong></p>
+      </div>
+    </header>
+    <p class="field-label" id="diff-label">难度</p>
+    <div class="chip-row" id="diff-row" role="group" aria-labelledby="diff-label">
+      <button type="button" class="chip" data-pairs="6">12 张</button>
+      <button type="button" class="chip is-on" data-pairs="8">16 张</button>
+      <button type="button" class="chip" data-pairs="10">20 张</button>
+    </div>
+    <div class="board" id="board" role="grid" aria-label="牌面"></div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-new">新局</button>
+      <p class="best" id="best">最佳 —</p>
+    </div>
+    <footer class="colophon">翻牌配对 · pocket-memory-flip-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

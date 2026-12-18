@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>实时开镜</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">实时开镜</p>
+        <p class="tagline">本机或其它我的设备</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="stage">
+      <p class="stage-kicker">预览</p>
+      <h1 class="stage-title">看实时画面</h1>
+      <p class="stage-lead">
+        点「开始预览」。本机有相机就用本机；没有时会让你选一台已连上的我的设备，对面点允许后就能看到画面。
+      </p>
+      <figure class="well" id="well">
+        <canvas id="preview" width="480" height="360" aria-label="相机预览"></canvas>
+        <p class="well-empty" id="well-empty">还没有画面</p>
+      </figure>
+      <p class="meta" id="meta">未开镜</p>
+      <div class="seg" role="group" aria-label="镜头">
+        <button type="button" class="seg-btn is-on" id="btn-facing-user" data-facing="user">前置</button>
+        <button type="button" class="seg-btn" id="btn-facing-env" data-facing="environment">后置</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-start">开始预览</button>
+        <button type="button" class="btn btn-ghost" id="btn-stop" disabled>结束预览</button>
+      </div>
+    </section>
+
+    <footer class="colophon">实时开镜 · sepzok.camera · 数据只在本机或你已允许的设备之间</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+.studio-preview-host {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.studio-create-underlay,
+.studio-create-underlay__host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.studio-create-underlay .studio-preview-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Before the first usable version: an empty light-app screen under the sheet.
+   Only the band above the sheet is visible, so the skeleton is one compact
+   identity row that fits the band whole (never a half-cut icon). */
+.studio-create-skeleton {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Top-aligned: the identity row sits just under the status bar, so it is
+     never cut by the sheet edge whatever the band height resolves to. */
+  justify-content: flex-start;
+  gap: 0;
+  box-sizing: border-box;
+  /* The visible band: from the top safe area to the top of the sheet. */
+  height: calc(100% - var(--context-sheet-height, 0px));
+  max-height: calc(100% - var(--context-sheet-height, 0px));
+  flex-grow: 0;
+  padding: calc(var(--safe-top, 0px) + var(--space-2, 8px)) 24px 0;
+  background: var(--color-bg);
+}
+
+.studio-create-skeleton__identity {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.studio-create-skeleton__icon {
+  flex: 0 0 auto;
+}
+
+.studio-create-skeleton__tile {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--glass-radius-seg);
+  border: 1px solid var(--glass-card-border);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.studio-create-skeleton__name {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--glass-ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.studio-create-skeleton__lines {
+  display: none;
+}
+
+/* Live scene in the band: fade the cut edge so no icon looks sliced. */
+.studio-create-underlay[data-peek-frozen='1'][data-scene='base']
+  .studio-preview-frame {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--context-sheet-height, 0px) - 28px),
+    transparent calc(100% - var(--context-sheet-height, 0px))
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--context-sheet-height, 0px) - 28px),
+    transparent calc(100% - var(--context-sheet-height, 0px))
+  );
+}
+
+.studio-preview-host .modal-backdrop {
+  pointer-events: auto;
+}
+
+/* Scene stays mounted and visible in the peek band above the create sheet. */
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)
+  .studio-preview-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)
+  .studio-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Keep closed-keyboard height so soft IME does not shrink the peek scene
+     (contain-fit zoom). Clip under the sheet; residual IME stays on the shell. */
+  bottom: auto;
+  height: calc(
+    var(--vvh-closed, var(--vvh, 100dvh)) - var(--safe-top, 0px) -
+      var(--safe-bottom, 0px)
+  );
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.studio.is-create-preview-framed .studio-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--studio-create-head, 56px);
+  bottom: var(--studio-create-foot, 120px);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Phone run mode: app edge-to-edge; create sheet hidden. No mode switch. */
+.studio.is-create-preview-full .studio-body {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.studio.is-create-preview-full .studio-create-sheet {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Framed preview is an overlay on the transcript. Pass clicks through the
+   empty host so Got it / prompt buttons still work. */
+.studio.is-create-preview-framed .studio-body {
+  pointer-events: auto;
+}
+
+.studio.is-create-preview-framed .studio-preview-host {
+  pointer-events: auto;
+  background: var(--color-bg);
+}
+
+.studio.is-create-preview-framed .studio-body .preview-float.is-pip,
+.studio.is-create-preview-framed .studio-body .preview-float-stage,
+.studio.is-create-preview-framed .studio-body .preview-float-rail-slot,
+.studio.is-create-preview-framed .studio-body .preview-float-collapsed,
+.studio.is-create-preview-framed .studio-body .modal-backdrop,
+.studio.is-create-preview-framed .studio-body .notice {
+  pointer-events: auto;
+}
+
+.studio.is-create-preview-framed .studio-create-sheet {
+  z-index: auto;
+}
+
+/* Hallmark · component: create-code-rain · genre: atmospheric · theme: Terminal
+ * states: default
+ * contrast: pass (phosphor on near-black)
+ */
+.studio-code-rain {
+  --code-rain-paper: #030806;
+  --code-rain-ink: #7cff9a;
+  --code-rain-head: #e8ffe8;
+  --code-rain-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC",
+    monospace;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  flex: none;
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+  background: var(--code-rain-paper);
+}
+
+.studio-code-rain-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-code-rain::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0 2px,
+    rgb(0 0 0 / 0.16) 2px 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-code-rain::after {
+    background: none;
+  }
+}
+
+/* Hallmark · component: create-code-rain · genre: atmospheric · theme: Terminal
+ * states: ghost (weaker overlay on a live preview; readable, no hit target)
+ */
+.studio-code-rain--ghost {
+  --code-rain-ghost-wash: rgb(3 8 6 / 0.26);
+  --code-rain-ghost-edge: rgb(3 8 6 / 0.4);
+  position: absolute;
+  inset: 0;
+  flex: none;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    var(--code-rain-ghost-wash) 0%,
+    var(--code-rain-ghost-edge) 100%
+  );
+}
+
+.studio-code-rain--ghost::after {
+  content: '';
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0 2px,
+    rgb(0 0 0 / 0.08) 2px 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-code-rain--ghost {
+    background: none;
+  }
+
+  .studio-code-rain--ghost::after {
+    content: none;
+    background: none;
+  }
+}
+
+.studio-code-rain--ghost .studio-code-rain-canvas {
+  pointer-events: none;
+}
+
+.studio-preview-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.studio-error-strip {
+  flex-shrink: 0;
+  max-height: 120px;
+  overflow: auto;
+  border-top: 1px solid var(--color-danger-border);
+  background: var(--glass-card-bg);
+  padding: var(--space-2) var(--space-3);
+}
+
+.studio-error-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+@keyframes studio-modify-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 0%, transparent);
+  }
+}
+
+/* Diagonal corner ribbon for the Test phone and the running app underneath.
+   Reads as a badge on the page, not as page content. Overlay only: no layout,
+   no pointer input, fades on its own. */
+.surface-mark {
+  --surface-mark-unit: 1px;
+  position: absolute;
+  z-index: 6;
+  top: var(--safe-top, env(safe-area-inset-top, 0px));
+  right: var(--safe-right, env(safe-area-inset-right, 0px));
+  width: calc(76 * var(--surface-mark-unit));
+  height: calc(76 * var(--surface-mark-unit));
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.surface-mark__band {
+  position: absolute;
+  top: calc(15 * var(--surface-mark-unit));
+  right: calc(-27 * var(--surface-mark-unit));
+  width: calc(110 * var(--surface-mark-unit));
+  padding: calc(2 * var(--surface-mark-unit)) 0;
+  transform: rotate(45deg);
+  text-align: center;
+  font-size: calc(11 * var(--surface-mark-unit));
+  line-height: calc(14 * var(--surface-mark-unit));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--glass-on-accent);
+  background: #16805a;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.surface-mark[data-kind='test'] .surface-mark__band {
+  background: #d96a12;
+}
+
+.surface-mark[data-shown='true'] {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+/* On the phone the ribbon sits on the screen corner, scaled with the device. */
+.preview-float-screen .surface-mark {
+  --surface-mark-unit: calc(1px * var(--preview-device-scale, 1));
+  top: 0;
+  right: 0;
+}
+
+.studio-create-underlay__host {
+  position: relative;
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">随造</string>
+    <string name="share_import_label">用随造打开</string>
+    <string name="call_alert_kicker">随造提醒</string>
+    <string name="call_alert_default_title">随造提醒</string>
+    <string name="app_update_install_permission">未授予「安装未知应用」权限；请先允许随造安装应用</string>
+    <!-- Privacy / permission rationale (also used if OEM shows custom copy) -->
+    <string name="permission_notifications">用于轻应用托盘提醒与全屏来电式提醒</string>
+    <string name="permission_camera">用于轻应用拍照、扫码等相机能力</string>
+    <string name="permission_microphone">用于按住说话、系统听写与语音识别</string>
+    <string name="permission_location">用于轻应用定位、签到与附近相关能力</string>
+    <string name="permission_nearby_wifi">用于局域网联机与附近传包</string>
+    <string name="permission_media">用于轻应用读取相册图片与视频</string>
+    <string name="permission_activity">用于轻应用读取本机步数等运动数据</string>
+    <string name="call_alert_empty_body">—</string>
+    <string name="call_alert_dismiss">忽略</string>
+    <string name="call_alert_accept">接听</string>
+    <!-- Task keep-alive foreground service (Studio Agent / AI stream) -->
+    <string name="task_keepalive_channel_name">任务进行中</string>
+    <string name="task_keepalive_channel_desc">有任务进行中时显示，便于切到其他应用后不被系统打断</string>
+    <string name="task_keepalive_title_studio">随造 正在改应用</string>
+    <string name="task_keepalive_title_stream">随造 正在生成</string>
+    <string name="task_keepalive_title_app">随造 正在运行</string>
+    <string name="task_keepalive_default_text">点按返回随造</string>
+    <string name="llm_download_channel_name">本机模型</string>
+    <string name="llm_download_channel_desc">下载设备内模型时显示，离开设置页也不会中断</string>
+    <string name="llm_download_title">正在准备设备内模型</string>
+    <string name="llm_download_text">点按返回随造</string>
+    <string name="image_download_channel_name">本机出图</string>
+    <string name="image_download_channel_desc">下载出图模型时显示，离开设置页也不会中断</string>
+    <string name="image_download_title">正在准备本机出图</string>
+    <string name="image_download_text">点按返回随造</string>
+    <string name="remind_channel_name">到点提醒</string>
+    <string name="remind_channel_desc">轻应用到点后的短暂系统通知，不会常驻通知栏</string>
+    <string name="remind_default_body">点按返回随造</string>
+</resources>

@@ -1,0 +1,7 @@
+{
+  "default": {
+    "ok": false,
+    "status": 501,
+    "body": { "error": "当前安装包没有对话引擎", "code": "engine_not_installed" }
+  }
+}

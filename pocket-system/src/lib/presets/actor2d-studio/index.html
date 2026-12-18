@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2D 角色工坊</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-surface="library">
+  <div id="error" class="error" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <section id="library" class="works">
+    <header class="works-top">
+      <span></span>
+      <h1>角色</h1>
+      <div class="works-top-end">
+        <button type="button" class="icon-btn" id="btn-lib-help" aria-label="说明">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3v2M12 19v2M4.6 6.1l1.5 1.5M17.9 16.4l1.5 1.5M3 12h2M19 12h2M4.6 17.9l1.5-1.5M17.9 7.6l1.5-1.5"/></svg>
+        </button>
+        <button type="button" class="export-btn" id="btn-lib-new">新建</button>
+      </div>
+    </header>
+    <div class="works-body" id="works-body"></div>
+  </section>
+
+  <header class="mast">
+    <button type="button" class="works-back" id="btn-to-library">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M14 6l-6 6 6 6"/></svg>
+      <span>角色</span>
+    </button>
+    <h1 id="title-label">2D 角色工坊</h1>
+    <div class="mast-end">
+      <div class="more">
+        <button type="button" id="btn-more" aria-expanded="false">选项</button>
+        <div class="more-pop" id="more-pop" hidden>
+          <button type="button" id="btn-preview">刷新预览</button>
+          <button type="button" id="btn-tip-replay">引导</button>
+          <button type="button" id="btn-help">说明</button>
+          <button type="button" id="btn-share" hidden>分享</button>
+          <button type="button" id="btn-save" hidden>保存</button>
+        </div>
+      </div>
+      <button type="button" class="export-btn" id="btn-export">导出</button>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="角色预览">
+    <div class="stage-zoom" id="stage-zoom">
+      <div class="canvas-host">
+        <canvas id="stage" data-pocket-screenshot aria-label="2D 角色预览"></canvas>
+      </div>
+      <canvas id="guide-canvas" class="guide-overlay" aria-hidden="true"></canvas>
+      <canvas id="weight-canvas" class="weight-overlay" hidden aria-label="在角色上刷影响范围"></canvas>
+    </div>
+    <div id="empty-stage" class="empty-stage" hidden>
+      <p class="empty-kicker">还没有角色</p>
+      <p class="empty-lead">先载入样板，也可以导入图层。</p>
+    </div>
+  </section>
+
+  <div class="objbar" id="studio-objbar">
+    <span class="objbar-meta" id="objbar-meta">还没有角色</span>
+    <div class="objbar-tools">
+      <button type="button" id="btn-zoom-out" class="icon-btn" aria-label="缩小">－</button>
+      <button type="button" id="btn-zoom-in" class="icon-btn" aria-label="放大">＋</button>
+    </div>
+  </div>
+
+  <div class="obj-stack" id="studio-object">
+  <div class="clips" id="studio-clips" hidden aria-label="对象">
+    <div class="obj-col">
+      <div class="obj-col-h">骨骼</div>
+      <div class="obj-list" id="bone-list"></div>
+    </div>
+    <div class="obj-col">
+      <div class="obj-col-h">图层</div>
+      <div class="obj-list" id="layer-list"></div>
+    </div>
+  </div>
+
+  <aside class="dock" id="studio" aria-label="2D 角色工坊">
+    <div class="dock-pane">
+    <div class="dock-scroll">
+      <section class="panel is-on" id="panel-import" role="tabpanel" data-step="import" aria-labelledby="tab-import">
+        <div class="actions actions-stack">
+          <button type="button" id="btn-starter-anime">载入样板：动漫少女呼吸</button>
+          <button type="button" id="btn-import-png">导入 PNG 图层</button>
+          <button type="button" id="btn-import-zip">导入 ZIP</button>
+          <button type="button" id="btn-import-p2a">打开 .p2a</button>
+        </div>
+        <input type="file" id="file-png" accept="image/png" multiple hidden />
+        <input type="file" id="file-zip" accept="application/zip,.zip" hidden />
+        <input type="file" id="file-p2a" accept=".p2a.json,.p2a,application/json" hidden />
+      </section>
+
+      <section class="panel" id="panel-object" role="tabpanel" data-step="object" aria-labelledby="tab-object" hidden>
+        <div class="actions">
+          <button type="button" id="btn-add-bone">添加骨骼</button>
+        </div>
+        <div id="bone-sliders"></div>
+        <div id="part-sliders"></div>
+      </section>
+
+      <section class="panel" id="panel-mesh" role="tabpanel" data-step="mesh" aria-labelledby="tab-mesh" hidden>
+        <div class="block-body" id="mesh-sliders"></div>
+      </section>
+
+      <section class="panel" id="panel-play" role="tabpanel" data-step="play" aria-labelledby="tab-play" hidden>
+        <label class="name-wrap">
+          <span class="sr-only">角色名</span>
+          <input type="text" class="name-input" id="name-input" maxlength="48" autocomplete="off" placeholder="角色名" />
+        </label>
+        <p class="panel-lead" id="preview-hint"></p>
+        <div id="motion-block" hidden>
+          <div class="field-label">动作</div>
+          <div class="bone-pick" id="motion-list"></div>
+        </div>
+      </section>
+    </div>
+    </div>
+  </aside>
+  </div>
+    <nav class="actbar dock-rail" aria-label="工具">
+      <button type="button" class="actbar-back" id="btn-act-back" hidden aria-label="回到开头">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M14 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="actbar-scroll dock-rail-tools">
+        <div class="steps" role="tablist" aria-label="工具">
+          <button type="button" class="act" role="tab" id="tab-import" data-step="import" aria-controls="panel-import" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M12 4v10M8 10l4 4 4-4M5 18h14"/></svg>
+            <span>导入</span>
+          </button>
+          <button type="button" class="act" role="tab" id="tab-object" data-step="object" aria-controls="panel-object" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M7 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm10 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM8.2 7.2l7.6 9.6"/></svg>
+            <span>对象</span>
+          </button>
+          <button type="button" class="act" role="tab" id="tab-mesh" data-step="mesh" aria-controls="panel-mesh" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M4 7h16M4 12h16M4 17h16M8 4v16M16 4v16"/></svg>
+            <span>网格</span>
+          </button>
+          <button type="button" class="act" role="tab" id="tab-play" data-step="play" aria-controls="panel-play" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden><path d="M8 6v12l10-6z"/></svg>
+            <span>播放</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  <div id="tip" class="tip" hidden>
+    <div class="tip-bubble" id="tip-bubble">
+      <p id="tip-text"></p>
+      <div class="tip-actions">
+        <button type="button" id="tip-skip">跳过</button>
+        <button type="button" id="tip-next">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-sheet" class="help-sheet" hidden>
+    <button type="button" class="help-scrim" id="btn-help-scrim" aria-label="关闭说明"></button>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <header class="help-head">
+        <h2 id="help-title">怎么做</h2>
+        <button type="button" class="help-close" id="btn-help-close">关闭</button>
+      </header>
+      <div class="help-body">
+        <section>
+          <h3>1. 先有角色</h3>
+          <p>点「载入样板：动漫少女呼吸」。有自己的图：导入透明底 PNG、ZIP，或打开已有的 .p2a。载入后会进「播放」。</p>
+        </section>
+        <section>
+          <h3>2. 对象</h3>
+          <p>中间左边是骨头（缩进是上一截），右边是图层。点脸那一层（样板里带脸的那张），会选中绑着的骨头。</p>
+          <p>骨头是线头那个圆点，不是整根线，也不是脸上那片。线只是画出来给你看：这一截接着上一截。最底下那根没有上一截，就只剩一个点。</p>
+          <p>到「对象」调左右、上下、旋转。舞台上会标出当前这根。上一截动，这一截跟着走。</p>
+        </section>
+        <section>
+          <h3>3. 网格：谁听哪根</h3>
+          <p>把这层想成蒙在身上的橡皮布。没启用时整层听一根，像硬纸。启用后，交叉点可以听不同的骨头：额头听 head，脖子听 body，低头时只有脸在挤。</p>
+          <p>点「启用局部变形」。底下「刷哪根骨骼」先点 head（样板）或要跟着走的那根，再在预览上抹额头、眉心、脸正中。要脖子留下：再点 body（或上一截），抹脖子和衣领。最后抹的那根算数。</p>
+          <p>同一处多抹几下会更听这根，不会多出格子。抹错了换一根再抹。列数、行数才是布有多细。</p>
+        </section>
+        <section>
+          <h3>4. 视线跟随和低头</h3>
+          <p>播放时在角色上拖，脸会朝你拖的方向转；点一下会低头。这不是换一条走路或挥手动作。</p>
+          <p>「制作」→「脸」。视线跟随、低头各点一次「加上」。选一端（看左、看右、看上，或低头），拖预览上四个角，松手记下。各端都记下才自然。样板已经有旋转绑定，也要点一次「加上」。</p>
+          <p>还是整张纸在转或滑：回「网格」把额头、眉心、脸正中抹给 head，脖子和衣领抹给 body。这样只有脸在挤，身子留着。</p>
+          <p>只要循环动作、不要跟着看，可以不点「加上」。</p>
+        </section>
+        <section>
+          <h3>5. 播放、导出</h3>
+          <p>「播放」里拖预览应看过来，点角色应低头。改好角色名，点「导出」。也可以用 2D 角色播放器打开，或发现页导入文件。</p>
+        </section>
+        <section>
+          <h3>加一个动作</h3>
+          <p>制作 → 动作。写下名字，点「添加循环动作」。到「对象」摆好姿势，回来点「把当前姿势打进选中动作」。播放里点这个动作名。姿势打在动作开头。</p>
+        </section>
+        <section>
+          <h3>更多：参数、表情、物理、口型、变形</h3>
+          <p>制作 → 更多。选一条再改，预览跟着动。</p>
+          <p>参数：滑杆看当前值，可绑骨头，摆好后点「记下当前形状」。</p>
+          <p>表情：添加会记下当前脸；点名字叠上去，滑杆改目标。</p>
+          <p>物理：先选输入和输出，再调刚度。「晃一下」看这组会不会动。</p>
+          <p>口型：没有嘴先「加上」嘴；点口型名试播。</p>
+          <p>变形：拖预览上四个角，选作用图层，需要时给这层选遮罩。</p>
+        </section>
+        <section>
+          <h3>卡住时</h3>
+          <p>预览空白就到「选项」里点「刷新预览」。预览可以放大缩小，也可以两指捏。提示还没有绑定部件，到对象层选中对应一层。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/actor2dAnimeBreath.js"></script>
+  <script src="./lib/actor2dCore.js"></script>
+  <script src="./lib/p2aPack.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

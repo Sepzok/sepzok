@@ -1,0 +1,9 @@
+{
+  "id": "lan",
+  "hostSpaces": [
+    {
+      "key": "lanRooms",
+      "id": "lan.rooms"
+    }
+  ]
+}

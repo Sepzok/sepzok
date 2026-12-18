@@ -1,0 +1,20 @@
+{
+  "id": "studio-agent",
+  "gatewayBlockedSpaces": [
+    "agent.runtime",
+    "studio.surface"
+  ],
+  "hostSpaces": [
+    {
+      "key": "agentRuntime",
+      "id": "agent.runtime"
+    },
+    {
+      "key": "studioSurface",
+      "id": "studio.surface"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

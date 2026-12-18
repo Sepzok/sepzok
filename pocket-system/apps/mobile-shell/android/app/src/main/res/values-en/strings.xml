@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sepzok</string>
+    <string name="share_import_label">Open with Sepzok</string>
+    <string name="call_alert_kicker">Sepzok alert</string>
+    <string name="call_alert_default_title">Sepzok alert</string>
+    <string name="app_update_install_permission">Install unknown apps permission denied. Allow Sepzok to install apps first.</string>
+    <string name="permission_notifications">Used for light-app tray reminders and fullscreen call-style alerts</string>
+    <string name="permission_camera">Used when light apps need the camera (photo, QR scan)</string>
+    <string name="permission_microphone">Used for hold-to-talk, system dictation, and speech recognition</string>
+    <string name="permission_location">Used when light apps need location (check-in, nearby)</string>
+    <string name="permission_nearby_wifi">Used for LAN multiplayer and nearby package transfer</string>
+    <string name="permission_media">Used when light apps read photos or videos from the gallery</string>
+    <string name="permission_activity">Used when light apps read on-device step counts</string>
+    <string name="call_alert_empty_body">—</string>
+    <string name="call_alert_dismiss">Dismiss</string>
+    <string name="call_alert_accept">Open</string>
+    <string name="remind_channel_name">Reminders</string>
+    <string name="remind_channel_desc">Short system notifications when a light app reminder fires; they do not stay in the shade</string>
+    <string name="remind_default_body">Tap to return to Sepzok</string>
+</resources>

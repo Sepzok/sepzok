@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "packs": {
+    "nature": 10,
+    "urban": 10,
+    "interior": 10,
+    "scifi": 10,
+    "fantasy": 10,
+    "horror": 10,
+    "arid": 10,
+    "industrial": 10
+  },
+  "skies": 28,
+  "vendor": "third_party/polyhaven-cc0-world"
+}

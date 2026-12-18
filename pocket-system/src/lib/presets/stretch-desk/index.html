@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#eef1e6" />
+  <title>工位拉伸</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Linen Moss</p>
+        <h1 class="brand">工位拉伸</h1>
+        <p class="tagline">六式一轮 · 每式二十秒</p>
+      </div>
+      <p class="stat" id="today-stat" aria-live="polite">今日 0 轮</p>
+    </header>
+
+    <section class="panel" aria-labelledby="move-name">
+      <div class="diagram" id="diagram" data-move="neck" aria-hidden="true">
+        <span class="fig head"></span>
+        <span class="fig neck"></span>
+        <span class="fig torso"></span>
+        <span class="fig arm-l"></span>
+        <span class="fig arm-r"></span>
+        <span class="fig seat"></span>
+        <span class="fig foot"></span>
+      </div>
+      <p class="step" id="step">1 / 6</p>
+      <h2 class="move-name" id="move-name">颈侧伸展</h2>
+      <p class="copy" id="copy">坐直，耳向一侧肩靠近，停住。换边再做一遍。</p>
+      <p class="clock" id="clock">20</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-toggle">开始</button>
+      <button type="button" class="btn btn-ghost" id="btn-next">下一式</button>
+      <button type="button" class="btn btn-ghost" id="btn-skip">跳过</button>
+    </div>
+
+    <ol class="roster" id="roster"></ol>
+    <p class="disclaimer">工位间隙活动，不是医疗建议，不舒服就停下。</p>
+    <footer class="colophon">工位拉伸 · pocket-stretch-desk-* · 离线可用</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

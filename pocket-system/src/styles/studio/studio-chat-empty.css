@@ -1,0 +1,45 @@
+/*
+ * 对话页空态（还没有任何对话）：「找灵感」主按钮 + 方向快速开始。
+ * 整块略高于正中；一层柔光托住主按钮，不另画卡片。令牌只读 --glass-*。
+ * 只作用在 .studio-chat-empty，灵感页自己的 .studio-create-im-brief 不受影响。
+ */
+.studio-create-im-brief.studio-chat-empty {
+  justify-content: center;
+  gap: 22px;
+  min-height: 14rem;
+  padding: 1.5rem 1.25rem 4.5rem;
+  background: radial-gradient(
+    60% 46% at 50% 42%,
+    rgba(var(--glass-accent-rgb), 0.1) 0%,
+    rgba(var(--glass-accent-rgb), 0) 100%
+  );
+}
+
+.studio-chat-empty .glass-primary {
+  min-width: 132px;
+}
+
+.studio-chat-empty .glass-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.studio-chat-empty__starts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 22rem;
+}
+
+.studio-chat-empty__starts .glass-chip {
+  min-width: 68px;
+  padding: 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-chat-empty .glass-chip,
+  .studio-chat-empty .glass-primary {
+    transition: none;
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "start",
+      "caller": "host"
+    },
+    {
+      "name": "startListen",
+      "caller": "host"
+    },
+    {
+      "name": "setExposed",
+      "caller": "host"
+    },
+    {
+      "name": "setDiscoverTransport",
+      "caller": "host"
+    },
+    {
+      "name": "setDiscoverChannels",
+      "caller": "host"
+    },
+    {
+      "name": "stop",
+      "caller": "host"
+    },
+    {
+      "name": "status",
+      "caller": "host"
+    },
+    {
+      "name": "probePeer",
+      "caller": "host"
+    },
+    {
+      "name": "peerGetJson",
+      "caller": "host"
+    },
+    {
+      "name": "shareLanStart",
+      "caller": "host"
+    },
+    {
+      "name": "shareLanStop",
+      "caller": "host"
+    },
+    {
+      "name": "shareLanStatus",
+      "caller": "host"
+    },
+    {
+      "name": "pushLanOrigins",
+      "caller": "host"
+    },
+    {
+      "name": "setPeerToken",
+      "caller": "host"
+    },
+    {
+      "name": "notePeer",
+      "caller": "host"
+    },
+    {
+      "name": "requestPair",
+      "caller": "host"
+    },
+    {
+      "name": "connect",
+      "caller": "host"
+    },
+    {
+      "name": "acceptPair",
+      "caller": "host"
+    },
+    {
+      "name": "setAutoConnect",
+      "caller": "host"
+    },
+    {
+      "name": "setPeerAffinity",
+      "caller": "host"
+    },
+    {
+      "name": "forgetPeer",
+      "caller": "host"
+    },
+    {
+      "name": "rejectPair",
+      "caller": "host"
+    },
+    {
+      "name": "requestMineClaim",
+      "caller": "host"
+    },
+    {
+      "name": "acceptMineClaim",
+      "caller": "host"
+    },
+    {
+      "name": "rejectMineClaim",
+      "caller": "host"
+    },
+    {
+      "name": "takeMineClaimResolved",
+      "caller": "host"
+    },
+    {
+      "name": "listOffers",
+      "caller": "host"
+    },
+    {
+      "name": "alignNow",
+      "caller": "host"
+    },
+    {
+      "name": "setMinePeer",
+      "caller": "host"
+    },
+    {
+      "name": "setMineSpaceApp",
+      "caller": "host"
+    },
+    {
+      "name": "setMineSpacePackages",
+      "caller": "host"
+    },
+    {
+      "name": "peerCatalog",
+      "caller": "host"
+    },
+    {
+      "name": "pullPackage",
+      "caller": "host"
+    },
+    {
+      "name": "pushPackage",
+      "caller": "host"
+    },
+    {
+      "name": "invokeAction",
+      "caller": "host"
+    },
+    {
+      "name": "hostCapabilities",
+      "caller": "host"
+    },
+    {
+      "name": "hostRpc",
+      "caller": "host"
+    },
+    {
+      "name": "hostSession",
+      "caller": "host"
+    },
+    {
+      "name": "setHostShare",
+      "caller": "host"
+    },
+    {
+      "name": "getHostShare",
+      "caller": "host"
+    },
+    {
+      "name": "grantLinkedStorage",
+      "caller": "host"
+    },
+    {
+      "name": "setStorage",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

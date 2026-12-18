@@ -1,0 +1,12 @@
+/* Installed-host compat notes on About. Split from settings.css (line budget).
+   Weak one-line text: no border, no dismiss, not a status region. */
+
+.settings-about-page > .host-compat-note {
+  margin: 0;
+  padding: 0 var(--space-4);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--glass-ink-muted);
+  text-align: center;
+}

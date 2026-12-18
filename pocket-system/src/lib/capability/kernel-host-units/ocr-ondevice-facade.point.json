@@ -1,0 +1,19 @@
+{
+  "id": "ocr-ondevice-facade",
+  "lightAppConnections": [
+    "sepzok-ocr"
+  ],
+  "lightAppCapabilities": [
+    "ocr",
+    "recognize"
+  ],
+  "hostSpaces": [
+    {
+      "key": "visionOcr",
+      "id": "vision.ocr"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

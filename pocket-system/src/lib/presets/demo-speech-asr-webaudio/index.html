@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>语音输入</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">语音输入</p>
+        <p class="tagline">与「语音输入演示」同一条路</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">采集</p>
+      <h1 class="stage-title" id="stage-title">按住说话</h1>
+      <p class="stage-lead">按住说话，松开后识别成文字。安装版用本机麦克风。</p>
+      <button type="button" class="hold" id="btn-hold">按住说话</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-settings" hidden>去系统设置</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">结果</p>
+      <h2 class="stage-title" style="font-size:1.2rem">识别文字</h2>
+      <p class="transcript" id="transcript">还没有识别结果。</p>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty">还没有记录。</p>
+    </section>
+    <footer class="colophon">语音输入 · sepzok.speech.record · 勿硬编码密钥</footer>
+  </div>
+  <script src="./speech-provider-ui.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

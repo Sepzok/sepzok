@@ -1,0 +1,11 @@
+{
+  "apiVersion": "1",
+  "id": "dsh-sepzok-node",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "distribution": "open",
+  "provides": ["dsh.sepzok-node"],
+  "requires": ["node-hosted"]
+}

@@ -1,0 +1,42 @@
+{
+  "packId": "speech-engine-ondevice",
+  "version": "1.13.5",
+  "archive": "sherpa-onnx-1.13.5-arm64.tar.bz2",
+  "bytes": 10788519,
+  "sha256": "20a769aa15923515860a008af530901b0e419b5d10ecdaf5c4fae5855a686fad",
+  "minAvailMb": 120,
+  "libs": [
+    "libonnxruntime.so",
+    "libsherpa-onnx-c-api.so",
+    "libsherpa-onnx-cxx-api.so",
+    "libsherpa-onnx-jni.so"
+  ],
+  "nativeErrorMark": "sherpa-onnx",
+  "wasm": {
+    "packId": "speech-engine-ondevice-wasm",
+    "version": "1.13.7",
+    "file": "sherpa-onnx-wasm-nodejs.wasm",
+    "root": "/sherpa-onnx",
+    "bytes": 14869504,
+    "sha256": "ef5926d45aae2738dabf649a5f626cf9827ba18f45453840c56eebb31ca2dd1b",
+    "glue": [
+      "sherpa-onnx-wasm-nodejs.js",
+      "sherpa-onnx-asr.js",
+      "sherpa-onnx-tts.js",
+      "sherpa-onnx-wave.js",
+      "sepzok-speech-worker.js"
+    ]
+  },
+  "credit": {
+    "id": "sherpa-onnx",
+    "name": "sherpa-onnx",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "homepage": "https://github.com/k2-fsa/sherpa-onnx",
+    "group": "android",
+    "usedIn": {
+      "zh": "本机语音识别与朗读",
+      "en": "On-device speech recognition and TTS"
+    }
+  }
+}
