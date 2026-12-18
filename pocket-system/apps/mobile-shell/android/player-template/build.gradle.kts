@@ -299,7 +299,7 @@ androidComponents {
 dependencies {
     implementation(files("../app/libs/sherpa-onnx-1.13.5.jar"))
     implementation(files("../app/libs/onnxruntime-android-1.20.0.jar"))
-    implementation("ai.djl:api:0.37.0")
+    implementation("ai.djl:api:0.41.0")
     implementation("ai.djl.huggingface:tokenizers:0.37.0")
     implementation("org.slf4j:slf4j-api:2.0.16")
     implementation("org.slf4j:slf4j-nop:2.0.16")
