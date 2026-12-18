@@ -95,3 +95,7 @@ starts a loopback implementation for development.
 ## Tech stack
 
 Vite, React, TypeScript, IndexedDB, Kotlin (Android), Playwright.
+
+## Build dependencies
+
+Workbox Build uses `globSync` to collect the files cached for offline use. The npm override pins glob 14.0.7 for Workbox Build until its declared range includes a patched version. When updating Workbox, compare the generated service worker’s precache list with the built site and verify an offline reload before removing the override.
