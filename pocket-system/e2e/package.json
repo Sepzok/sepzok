@@ -9,6 +9,6 @@
     "iter": "node --experimental-strip-types run-iter.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.62.1"
+    "playwright": "^1.66.0"
   }
 }
