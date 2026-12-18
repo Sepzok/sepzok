@@ -1,0 +1,65 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "startSend",
+      "caller": "host"
+    },
+    {
+      "name": "startSendFiles",
+      "caller": "host"
+    },
+    {
+      "name": "startPick",
+      "caller": "host"
+    },
+    {
+      "name": "pickApp",
+      "caller": "host"
+    },
+    {
+      "name": "fulfillPick",
+      "caller": "host"
+    },
+    {
+      "name": "joinReceive",
+      "caller": "host"
+    },
+    {
+      "name": "startPresence",
+      "caller": "host"
+    },
+    {
+      "name": "stopPresence",
+      "caller": "host"
+    },
+    {
+      "name": "listPeers",
+      "caller": "host"
+    },
+    {
+      "name": "pickFiles",
+      "caller": "host"
+    },
+    {
+      "name": "offerToPeer",
+      "caller": "host"
+    },
+    {
+      "name": "respondOffer",
+      "caller": "host"
+    },
+    {
+      "name": "getStatus",
+      "caller": "host"
+    },
+    {
+      "name": "cancel",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

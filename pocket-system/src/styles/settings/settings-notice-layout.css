@@ -1,0 +1,147 @@
+/* Notice and banner layout. Plugin sheets load after this file and can override it. */
+
+/* Hallmark · component: notice · genre: modern-minimal · theme: host-tokens
+ * states: default · hover · focus · active · disabled · loading · error · success
+ * contrast: pass
+ * .banner is a legacy alias for unmigrated markup.
+ */
+.notice,
+.banner {
+  padding: var(--space-3);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  margin-bottom: var(--space-4);
+  color: var(--glass-ink-muted);
+}
+
+.notice--flush {
+  margin: 0;
+}
+
+.notice--compact {
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.85rem;
+}
+
+.notice.is-ok,
+.banner.ok {
+  border-color: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+.notice.is-warn {
+  border-color: var(--color-warn-border);
+  background: var(--glass-card-bg);
+  color: var(--color-warn);
+}
+
+.notice.is-error,
+.banner.error {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+  background: var(--glass-card-bg);
+}
+
+/* safe-area-exempt: .notice.is-error.notice--sticky .app-shell 已垫顶，错误条贴在内容区顶部 */
+.notice.is-error.notice--sticky,
+.banner.error {
+  /* Keep failure reason visible while scrolling long tool transcripts (mobile). */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.notice.notice--has-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.notice--callout.notice--has-actions {
+  display: grid;
+}
+
+.notice__main {
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.notice__body {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notice__body p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.notice.notice--bar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--glass-card-bg);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--glass-divider);
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.notice.notice--overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--glass-radius-card);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  background: var(--glass-decision-bg);
+}
+
+.notice.notice--overlay .notice__body {
+  flex: 1 1 12rem;
+}
+
+.notice.notice--callout {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-3);
+  border: 1px solid var(--glass-accent-edge);
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-accent-soft);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+  margin-bottom: 0;
+}
+
+.settings-auth-footer > .btn {
+  width: 100%;
+}
+

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>剪贴板</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">剪贴板</p>
+        <p class="tagline">点一下才复制或粘贴</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">写出</p>
+      <h1 class="stage-title">复制这段</h1>
+      <p class="stage-lead">设置里没有单独一项。点复制，或点读取把内容贴进来。</p>
+      <label class="field-label" for="src">内容</label>
+      <textarea id="src" rows="3" maxlength="800" autocomplete="off">把这句复制走。</textarea>
+      <button type="button" class="btn btn-primary btn-block" id="btn-copy">复制</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">读入</p>
+      <h2 class="stage-title">贴进来</h2>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-paste">读取剪贴板</button>
+      <p class="result" id="out">还没有读取。</p>
+    </section>
+    <footer class="colophon">剪贴板 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

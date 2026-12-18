@@ -1,0 +1,15 @@
+{
+  "id": "home-chrome",
+  "gatewayBlockedSpaces": [
+    "ui.home.header"
+  ],
+  "hostSpaces": [
+    {
+      "key": "uiHomeHeader",
+      "id": "ui.home.header"
+    }
+  ],
+  "hostPluginKinds": [
+    "home"
+  ]
+}

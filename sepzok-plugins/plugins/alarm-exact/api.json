@@ -1,0 +1,33 @@
+{
+  "methods": [
+    {
+      "name": "present",
+      "caller": "host"
+    },
+    {
+      "name": "schedule",
+      "caller": "host"
+    },
+    {
+      "name": "cancel",
+      "caller": "host"
+    },
+    {
+      "name": "cancelAll",
+      "caller": "host"
+    },
+    {
+      "name": "list",
+      "caller": "host"
+    },
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "requestPermission",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

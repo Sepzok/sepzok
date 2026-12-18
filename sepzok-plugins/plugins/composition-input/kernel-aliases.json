@@ -1,0 +1,6 @@
+[
+  {
+    "module": "src/lib/imeHostBridge.ts",
+    "absent": "src/lib/imeHostBridgeAbsent.ts"
+  }
+]

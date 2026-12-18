@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      A network security config overrides usesCleartextTraffic.
+      The host manifest keeps cleartext off; this attribute turns it on
+      only in builds that link the module.
+    -->
+    <application
+        android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

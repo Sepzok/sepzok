@@ -1,0 +1,264 @@
+/* App reports have one category, one note and optional screenshots. */
+.modal.app-report-modal {
+  --report-inset-bg: transparent;
+  width: min(30rem, 100%);
+  padding: 20px clamp(12px, 5vw, 20px);
+  gap: var(--space-3);
+}
+
+.app-report-modal > .modal-header h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.app-report-modal > .modal-body {
+  gap: var(--space-4);
+}
+
+.app-report-modal .modal-body > * {
+  flex: none;
+}
+
+.app-report-intro p {
+  margin: 0;
+  color: var(--glass-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.app-report-section,
+.app-report-modal .user-feedback-shot {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.app-report-modal .app-report-label {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--glass-ink);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.app-report-label span,
+.app-report-counter {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--glass-ink-muted);
+}
+
+.app-report-label .app-report-required {
+  color: var(--color-danger);
+}
+
+.user-feedback-cats.is-report {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  border: 0;
+  background: var(--report-inset-bg);
+  gap: 6px;
+}
+
+.user-feedback-cats.is-report .studio-tab:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.app-report-modal .is-report .studio-tab,
+.app-report-modal .user-feedback-shot-actions .btn {
+  padding: 6px;
+  gap: 6px;
+  border-radius: var(--glass-radius-seg);
+  border: 1px solid var(--glass-divider);
+  background: var(--glass-control-bg);
+  color: var(--glass-ink-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.app-report-modal svg {
+  flex: none;
+}
+
+.app-report-modal .is-report .studio-tab[aria-pressed='true'] {
+  color: var(--glass-accent-ink);
+  background: var(--glass-tag-bg);
+  border-color: var(--glass-accent-edge);
+  font-weight: 650;
+}
+
+@media (min-width: 360px) {
+  .user-feedback-cats.is-report:lang(zh) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .app-report-modal .user-feedback-cats.is-report:lang(zh) .studio-tab {
+    grid-column: auto;
+    flex-direction: column;
+    padding: 10px 0;
+    font-size: 0.85rem;
+  }
+}
+
+.app-report-editor {
+  border: 1px solid var(--glass-divider);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+}
+
+.app-report-editor:focus-within {
+  border-color: var(--glass-focus-ring);
+}
+
+.app-report-editor .field-textarea {
+  display: block;
+  background: var(--report-inset-bg);
+  border: 0;
+  outline: none;
+  min-height: 5.5rem;
+  padding-bottom: 4px;
+  font-size: 1rem;
+  resize: none;
+}
+
+.app-report-counter {
+  display: block;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--space-3) 8px;
+}
+
+.app-report-modal .user-feedback-shot-actions .btn svg {
+  color: var(--glass-accent-ink);
+}
+
+/* Keep the attachment row and the submit button steady as photos are added. */
+.app-report-modal .user-feedback-shot {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+}
+
+.app-report-modal .user-feedback-shot .app-report-label,
+.app-report-modal [data-images="0"] .user-feedback-shot-actions {
+  grid-column: 1 / -1;
+}
+
+.app-report-modal .user-feedback-shot-actions {
+  min-height: 52px;
+  gap: 6px;
+}
+
+.app-report-modal .user-feedback-thumbs {
+  display: flex;
+  gap: 6px;
+}
+
+.app-report-modal .user-feedback-thumb {
+  width: clamp(44px, calc((100vw - 92px) / 5), 52px);
+  height: 52px;
+  border-radius: var(--glass-radius-seg);
+  box-shadow: none;
+}
+
+.app-report-modal .user-feedback-thumb-remove {
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: start end;
+  padding: 2px;
+  background: var(--report-inset-bg);
+}
+
+.app-report-modal :is([data-images="2"], [data-images="3"]) .user-feedback-shot-actions .btn,
+.app-report-modal [data-images="1"]:lang(en) .user-feedback-shot-actions .btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  font-size: 0.8rem;
+}
+
+/* Retain the accessible name when only the glyph fits alongside thumbnails. */
+@media (max-width: 399px) {
+  .app-report-modal :is([data-images="2"], [data-images="3"]):lang(en) .btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.app-report-modal .user-feedback-thumb-remove svg {
+  box-sizing: content-box;
+  padding: 2px;
+  background: var(--glass-decision-bg);
+  border-radius: var(--glass-radius-seg);
+}
+
+.app-report-modal .user-feedback-actions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--glass-divider);
+}
+
+.app-report-modal .user-feedback-actions .btn {
+  padding-inline: 8px;
+  overflow-wrap: anywhere;
+}
+
+.app-report-modal .user-feedback-actions .btn-primary {
+  box-shadow: none;
+}
+
+.app-report-modal > .notice.is-error {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--report-inset-bg);
+  box-shadow: none;
+  color: var(--color-danger);
+  max-height: min(6rem, calc(var(--overlay-height) * 0.22));
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+html.compact-overlays .app-report-modal .user-feedback-actions {
+  padding-top: 4px;
+}
+
+html.compact-overlays .app-report-modal > .modal-header h2 {
+  font-size: 1rem;
+}
+
+html.compact-overlays .app-report-modal > .notice.is-error {
+  align-self: center;
+  text-align: end;
+}
+
+/* The host scrolls the focused field to the top of the visible body. */
+html.compact-overlays.keyboard-open .app-report-section.field {
+  gap: 2px;
+}
+
+html.compact-overlays.keyboard-open .app-report-editor {
+  display: flex;
+  align-items: center;
+}
+
+html.compact-overlays.keyboard-open .app-report-editor .field-textarea {
+  min-width: 0;
+  min-height: var(--touch);
+  height: clamp(var(--touch), calc(var(--overlay-height) - 116px), 7rem);
+  padding-block: 2px;
+  line-height: 1.25;
+}
+
+html.compact-overlays.keyboard-open .app-report-counter {
+  padding: 0 8px 0 0;
+  white-space: nowrap;
+}

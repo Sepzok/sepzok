@@ -1,0 +1,15 @@
+{
+  "id": "harness-official",
+  "gatewayBlockedSpaces": [
+    "harness.rules"
+  ],
+  "hostSpaces": [
+    {
+      "key": "harnessRules",
+      "id": "harness.rules"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

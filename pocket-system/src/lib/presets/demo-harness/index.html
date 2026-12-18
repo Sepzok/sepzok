@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>Harness 归档</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">会话归档</p>
+        <p class="tagline">归档而不是直接 wipe</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <div class="archive-box">
+        <div class="lid">会话归档盒</div>
+        <p class="tagline" style="margin:0">archiveSession 后历史由宿主保管；本地草稿可清空。宿主可蒸馏增量 harness 规则。</p>
+      </div>
+      <p class="stage-kicker">草稿</p>
+      <h1 class="stage-title">模拟一条用户消息</h1>
+      <label class="field-label" for="msg">消息</label>
+      <textarea id="msg" rows="5"></textarea>
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="btn-archive">归档会话</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">清空输入</button>
+      </div>
+      <pre class="result" id="out" style="margin-top:12px">归档结果将显示在此</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有归档记录。</p>
+    </section>
+    <footer class="colophon">Harness 归档 · sepzok.harness · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

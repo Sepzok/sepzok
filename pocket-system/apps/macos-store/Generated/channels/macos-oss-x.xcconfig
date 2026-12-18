@@ -1,0 +1,12 @@
+// Generated from channel manifests. Do not edit.
+SEPZOK_CHANNEL_ID = macos-oss-x
+SEPZOK_PAGE_REGION = oss-x
+SEPZOK_LEGAL_PACK = en
+SEPZOK_CAPABILITIES = ai.byok alarm.exact fileImport.external node.hosted speech.synthesis web.search
+SEPZOK_APP_GROUP = group.com.sepzok.app
+SEPZOK_KEYCHAIN_SECURE = app.sepzok.runtime.mac.secure
+SEPZOK_KEYCHAIN_CREDENTIALS_LEGACY = app.sepzok.runtime.ios.credentials
+SEPZOK_KEYCHAIN_SESSION_LEGACY = app.sepzok.runtime.ios.session
+SEPZOK_GATEWAY_QUEUE = app.sepzok.runtime.mac.gateway.stream
+SEPZOK_HOST_BUNDLE_ID = app.sepzok.macos.oss.x
+SEPZOK_COMPILE_SWIFT = DeepSeekPreset.swift AnthropicWire.swift OpenAiWire.swift MacRemindCore.swift CloudCapNode.swift

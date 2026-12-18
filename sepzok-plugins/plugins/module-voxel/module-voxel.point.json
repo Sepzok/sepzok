@@ -1,0 +1,12 @@
+{
+  "id": "module-voxel",
+  "hostSpaces": [
+    {
+      "key": "voxel",
+      "id": "module.voxel"
+    }
+  ],
+  "hostPluginKinds": [
+    "host-module"
+  ]
+}

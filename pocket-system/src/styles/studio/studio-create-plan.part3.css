@@ -1,0 +1,340 @@
+.studio-create-plan-pin-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.studio-create-plan-pin-lead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.studio-create-plan-pin-icon,
+.studio-create-plan-pin-icon-empty {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+}
+
+button.studio-create-plan-pin-icon {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.studio-create-plan-pin-icon-empty {
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1.5px dashed var(--color-border);
+  background: transparent;
+}
+
+.studio-create-plan-masthead-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 4px 8px rgba(30, 64, 175, 0.35));
+  animation: studio-create-plan-brand-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-create-plan-masthead-logo {
+    animation: none;
+  }
+}
+
+.studio-create-plan-pin-title {
+  min-width: 0;
+  width: 100%;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-pin-title.field-textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 1.3em;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-version-wrap {
+  justify-self: end;
+  align-self: start;
+  min-width: 0;
+}
+
+.studio-create-plan-version,
+button.studio-create-plan-version.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 0;
+  padding: 2px 2px 2px 6px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--glass-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.studio-create-plan-version.is-static {
+  cursor: default;
+  padding-inline: 0;
+}
+
+.studio-create-plan-archive-modal {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.studio-create-plan-archive-modal .modal-body {
+  overflow: auto;
+  min-height: 0;
+}
+
+.studio-create-plan.is-readonly span.studio-create-plan-item-label,
+.studio-create-plan.is-readonly p.studio-create-plan-group-title {
+  cursor: default;
+}
+
+.studio-create-plan.is-readonly button.studio-create-plan-item-label,
+.studio-create-plan.is-readonly button.studio-create-plan-group-title,
+.studio-create-plan.is-readonly button.studio-create-plan-group-desc,
+.studio-create-plan.is-readonly button.studio-create-plan-need {
+  cursor: pointer;
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+p.studio-create-plan-group-desc,
+button.studio-create-plan-group-desc {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--glass-ink-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-group-desc.field-textarea {
+  min-height: 0;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--glass-ink-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+button.studio-create-plan-check {
+  cursor: pointer;
+}
+
+.studio-create-plan-goal-input.field-textarea {
+  min-height: 0;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.4;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-icon-pop {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.studio-create-plan-icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-height: 132px;
+  overflow: auto;
+}
+
+.studio-create-plan-icon-btn {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--glass-card-border);
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  box-shadow: var(--glass-card-shadow);
+  display: grid;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  place-items: center;
+}
+
+.studio-create-plan-icon-btn.is-selected {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+}
+
+.studio-create-plan-icon-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-create-plan-icon-paints {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.studio-create-plan-icon-paint {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.studio-create-plan-icon-paint > span {
+  font-size: 12px;
+  color: var(--glass-ink-muted);
+}
+
+/* Work status for a plan page that stays open while the app is made. One quiet
+   line: the brand block sets the product name apart from the status text. */
+.studio-create-plan-work {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--glass-ink);
+  background: transparent;
+}
+
+.studio-create-plan-work.is-making {
+  color: var(--glass-ink-muted);
+}
+
+.studio-create-plan-brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px 3px 5px;
+  border-radius: 8px;
+  border: 0;
+  background: #111827;
+  color: rgb(var(--glass-lift-rgb));
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.studio-create-plan-brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+/* Making: very soft in-place pulse — no vertical bounce on the brand mark. */
+@keyframes studio-create-plan-brand-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.03);
+  }
+}
+
+.studio-create-plan-work.is-making .studio-create-plan-brand-logo {
+  animation: studio-create-plan-brand-pulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-create-plan-work.is-making .studio-create-plan-brand-logo {
+    animation: none;
+  }
+}
+
+.studio-create-plan-work-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-work .btn,
+.studio-create-plan-work button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-inline-start: auto;
+  min-height: 28px;
+  padding-block: 0;
+  padding-inline: 10px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent);
+  border: 0;
+  box-shadow: none;
+}

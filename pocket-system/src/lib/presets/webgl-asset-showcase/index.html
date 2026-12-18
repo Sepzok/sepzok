@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Asset Kit Showcase</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="hud" class="hud" role="status">Asset Kit Showcase · 点任意按钮解锁音频</div>
+  <div id="error" class="error" hidden></div>
+  <div class="toolbar" role="toolbar" aria-label="模块演示">
+    <button type="button" id="btn-clip">下一切片</button>
+    <button type="button" id="btn-quality">精度</button>
+    <button type="button" id="btn-source">构建源</button>
+    <button type="button" id="btn-look">造型</button>
+    <button type="button" id="btn-variant">体型</button>
+    <button type="button" id="btn-sfx">SFX</button>
+    <button type="button" id="btn-bgm">BGM</button>
+    <button type="button" id="btn-enemy">敌人动画</button>
+  </div>
+  <canvas id="hud2d" class="hud2d" width="320" height="96" aria-label="分数和文字"></canvas>
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/starterAssets.js"></script>
+  <script src="./lib/prettyPipeline.js"></script>
+  <script src="./lib/sfxAssets.js"></script>
+  <script src="./lib/bgmKit.js"></script>
+  <script src="./lib/propsKit.js"></script>
+  <script src="./lib/enemyKit.js"></script>
+  <script src="./lib/envKit.js"></script>
+  <script src="./lib/GLTFLoader.js"></script>
+  <script src="./lib/characterKit.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

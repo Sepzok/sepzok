@@ -1,0 +1,43 @@
+name: proposal-guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  paths:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Only proposal files may change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | [.filename, (.previous_filename // "")] | @tsv' > files.tsv
+          allowed='^proposals/[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*\.md$'
+          count=0
+          bad=0
+          while IFS=$'\t' read -r name previous; do
+            count=$((count + 1))
+            if ! printf '%s\n' "$name" | grep -Eq "$allowed"; then
+              echo "outside proposals/: $name"
+              bad=1
+            fi
+            if [ -n "$previous" ] && ! printf '%s\n' "$previous" | grep -Eq "$allowed"; then
+              echo "moved from outside proposals/: $previous"
+              bad=1
+            fi
+          done < files.tsv
+          if [ "$count" -ge 3000 ]; then
+            echo "too many files to verify"
+            bad=1
+          fi
+          exit "$bad"

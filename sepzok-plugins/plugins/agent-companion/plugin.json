@@ -1,0 +1,17 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "id": "agent-companion",
+  "distribution": "open",
+  "channelRegistrars": [
+    {
+      "module": "./web/registerAgentCompanion.ts",
+      "export": "registerAgentCompanionPlugins",
+      "order": 9
+    }
+  ]
+}

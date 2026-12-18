@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4efe4" />
+  <title>店招</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <p class="banner" id="banner" hidden></p>
+
+    <section id="offline-stage" hidden>
+      <header class="mast">
+        <p class="kicker">店招</p>
+        <h1>店招</h1>
+        <p class="tagline">要把店招放到云上，随造需要连上线上服务。</p>
+      </header>
+      <p class="lead" id="offline-lead">店招在已认领的 peer 上，请先登录线上服务</p>
+    </section>
+
+    <section id="setup-stage" hidden>
+      <header class="mast">
+        <p class="kicker">店招</p>
+        <h1>店招</h1>
+        <p class="tagline">布置一张店卡，把链接发出去。客人不用装随造也能留言。</p>
+      </header>
+      <label class="field-label" for="setup-name">店招名</label>
+      <input class="field" id="setup-name" maxlength="24" autocomplete="off" placeholder="如：巷口面" />
+      <button type="button" class="btn btn-primary btn-block" id="btn-open">开店</button>
+    </section>
+
+    <section id="desk-stage" hidden>
+      <header class="mast mast-desk">
+        <div class="mast-text">
+          <p class="kicker">店招</p>
+          <h1 id="desk-title">店招</h1>
+          <p class="tagline" id="desk-url"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-share">发出去</button>
+      </header>
+
+      <nav class="seg" role="tablist" aria-label="店招与来件">
+        <button type="button" class="seg-btn is-active" data-view="shop" id="tab-shop">店招</button>
+        <button type="button" class="seg-btn" data-view="inbox" id="tab-inbox">来件 <span id="inbox-count"></span></button>
+      </nav>
+
+      <div id="view-shop">
+        <label class="field-label" for="shop-name">店招名</label>
+        <input class="field" id="shop-name" maxlength="24" autocomplete="off" />
+        <label class="field-label" for="shop-intro">一句话</label>
+        <textarea class="field field-area" id="shop-intro" maxlength="160"></textarea>
+        <label class="field-label" for="shop-hours">出摊时段</label>
+        <input class="field" id="shop-hours" maxlength="40" autocomplete="off" placeholder="如：午 11–14" />
+        <label class="field-label" for="shop-pay">怎么付</label>
+        <input class="field" id="shop-pay" maxlength="40" autocomplete="off" placeholder="转账或到店付" />
+        <label class="field-label" for="shop-welcome">见面先说</label>
+        <input class="field" id="shop-welcome" maxlength="80" autocomplete="off" placeholder="如：先说人数和口味" />
+        <div class="block-head">
+          <p class="block-title">条目</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-add-item">加一条</button>
+        </div>
+        <ul class="items" id="item-list"></ul>
+        <button type="button" class="btn btn-primary btn-block" id="btn-save-shop">写上店招</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-copy">复制客人链接</button>
+      </div>
+
+      <div id="view-inbox" hidden>
+        <ul class="inbox" id="inbox-list"></ul>
+        <div class="empty" id="inbox-empty" hidden>
+          <p class="empty-title">还没有来件</p>
+          <p class="empty-lead">把链接发出去后，客人留言会出现在这里。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="item-sheet" role="dialog" aria-modal="true" aria-labelledby="item-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="item-title" class="sheet-title">一条</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-item-close">关闭</button>
+      </div>
+      <label class="field-label" for="item-name">名称</label>
+      <input class="field" id="item-name" maxlength="24" autocomplete="off" />
+      <label class="field-label" for="item-price">价目</label>
+      <input class="field" id="item-price" maxlength="16" autocomplete="off" placeholder="如：12 或 面议" />
+      <label class="field-label" for="item-note">备注</label>
+      <input class="field" id="item-note" maxlength="40" autocomplete="off" />
+      <button type="button" class="btn btn-primary btn-block" id="btn-item-save">放上店招</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="thread-sheet" role="dialog" aria-modal="true" aria-labelledby="thread-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="thread-title" class="sheet-title">来件</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-thread-close">关闭</button>
+      </div>
+      <div class="thread" id="thread-body"></div>
+      <label class="field-label" for="reply-text">回复</label>
+      <textarea class="field field-area" id="reply-text" maxlength="280"></textarea>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost" id="btn-ai-draft">起草</button>
+        <button type="button" class="btn btn-primary" id="btn-reply">送出</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-done">标成办完</button>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

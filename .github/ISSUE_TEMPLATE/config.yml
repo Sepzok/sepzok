@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: mailto:dev@sepzok.com
+    about: Follow SECURITY.md in this repository. Email dev@sepzok.com. After the repository is enabled, GitHub private vulnerability reporting is also available.

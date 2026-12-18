@@ -1,0 +1,9 @@
+{
+  "id": "mesh-compute",
+  "hostSpaces": [
+    {
+      "key": "nodeMeshCompute",
+      "id": "node.mesh.compute"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "routes": [
+    {
+      "name": "list_events",
+      "method": "GET",
+      "path": "/calendar/v3/calendars/primary/events",
+      "readOnly": true,
+      "confirmRequired": false,
+      "invokeStyle": "json_body",
+      "description": "List calendar events",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeMin": { "type": "string" },
+          "timeMax": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "create_event",
+      "method": "POST",
+      "path": "/calendar/v3/calendars/primary/events",
+      "readOnly": false,
+      "confirmRequired": true,
+      "invokeStyle": "json_body",
+      "description": "Create a calendar event",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": { "type": "string" },
+          "start": { "type": "object" },
+          "end": { "type": "object" }
+        },
+        "required": ["summary"]
+      }
+    }
+  ]
+}

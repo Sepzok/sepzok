@@ -1,0 +1,30 @@
+package app.sepzok.runtime.studio
+
+internal class StudioAgentLoopRunState(
+    val input: StudioLoopInput,
+    val llm: StudioLlmClient,
+    val tools: StudioToolExecutor,
+    val aborted: () -> Boolean,
+    val onEvent: ((StudioAgentLoop.JSONObjectEvent) -> Unit)?,
+    val onHeapSample: ((String, List<StudioLlmMessage>, List<StudioToolCallJson>?) -> Unit)?,
+    val trace: StudioAgentEventSink?,
+    val jobs: StudioAgentJobs?,
+    val pullLiveInjects: (() -> List<String>)?,
+    val workspace: StudioWorkspace,
+    val messages: ArrayList<StudioLlmMessage>,
+    var turns: Int,
+    var endReason: String,
+    var assistantSummary: String,
+    var lastEmittedLiveAsk: String,
+    val toolCallsSeen: ArrayList<StudioToolCallJson>,
+    val maxTurns: Int?,
+    var lengthContinues: Int,
+    var finishNudged: Boolean,
+    var pageRetried: Boolean,
+    var emptyWriteStreak: Int,
+    var stopEmptyWrite: Boolean,
+    val errorRepeat: StudioErrorRepeat.State,
+    var stopErrorRepeat: Boolean,
+    val compactState: StudioAgentCompact.CompactState,
+)
+

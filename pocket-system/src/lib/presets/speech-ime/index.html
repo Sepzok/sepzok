@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3eee6" />
+  <title>随造听写</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-surface="setup">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast" id="setup-mast">
+      <p class="kicker">系统键盘</p>
+      <h1 class="brand">随造听写</h1>
+      <p class="tagline">按住说话，字会进正在打的输入框</p>
+    </header>
+    <p class="status" id="status">检测中</p>
+    <div class="banner" id="banner" hidden></div>
+    <section class="card" id="setup-card">
+      <button type="button" class="btn btn-primary" id="btn-enable">用作系统键盘</button>
+      <button type="button" class="btn btn-ghost" id="btn-picker">切换输入法</button>
+    </section>
+    <section class="kb" id="kb-card" hidden>
+      <p class="kb-title">随造听写</p>
+      <p class="kb-hint" id="kb-hint">按住说话</p>
+      <button type="button" class="hold" id="btn-hold" data-ime-hold>按住说话</button>
+      <button type="button" class="btn btn-ghost" id="btn-switch">其他键盘</button>
+    </section>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

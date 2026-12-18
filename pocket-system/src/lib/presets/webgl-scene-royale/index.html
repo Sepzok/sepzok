@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>荒岛突围</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="error" class="error" hidden></div>
+
+  <div id="vignette" class="vignette" aria-hidden="true"></div>
+  <div id="hit-flash" class="hit-flash" aria-hidden="true"></div>
+
+  <div id="hud" class="hud" aria-live="polite">
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="brand">潮汐荒岛</div>
+        <div class="brand-sub">TIDEWRECK · ROYALE</div>
+      </div>
+      <div class="alive-stack">
+        <div class="alive">存活 <em id="alive">12</em></div>
+        <div class="zone-chip">
+          <span id="zone-label">安全区稳定</span>
+          <div class="zone-track"><div id="zone-fill" class="zone-fill"></div></div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div id="minimap" class="minimap" aria-hidden="true"></div>
+        <div class="stat-row">
+          <div id="kills" class="stat">击杀 <b>0</b></div>
+          <div id="best" class="stat muted">纪录 <b>0</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hp-wrap">
+      <div class="hp-label"><span>生命</span><span id="hp-text">100</span></div>
+      <div class="hp-track"><div id="hp-fill" class="hp-fill"></div></div>
+    </div>
+
+    <div id="feed" class="feed"></div>
+    <div id="toast" class="toast" hidden></div>
+    <div id="zone-warn" class="zone-warn">离开安全区</div>
+    <div class="crosshair" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <div class="joystick" aria-hidden="true">
+      <div class="joystick-base"><div id="joy-knob" class="joystick-knob"></div></div>
+    </div>
+    <button type="button" id="btn-fire" class="fire-btn" aria-label="开火">
+      <span class="fire-ring"></span>
+      <span class="fire-label">开火</span>
+    </button>
+  </div>
+
+  <div id="start" class="overlay start-overlay">
+    <div class="overlay-center">
+      <div class="panel hero-panel">
+        <div class="panel-body">
+          <div class="eyebrow">POCKET ROYALE</div>
+          <h1>荒岛突围</h1>
+          <p class="lead">暮色荒岛 · 毒圈收缩 · 搜刮物资 · 最后一人</p>
+          <ul class="tips">
+            <li>左摇杆移动 · 右半屏拖视角</li>
+            <li>木箱：医疗 / 弹药强化</li>
+            <li>圈外持续掉血 · 吃鸡为胜</li>
+          </ul>
+        </div>
+        <div class="btn-row panel-actions">
+          <button type="button" id="btn-start" class="btn">开始匹配</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="overlay-center">
+      <div class="panel">
+        <div class="panel-body">
+          <div class="eyebrow" id="end-eyebrow">MATCH END</div>
+          <h1 id="end-title">胜利</h1>
+          <p id="end-body">排名 #1 · 击杀 0</p>
+        </div>
+        <div class="btn-row panel-actions">
+          <button type="button" id="btn-again" class="btn">再来一局</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay" hidden>
+    <div class="overlay-center">
+      <div class="panel">
+        <div class="panel-body">
+          <div class="eyebrow">PAUSED</div>
+          <h1>已暂停</h1>
+          <p>切回前台后点继续</p>
+        </div>
+        <div class="btn-row panel-actions">
+          <button type="button" id="btn-resume" class="btn">继续</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/starterAssets.js"></script>
+  <script src="./lib/prettyPipeline.js"></script>
+  <script src="./lib/sfxAssets.js"></script>
+  <script src="./lib/characterKit.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

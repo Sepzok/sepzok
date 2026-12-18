@@ -1,0 +1,389 @@
+/* Legal consent / settings checkbox rows (custom chrome; hide native look) */
+.settings-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) 0;
+  min-height: var(--touch);
+  cursor: pointer;
+  color: var(--glass-ink);
+  font: inherit;
+  line-height: 1.45;
+  user-select: none;
+}
+
+.settings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-subhead {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.settings-backup-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.settings-backup-checks {
+  display: grid;
+  gap: 0;
+}
+
+.settings-form-card > .settings-dev-toggle-row:first-child {
+  padding-top: 0;
+}
+
+.settings-form-card > .settings-dev-toggle-row:last-child {
+  padding-bottom: 0;
+}
+
+.settings-dev-toggle-row {
+  padding: var(--space-3) 0;
+}
+
+.settings-dev-toggle-row + .settings-dev-toggle-row {
+  border-top: 1px solid var(--glass-divider);
+}
+
+.settings-dev-toggle-title {
+  display: block;
+  font-weight: 500;
+}
+
+.settings-dev-toggle-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.72;
+  font-weight: 400;
+}
+
+.settings-check-row.is-disabled,
+.legal-consent-row.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.settings-check-row > input[type='checkbox'],
+.legal-consent-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  border: 1px solid var(--glass-ink-faint);
+  border-radius: var(--glass-radius-seg);
+  background: var(--glass-control-bg);
+  cursor: inherit;
+  position: relative;
+}
+
+.settings-check-row > input[type='checkbox']:checked,
+.legal-consent-checkbox:checked {
+  border-color: var(--glass-accent);
+  background: var(--glass-accent);
+}
+
+.settings-check-row > input[type='checkbox']:checked::after,
+.legal-consent-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: 7px;
+  height: 13px;
+  border: solid var(--glass-on-accent);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.settings-check-row > input[type='checkbox']:focus-visible,
+.legal-consent-checkbox:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.settings-check-row > input[type='checkbox']:disabled,
+.legal-consent-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.legal-consent-row .legal-consent-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--glass-ink);
+}
+
+.legal-consent-row .legal-consent-text > label {
+  cursor: inherit;
+  font: inherit;
+}
+
+.legal-consent-optional-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.legal-consent-link {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.legal-consent-link:hover,
+.legal-consent-link:focus-visible {
+  color: var(--color-accent-dim);
+  text-decoration: underline;
+}
+
+.legal-consent-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--glass-radius-seg);
+}
+
+.legal-consent-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.notice--callout .notice__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.notice--callout .notice__body p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--glass-ink-muted);
+  line-height: 1.4;
+}
+
+.notice__link {
+  appearance: none;
+  -webkit-appearance: none;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.notice__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--glass-radius-seg);
+}
+
+.legal-doc-frame,
+.legal-reconsent-frame {
+  width: 100%;
+  min-height: 12rem;
+  border: 1px solid var(--glass-decision-edge);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-decision-bg);
+}
+
+/* Opens over the cold-start privacy gate (z-index 1000). */
+.modal-backdrop[data-layer='legal-doc'] {
+  z-index: 1010;
+}
+
+/* Reading a full agreement needs most of the screen, not a peek window. */
+.modal-backdrop[data-layer='legal-doc'] .modal-body.has-legal-frame {
+  height: min(65vh, 44rem);
+}
+
+.modal-body.has-legal-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 12rem;
+}
+
+.legal-reconsent-frame {
+  flex: 1 1 auto;
+  min-height: 12rem;
+}
+
+.settings-subpage-body--legal-doc {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: calc(var(--safe-bottom, 0px) + var(--space-2));
+}
+
+.settings-stack--legal-doc {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-stack--legal-doc > .legal-doc-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  border: none;
+  border-radius: 0;
+}
+
+.settings-page-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page.settings-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3) 0 calc(var(--bottom-nav-h) + var(--safe-bottom) + 16px);
+  background: var(--host-sheet-bg, var(--color-bg));
+}
+
+.page.settings-page.host-page {
+  padding-top: 0;
+  box-sizing: border-box;
+  height: 100%;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: none;
+}
+
+.page.settings-page.settings-page-immersed {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.page.settings-page.settings-page-immersed > .settings-subpage {
+  flex: 1;
+  min-height: 0;
+}
+
+.settings-profile-card {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-4);
+  min-height: var(--touch);
+  text-align: left;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings-profile-card.settings-profile-in-group {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.settings-profile-card.settings-profile-in-group:hover {
+  background-color: var(--glass-ghost-bg);
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.settings-profile-card:hover {
+  background-color: var(--glass-ghost-bg);
+  border-color: var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.settings-profile-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.settings-profile-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-profile-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.settings-profile-meta {
+  font-size: 0.85rem;
+  color: var(--glass-ink-muted);
+  line-height: 1.35;
+}
+
+.settings-profile-card .settings-nav-chevron {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.settings-groups {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: none;
+}

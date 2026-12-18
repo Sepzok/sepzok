@@ -1,0 +1,59 @@
+{
+  "default": {
+    "ok": false,
+    "status": 400,
+    "body": { "error": "未知全屏提醒方法：{{method}}" }
+  },
+  "methods": {
+    "requestPermission": {
+      "@action": "requestAlertPermissions",
+      "ok": true,
+      "status": 200,
+      "body": { "pending": true }
+    },
+    "available": {
+      "ok": true,
+      "status": 200,
+      "body": {
+        "present": false,
+        "scheduleNative": false,
+        "canScheduleExact": false,
+        "notificationsEnabled": { "@host": "notificationsEnabled" },
+        "canUseFullScreenIntent": false,
+        "backgroundReliable": false,
+        "needsSettings": []
+      }
+    },
+    "schedule": {
+      "ok": false,
+      "status": 403,
+      "body": { "error": "当前安装包不能全屏提醒" }
+    },
+    "cancel": {
+      "ok": true,
+      "status": 200,
+      "body": { "cancelled": false }
+    },
+    "cancelAll": {
+      "@require": "appId",
+      "@missing": {
+        "ok": false,
+        "status": 400,
+        "body": { "error": "缺少 appId" }
+      },
+      "ok": true,
+      "status": 200,
+      "body": { "count": 0 }
+    },
+    "clearStore": {
+      "ok": true,
+      "status": 200,
+      "body": { "count": 0 }
+    },
+    "list": {
+      "ok": true,
+      "status": 200,
+      "body": { "alerts": [] }
+    }
+  }
+}

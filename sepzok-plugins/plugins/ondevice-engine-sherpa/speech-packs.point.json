@@ -1,0 +1,36 @@
+{
+  "id": "speech-packs",
+  "hostSpaces": [
+    {
+      "key": "speechAsrOndeviceLight",
+      "id": "speech.asr.ondevice-light"
+    },
+    {
+      "key": "speechAsrOndeviceZh",
+      "id": "speech.asr.ondevice-zh"
+    },
+    {
+      "key": "speechAsrOndeviceMultilang",
+      "id": "speech.asr.ondevice-multilang"
+    },
+    {
+      "key": "speechTtsOndeviceXiaoya",
+      "id": "speech.tts.ondevice-xiaoya"
+    },
+    {
+      "key": "speechTtsOndeviceQuality",
+      "id": "speech.tts.ondevice-quality"
+    },
+    {
+      "key": "speechTtsOndeviceExpress",
+      "id": "speech.tts.ondevice-express"
+    },
+    {
+      "key": "speechTtsOndeviceInstruct",
+      "id": "speech.tts.ondevice-instruct"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

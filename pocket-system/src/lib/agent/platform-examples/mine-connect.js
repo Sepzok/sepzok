@@ -1,0 +1,19 @@
+/**
+ * Sepzok platform example: My service connect (retired)
+ * Source of truth for Agent tool read_platform_example id=mine-connect
+ *
+ * sepzok-mine:v1 no longer opens an add-service flow.
+ * App libraries live on a claimed SaaS peer — see peer-shop-guest / peer-fn-room.
+ * Online API root still comes from sepzok.cloud.getApiBase after sign-in.
+ */
+
+async function main() {
+  throw new Error(
+    '我的服务连接已退役（cloud_library_retired）。请用已认领的 SaaS peer；读 peer-shop-guest / peer-fn-room。线上根仍用 sepzok.cloud.getApiBase()。',
+  )
+}
+
+main().catch(function (err) {
+  var el = document.getElementById('out')
+  if (el) el.textContent = String(err && err.message ? err.message : err)
+})

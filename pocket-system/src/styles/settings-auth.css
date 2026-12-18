@@ -1,0 +1,824 @@
+/* Signed-out account / invite auth block. Kept out of settings.css (line budget).
+   Also hosts the shared primary disabled look (components.css is at its line cap). */
+
+/* Disabled primary reads as unavailable, not washed-out accent. Loading keeps accent. */
+.btn-primary:disabled:not([data-state='loading']) {
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.settings-auth-stage {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  /* Extra bottom space lifts a short sign-in block above geometric center. */
+  padding-bottom: clamp(4.5rem, 18vh, 9rem);
+}
+
+.settings-auth-logo {
+  display: flex;
+  justify-content: center;
+  padding: 0 0 var(--space-2);
+}
+
+/* Same inline inset as consents and the primary footer — one left edge.
+   min-width:0 so a flex parent (settings-account-body) cannot grow past the page. */
+.settings-auth-form,
+.settings-auth-consents,
+.settings-auth-footer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.settings-auth-form {
+  padding-inline: var(--space-4);
+}
+
+.settings-auth-footer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+/* Same box as the real button, so a late provider does not push the row. */
+.settings-auth-slot-reserved {
+  visibility: hidden;
+}
+
+/* Required and optional consent sit as one block, tighter than the form gaps. */
+.settings-auth-consents {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+}
+
+/* The signed-out block centers in the page body, so the account body must fill
+   the page body (a plain grid stack shrinks to its content and pins to the top). */
+.settings-stack.settings-account-body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* One wrapping sentence. Each title stays intact; the line breaks between titles. */
+.legal-consent-row .legal-consent-prefix {
+  display: inline;
+  font-weight: 400;
+}
+
+/* Each title stays on one line; the joiner text between titles can break.
+   nowrap on the chunk (title + joiner) made a long line overflow the row. */
+.legal-consent-row .legal-consent-link-chunk {
+  display: inline;
+}
+
+.legal-consent-row .legal-consent-link {
+  white-space: nowrap;
+}
+
+.experience-consent-row .experience-consent-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.experience-consent-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.experience-consent-title-row .experience-consent-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-consent-title-row .settings-hint-button {
+  flex-shrink: 0;
+  margin-inline-start: 0;
+}
+
+.experience-consent-hint {
+  margin-top: 2px;
+}
+
+/* Login surfaces: one narrow centered column with roomy inputs.
+   Both the account sign-in stage and the invite gate use these. */
+.settings-auth-stage,
+.invite-gate-page {
+  --auth-col: 360px;
+}
+
+.settings-auth-stage {
+  align-items: stretch;
+}
+
+/* Center against a fixed email form height. Removing unavailable providers
+   from the bottom must not move the fields or actions above them. */
+.settings-auth-stage[data-email-auth] {
+  justify-content: flex-start;
+  padding-top: max(0px, calc(50vh - 28rem));
+  padding-bottom: var(--space-4);
+}
+
+.settings-auth-column {
+  width: 100%;
+  max-width: var(--auth-col);
+  min-width: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.settings-auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 var(--space-4);
+}
+
+.settings-auth-brand .settings-auth-logo {
+  padding: 0;
+}
+
+.settings-auth-brand-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--glass-font-title);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--glass-ink);
+}
+
+.settings-auth-stage > .settings-auth-logo {
+  padding-bottom: var(--space-5);
+}
+
+.settings-auth-stage > .settings-auth-form,
+.settings-auth-stage > .settings-auth-consents,
+.settings-auth-stage > .settings-auth-footer,
+.settings-auth-stage > .notice {
+  max-width: var(--auth-col);
+}
+
+/* The group is the glass card. Inputs stay clear: the settings field slot
+   would otherwise draw a second box inside the row. No blur; the page wash
+   has nothing behind the card to frost. */
+.page.settings-page .settings-auth-stage .form-field-group,
+.invite-gate-page .form-field-group {
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.settings-auth-stage .form-field-row + .form-field-row,
+.invite-gate-page .form-field-row + .form-field-row {
+  border-top-color: var(--glass-divider);
+}
+
+.settings-auth-stage .form-field-row,
+.invite-gate-page .form-field-row {
+  min-height: 48px;
+}
+
+.settings-auth-stage .form-field-row-label,
+.invite-gate-page .form-field-row-label {
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+  font-weight: 500;
+}
+
+.settings-auth-stage .form-field-row .field-input,
+.invite-gate-page .form-field-row .field-input {
+  min-height: 46px;
+  color: var(--glass-ink);
+  font-size: var(--glass-font-body);
+}
+
+.settings-auth-stage .form-field-row:focus-within,
+.invite-gate-page .form-field-row:focus-within {
+  background: var(--glass-accent-soft);
+}
+
+.settings-auth-stage .form-field-row:focus-within .form-field-row-label,
+.invite-gate-page .form-field-row:focus-within .form-field-row-label {
+  color: var(--glass-accent);
+}
+
+.settings-auth-stage .form-field-row-action,
+.invite-gate-page .form-field-row-action {
+  color: var(--glass-accent);
+}
+
+.settings-auth-stage .form-field-row-action:focus-visible,
+.invite-gate-page .form-field-row-action:focus-visible {
+  outline-color: var(--glass-focus-ring);
+}
+
+.settings-auth-footer > .btn {
+  box-sizing: border-box;
+  min-height: var(--glass-h-ghost);
+  border-radius: var(--glass-radius-pill);
+}
+
+.settings-auth-footer > .btn.btn-primary {
+  min-height: var(--glass-primary-height);
+}
+
+/* Page inset already comes from .settings-subpage-body. Do not pad again. */
+.settings-auth-stage .settings-auth-form,
+.settings-auth-stage .settings-auth-consents,
+.settings-auth-stage .settings-auth-footer {
+  padding-inline: 0;
+}
+
+.settings-auth-consents .legal-consent-row {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-auth-consents .legal-consent-text,
+.invite-gate-page .legal-consent-text {
+  min-width: 0;
+  white-space: normal;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.settings-auth-consents .legal-consent-link,
+.invite-gate-page .legal-consent-link {
+  min-width: 0;
+}
+
+.settings-auth-consents .experience-consent-row,
+.invite-gate-page .experience-consent-row {
+  align-items: center;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-auth-consents .experience-consent-title,
+.invite-gate-page .experience-consent-title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.settings-auth-consents .experience-consent-hint,
+.invite-gate-page .experience-consent-hint {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.settings-group-card .experience-consent-row {
+  align-items: flex-start;
+}
+
+.settings-group-card .experience-consent-row > .legal-consent-checkbox {
+  margin-top: 3px;
+}
+
+.settings-group-card .experience-consent-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.settings-group-card .experience-consent-hint {
+  font-size: 0.8rem;
+}
+
+.legal-consent-row.is-attention {
+  border-radius: 8px;
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  scroll-margin-bottom: 46vh;
+}
+
+.settings-auth-consents .legal-consent-checkbox {
+  border-radius: var(--glass-radius-pill);
+}
+
+/* Busy rows stay readable. Only the box fades; the label does not. */
+.settings-auth-consents .legal-consent-row.is-disabled {
+  opacity: 1;
+}
+
+.settings-auth-consents .legal-consent-row.is-disabled .legal-consent-checkbox {
+  opacity: 0.45;
+}
+
+@keyframes settings-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.settings-auth-footer > .btn-primary[data-state='loading'] {
+  opacity: 1;
+  background: var(--glass-primary-bg);
+  color: var(--glass-primary-ink);
+  border-color: transparent;
+  box-shadow: var(--glass-primary-shadow);
+  cursor: progress;
+}
+
+.btn[data-state='loading']::before,
+.invite-gate-secondary[data-state='loading']::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: settings-auth-spin 0.7s linear infinite;
+}
+
+.invite-gate-secondary[data-state='loading'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  cursor: progress;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-state='loading']::before,
+  .invite-gate-secondary[data-state='loading']::before {
+    animation-duration: 4s;
+  }
+}
+
+/* Sign-in consent: same bottom sheet family as the settings hint sheet. */
+.modal-backdrop[data-layer='login-consent'] {
+  align-items: end;
+  align-content: end;
+  justify-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+  padding-top: var(--safe-top, 0px);
+  padding-bottom: var(--ime-bottom, 0px);
+}
+
+.login-consent-sheet {
+  max-height: 100%;
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4)
+    calc(var(--space-4) + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  background-color: var(--glass-decision-bg);
+  border: 1px solid var(--glass-decision-edge);
+  border-bottom: 0;
+  border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
+  box-shadow: var(--glass-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-consent-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--glass-ink);
+}
+
+.login-consent-lead,
+.login-consent-docs {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--glass-ink-muted);
+}
+
+.login-consent-docs {
+  white-space: normal;
+}
+
+.login-consent-body {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.login-consent-actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.login-consent-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .legal-consent-row.is-attention {
+    animation: legal-consent-nudge 0.42s ease;
+  }
+
+  .login-consent-sheet {
+    animation: login-consent-rise 0.22s ease;
+  }
+}
+
+@keyframes legal-consent-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes login-consent-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.page.invite-gate-page > .hero-panel {
+  width: 100%;
+  max-width: var(--auth-col);
+  margin-inline: auto;
+}
+
+/* Field action (usually Save): the input and its button share one row, so the
+   action reads as this field's own action, not a separate list row. */
+.field-action-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field-action-row > .field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.field-action-row > .btn {
+  flex: 0 0 auto;
+}
+
+/* Send-code action: trailing slot of the code row, divider on its left, as
+   most sign-in pages do. Fixed width so the countdown label never shifts the
+   row; the width leaves the code input room for its placeholder. */
+.form-field-row-action--sms {
+  position: relative;
+  box-sizing: border-box;
+  width: 6.25rem;
+  padding: 0 0 0 var(--space-2);
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-field-row-action--sms::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.form-field-row-action.form-field-row-action--sms[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Inline SMS result under the code field. Muted for success, danger red for failure. No box, no icon. */
+.form-field-inline-hint {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: 0 var(--space-1);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.form-field-inline-hint.is-error {
+  color: var(--color-danger);
+}
+
+/* Fusion status text swaps inside this box; the sign-in button stays put. */
+.settings-auth-fusion-hint {
+  display: flex;
+  align-items: center;
+  min-height: 6.75rem;
+  box-sizing: border-box;
+}
+
+.settings-auth-fusion-hint > .notice {
+  width: 100%;
+  margin: 0;
+}
+
+/* Self-hosted sign-in keeps the pairing block's height while the mode resolves. */
+.settings-auth-selfhost-slot {
+  display: flex;
+  flex-direction: column;
+  min-height: 12rem;
+  box-sizing: border-box;
+}
+
+/* The pending security and billing rows include the height of the
+   chevron, row padding and a divider, just like the final rows. */
+.account-panel .settings-pending-row {
+  min-height: calc(28px + 2 * var(--space-3) + 1px);
+}
+
+.account-panel .account-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 76px;
+}
+
+.account-identity .settings-root-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-accent-soft);
+  color: var(--glass-accent);
+}
+
+.account-identity .settings-section-title,
+.account-balance .settings-section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.account-identity .settings-section-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.account-panel .account-balance {
+  min-height: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-balance .settings-nav-detail {
+  color: var(--glass-accent-ink);
+  font-weight: 500;
+}
+
+/* The subscription quote includes the price and billing cycle. Let it
+   occupy the full second line instead of clipping in the value column. */
+.account-panel .account-trial {
+  min-height: 84px;
+}
+
+.account-trial > .settings-nav-row {
+  box-shadow: none;
+  padding-block: var(--space-2);
+}
+
+.account-trial .settings-section-head {
+  gap: var(--space-1) var(--space-2);
+}
+
+.account-trial .settings-nav-trailing {
+  display: contents;
+}
+
+.account-trial .settings-nav-chevron {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.account-trial .settings-nav-detail {
+  grid-column: 1;
+  max-width: none;
+  text-align: left;
+  white-space: normal;
+  font-size: var(--glass-font-small);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .account-panel .settings-stable-footer {
+    min-height: 2.8em;
+  }
+
+  .account-panel .account-phone:lang(en),
+  .account-panel .account-balance:lang(en) {
+    min-height: 76px;
+  }
+
+  .account-panel .account-trial:lang(en) {
+    min-height: 96px;
+  }
+}
+
+.settings-auth-links {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.settings-auth-links:empty {
+  display: none;
+}
+
+.settings-auth-links > button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Same slot as the age row, including the first frame before config arrives. */
+.settings-auth-registration-status {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+  line-height: 1.4;
+}
+
+.settings-auth-email-help {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.settings-auth-email-help .form-field-inline-hint {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-auth-email-help .invite-gate-secondary.settings-auth-forgot {
+  flex: none;
+  width: auto;
+  margin-inline-start: auto;
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-label);
+}
+
+.settings-auth-forgot:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.settings-auth-stage .invite-gate-secondary {
+  color: var(--glass-accent-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-inline: var(--space-1);
+}
+
+.settings-auth-stage .invite-gate-secondary:hover {
+  text-decoration: underline;
+}
+
+/* A second path into the app, separate from both help links and providers. */
+.page.settings-page .settings-auth-footer button.settings-auth-alternative,
+.page.settings-page .settings-auth-footer button.settings-auth-alternative:hover:not(:disabled) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--glass-primary-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--glass-accent-edge);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-accent-soft);
+  box-shadow: none;
+  color: var(--glass-accent-ink);
+  font-size: var(--glass-font-body);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page.settings-page .settings-auth-footer button.settings-auth-alternative:not(:disabled):active {
+  background-color: var(--glass-accent-edge);
+}
+
+.settings-auth-forgot:focus-visible,
+.settings-auth-alternative:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.settings-auth-stage .settings-auth-footer {
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+/* English password labels can take up the entire code input's shared
+   column. Give each field its own label line and reserve the action edge. */
+.settings-account-body .form-field-row:lang(en) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.settings-account-body .form-field-row-label:lang(en) {
+  grid-column: 1 / -1;
+  font-size: var(--glass-font-small);
+}
+
+.settings-account-body .form-field-row-control:lang(en) {
+  grid-column: 1 / -1;
+}
+
+.settings-account-body .has-trailing .form-field-row-control:lang(en) {
+  grid-column: 1;
+}
+
+.settings-account-body .form-field-row:lang(en) .field-input {
+  min-height: 38px;
+}
+
+@media (max-width: 359px) {
+  .settings-account-body .form-field-row:lang(zh) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .settings-account-body .form-field-row-action--sms:lang(zh) {
+    width: 5.5rem;
+    padding-inline-start: var(--space-1);
+  }
+
+  .settings-account-body .form-field-row .field-input:lang(zh)::placeholder {
+    font-size: 0.875rem;
+  }
+}
+
+.settings-auth-stage .settings-auth-brand {
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+}
+
+.settings-auth-brand .brand-logo {
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-height: 760px) {
+  .settings-auth-stage .settings-auth-column {
+    gap: var(--space-2);
+  }
+
+  .settings-auth-stage .settings-auth-brand {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-1);
+  }
+
+  .settings-auth-brand .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+html.compact-overlays .login-consent-sheet {
+  animation: none;
+  max-height: 100%;
+  gap: 4px;
+  padding-block: 6px max(6px, var(--safe-bottom, 0px));
+}

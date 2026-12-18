@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>安全区与键盘</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">安全区</p>
+        <p class="tagline">刘海、Home 指示与软键盘</p>
+      </div>
+      <span class="pill" id="cap-pill">布局实验室</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage" style="padding:0;overflow:hidden">
+      <div class="safe-demo">
+        <div class="safe-band" id="safe-top">safe-area-inset-top</div>
+        <div class="safe-body">
+          <p class="stage-lead" style="margin-top:0">顶栏垫 safe-area；聚焦输入时 visualViewport 协助滚动，避免被软键盘挡住。</p>
+          <div class="metrics" id="metrics">测量中…</div>
+          <label class="field-label" for="msg">试着弹出键盘</label>
+          <textarea id="msg" rows="4" placeholder="输入时观察是否被软键盘挡住"></textarea>
+          <div style="height:22vh" aria-hidden="true"></div>
+        </div>
+        <div class="safe-band bottom">safe-area-inset-bottom · composer</div>
+      </div>
+    </section>
+    <div class="composer-fixed">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-save">保存草稿</button>
+        <button type="button" class="btn btn-ghost" id="btn-refresh">刷新测量</button>
+      </div>
+    </div>
+    <ul class="log" id="log"></ul>
+    <p class="empty" id="log-empty" hidden>还没有测量记录。</p>
+    <footer class="colophon">安全区 · viewport-fit=cover · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

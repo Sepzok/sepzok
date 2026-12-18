@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4f0e4" />
+  <title>随身办</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="stage" id="setup-stage" hidden>
+      <header class="mast">
+        <div class="seal" aria-hidden="true">随</div>
+        <p class="kicker">Shen Sui</p>
+        <h1>随身办</h1>
+        <p class="tagline">开口就能办的私人助手。提醒、搜索、记下、朗读都在这只手机里，不用装电脑上的命令行。</p>
+      </header>
+      <label class="field-label" for="setup-name">怎么称呼助手</label>
+      <input class="field" id="setup-name" maxlength="12" autocomplete="off" value="随身" />
+      <p class="field-label">说话方式</p>
+      <div class="chips" id="setup-personas" role="radiogroup" aria-label="说话方式">
+        <button type="button" class="chip is-on" data-persona="brisk" aria-pressed="true">利落</button>
+        <button type="button" class="chip" data-persona="warm" aria-pressed="false">温和</button>
+        <button type="button" class="chip" data-persona="formal" aria-pressed="false">正经</button>
+      </div>
+      <p class="lead" id="setup-lead">对话走你已配置的宿主模型。本事（提醒、搜索、朗读）可单独打开，缺哪项会老实告诉你。</p>
+      <button type="button" class="btn btn-solid" id="btn-setup">开始办事</button>
+    </section>
+
+    <section class="stage stage-main" id="main-stage" hidden>
+      <header class="bar">
+        <div class="bar-seal" aria-hidden="true">随</div>
+        <div class="bar-text">
+          <h1 class="bar-title" id="bar-title">随身</h1>
+          <p class="bar-sub" id="bar-sub">准备好了</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-new" aria-label="新开一场">新</button>
+      </header>
+
+      <div class="pane" id="tab-do">
+        <p class="banner" id="api-banner" hidden></p>
+        <div class="thread" id="thread" role="log" aria-live="polite"></div>
+        <div class="composer" id="composer">
+          <div class="quick" id="quick" hidden></div>
+          <form id="form" class="compose-form">
+            <label class="sr-only" for="input">要办的事</label>
+            <textarea id="input" rows="1" maxlength="2000" autocomplete="off" placeholder="说要办的事，或先点一项本事"></textarea>
+            <div class="compose-row">
+              <button type="button" class="btn btn-ghost" id="btn-hold">按住说话</button>
+              <button type="submit" class="btn btn-solid" id="btn-send">办</button>
+              <button type="button" class="btn btn-ghost" id="btn-cancel" hidden>停</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="pane" id="tab-skills" hidden>
+        <p class="pane-lead">本事是手机里已经有的能力。关掉的不会被助手擅自调用。</p>
+        <ul class="skill-list" id="skill-list"></ul>
+      </div>
+
+      <div class="pane" id="tab-notes" hidden>
+        <div class="notes-head">
+          <h2 class="pane-title">记事</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-notes">清空记下</button>
+        </div>
+        <ul class="note-list" id="note-list"></ul>
+        <p class="empty" id="notes-empty" hidden>还没有记下的事。跟助手说「记住……」，或在本事里点「用」记下。</p>
+        <h2 class="pane-title pane-title-sub">办过</h2>
+        <ul class="log-list" id="log-list"></ul>
+        <p class="empty" id="log-empty" hidden>还没有办成的动作。</p>
+      </div>
+
+      <div class="pane pane-me" id="tab-me" hidden>
+        <div class="me-card">
+          <div class="seal seal-lg" aria-hidden="true">随</div>
+          <div>
+            <p class="me-name" id="me-name">随身</p>
+            <p class="me-stat" id="me-stat"></p>
+          </div>
+        </div>
+        <label class="field-label" for="me-nick">助手称呼</label>
+        <input class="field" id="me-nick" maxlength="12" autocomplete="off" />
+        <p class="field-label">说话方式</p>
+        <div class="chips" id="me-personas" role="radiogroup" aria-label="说话方式"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btn-save-me">保存</button>
+          <button type="button" class="btn btn-ghost" id="btn-share-notes">分享记下</button>
+        </div>
+        <section class="about">
+          <h2 class="about-title">关于随身办</h2>
+          <p>随身办是随造自己的助手：模型、提醒、搜索都走这台手机。电脑上的助手用「电脑会话」。</p>
+          <p class="about-note">对话可用你自己的模型密钥，不必先开随造账号。托管额度与云备份属于线上服务，打开设置即可看到是否已登录。</p>
+        </section>
+      </div>
+
+      <nav class="dock" aria-label="主要分区">
+        <button type="button" class="dock-btn is-on" data-tab="do">办</button>
+        <button type="button" class="dock-btn" data-tab="skills">本事</button>
+        <button type="button" class="dock-btn" data-tab="notes">记事</button>
+        <button type="button" class="dock-btn" data-tab="me">我</button>
+      </nav>
+    </section>
+  </div>
+  <script src="./act.js"></script>
+  <script src="./direct.js"></script>
+  <script src="./listen-hold.js"></script>
+  <script src="./llm-messages.js"></script>
+  <script src="./skills.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

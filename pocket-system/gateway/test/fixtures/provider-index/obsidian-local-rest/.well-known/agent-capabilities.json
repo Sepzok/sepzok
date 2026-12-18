@@ -1,0 +1,46 @@
+{
+  "docs": [{ "path": "/llms.txt" }],
+  "routes": [
+    {
+      "name": "list_notes",
+      "method": "GET",
+      "path": "/vault/",
+      "readOnly": true,
+      "confirmRequired": false,
+      "invokeStyle": "json_body",
+      "description": "List note paths in the vault",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "get_note",
+      "method": "GET",
+      "path": "/vault/{path}",
+      "readOnly": true,
+      "confirmRequired": false,
+      "invokeStyle": "json_body",
+      "description": "Read one note by vault path",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "path": { "type": "string" } },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "put_note",
+      "method": "PUT",
+      "path": "/vault/{path}",
+      "readOnly": false,
+      "confirmRequired": true,
+      "invokeStyle": "json_body",
+      "description": "Write one note by vault path",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "content": { "type": "string" }
+        },
+        "required": ["path", "content"]
+      }
+    }
+  ]
+}

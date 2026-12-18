@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>麻将计分桌</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="table">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">麻将计分桌</p>
+        <p class="tagline">四人桌 · 本机圈史</p>
+      </div>
+      <div class="mast-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-undo">撤销上圈</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-history">圈史</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">清空</button>
+      </div>
+    </header>
+
+    <section class="view view-table" id="view-table">
+      <div class="felt" aria-label="四人座位">
+        <div class="seat seat-n" data-i="0"></div>
+        <div class="seat seat-w" data-i="3"></div>
+        <div class="table-center">
+          <p class="center-kicker">本圈赢家</p>
+          <p class="center-name" id="winner-name">东家</p>
+          <p class="center-delta" id="pending-delta">预计 +0</p>
+        </div>
+        <div class="seat seat-e" data-i="1"></div>
+        <div class="seat seat-s" data-i="2"></div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>番型结算</h2>
+          <p class="hint">点座位选赢家，再点番型</p>
+        </div>
+        <div class="fan-grid" id="fan-grid"></div>
+        <div class="custom-row">
+          <label class="sr-only" for="custom-delta">自定义分</label>
+          <input id="custom-delta" class="field-num" type="text" inputmode="numeric" value="1" aria-label="自定义分值" />
+          <button type="button" class="btn btn-ghost" id="btn-plus">加分</button>
+          <button type="button" class="btn btn-ghost" id="btn-minus">减分</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="btn-commit">记入本圈</button>
+      </section>
+    </section>
+
+    <section class="view view-history" id="view-history" hidden>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-back-table">返回牌桌</button>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>圈史</h2>
+          <span class="pill" id="round-count">0 圈</span>
+        </div>
+        <ul class="history" id="history"></ul>
+        <p class="empty" id="history-empty">还没有圈史。打完一圈后会出现在这里。</p>
+      </section>
+    </section>
+      <footer class="colophon">麻将计分器 · pocket-mahjong-score-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

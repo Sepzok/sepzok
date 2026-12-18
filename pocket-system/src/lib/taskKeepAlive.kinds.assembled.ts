@@ -1,0 +1,1 @@
+export const TASK_KEEPALIVE_STUDIO_AGENT = 'studio-agent'

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英语陪练</title>
+<link rel="stylesheet" href="./styles.css">
+<main>
+  <header><span>DAILY ENGLISH</span><button id="next">换一题</button></header>
+  <h1 id="question"></h1>
+  <label for="entry">用英语回答</label>
+  <textarea id="entry" rows="4" maxlength="500" placeholder="I usually…"></textarea>
+  <button id="save">保存练习</button>
+  <button id="ask-ai">请 AI 纠正这句话</button>
+  <p role="status" id="ai-answer"></p>
+  <h2>练习记录</h2>
+  <div id="history"></div>
+</main>
+<script src="./daily-ai.js"></script>
+<script src="./main.js"></script>
+</html>

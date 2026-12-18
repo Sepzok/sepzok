@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>调用记一条</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">调用记一条</p>
+        <p class="tagline">把这一句送到记一条</p>
+      </div>
+      <span class="pill" id="cap-pill" hidden>检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="route-card" id="route-card">
+      <p class="route-kicker">去向</p>
+      <h1 class="route-title">记一条</h1>
+      <p class="route-lead" id="route-lead">写好后点送到记一条。</p>
+    </section>
+    <section class="compose">
+      <label class="field-label" for="text">这一句</label>
+      <textarea id="text" rows="4" maxlength="400" autocomplete="off" placeholder="例如：下午三点开会"></textarea>
+      <button type="button" class="btn btn-primary btn-block" id="btn-send">送到记一条</button>
+      <p class="result" id="out">还没有送出。</p>
+    </section>
+    <footer class="colophon">调用记一条 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

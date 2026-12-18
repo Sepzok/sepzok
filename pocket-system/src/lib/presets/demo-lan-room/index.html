@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>局域网房间</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">局域网房间</p>
+        <p class="tagline">同 Wi‑Fi 即时联机</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="signal" aria-hidden="true"></div>
+      <p class="stage-kicker">主机</p>
+      <h1 class="stage-title">创建房间</h1>
+      <p class="stage-lead">createRoom → 分享 joinText → 对端 joinRoom → send。同一网络上打开同一应用即可联机。</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-create">创建房间</button>
+        <button type="button" class="btn btn-ghost" id="btn-send">发送 ping</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">加入</p>
+      <h2 class="stage-title" style="font-size:1.2rem">粘贴 joinText</h2>
+      <label class="field-label" for="join">joinText</label>
+      <textarea id="join" rows="4" placeholder="粘贴对端 joinText"></textarea>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-join" style="margin-top:12px">加入房间</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">房间日志</p>
+      <pre class="result" id="out">等待操作…</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有房间记录。</p>
+    </section>
+    <footer class="colophon">局域网房间 · sepzok.lan · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

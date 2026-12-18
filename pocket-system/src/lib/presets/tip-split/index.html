@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4efe6" />
+  <title>聚餐分账</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="check-head">
+      <p class="kicker">Guest Check</p>
+      <h1 class="brand">聚餐分账</h1>
+      <p class="tagline">台布演算 · 人均可见 · 只存本机</p>
+      <p class="check-no" id="check-no">No. —</p>
+    </header>
+
+    <section class="panel bill-panel" aria-labelledby="bill-label">
+      <label class="field-label" id="bill-label" for="bill">账单金额</label>
+      <div class="bill-row">
+        <span class="currency" aria-hidden="true">元</span>
+        <input id="bill" class="field field-bill" type="text" inputmode="decimal" maxlength="12" placeholder="0.00" autocomplete="off" aria-describedby="bill-hint" />
+      </div>
+      <p class="hint" id="bill-hint">不含外币换算，按你输入的数字计算。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="tax-label">
+      <div class="row-head">
+        <p class="field-label" id="tax-label">税率</p>
+        <p class="hint" id="tax-hint">0%</p>
+      </div>
+      <div class="stepper-ctrl" role="group" aria-labelledby="tax-label">
+        <button type="button" class="step-btn" id="tax-minus" aria-label="减少税率">−</button>
+        <span class="step-val" id="tax-val" aria-live="polite">0</span>
+        <button type="button" class="step-btn" id="tax-plus" aria-label="增加税率">+</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tip-label">
+      <p class="field-label" id="tip-label">小费比例</p>
+      <div class="chip-row" id="tip-chips" role="group" aria-labelledby="tip-label"></div>
+      <div class="custom-tip" id="custom-tip-wrap" hidden>
+        <p class="field-label" id="custom-tip-label">自定义小费</p>
+        <div class="stepper-ctrl" role="group" aria-labelledby="custom-tip-label">
+          <button type="button" class="step-btn" id="tip-minus" aria-label="减少小费">−</button>
+          <span class="step-val" id="tip-custom-val" aria-live="polite">12</span>
+          <button type="button" class="step-btn" id="tip-plus" aria-label="增加小费">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="people-label">
+      <div class="row-head">
+        <p class="field-label" id="people-label">人数</p>
+        <button type="button" class="link-btn" id="btn-names">写座位名</button>
+      </div>
+      <div class="stepper-ctrl" role="group" aria-labelledby="people-label">
+        <button type="button" class="step-btn" id="people-minus" aria-label="减少人数">−</button>
+        <span class="step-val" id="people-val" aria-live="polite">3</span>
+        <button type="button" class="step-btn" id="people-plus" aria-label="增加人数">+</button>
+      </div>
+      <div class="names" id="names-wrap" hidden>
+        <p class="hint">名字只标座位，仍按人数均分。</p>
+        <div id="name-fields"></div>
+      </div>
+    </section>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <section class="receipt" aria-labelledby="sum-label">
+      <h2 id="sum-label" class="section-label">本单演算</h2>
+      <dl class="lines">
+        <div class="line"><dt>税额</dt><dd id="out-tax">0.00</dd></div>
+        <div class="line"><dt>小费</dt><dd id="out-tip">0.00</dd></div>
+        <div class="line line-total"><dt>合计</dt><dd id="out-total">0.00</dd></div>
+        <div class="line"><dt>人均（精确）</dt><dd id="out-exact">0.00</dd></div>
+        <div class="line line-accent"><dt id="per-label">人均</dt><dd id="out-per">0.00</dd></div>
+        <div class="line" id="delta-row" hidden><dt>取整差额</dt><dd id="out-delta">0.00</dd></div>
+      </dl>
+      <p class="field-label" id="round-label">人均取整</p>
+      <div class="chip-row" id="round-chips" role="group" aria-labelledby="round-label">
+        <button type="button" class="chip is-on" data-round="exact">精确到分</button>
+        <button type="button" class="chip" data-round="up">进位到元</button>
+        <button type="button" class="chip" data-round="down">退位到元</button>
+      </div>
+      <ul class="seats" id="seats" aria-label="座位分摊"></ul>
+    </section>
+
+    <footer class="colophon">聚餐分账 · pocket-tip-split-* · 离线可用</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

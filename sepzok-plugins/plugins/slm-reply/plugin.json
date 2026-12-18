@@ -1,0 +1,18 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "id": "slm-reply",
+  "distribution": "open",
+  "slots": ["chat.reply"],
+  "channelRegistrars": [
+    {
+      "module": "./web/registerSlmChatFacade.ts",
+      "export": "registerSlmChatFacade",
+      "order": 5
+    }
+  ]
+}

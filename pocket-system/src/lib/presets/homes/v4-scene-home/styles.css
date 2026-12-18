@@ -1,0 +1,80 @@
+/* Hallmark · home-v4 · Bloom · atmospheric (not terminal green) */
+:root {
+  --paper: oklch(22% 0.02 40);
+  --paper-2: oklch(18% 0.018 45);
+  --ink: oklch(94% 0.02 80);
+  --muted: oklch(72% 0.02 70);
+  --line: oklch(32% 0.02 40);
+  --accent: oklch(72% 0.14 55);
+  --surface: oklch(26% 0.02 40);
+  --vvh: 100dvh;
+  --font: "Plus Jakarta Sans", "Avenir Next", "PingFang SC", sans-serif;
+  --touch: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%; overflow-x: clip;
+  background:
+    radial-gradient(800px 400px at 80% -10%, oklch(35% 0.06 40), transparent 55%),
+    linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.45;
+  color-scheme: dark;
+}
+button { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+.app {
+  min-height: var(--vvh, 100dvh);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 22px 16px calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.brand { margin: 0; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em; font-weight: 700; }
+h1 { margin: 8px 0 4px; font-size: clamp(1.6rem, 5vw, 2rem); font-weight: 700; line-height: 1.15; }
+.sub { margin: 0; color: var(--muted); }
+
+.scenes { display: grid; gap: 12px; }
+.scene {
+  text-align: left;
+  padding: 18px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+.scene .label { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; }
+.scene strong { font-size: 1.1rem; }
+.scene .desc { color: var(--muted); font-size: 0.88rem; }
+
+.more h2 { margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); }
+.row {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+}
+.row span { color: var(--muted); font-size: 0.8rem; }
+
+.ghost {
+  min-height: var(--touch);
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--accent); color: #1a1208;
+  padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; max-width: 90vw;
+}
+.toast[hidden] { display: none !important; }

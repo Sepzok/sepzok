@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#eef3f6" />
+  <title>呼吸方</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Still Water</p>
+        <h1 class="brand">呼吸方</h1>
+        <p class="tagline">吸 · 停 · 呼 · 停 · 同一拍</p>
+      </div>
+      <p class="stat" id="today-stat" aria-live="polite">今日 0 轮</p>
+    </header>
+
+    <section class="pond" aria-labelledby="phase-label">
+      <div class="rings" aria-hidden="true">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="ring r3"></span>
+      </div>
+      <div class="box" id="box" data-phase="in">
+        <p class="phase" id="phase-label">吸</p>
+        <p class="remain" id="remain">4</p>
+      </div>
+      <p class="hint" id="hint">按下开始，跟着方块涨落。</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary btn-block" id="btn-toggle">开始</button>
+    </div>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 class="section-label" id="sec-label">每拍秒数</h2>
+        <p class="hint">四拍相同 · 3 到 8</p>
+      </div>
+      <div class="stepper" role="group" aria-labelledby="sec-label">
+        <button type="button" class="step-btn" id="sec-minus" aria-label="减少秒数">−</button>
+        <span class="step-val" id="sec-val" aria-live="polite">4</span>
+        <button type="button" class="step-btn" id="sec-plus" aria-label="增加秒数">+</button>
+      </div>
+    </section>
+
+    <footer class="colophon">呼吸方 · pocket-breath-box-* · 离线可用</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

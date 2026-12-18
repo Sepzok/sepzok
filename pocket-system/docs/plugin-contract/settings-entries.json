@@ -1,0 +1,31 @@
+{
+  "android-oss-sideload": [],
+  "android-oss-x-sideload": [
+    "plugin:node-base",
+    "plugin:node-hosted",
+    "plugin:node-linked",
+    "plugin:node-mesh-compute",
+    "plugin:node-mesh-data",
+    "plugin:node-mesh-sensor",
+    "plugin:node-mine",
+    "plugin:node-nearby"
+  ],
+  "android-player-oss-x-sideload": [],
+  "ios-oss-x-sideload": [
+    "plugin:node-mine",
+    "plugin:node-nearby"
+  ],
+  "macos-oss-x": [
+    "plugin:node-hosted"
+  ],
+  "web-oss-x": [
+    "plugin:node-base",
+    "plugin:node-hosted",
+    "plugin:node-linked",
+    "plugin:node-mesh-compute",
+    "plugin:node-mesh-data",
+    "plugin:node-mesh-sensor",
+    "plugin:node-mine",
+    "plugin:node-nearby"
+  ]
+}

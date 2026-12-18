@@ -1,0 +1,6 @@
+{
+  "default": { "ok": false, "error": "当前安装包不能打成安装包" },
+  "methods": {
+    "available": { "ok": true, "hasTemplate": false }
+  }
+}

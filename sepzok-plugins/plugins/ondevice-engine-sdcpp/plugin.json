@@ -1,0 +1,45 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "provides": [
+    "ondevice.image"
+  ],
+  "id": "ondevice-engine-sdcpp",
+  "distribution": "open",
+  "platforms": ["android"],
+  "requires": [
+    "ondevice-base"
+  ],
+  "androidPackage": "app.sepzok.plugin.sdcpp",
+  "androidEntry": "app.sepzok.plugin.sdcpp.SdCppEnginePlugin",
+  "ondeviceEngines": [
+    {
+      "slotBackendId": "image-ondevice-sdcpp",
+      "backendId": "sdcpp",
+      "modality": "image",
+      "format": "safetensors",
+      "nativeChannel": "imageRpc",
+      "requiresKernelFacade": true,
+      "kernelFacadeId": "image-ondevice-facade",
+      "slotId": "image.generate",
+      "catalog": {
+        "groupId": "image",
+        "groupOrder": 13,
+        "order": 11,
+        "facadeOrder": 10,
+        "settingsPage": "modules",
+        "manageMode": "conditional"
+      }
+    }
+  ],
+  "channelRegistrars": [
+    {
+      "module": "./web/registerImageOnDevice.ts",
+      "export": "registerImageOnDevicePlugins",
+      "order": 20
+    }
+  ]
+}

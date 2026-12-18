@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>电脑会话</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">电脑会话</p>
+        <p class="tagline">跟电脑上的助手聊</p>
+      </div>
+      <span class="pill" id="conn-pill" aria-live="polite">未连接</span>
+    </header>
+
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="stage pair-stage" id="pair-stage">
+      <p class="stage-kicker">连上电脑</p>
+      <p class="stage-lead">对准电脑上的登录码。没有码的话，也可以贴进来。</p>
+      <label class="field-label" for="qr-input">登录码（可选）</label>
+      <textarea id="qr-input" rows="4" maxlength="4000" placeholder="把登录码贴在这里"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-scan">扫码连接</button>
+        <button type="button" class="btn btn-ghost" id="btn-claim">用这张码连接</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear-pair">清空</button>
+      </div>
+    </section>
+
+    <section class="stage chat-stage" id="chat-stage" hidden>
+      <p class="stage-kicker">会话</p>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <p class="empty" id="empty">还没有消息。先写一句给电脑上的助手。</p>
+      <div class="composer">
+        <div class="attach-preview" id="attach-preview" hidden>
+          <img id="attach-img" alt="" />
+          <button type="button" class="btn btn-ghost" id="btn-attach-clear">去掉图片</button>
+        </div>
+        <label class="sr-only" for="prompt">消息</label>
+        <textarea id="prompt" rows="2" maxlength="2000" placeholder="发给电脑上的助手…" autocomplete="off"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btn-photo">图片</button>
+          <button type="button" class="btn btn-primary" id="btn-send">发送</button>
+          <button type="button" class="btn btn-ghost" id="btn-disconnect">断开</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">在这里跟电脑上的助手聊。</footer>
+  </div>
+
+  <div class="scan-overlay" id="scan-overlay" hidden>
+    <div class="scan-sheet">
+      <div class="scan-head">
+        <p class="scan-title">对准电脑上的登录码</p>
+        <button type="button" class="scan-close" id="btn-scan-close">关闭</button>
+      </div>
+      <div class="scan-video-wrap">
+        <video id="scan-video" playsinline muted autoplay></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+      </div>
+      <p class="scan-hint" id="scan-hint">对准电脑屏幕上的码</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btn-scan-photo">拍照识码</button>
+        <button type="button" class="btn btn-ghost" id="btn-scan-album">从相册选</button>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-overlay" id="pick-sheet" hidden>
+    <div class="sheet" role="dialog" aria-labelledby="pick-sheet-title">
+      <p class="sheet-title" id="pick-sheet-title">添加图片</p>
+      <p class="sheet-lead">打开系统相机或相册。常见照片大小可以直接用，不会按 4MB 拒掉。</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-sheet-camera">拍照</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-sheet-album">从相册选择</button>
+      <button type="button" class="btn btn-quiet btn-block" id="btn-sheet-cancel">取消</button>
+    </div>
+  </div>
+  <input id="scan-file" class="sr-only" type="file" accept="image/*" tabindex="-1" />
+
+  <script src="./parseQr.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

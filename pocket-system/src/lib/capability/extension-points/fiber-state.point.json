@@ -1,0 +1,10 @@
+{
+  "id": "fiber-state",
+  "runtimeFields": [
+    {
+      "name": "fiberState",
+      "module": "./fiberStateRuntime.ts",
+      "export": "readFiberState"
+    }
+  ]
+}

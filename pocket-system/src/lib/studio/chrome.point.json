@@ -1,0 +1,22 @@
+{
+  "id": "studio-chrome",
+  "gatewayBlockedSpaces": [
+    "ui.studioChrome"
+  ],
+  "runtimeFields": [
+    {
+      "name": "activeStudioChromeId",
+      "module": "./chromeRuntime.ts",
+      "export": "readActiveStudioChromeId"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "uiStudioChrome",
+      "id": "ui.studioChrome"
+    }
+  ],
+  "hostPluginKinds": [
+    "studio-chrome"
+  ]
+}

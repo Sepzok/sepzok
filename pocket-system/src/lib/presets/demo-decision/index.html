@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>本机决策</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">本机决策</p>
+        <p class="tagline">选择题、打分、是否</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">题型</p>
+      <h1 class="stage-title">问这一题</h1>
+      <p class="stage-lead">写清情境，选一种题型，点判断。模型未下载时会说明，不会假装已经答好。</p>
+      <div class="chips" id="mode-row" role="tablist" aria-label="题型">
+        <button type="button" class="chip is-active" data-mode="choice">选择题</button>
+        <button type="button" class="chip" data-mode="score">打分</button>
+        <button type="button" class="chip" data-mode="noul">是否</button>
+      </div>
+      <label class="field-label" for="state">情境</label>
+      <textarea id="state" rows="3" maxlength="400" autocomplete="off">用户在找附近晚饭：预算一般，想吃清淡，步行十分钟内。</textarea>
+      <label class="field-label" for="ask" id="ask-label">问题</label>
+      <textarea id="ask" rows="2" maxlength="240" autocomplete="off">更合适的是哪一家？</textarea>
+      <div class="criteria" id="criteria-box" hidden>
+        <p class="field-label" id="criteria-label">选项</p>
+        <div class="criteria-list" id="criteria-list"></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-go">判断</button>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">结果</p>
+      <p class="result" id="out">还没有判断。</p>
+    </section>
+    <footer class="colophon">本机决策 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

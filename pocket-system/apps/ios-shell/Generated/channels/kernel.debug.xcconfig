@@ -1,0 +1,14 @@
+// Generated kernel configuration. Open channels replace these values; commercial channels are assembled separately.
+#include "../../Pods/Target Support Files/Pods-Sepzok/Pods-Sepzok.debug.xcconfig"
+SEPZOK_CHANNEL_ID = 
+SEPZOK_PAGE_REGION = 
+SEPZOK_LEGAL_PACK = 
+SEPZOK_CAPABILITIES = 
+SEPZOK_APP_GROUP = group.com.sepzok.app
+SEPZOK_KEYCHAIN_SECURE = app.sepzok.ios.secure
+SEPZOK_KEYCHAIN_CREDENTIALS_LEGACY = 
+SEPZOK_KEYCHAIN_SESSION_LEGACY = 
+SEPZOK_GATEWAY_QUEUE = app.sepzok.ios.gateway.stream
+SEPZOK_HOST_BUNDLE_ID = com.sepzok.app
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+EXCLUDED_SOURCE_FILE_NAMES = ActivityCore.swift AlertCore.swift AnthropicWire.swift CapabilityRegistry.swift CapabilityVerdict.swift CastDisplayBoot.swift DeepSeekPreset.swift DeliveryCache.swift DisplayLanCore.swift DisplayRooms.swift ImeCore.swift ImeStore.swift IosRemindCore.swift KeyboardViewController.swift LanAddress.swift LanCore.swift LanRoomsBoot.swift MineClaimBroker.swift MineHostCapabilityMesh.swift NearbyReplicaBoot.swift NearbyTransferBoot.swift NodeMeshBoot.swift OapBeacon.swift OapBleLink.swift OapBleWire.swift OpenAiWire.swift OpenAppReplicaRpc.swift PackageStore.swift PackageTransferCore.swift PairBroker.swift ReplicaClient.swift ReplicaHost.swift ReplicaHttp.swift SessionDataHttp.swift SlotAlias.swift SpeechRecordProbeMath.swift StorageRecords.swift WorkspaceAppCatalog.swift WsTextConnection.swift

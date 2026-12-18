@@ -1,0 +1,7 @@
+{
+  "capabilitiesNotInLegacyMatrix": [],
+  "additions": [
+    "example.ping"
+  ],
+  "profiles": {}
+}

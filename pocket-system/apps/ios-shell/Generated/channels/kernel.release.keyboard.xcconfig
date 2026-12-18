@@ -1,0 +1,12 @@
+// Generated kernel configuration. Do not edit.
+SEPZOK_CHANNEL_ID = 
+SEPZOK_PAGE_REGION = 
+SEPZOK_LEGAL_PACK = 
+SEPZOK_CAPABILITIES = 
+SEPZOK_APP_GROUP = group.com.sepzok.app
+SEPZOK_KEYCHAIN_SECURE = app.sepzok.ios.secure
+SEPZOK_KEYCHAIN_CREDENTIALS_LEGACY = 
+SEPZOK_KEYCHAIN_SESSION_LEGACY = 
+SEPZOK_GATEWAY_QUEUE = app.sepzok.ios.gateway.stream
+SEPZOK_HOST_BUNDLE_ID = com.sepzok.app
+EXCLUDED_SOURCE_FILE_NAMES = ImeStore.swift KeyboardViewController.swift

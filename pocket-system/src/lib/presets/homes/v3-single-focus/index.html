@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>焦点</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <p class="brand">随造</p>
+    <p class="kicker" id="kicker">继续</p>
+    <article class="hero-card">
+      <h1 id="focus-name">今日工作台</h1>
+      <p class="meta" id="focus-meta">上次打开 —</p>
+      <button type="button" class="cta" id="btn-open">打开</button>
+    </article>
+    <button type="button" class="drawer-toggle" id="btn-others">其他应用</button>
+    <div class="drawer" id="drawer" hidden>
+      <div id="other-list"></div>
+      <nav class="drawer-actions" aria-label="快捷">
+        <button type="button" class="text-btn" id="btn-create">做新应用</button>
+        <button type="button" class="text-btn" id="btn-edit-home">改首页</button>
+      </nav>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

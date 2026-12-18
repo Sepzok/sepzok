@@ -1,0 +1,224 @@
+/* Split from index.css — styles/studio.css
+   Only `.studio` (StudioView). Play reuses a same-named stage class for its
+   grid viewport; a shared flex + host-bg rule collapses that pane. */
+.studio {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+  position: relative;
+  background: var(--color-bg);
+}
+
+.studio-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.studio.is-create-sheet {
+  position: relative;
+}
+
+.studio-create-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+  /* The glass sheet (studio-context-sheet-create.css) is the only backing. */
+  background: transparent;
+}
+
+.studio-create-sheet--boot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.studio-create-sheet-boot-title {
+  justify-self: center;
+  min-width: 0;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-md, 1rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.studio-create-sheet-head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 0 var(--glass-sheet-pad-x, 16px) 8px;
+  background: transparent;
+  position: relative;
+  z-index: 3;
+}
+
+.studio-create-sheet-head-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+}
+
+.studio-create-sheet-head-row {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The two places share the head row with back and collapse, so the strip is a
+   compact segment, not the full-width bar it is elsewhere. */
+.studio-create-sheet-head-row > .sepzok-companion-commands.is-tabs {
+  justify-self: center;
+  width: min(100%, 12.5rem);
+}
+
+.studio-create-sheet-head-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.studio-create-sheet-head-actions .btn:not(.btn-primary) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 650;
+  padding-inline: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 9.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-create-sheet-head-actions .btn:not(.btn-primary):hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  color: var(--color-text);
+}
+
+.studio-create-sheet-head-actions .btn[aria-pressed='true'] {
+  border-color: transparent;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+}
+
+.create-look-split {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.create-look-split > .btn:first-child:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.create-look-split-chevron {
+  position: relative;
+  min-width: 36px;
+  padding-inline: 6px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -1px;
+}
+
+.create-look-split:not(:has(.create-look-split-chevron)) .btn {
+  border-radius: var(--radius-sm, 8px);
+}
+
+.create-look-chevron-mark {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+.create-look-unread {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Out-of-flow layer for transient notes, errors and hints on the studio stage. */
+.studio-transient-layer {
+  position: absolute;
+  z-index: 75;
+  top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 8px);
+  left: max(0px, calc(var(--safe-left, 0px) - 4px));
+  right: max(0px, calc(var(--safe-right, 0px) - 4px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 40%;
+  padding: 4px 8px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.studio-transient-layer:empty {
+  display: none;
+}
+
+/* Under the create sheet the visible band holds the app's own title. Notes dock
+   on the band's lower edge, just above the sheet, so they never sit on it. */
+.studio.is-create-sheet:not(.is-create-preview-framed):not(.is-create-preview-full)
+  .studio-transient-layer {
+  top: auto;
+  bottom: calc(var(--context-sheet-height) + 8px);
+  max-height: calc(
+    100% - var(--context-sheet-height) - var(--safe-top, 0px) - 16px
+  );
+  justify-content: flex-end;
+}
+
+.studio-transient-layer > * {
+  margin: 0;
+  pointer-events: auto;
+  border-radius: var(--glass-radius-card);
+  background-color: var(--color-bg);
+  box-shadow: var(--glass-card-shadow);
+}

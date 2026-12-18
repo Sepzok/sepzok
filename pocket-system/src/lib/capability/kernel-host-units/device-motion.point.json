@@ -1,0 +1,15 @@
+{
+  "id": "device-motion",
+  "lightAppConnections": [
+    "sepzok-motion"
+  ],
+  "hostSpaces": [
+    {
+      "key": "deviceMotion",
+      "id": "device.motion"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

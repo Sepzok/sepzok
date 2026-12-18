@@ -1,0 +1,88 @@
+{
+  "id": "wave1-motion-params",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Stride Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "calf", "parent": "root", "x": 8, "y": -20, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "limb",
+          "bone": "calf",
+          "texture": "textures/limb.png",
+          "width": 32,
+          "height": 48,
+          "originX": 0.5,
+          "originY": 0.2,
+          "depth": 0
+        }
+      ]
+    },
+    "params": {
+      "gazeH": {
+        "min": -1,
+        "max": 1,
+        "default": 0,
+        "role": "lookX",
+        "bind": [{ "bone": "calf", "prop": "rotation.z", "scale": 12 }]
+      }
+    },
+    "motions": {
+      "stride": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 1,
+        "loop": true,
+        "tracks": [
+          { "target": "bone", "id": "calf", "prop": "x", "keys": [[0, 0], [0.5, 14], [1, 0]] },
+          { "target": "param", "id": "gazeH", "keys": [[0, 0], [0.5, 0.4], [1, 0]] }
+        ]
+      },
+      "onceNod": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 0.4,
+        "loop": false,
+        "tracks": [
+          { "target": "bone", "id": "calf", "prop": "y", "keys": [[0, 0], [0.2, -10], [0.4, 0]] }
+        ]
+      }
+    },
+    "textures": { "textures/limb.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "mid-stride-bone-moves",
+      "evaluate": { "motion": "stride", "time": 0.5 },
+      "expect": [
+        { "path": "bones.calf.x", "approx": 22, "eps": 0.01 },
+        { "path": "params.gazeH", "approx": 0.4, "eps": 0.01 },
+        { "path": "bones.calf.rotation", "approx": 4.8, "eps": 0.05 }
+      ]
+    },
+    {
+      "id": "rest-no-motion",
+      "evaluate": {},
+      "expect": [
+        { "path": "bones.calf.x", "approx": 8, "eps": 0.01 },
+        { "path": "params.gazeH", "eq": 0 }
+      ]
+    },
+    {
+      "id": "first-looping-is-stride",
+      "evaluate": { "motion": "stride", "time": 0 },
+      "expect": [
+        { "path": "motion", "eq": "stride" },
+        { "path": "bones.calf.x", "approx": 8, "eps": 0.01 }
+      ]
+    }
+  ]
+}

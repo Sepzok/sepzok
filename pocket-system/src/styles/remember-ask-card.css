@@ -1,0 +1,69 @@
+.remember-ask-card {
+  width: min(20rem, calc(100% - 32px));
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.remember-ask-card--inline {
+  margin: 0 16px 8px;
+}
+
+.remember-ask-card--host {
+  position: fixed;
+  left: max(16px, var(--safe-left, 0px));
+  bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 12px);
+  z-index: 48;
+  max-height: min(42dvh, calc(var(--vvh, 100dvh) - 96px));
+  /* Keep overflow visible so --glass-card-shadow follows border-radius; scroll the body. */
+  overflow: visible;
+  /* Host placement sits over the dock — solid decision plate, not card glass. */
+  background-color: var(--glass-decision-bg);
+  border: 1px solid var(--glass-decision-edge);
+  box-shadow: var(--glass-card-shadow);
+  pointer-events: auto;
+}
+
+.remember-ask-card--host .remember-ask-card-body {
+  max-height: min(28dvh, calc(var(--vvh, 100dvh) - 168px));
+  overflow: auto;
+}
+
+.remember-ask-card-title {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.remember-ask-card-body {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.remember-ask-card-body p,
+.remember-ask-card-body .create-guide-expectations-body {
+  margin: 0;
+}
+
+.remember-ask-card-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.remember-ask-card-row .settings-check-row {
+  margin: 0;
+  min-width: 0;
+}
+
+.remember-ask-card-actions {
+  margin-top: 8px;
+}

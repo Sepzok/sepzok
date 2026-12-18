@@ -1,0 +1,29 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "requestPermission",
+      "caller": "host"
+    },
+    {
+      "name": "start",
+      "caller": "host"
+    },
+    {
+      "name": "stop",
+      "caller": "host"
+    },
+    {
+      "name": "reading",
+      "caller": "host"
+    },
+    {
+      "name": "releaseAll",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

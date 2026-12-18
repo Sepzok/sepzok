@@ -1,0 +1,156 @@
+/* Create sheet: page enter motion + head tab indicator (Chromium 97+). */
+
+:root {
+  --studio-create-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.studio-create-sheet-head-row > .studio-create-tab-strip {
+  position: relative;
+  justify-self: center;
+  /* Give the two equal tracks a preferred width during intrinsic grid sizing. */
+  width: 12.5rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.studio-create-tab-strip .sepzok-companion-commands.is-tabs > .sepzok-companion-key {
+  padding-inline: 4px;
+  gap: 4px;
+}
+
+/* No z-index here: the list must not form a stacking context, so the sliding
+   block (after it in the DOM) paints over the track and under the keys. */
+.studio-create-sheet-head-row > .studio-create-tab-strip > .sepzok-companion-commands.is-tabs {
+  position: relative;
+  width: 100%;
+}
+
+/* Sliding selected block, glass select look. 4px = 1px track border + 3px pad. */
+.studio-create-tab-indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  z-index: 0;
+  width: var(--studio-create-tab-w, 0px);
+  height: var(--glass-h-seg);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-select-bg);
+  box-shadow: var(--glass-select-shadow);
+  pointer-events: none;
+  transform: translateX(var(--studio-create-tab-x, 0px));
+  transition:
+    transform 260ms var(--studio-create-motion-ease),
+    width 260ms var(--studio-create-motion-ease);
+  will-change: transform;
+}
+
+.studio-create-tab-strip
+  .sepzok-companion-commands.is-tabs
+  .sepzok-companion-key[aria-selected='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.studio-create-sheet .sepzok-companion-commands.is-steps .sepzok-companion-key {
+  transition:
+    color 160ms var(--studio-create-motion-ease),
+    background-color 160ms var(--studio-create-motion-ease);
+}
+
+@keyframes studio-create-enter-tab-forward {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studio-create-enter-tab-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studio-create-enter-step {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studio-create-enter-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.studio-create-sheet-body[data-motion='tab-forward']
+  > .studio-create-peer-page:not([hidden]):not(.is-preview-page) {
+  animation: studio-create-enter-tab-forward 280ms var(--studio-create-motion-ease) both;
+}
+
+.studio-create-sheet-body[data-motion='tab-back']
+  > .studio-create-peer-page:not([hidden]):not(.is-preview-page) {
+  animation: studio-create-enter-tab-back 280ms var(--studio-create-motion-ease) both;
+}
+
+.studio-create-sheet-body[data-motion='step']
+  > .studio-create-peer-page:not([hidden]):not(.is-preview-page) {
+  animation: studio-create-enter-step 200ms var(--studio-create-motion-ease) both;
+}
+
+.studio-create-sheet-body[data-motion='tab-forward']
+  > .studio-create-peer-page.is-preview-page:not([hidden]),
+.studio-create-sheet-body[data-motion='tab-back']
+  > .studio-create-peer-page.is-preview-page:not([hidden]),
+.studio-create-sheet-body[data-motion='step']
+  > .studio-create-peer-page.is-preview-page:not([hidden]) {
+  animation: studio-create-enter-fade 280ms var(--studio-create-motion-ease) both;
+}
+
+.studio-create-sheet-body[data-motion='step']
+  > .studio-create-peer-page.is-preview-page:not([hidden]) {
+  animation-duration: 200ms;
+}
+
+.studio.is-create-preview-full
+  .studio-create-sheet-body[data-motion='tab-forward']
+  > .studio-create-peer-page:not([hidden]),
+.studio.is-create-preview-full
+  .studio-create-sheet-body[data-motion='tab-back']
+  > .studio-create-peer-page:not([hidden]),
+.studio.is-create-preview-full
+  .studio-create-sheet-body[data-motion='step']
+  > .studio-create-peer-page:not([hidden]) {
+  animation: studio-create-enter-fade 280ms var(--studio-create-motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-create-tab-indicator {
+    transition: none;
+    will-change: auto;
+  }
+
+  .studio-create-sheet-body[data-motion] > .studio-create-peer-page:not([hidden]) {
+    animation: none !important;
+  }
+}

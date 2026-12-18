@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>迷你推塔战</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hud-top">
+      <div class="brand-block">
+        <p class="eyebrow">俯视推线 · 建议横屏</p>
+        <h1>迷你推塔战</h1>
+      </div>
+      <div class="hud-bars" aria-label="生命条">
+        <div class="hp-row">
+          <span class="hp-tag">英雄</span>
+          <div class="hp-track"><div class="hp-fill ally" id="hp-hero"></div></div>
+          <strong id="hp-label">100</strong>
+        </div>
+        <div class="hp-row">
+          <span class="hp-tag">敌塔</span>
+          <div class="hp-track"><div class="hp-fill enemy" id="hp-nexus"></div></div>
+          <strong id="enemy-label">160</strong>
+        </div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="score-pop" id="score-pop" hidden aria-hidden="true"></div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" width="720" height="360" aria-label="迷你对战场"></canvas>
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p class="overlay-kicker" id="overlay-kicker">本局结束</p>
+        <p class="overlay-title" id="overlay-text">—</p>
+        <p class="overlay-stats" id="overlay-stats">—</p>
+        <button type="button" class="btn" id="btn-again">再来一局</button>
+      </div>
+      <div class="empty-banner" id="empty-banner" hidden>画布不可用，请刷新后重试。</div>
+    </div>
+
+    <div class="controls">
+      <div class="joystick" id="joystick" aria-label="虚拟摇杆">
+        <div class="joy-base">
+          <div class="joy-knob" id="joy-knob"></div>
+        </div>
+        <span class="ctrl-label">移动</span>
+      </div>
+      <div class="ctrl-actions">
+        <button type="button" class="btn btn-atk" id="btn-atk" aria-label="攻击">攻击</button>
+        <div class="toolbar">
+          <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">重开</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">摇杆移动，点攻击或点地图追敌。拆掉敌方高地塔即胜。</p>
+    <footer class="colophon">迷你推塔战 · pocket-moba-minimap-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

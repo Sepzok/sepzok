@@ -1,0 +1,12 @@
+{
+  "id": "device-haptic",
+  "hostSpaces": [
+    {
+      "key": "deviceHaptic",
+      "id": "device.haptic"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

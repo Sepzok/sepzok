@@ -1,0 +1,32 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "id": "host-chrome",
+  "distribution": "open",
+  "channelRegistrars": [
+    {
+      "module": "./web/hostChromeRegistrars.ts",
+      "export": "registerHomePresetPlugins",
+      "order": 0
+    },
+    {
+      "module": "./web/hostChromeRegistrars.ts",
+      "export": "registerSkinPlugins",
+      "order": 1
+    },
+    {
+      "module": "./web/hostChromeRegistrars.ts",
+      "export": "registerShellTabPlugins",
+      "order": 2
+    },
+    {
+      "module": "./web/hostChromeRegistrars.ts",
+      "export": "registerHomeChromePlugins",
+      "order": 3
+    }
+  ]
+}

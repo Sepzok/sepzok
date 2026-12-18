@@ -1,0 +1,22 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "id": "studio-agent",
+  "distribution": "open",
+  "channelRegistrars": [
+    {
+      "module": "./web/studioAgentImpl.ts",
+      "export": "registerAgentOfficialPlugin",
+      "order": 10
+    },
+    {
+      "module": "./web/studioAgentImpl.ts",
+      "export": "registerStudioOfficialPlugin",
+      "order": 12
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>首页摘要</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">首页摘要</p>
+        <p class="tagline">先加入应用库再到应用列表</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">这一行</p>
+      <h1 class="stage-title">写到应用列表</h1>
+      <p class="stage-lead">设置里没有单独一项。只从内置打开，应用列表不会出现这一行。添加到应用库后，到「应用」列表看这一行。</p>
+      <label class="field-label" for="line">摘要</label>
+      <textarea id="line" rows="3" maxlength="80" autocomplete="off">今天喝了 3 杯</textarea>
+      <button type="button" class="btn btn-primary btn-block" id="btn-set">写到列表</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-clear">清除这一行</button>
+      <p class="result" id="out">还没有写过。</p>
+    </section>
+    <footer class="colophon">首页摘要 · 只存在这台手机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

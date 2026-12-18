@@ -1,0 +1,10 @@
+{
+  "id": "channel-registrars",
+  "registrars": [
+    {
+      "module": "./registrars.assembled.ts",
+      "export": "registerChannelRegistrars",
+      "order": 5
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "sepzok-draw",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/main.tsx",
+    "./core": "./src/core/index.ts",
+    "./shell": "./src/shell/index.ts",
+    "./styles": "./src/styles/app.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test src/doc/ops.test.ts src/doc/brush.test.ts src/doc/mass.test.ts src/doc/subject.test.ts src/doc/partMap.test.ts src/doc/shade.test.ts src/doc/materials.test.ts src/doc/critique.test.ts src/doc/sample.test.ts src/doc/export.test.ts src/agent/planner.test.ts src/agent/loop.test.ts src/core/sprite.test.ts src/shell/DrawShell.test.ts src/store/works.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}

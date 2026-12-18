@@ -1,0 +1,240 @@
+/* Done and add live in the device bar. A second row, or an absolute bar that
+   adds the status-bar inset again, lands on the first icon. */
+
+.home-manage-stack {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-manage-chrome {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0;
+  pointer-events: auto;
+  min-width: 0;
+}
+
+.home-manage-hint {
+  margin: 0;
+  margin-inline-end: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--glass-font-tip);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--glass-ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.home-manage-chrome-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+}
+
+/* Three weights, one family, one height: the weak hint, the secondary pill
+   (多选 / 分类), the primary pill (完成). Sizes follow the role, not the label. */
+.home-manage-text-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: var(--glass-font-label);
+  font-weight: 600;
+  line-height: 1;
+  height: var(--glass-h-ghost);
+  min-width: 3.5rem;
+  padding: 0 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+html[data-backdrop-paint='ok'] .home-manage-text-btn {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.home-manage-text-btn:active {
+  background-color: var(--glass-chip-bg);
+}
+
+.home-manage-text-btn.is-on {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+}
+
+.home-manage-text-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.home-manage-text-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+/* Finish is the primary action: the gradient pill of the glass primary family,
+   one step smaller so it fits the bar. */
+.home-manage-chrome .library-apps-done-btn {
+  min-width: 3.5rem;
+  padding: 0 16px;
+  border-color: transparent;
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+  box-shadow: 0 4px 12px rgba(var(--glass-accent-rgb), 0.35);
+  color: var(--glass-primary-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.home-manage-chrome .library-apps-done-btn:active {
+  background-color: transparent;
+  background-image: var(--glass-primary-bg);
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+.home-manage-text-btn:focus-visible,
+.home-manage-chrome .library-apps-done-btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.in-use-home.is-home-manage .apps-icon-cell.is-home-edit .app-icon-badge {
+  transform: scale(0.94);
+  transform-origin: center;
+}
+
+.in-use-home .archive-selection-bar,
+.in-use-home .home-manage-category-chips,
+.in-use-home .home-manage-batch-bar {
+  position: static;
+  z-index: auto;
+  flex: 0 0 auto;
+  margin: 0 16px 8px;
+}
+
+/* Category chips: glass-chip tier, scroll sideways, snap to a whole chip, and
+   fade at the trailing edge so no label is cut mid-character. The end padding
+   keeps the last chip clear of the fade when scrolled to the end. */
+.in-use-home .home-manage-category-chips {
+  gap: 8px;
+  padding: 2px 28px 4px 0;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline-start: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.in-use-home .home-manage-category-chips .library-category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--glass-h-chip);
+  min-width: var(--glass-chip-min-width);
+  max-width: 8rem;
+  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  scroll-snap-align: start;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-chip-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font-size: var(--glass-font-body);
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion),
+    color var(--glass-motion);
+}
+
+html[data-backdrop-paint='ok'] .in-use-home .home-manage-category-chips .library-category-chip {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.in-use-home .home-manage-category-chips .library-category-chip.active {
+  border-color: var(--glass-accent-edge);
+  background-color: var(--glass-accent-soft);
+  background-image: none;
+  box-shadow: none;
+  color: var(--glass-accent-ink);
+  font-weight: 600;
+}
+
+.in-use-home .home-manage-category-chips .library-category-chip:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.in-use-home .home-manage-batch-bar {
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-control-bg);
+  box-shadow: 0 6px 20px rgba(var(--glass-shadow-rgb), 0.12);
+}
+
+html[data-backdrop-paint='ok'] .in-use-home .home-manage-batch-bar {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.in-use-home .home-manage-batch-bar .btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--glass-accent-ink);
+  min-height: 44px;
+}
+
+.in-use-home .home-manage-batch-bar .btn:hover:not(:disabled),
+.in-use-home .home-manage-batch-bar .btn:active:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.in-use-home .home-manage-batch-bar .btn-danger {
+  color: var(--color-danger);
+  background: transparent;
+}

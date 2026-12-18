@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>本机流式聊</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">本机流式聊</p>
+        <p class="tagline">边写边出</p>
+      </div>
+      <span class="pill" id="conn-pill" aria-live="polite">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="provider-stage">
+      <p class="provider-kicker">本机模型</p>
+      <div class="provider-row" id="provider-row" role="tablist" aria-label="本机模型"></div>
+      <p class="provider-hint" id="provider-hint" hidden></p>
+    </section>
+    <section class="stage chat-stage">
+      <p class="stage-kicker">流式</p>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <p class="empty" id="empty" hidden>还没有消息。发送后文字会逐段出现。</p>
+      <p class="field-label" id="quick-label">快捷开场</p>
+      <div class="chips" id="quick-chips" role="group" aria-labelledby="quick-label">
+        <button type="button" class="chip" data-q="写三句轻松开场白">开场白</button>
+        <button type="button" class="chip" data-q="用短句说明本机流式输出的好处">流式好处</button>
+        <button type="button" class="chip" data-q="给一个 30 秒的番茄钟口令">番茄口令</button>
+      </div>
+      <div class="composer">
+        <label class="sr-only" for="prompt">问题</label>
+        <textarea id="prompt" rows="2" maxlength="800" placeholder="说点什么，看它边写边出…" autocomplete="off"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-send">发送</button>
+          <button type="button" class="btn btn-danger" id="btn-stop" hidden>停止</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">清空</button>
+        </div>
+      </div>
+    </section>
+    <footer class="colophon">本机流式聊 · 生成中可停止 · 勿硬编码密钥</footer>
+  </div>
+  <script src="./reply-provider-ui.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

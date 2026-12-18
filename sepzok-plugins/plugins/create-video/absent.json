@@ -1,0 +1,14 @@
+{
+  "default": {
+    "ok": false,
+    "status": 501,
+    "body": { "error": "当前安装包不能剪辑视频", "code": "unsupported" }
+  },
+  "methods": {
+    "available": {
+      "ok": true,
+      "status": 200,
+      "body": { "available": false, "reason": "unsupported" }
+    }
+  }
+}

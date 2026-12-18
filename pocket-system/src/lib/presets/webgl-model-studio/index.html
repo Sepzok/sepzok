@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>道具工坊</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="error" class="error" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <aside class="studio" id="studio" aria-label="道具工坊">
+    <header class="studio-head">
+      <div>
+        <h1>道具工坊</h1>
+        <p>积木搭低模 · 导出 glTF / OBJ 给其他游戏</p>
+      </div>
+    </header>
+    <div class="studio-scroll">
+      <details class="block" open>
+        <summary>
+          <span>添加积木</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body">
+          <div class="field-label">形状</div>
+          <div class="chips" id="shape-chips"></div>
+          <div class="field-label">快捷道具</div>
+          <div class="chips" id="kit-chips"></div>
+        </div>
+      </details>
+      <details class="block" open>
+        <summary>
+          <span>物件</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body">
+          <div class="obj-list" id="obj-list"></div>
+        </div>
+      </details>
+      <details class="block" open>
+        <summary>
+          <span>变换</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body" id="xform-sliders"></div>
+      </details>
+      <details class="block" open>
+        <summary>
+          <span>材质</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body">
+          <div class="field-label">颜色</div>
+          <div class="chips chips-color" id="color-chips"></div>
+          <div id="mat-sliders"></div>
+        </div>
+      </details>
+      <div class="actions">
+        <button type="button" id="btn-dup">复制</button>
+        <button type="button" id="btn-del">删除</button>
+        <button type="button" id="btn-snap" aria-pressed="true">吸附</button>
+        <button type="button" id="btn-clear">清空</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-glb">导出 glTF</button>
+        <button type="button" id="btn-obj">导出 OBJ</button>
+        <button type="button" id="btn-share">分享模型</button>
+        <button type="button" id="btn-reset">重置木箱</button>
+      </div>
+    </div>
+  </aside>
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/starterAssets.js"></script>
+  <script src="./lib/prettyPipeline.js"></script>
+  <script src="./lib/modelExport.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

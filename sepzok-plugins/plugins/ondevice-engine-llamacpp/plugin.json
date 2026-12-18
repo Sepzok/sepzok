@@ -1,0 +1,43 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "provides": [
+    "ondevice.llm"
+  ],
+  "id": "ondevice-engine-llamacpp",
+  "distribution": "open",
+  "platforms": ["android"],
+  "requires": [
+    "ondevice-base"
+  ],
+  "androidPackage": "app.sepzok.plugin.llamacpp",
+  "androidEntry": "app.sepzok.plugin.llamacpp.LlamaCppEnginePlugin",
+  "ondeviceEngines": [
+    {
+      "slotBackendId": "llm-ondevice-llamacpp",
+      "backendId": "llamacpp",
+      "modality": "llm",
+      "format": "gguf",
+      "nativeChannel": "llmRpc",
+      "slotId": "chat.reply",
+      "catalog": {
+        "groupId": "slm",
+        "groupOrder": 12,
+        "order": 11,
+        "settingsPage": "ai-ondevice",
+        "manageMode": "conditional",
+        "parentId": "slm-chat-facade"
+      }
+    }
+  ],
+  "channelRegistrars": [
+    {
+      "module": "./web/registerLlmOnDevice.ts",
+      "export": "registerLlmOnDeviceLlamacpp",
+      "order": 10
+    }
+  ]
+}

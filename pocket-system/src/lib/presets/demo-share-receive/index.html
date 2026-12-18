@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>接收分享</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">接收分享</p>
+        <p class="tagline">从系统分享入口读入内容</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">收件箱</p>
+      <h1 class="stage-title">读取待处理分享</h1>
+      <p class="stage-lead">用 sepzok.share 读取系统分享。文本与图片均可；结果写入本机前缀键。</p>
+      <div class="meta-row">
+        <span class="tag">text / image</span>
+        <span class="tag">读取</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-consume">读取分享</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">清空记录</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">最近接收</p>
+      <h2 class="stage-title" style="font-size:1.2rem">内容预览</h2>
+      <div class="inbox-slot" id="slot" style="margin-top:12px"><pre class="result" id="out">尚未读取</pre></div>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有接收记录。</p>
+    </section>
+    <footer class="colophon">接收分享 · sepzok.share · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

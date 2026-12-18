@@ -1,0 +1,232 @@
+/* Hallmark · home-v5 · Terminal · studio chrome */
+:root {
+  --paper: #f7f7f8;
+  --paper-2: #eef1ef;
+  --ink: #0f1412;
+  --muted: #5c6b63;
+  --line: #e2e6e3;
+  --accent: #0f8f5c;
+  --accent-ink: #ffffff;
+  --surface: #ffffff;
+  --vvh: 100dvh;
+  --display: "IBM Plex Mono", ui-monospace, monospace;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --touch: 44px;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(15, 143, 92, 0.1), transparent 55%),
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 40%);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.45;
+  color-scheme: light;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-height: var(--vvh, 100dvh);
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.brand {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.ghost,
+.linkish {
+  min-height: var(--touch);
+  padding: 0 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.linkish { color: var(--accent); font-weight: 600; }
+
+.focus {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  display: grid;
+  gap: 8px;
+  box-shadow: 0 12px 40px rgba(15, 20, 18, 0.08);
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.focus h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.primary {
+  min-height: var(--touch);
+  padding: 0 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.primary:hover { background: #0c7a4e; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sec-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.row strong {
+  display: block;
+  font-weight: 600;
+}
+
+.row span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.row em {
+  font-style: normal;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--ink);
+  border-radius: var(--radius);
+  z-index: 2;
+  max-width: min(100%, 480px);
+}
+
+.dock-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  color: #e7f2ec;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.dock-btn.accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  z-index: 3;
+  max-width: min(360px, 90vw);
+}

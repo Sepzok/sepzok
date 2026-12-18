@@ -1,0 +1,90 @@
+/* Fixed overlays: device slot switch + sensor capture. Split from host-chrome.css. */
+
+.mine-slot-switch-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + var(--ime-bottom, 0px) + var(--safe-bottom, 0px));
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--glass-radius-card);
+  background: var(--glass-sheet-bg);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+}
+
+html[data-backdrop-paint='ok'] .mine-slot-switch-bar {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.mine-slot-switch-bar [data-testid='mine-slot-switch-device'] {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.mine-slot-switch-btn {
+  min-width: 5.5rem;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.sensor-capture-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--vv-offset-top, 0px) - var(--overlay-height));
+  max-height: calc(var(--overlay-height) - var(--safe-top, 0px));
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px calc(16px + var(--safe-bottom, 0px));
+  border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
+  /* Consent gate: solid decision plate (dock text must not show through). */
+  background: var(--glass-decision-bg);
+  border: 1px solid var(--glass-decision-edge);
+  border-bottom: 0;
+  box-shadow: var(--glass-sheet-shadow);
+  color: var(--glass-ink);
+}
+
+/* No backdrop-filter: decision surfaces stay opaque even when blur probe is ok. */
+
+.sensor-capture-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.sensor-capture-purpose,
+.sensor-capture-sent {
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  font-size: 14px;
+  color: var(--glass-ink-muted);
+}
+
+.sensor-capture-actions {
+  flex: none;
+  display: flex;
+  gap: 10px;
+}
+
+.sensor-capture-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+}
+
+html.compact-overlays .sensor-capture-sheet {
+  padding-block: 6px max(6px, var(--safe-bottom, 0px));
+  gap: 4px;
+}

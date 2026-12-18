@@ -1,0 +1,418 @@
+.studio-wait-pet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  outline: none;
+}
+
+.studio-wait-pet:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-wait-pet.is-busy {
+  cursor: pointer;
+  min-height: 120px;
+  border-radius: var(--radius);
+  touch-action: manipulation;
+  padding: 4px 0;
+}
+
+.studio-wait-pet.is-paused .studio-wait-pet-hint {
+  opacity: 0.95;
+}
+
+.studio-wait-pet.is-paused .studio-wait-pet-obstacle {
+  opacity: 0.55;
+}
+
+.bubble-ask,
+.bubble-prompt {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg-panel));
+  color: var(--color-text);
+}
+
+/* .chat-message-actions / .studio-message-actions margin → styles/chat.css */
+
+.studio-im-expand-block > .studio-finish-next-steps,
+.bubble-idea > .studio-finish-next-steps {
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  margin-top: 10px;
+}
+
+.studio-finish-next-steps-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+}
+
+.studio-finish-next-steps-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.studio-finish-next-step-ctrl {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 32px;
+  padding: 0 8px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.studio-finish-next-step-ctrl:hover:not(:disabled) {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.studio-finish-next-step-ctrl:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.studio-finish-next-step-page {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+
+.studio-finish-next-steps-error {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.studio-finish-next-step-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  margin: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-chip-border);
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-chip-bg);
+  box-shadow: none;
+  color: var(--glass-ink-label);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion);
+}
+
+.studio-finish-next-step-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.studio-finish-next-step-btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+/* On the idea card the offer sits in the card, lighter than the open action. */
+.bubble-idea > .studio-finish-next-steps .studio-finish-next-step-btn {
+  border-color: var(--glass-accent-edge);
+  background: var(--glass-chip-bg);
+  color: var(--glass-ink);
+}
+
+/* Idea card action sits with the card. Not a filled accent bar. */
+.studio-idea-open-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.studio-idea-open {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 16px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--glass-accent-edge);
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-accent-soft);
+  box-shadow: none;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.studio-idea-open:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.studio-idea-open:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-ask-stack {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.studio-ask-stack > .studio-ask-options,
+.studio-ask-stack > .host-action-bar {
+  margin-top: 0;
+}
+
+.studio-ask-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.studio-ask-options .btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  font-size: inherit;
+}
+
+.studio-create-im-bubble-select {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.studio-ask-options .choice-reply {
+  flex: 1 1 100%;
+}
+
+.studio-continue-bar {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg-panel));
+  color: var(--color-text);
+}
+
+.studio-continue-hint {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.studio-ask-dismiss {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.studio-ask-dismiss:hover {
+  color: var(--color-accent);
+}
+
+.studio-ask-hud {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(28vh, 220px);
+  overflow: auto;
+}
+
+.studio-ask-hud.has-table {
+  max-height: min(42vh, 340px);
+}
+
+.studio-ask-table {
+  width: 100%;
+  margin: 8px 0 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.studio-ask-table th,
+.studio-ask-table td {
+  padding: 5px 8px;
+  text-align: start;
+  vertical-align: top;
+  border: 0;
+}
+
+.studio-ask-table th {
+  width: 34%;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.studio-ask-table td {
+  color: var(--color-muted, var(--color-text-secondary, #5c5a56));
+}
+
+.studio-ask-remember {
+  margin-top: 4px;
+}
+
+.studio-wait-pet.is-dead {
+  background: color-mix(in srgb, var(--color-warn) 12%, transparent);
+}
+
+.studio-wait-pet-meta {
+  width: 100%;
+  max-width: 200px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.studio-wait-pet-score {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-wait-pet-lane {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  height: 72px;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+}
+
+.studio-wait-pet-face {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+}
+
+.studio-wait-pet-face svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.studio-wait-pet.is-idle .studio-wait-pet-face {
+  animation: studio-wait-pet-breathe 2.8s ease-in-out infinite;
+}
+
+.studio-wait-pet-face.is-runner {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  will-change: transform;
+}
+
+.studio-wait-pet-face.is-runner svg {
+  width: 32px;
+  height: 32px;
+}
+
+.studio-wait-pet-obstacle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+  will-change: transform;
+}
+
+.studio-wait-pet-hint {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.studio-wait-pet.is-dead .studio-wait-pet-hint {
+  color: var(--color-warn);
+  font-weight: 600;
+}
+
+@keyframes studio-wait-pet-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-modify-panel.is-busy.is-compact {
+    animation: none;
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--color-text) 8%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent-dim) 65%, transparent);
+  }
+
+  .studio-modify-panel-activity span {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .studio-wait-pet.is-idle .studio-wait-pet-face {
+    animation: none;
+  }
+
+  .studio-modify-panel-progress-fill,
+  .studio-modify-panel-mini-progress > span {
+    transition: none;
+  }
+}

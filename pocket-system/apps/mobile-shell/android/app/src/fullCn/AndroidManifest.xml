@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Domestic official-site package: the store package's component set.
+      In-app update and the install permission come from the update module.
+      Keep this file in step with src/store/AndroidManifest.xml.
+    -->
+
+    <application>
+        <service
+            android:name=".llm.LlmDownloadService"
+            tools:node="remove" />
+        <service
+            android:name=".image.ImageDownloadService"
+            tools:node="remove" />
+    </application>
+</manifest>

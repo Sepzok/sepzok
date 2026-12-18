@@ -1,0 +1,1 @@
+export const EXT_STUDIO_HARNESS_KIND = 'studio-harness'

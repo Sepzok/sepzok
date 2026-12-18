@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3ecd8" />
+  <title>三消果</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div>
+        <p class="kicker">Orchard</p>
+        <h1 class="brand">三消果</h1>
+        <p class="tagline">邻格对换 · 三连消除 · 下落补果</p>
+      </div>
+      <div class="baskets">
+        <p class="basket">分 <strong id="score">0</strong></p>
+        <p class="basket">关 <strong id="level">1</strong></p>
+        <p class="basket">最高 <strong id="best">0</strong></p>
+      </div>
+    </header>
+
+    <div class="orchard" id="orchard">
+      <div class="field" id="board" role="grid" aria-label="果田"></div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">点两颗相邻果对换</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-new">新田</button>
+    </div>
+    <footer class="colophon">三消果 · pocket-match-three-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

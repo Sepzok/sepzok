@@ -1,0 +1,223 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+dist-macos/
+dist-kernel/
+dist-startup/
+*.local
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+!.env.oss-x
+*.pem
+auth.json
+**/emu-session.json
+*credentials*
+
+# Leftover local cloud/ checkout — not part of this tree
+/cloud/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+# Local Codex skill copies; repo source of truth is .cursor/skills
+.agents/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.bak
+*.orig
+*.rej
+*.iml
+
+# PWA / cache
+dev-dist
+
+# Android shell — generated SPA in assets (keep .gitkeep)
+apps/mobile-shell/android/app/src/main/assets/**
+!apps/mobile-shell/android/app/src/main/assets/.gitkeep
+apps/mobile-shell/android/app/src/full/assets/**
+!apps/mobile-shell/android/app/src/full/assets/.gitkeep
+apps/mobile-shell/android/app/src/store/assets/**
+!apps/mobile-shell/android/app/src/store/assets/.gitkeep
+apps/mobile-shell/android/player-templates/
+plugins/pack-apk/android/src/main/assets/player-template.apk
+apps/mobile-shell/android/app/src/player/assets/**
+!apps/mobile-shell/android/app/src/player/assets/.gitkeep
+
+# iOS shell — generated web assets in www (keep .gitkeep)
+apps/ios-shell/www/**
+!apps/ios-shell/www/.gitkeep
+
+# macOS store — generated web assets in www (keep .gitkeep)
+apps/macos-store/Sources/SepzokStore/www/**
+!apps/macos-store/Sources/SepzokStore/www/.gitkeep
+
+# Xcode / SwiftPM local
+apps/ios-shell/**/xcuserdata/
+apps/ios-shell/**/DerivedData/
+apps/ios-shell/**/.swiftpm/
+apps/ios-shell/**/*.xcuserstate
+# sherpa-onnx AAR/JAR — fetch via scripts/fetch-sherpa-onnx-android.sh + extract-sherpa-onnx-jar.sh
+apps/mobile-shell/android/app/libs/sherpa-onnx-*.aar
+apps/mobile-shell/android/app/libs/sherpa-onnx-*.jar
+apps/mobile-shell/android/app/libs/onnxruntime-android-*.aar
+apps/mobile-shell/android/app/libs/onnxruntime-android-*.jar
+apps/mobile-shell/android/app/libs/djl-*.jar
+apps/mobile-shell/android/app/libs/slf4j-*.jar
+apps/mobile-shell/android/app/libs/tokenizer-native-*.aar
+
+apps/mobile-shell/android/.gradle/
+apps/mobile-shell/android/.kotlin/
+apps/mobile-shell/android/build/
+apps/mobile-shell/android/app/build/
+apps/mobile-shell/android/player-template/build/
+apps/mobile-shell/android/handover/build/
+apps/mobile-shell/android/pack-inline/build/
+apps/mobile-shell/android/plugin-api/build/
+apps/mobile-shell/android/handover/.gradle/
+plugins/*/android/build/
+plugins/*/android/.gradle/
+apps/mobile-shell/android/app/.cxx/
+apps/mobile-shell/android/local.properties
+apps/ops-shell/android/.gradle/
+apps/ops-shell/android/build/
+apps/ops-shell/android/app/build/
+apps/ops-shell/android/app/.cxx/
+apps/ops-shell/android/local.properties
+*.keystore
+*.jks
+*.p12
+# Password files for local signing stay outside the repository.
+apps/mobile-shell/android/**/*.pass
+apps/ops-shell/android/**/*.pass
+*.pass
+
+# Local APK drops / design scratch (never commit)
+dist-apk/
+.pocket-data/
+.hallmark/
+
+
+# FBX2glTF npm cache + Rocketbox FBX/glb working copies (not committed)
+third_party/fbx2gltf/
+third_party/rocketbox/
+
+# Poly Haven CC0 fetch cache (resized pbr/hdri subsets are committed)
+third_party/polyhaven-cc0/_cache/
+third_party/polyhaven-cc0-world/_cache/
+# Fat kit bodies + generator inputs live on CloudBase hosting
+# (`npm run asset-kits:fetch` or `asset-kits:build`), not in git.
+# Offline builtin is only textures-core / sfx-core / character-kit.
+src/lib/presets/webgl-shared/starterAssetsHi.js
+src/lib/presets/webgl-shared/sfxAssetsHi.js
+src/lib/presets/webgl-shared/.generated-source-stamps.json
+src/lib/presets/webgl-shared/vfxKit.js
+src/lib/presets/webgl-shared/portraitKit.js
+src/lib/presets/webgl-shared/cc0Pbr.js
+src/lib/presets/webgl-shared/cc0Hdri.js
+src/lib/presets/webgl-shared/cc0PbrNature.js
+src/lib/presets/webgl-shared/cc0PbrUrban.js
+src/lib/presets/webgl-shared/cc0PbrInterior.js
+src/lib/presets/webgl-shared/cc0PbrScifi.js
+src/lib/presets/webgl-shared/cc0PbrFantasy.js
+src/lib/presets/webgl-shared/cc0PbrHorror.js
+src/lib/presets/webgl-shared/cc0PbrArid.js
+src/lib/presets/webgl-shared/cc0PbrIndustrial.js
+src/lib/presets/webgl-shared/cc0HdriWorld.js
+src/lib/presets/webgl-shared/p3dStudio.js
+public/asset-kits/modules/textures-hi.js
+public/asset-kits/modules/sfx-hi.js
+public/asset-kits/modules/vfx-kit.js
+public/asset-kits/modules/portrait-kit.js
+public/asset-kits/modules/cc0-pbr.js
+public/asset-kits/modules/cc0-hdri.js
+public/asset-kits/modules/cc0-pbr-nature.js
+public/asset-kits/modules/cc0-pbr-urban.js
+public/asset-kits/modules/cc0-pbr-interior.js
+public/asset-kits/modules/cc0-pbr-scifi.js
+public/asset-kits/modules/cc0-pbr-fantasy.js
+public/asset-kits/modules/cc0-pbr-horror.js
+public/asset-kits/modules/cc0-pbr-arid.js
+public/asset-kits/modules/cc0-pbr-industrial.js
+public/asset-kits/modules/cc0-hdri-world.js
+public/asset-kits/modules/p3d-studio.js
+scripts/portrait-src/
+third_party/polyhaven-cc0/hdri/
+third_party/polyhaven-cc0/pbr/
+third_party/polyhaven-cc0-world/hdri/
+third_party/polyhaven-cc0-world/pbr/
+
+# Fat WebGL official packs (generated; not in git / not in APK)
+vendor/sepzok-samples/webgl-*.sepzok.json
+
+# Voxel engine is a private checkout. Present locally, absent from this tree.
+/vendor/sepzok-voxel/
+
+# Private business light apps (not official; not shipped in APK assets)
+private/**
+!private/README.md
+
+# Local scratch (preview dumps, tune shots, diagnostics). Never commit.
+/tmp/
+.tmp/
+.tmp/
+# Root device / UI scratch shots (not product assets)
+/tmp-*.png
+/tmp-*.jpg
+/tmp-*.jpeg
+/tmp-*.webp
+
+# Local browser automation temp dirs (browse CLI isolated profile / socket)
+.tmp-browser-profile/
+.tmp-browser-sock/
+
+# llama.cpp slim tree from scripts/vendor-llamacpp.sh (rebuild .so only)
+/vendor/llama.cpp/**
+!/vendor/llama.cpp/LICENSE
+
+# stable-diffusion.cpp slim tree from scripts/vendor-stable-diffusion-cpp.sh
+/vendor/stable-diffusion.cpp/**
+!/vendor/stable-diffusion.cpp/LICENSE
+
+# Native engines are runtime downloads (pack with scripts/pack-sepzok-*-engine.sh).
+# Rebuild locally; do not commit the .so.
+apps/mobile-shell/android/app/src/main/jniLibs/arm64-v8a/*.so
+
+# Test runner output
+/test-results/
+
+# TND guided-docs workspace (staging / local hub config)
+tnd/
+.tnd/
+# Scratch release notes
+.release-notes*.txt
+
+# Official sherpa-onnx engine-only WASM (fetched; 14MB)
+public/sherpa-onnx/*.wasm
+
+# flowdoc space binding (machine-local paths)
+.flowdoc/
+apps/ios-shell/Pods/
+# Resolved against the assembled Podfile, which may list commercial pods.
+apps/ios-shell/Podfile.lock
+tsconfig.external.json
+
+# 本机运行记录（不进仓）
+.record-store/
+/public/asset-plugins/

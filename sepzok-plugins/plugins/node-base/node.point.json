@@ -1,0 +1,9 @@
+{
+  "id": "node",
+  "hostSpaces": [
+    {
+      "key": "nodeBase",
+      "id": "node.base"
+    }
+  ]
+}

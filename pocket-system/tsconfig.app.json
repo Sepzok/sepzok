@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "paths": {
+      "sepzok-draw/shell": ["./src/lib/draw/draw-modules.d.ts"],
+      "sepzok-draw/core": ["./src/lib/draw/draw-modules.d.ts"],
+      "sepzok-draw/styles": ["./src/lib/draw/draw-modules.d.ts"],
+      "sepzok-voxel/shell": ["./src/lib/voxel/voxel-modules.d.ts"],
+      "sepzok-voxel/core": ["./src/lib/voxel/voxel-modules.d.ts"],
+      "sepzok-voxel/world": ["./src/lib/voxel/voxel-modules.d.ts"],
+      "sepzok-voxel/agent": ["./src/lib/voxel/voxel-modules.d.ts"],
+      "sepzok-voxel/styles": ["./src/lib/voxel/voxel-modules.d.ts"],
+      "sepzok-plugin-api": ["./packages/plugin-api/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "plugins/*/web/**/*.ts"],
+  "exclude": [
+    "src/**/*.test.ts",
+    "plugins/**/*.test.ts",
+    "src/lib/presets/actor2d-harness/**",
+    "src/lib/officialTemplates/resolveFromDisk.ts",
+    "src/styles/styleBundle.ts",
+    "src/lib/vendorWorkspace.ts"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@pocket/gateway",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/chat-plugins.test.mjs test/config-dir.test.mjs test/dev-origin.test.mjs test/http-target.test.mjs test/invoke-styles-contract.test.mjs test/invoke-styles.test.mjs test/mcp-http.test.mjs test/official-ids.test.mjs test/policy.test.mjs test/provider-index.test.mjs test/refresh-provider-index.test.mjs test/security.test.mjs test/sse-stream.test.mjs test/studio-http-provider.test.mjs"
+  }
+}

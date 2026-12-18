@@ -1,0 +1,27 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "provides": [
+    "ondevice.needle"
+  ],
+  "id": "ondevice-engine-needle",
+  "distribution": "open",
+  "platforms": ["android"],
+  "requires": [
+    "ondevice-base"
+  ],
+  "androidPackage": "app.sepzok.plugin.needle",
+  "androidEntry": "app.sepzok.plugin.needle.NeedleEnginePlugin",
+  "ondeviceEngines": [
+    {
+      "slotBackendId": "ondevice-engine-needle",
+      "backendId": "needle",
+      "modality": "tool",
+      "format": "cact",
+      "nativeChannel": ""
+    }
+  ]
+}

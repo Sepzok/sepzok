@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e8e6e1" />
+  <title>方块落</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Pale Construct</p>
+        <h1 class="brand">方块落</h1>
+        <p class="tagline">10×20 · 七袋随机 · 本机最高</p>
+      </div>
+      <div class="hud">
+        <p class="hud-box">分 <strong id="score">0</strong></p>
+        <p class="hud-box">最高 <strong id="best">0</strong></p>
+        <p class="hud-box">层 <strong id="level">1</strong></p>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="well-wrap">
+        <div class="well" id="well" role="grid" aria-label="落块井"></div>
+      </div>
+      <aside class="rail">
+        <p class="rail-k">下一个</p>
+        <div class="next" id="next" aria-label="下一块预览"></div>
+        <p class="rail-k">消行</p>
+        <p class="rail-v" id="lines">0</p>
+      </aside>
+    </div>
+
+    <p class="hint" id="status">左右移动 · 上滑或转钮旋转 · 下滑软降</p>
+
+    <div class="pad" aria-label="操作">
+      <div class="pad-row">
+        <button type="button" class="btn btn-pad" id="btn-left">左移</button>
+        <button type="button" class="btn btn-pad btn-rotate" id="btn-rotate">旋转</button>
+        <button type="button" class="btn btn-pad" id="btn-right">右移</button>
+      </div>
+      <button type="button" class="btn btn-pad btn-drop" id="btn-soft">软降</button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+      <button type="button" class="btn btn-primary" id="btn-new">新局</button>
+    </div>
+    <footer class="colophon">方块落 · pocket-tetris-drop-* · 离线</footer>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-card" role="dialog" aria-labelledby="overlay-title" aria-modal="true">
+        <p class="overlay-kicker" id="overlay-kicker">暂停</p>
+        <h2 class="overlay-title" id="overlay-title">已暂停</h2>
+        <p class="overlay-lead" id="overlay-lead">井里的块还在。</p>
+        <button type="button" class="btn btn-primary btn-block" id="btn-overlay">继续</button>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

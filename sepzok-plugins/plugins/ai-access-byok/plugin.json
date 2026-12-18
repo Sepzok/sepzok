@@ -1,0 +1,26 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "ai.byok"
+  ],
+  "id": "ai-access-byok",
+  "distribution": "open",
+  "slots": [
+    "llm.chat"
+  ],
+  "requires": [
+    "ai-protocol-openai",
+    "ai-protocol-anthropic"
+  ],
+  "channelRegistrars": [
+    {
+      "module": "./web/registerLlmChatFacade.ts",
+      "export": "registerLlmChatFacadePlugins",
+      "order": 4
+    }
+  ]
+}

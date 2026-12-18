@@ -1,0 +1,268 @@
+/* Split from settings.css — hairline group rows, creation prefs, capability module rows. */
+
+/* One surface per section; rows are hairlines, not nested cards. */
+.settings-group-card > :is(
+  .settings-nav-row,
+  .settings-choice-row,
+  .settings-action-row,
+  .settings-toggle-row
+) {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 52px;
+}
+
+.settings-pref-block {
+  display: grid;
+}
+
+.settings-pref-block + .settings-pref-block {
+  border-block-start: 1px solid var(--glass-divider);
+}
+
+.settings-pref-label {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--glass-ink);
+}
+
+.settings-group-card > .settings-pref-block > .field-input {
+  margin: 0 var(--space-4) var(--space-3);
+  width: calc(100% - 2 * var(--space-4));
+  box-sizing: border-box;
+}
+
+.capability-module-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--touch);
+}
+
+.capability-module-row-main {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.capability-module-row-title {
+  display: block;
+  font-weight: 500;
+}
+
+.capability-module-row-status {
+  display: block;
+  margin-top: 0;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: end;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--glass-ink-muted);
+}
+
+.capability-module-row-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.capability-module-install {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  min-height: 44px;
+  min-width: 4.5rem;
+  padding: 0 var(--space-2);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.capability-module-install:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.capability-module-install.is-danger {
+  color: var(--color-danger, #c0392b);
+}
+
+.capability-module-open {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  min-width: 28px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.capability-module-open .settings-nav-chevron {
+  align-self: center;
+  margin-top: 0;
+}
+
+.capability-module-choice {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  min-height: 44px;
+  min-width: 4.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.capability-module-choice-label {
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+.capability-module-choice-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0;
+}
+
+.capability-module-choice:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Reserved slot for a row whose data is still loading: same height as a nav row, not tappable. */
+.settings-pending-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: var(--space-3) var(--space-4);
+  box-sizing: border-box;
+  pointer-events: none;
+  user-select: none;
+}
+
+.settings-pending-row::before {
+  content: '';
+  width: 40%;
+  height: 12px;
+  border-radius: var(--glass-radius-seg);
+  background: var(--glass-divider);
+  opacity: 0.6;
+}
+
+.settings-group-card > .settings-pending-row + *,
+.settings-group-card > * + .settings-pending-row {
+  border-block-start: 1px solid var(--glass-divider);
+}
+
+/* One-line footer slot so a late caption does not change the group height. */
+.settings-stable-footer {
+  display: block;
+  min-height: 1.4em;
+}
+.service-option {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+}
+
+.service-option .settings-action-row,
+.service-option .settings-choice-row {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px 8px 14px;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 76px;
+}
+
+.service-option .settings-section-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.service-option .settings-choice-preview {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.service-option .settings-choice-spacer {
+  display: none;
+}
+
+.service-option .settings-choice-row:disabled {
+  opacity: 1;
+  color: var(--glass-ink-muted);
+}
+
+.service-option + .service-option {
+  box-shadow: inset 0 1px var(--glass-divider);
+}
+
+.service-option .capability-module-install {
+  min-width: 44px;
+  max-width: 30%;
+  padding-inline: 4px;
+}
+
+.service-option .capability-module-open {
+  flex: 0 0 44px;
+  justify-content: center;
+}
+
+.service-option.is-selected > .capability-module-open,
+.service-option.is-selected > .capability-module-install {
+  align-self: stretch;
+  background: var(--glass-accent-soft);
+}
+
+.service-option .settings-action-row .settings-nav-preview {
+  color: var(--glass-accent-ink);
+}

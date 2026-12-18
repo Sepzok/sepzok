@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>会话数据</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">会话数据</p>
+        <p class="tagline">打开空间，列出或记下一条笔记</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">空间</p>
+      <h1 class="stage-title">打开会话数据</h1>
+      <p class="stage-lead">点打开后选择设备与空间。本机或已允许分享的我的设备都可以。</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-open" data-testid="session-data-demo-open">打开</button>
+        <button type="button" class="btn btn-ghost" id="btn-close" data-testid="session-data-demo-close" disabled>关闭</button>
+      </div>
+      <p class="meta" id="space-meta" data-testid="session-data-demo-meta">还没有打开。</p>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">查看</p>
+      <h2 class="stage-title">笔记列表</h2>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-list" data-testid="session-data-demo-list" disabled>列出笔记</button>
+      <ul class="list" id="note-list" data-testid="session-data-demo-notes" aria-live="polite">
+        <li class="empty">打开空间后再列出。</li>
+      </ul>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">修改</p>
+      <h2 class="stage-title">记一条</h2>
+      <label class="field-label" for="note-name">标题</label>
+      <input type="text" id="note-name" data-testid="session-data-demo-title" maxlength="80" autocomplete="off" placeholder="例如：晚饭采购" />
+      <button type="button" class="btn btn-primary btn-block" id="btn-create" data-testid="session-data-demo-create" disabled>写入笔记</button>
+    </section>
+    <footer class="colophon">会话数据 · sepzok.session</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

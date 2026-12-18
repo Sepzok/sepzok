@@ -1,0 +1,22 @@
+{
+  "id": "home-in-use",
+  "gatewayBlockedSpaces": [
+    "ui.home"
+  ],
+  "runtimeFields": [
+    {
+      "name": "activeHomePluginId",
+      "module": "./../extension-points/homeRuntime.ts",
+      "export": "readActiveHomePluginId"
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "uiHome",
+      "id": "ui.home"
+    }
+  ],
+  "hostPluginKinds": [
+    "home"
+  ]
+}

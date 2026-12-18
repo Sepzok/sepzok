@@ -1,0 +1,7 @@
+{
+  "default": {
+    "ok": false,
+    "status": 404,
+    "body": { "error": "当前安装包没有系统权限桥" }
+  }
+}

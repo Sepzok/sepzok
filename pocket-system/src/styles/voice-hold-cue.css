@@ -1,0 +1,110 @@
+/* Hold-to-talk cue above the finger. Light surface; does not take pointer. */
+.voice-hold-cue {
+  position: fixed;
+  z-index: 92;
+  pointer-events: none;
+  min-width: 168px;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 10px 14px 12px;
+  border-radius: var(--glass-radius-card);
+  background-color: var(--glass-sheet-bg);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 模糊只在探测能画时出现（host-webview-compat）。 */
+html[data-backdrop-paint='ok'] .voice-hold-cue {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.voice-hold-cue-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.voice-hold-cue-bar {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--glass-accent);
+  transform-origin: center bottom;
+}
+
+.voice-hold-cue.is-listening .voice-hold-cue-bar {
+  animation: voice-hold-cue-bar 900ms ease-in-out infinite;
+}
+
+.voice-hold-cue-bar:nth-child(2) {
+  animation-delay: 120ms;
+}
+.voice-hold-cue-bar:nth-child(3) {
+  animation-delay: 240ms;
+}
+.voice-hold-cue-bar:nth-child(4) {
+  animation-delay: 180ms;
+}
+.voice-hold-cue-bar:nth-child(5) {
+  animation-delay: 60ms;
+}
+
+.voice-hold-cue.is-text-only {
+  gap: 0;
+  padding: 10px 14px;
+}
+
+.voice-hold-cue-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  word-break: break-word;
+}
+
+.voice-hold-cue.is-talk {
+  align-items: stretch;
+}
+
+.voice-hold-cue-model {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--glass-ink-faint);
+}
+
+.voice-hold-cue-user {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: center;
+  word-break: break-word;
+  color: var(--glass-ink-muted);
+}
+
+@keyframes voice-hold-cue-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-hold-cue.is-listening .voice-hold-cue-bar {
+    animation: none;
+  }
+}

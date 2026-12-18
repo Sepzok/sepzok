@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>本地存储前缀</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">本地存储</p>
+        <p class="tagline">前缀隔离，刷新仍在</p>
+      </div>
+      <span class="pill" id="cap-pill">前缀就绪</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <div class="pulse-bar" aria-hidden="true"></div>
+      <p class="stage-kicker">笔记</p>
+      <h1 class="stage-title">写入带前缀的键</h1>
+      <p class="stage-lead">所有键使用 sepzap-demo-local-storage- 前缀。宿主还可按 appId 再隔离一层。</p>
+      <label class="field-label" for="note">内容</label>
+      <textarea id="note" rows="7" maxlength="8000" placeholder="写下一段本地草稿"></textarea>
+      <div class="btn-row" style="margin-top:14px">
+        <button type="button" class="btn btn-primary" id="btn-save">保存</button>
+        <button type="button" class="btn btn-danger" id="btn-clear">清除</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">键名</p>
+      <h2 class="stage-title" style="font-size:1.2rem">当前键</h2>
+      <pre class="result" id="keyhint" style="margin-top:12px">—</pre>
+      <pre class="result" id="out" style="margin-top:10px">—</pre>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty" hidden>还没有保存记录。</p>
+    </section>
+    <footer class="colophon">本地存储 · localStorage 前缀 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

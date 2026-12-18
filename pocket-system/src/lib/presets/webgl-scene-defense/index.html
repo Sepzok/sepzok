@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>铁格塔防</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="error" class="error" hidden></div>
+  <div id="hud" class="hud" aria-live="polite">
+    <div class="hud-top">
+      <span id="wave">波次 1</span>
+      <span id="lives">核心 5</span>
+      <span id="gold">铁币 80</span>
+      <span id="best">最高波 1</span>
+    </div>
+    <p id="hint" class="hint">点空位建塔（25）· 点己塔升级 · 右下开始下一波</p>
+  </div>
+  <div class="dock">
+    <button type="button" class="btn" id="btn-wave">下一波</button>
+    <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+  </div>
+  <div id="pause" class="overlay" hidden>
+    <div class="overlay-center">
+      <div class="overlay-panel">
+        <div class="panel-body">
+          <h1>已暂停</h1>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="btn-resume" class="btn">继续</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="end" class="overlay" hidden>
+    <div class="overlay-center">
+      <div class="overlay-panel">
+        <div class="panel-body">
+          <h1>核心失守</h1>
+          <p id="end-body">坚持到第 1 波</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="btn-again" class="btn">再防一次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/starterAssets.js"></script>
+  <script src="./lib/prettyPipeline.js"></script>
+  <script src="./lib/sfxAssets.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+.points-gate-notice-host {
+  position: fixed;
+  top: calc(
+    var(--vv-offset-top, 0px) + var(--safe-top, env(safe-area-inset-top, 0px)) + 12px
+  );
+  left: 12px;
+  right: 12px;
+  z-index: 93;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.points-gate-notice-host .points-gate-notice {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 26rem;
+  box-sizing: border-box;
+}
+
+.points-gate-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--glass-radius-seg);
+  /* Login / credits gate over chat or create — solid plate, not card glass. */
+  border: 1px solid var(--glass-decision-edge);
+  background-color: var(--glass-decision-bg);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  box-shadow: var(--glass-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  animation: points-gate-notice-in 160ms ease-out;
+}
+
+@keyframes points-gate-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .points-gate-notice {
+    animation: none;
+  }
+}
+
+.points-gate-notice-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.points-gate-notice-body {
+  margin: 0;
+  color: var(--glass-ink);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.points-gate-notice-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -6px -6px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--glass-radius-seg);
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.points-gate-notice-close:hover {
+  background: color-mix(in srgb, var(--glass-divider) 40%, transparent);
+}
+
+.points-gate-notice-close:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.points-gate-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.points-gate-notice-primary {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+}
+
+/* In-flow variant (route fallback on voice chat — not the fixed quota layer). */
+.voice-chat-route-fallback-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--glass-radius-seg);
+  border: 1px solid var(--glass-decision-edge);
+  background-color: var(--glass-decision-bg);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  box-shadow: var(--glass-card-shadow);
+}
+
+.voice-chat-route-fallback-notice .points-gate-notice-body {
+  margin: 0;
+  color: var(--glass-ink);
+}
+
+.voice-chat-route-fallback-notice .points-gate-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}

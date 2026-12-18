@@ -1,0 +1,19 @@
+{
+  "default": {
+    "ok": false,
+    "status": 400,
+    "body": { "error": "未知运动方法：{{method}}" }
+  },
+  "methods": {
+    "available": {
+      "ok": true,
+      "status": 200,
+      "body": { "steps": false, "source": null }
+    },
+    "getSteps": {
+      "ok": true,
+      "status": 200,
+      "body": { "ok": false, "reason": "unsupported" }
+    }
+  }
+}

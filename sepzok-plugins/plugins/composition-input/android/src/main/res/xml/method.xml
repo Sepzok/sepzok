@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One IME, no subtypes: OEM pickers list each subtype as its own default. -->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:label="@string/ime_label"
+    android:settingsActivity="app.suyzoy.runtime.MainActivity"
+    android:isDefault="false"
+    android:supportsSwitchingToNextInputMethod="true" />

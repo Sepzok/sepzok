@@ -1,0 +1,171 @@
+/* Hallmark · component: empty-pocket · genre: playful · theme: host-tokens
+ * states: default · hover · focus · active · disabled
+ * contrast: pass
+ */
+
+.empty-pocket {
+  --empty-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-5);
+  text-align: center;
+  min-width: 0;
+}
+
+.empty-pocket--create {
+  /* Popped bun top can sit ~60px above the unpopped box; keep it below the sheet bar. */
+  padding: 96px 0 var(--space-2);
+  max-width: none;
+}
+
+.empty-pocket-hit {
+  appearance: none;
+  display: block;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  width: min(168px, 56vw);
+}
+
+.empty-pocket-hit:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.empty-pocket-well {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  border-radius: 0 0 46% 46%;
+  border: 1px solid var(--glass-card-border);
+  background: color-mix(in srgb, var(--glass-accent) 16%, var(--glass-card-bg));
+  box-shadow: inset 0 10px 0 color-mix(in srgb, var(--glass-ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.empty-pocket.is-popped .empty-pocket-well {
+  overflow: visible;
+}
+
+.empty-pocket-slit {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 10px;
+  height: 12px;
+  border-radius: var(--glass-radius-pill);
+  background: color-mix(in srgb, var(--glass-ink) 32%, transparent);
+}
+
+.empty-pocket-bun {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 96px;
+  margin-left: -48px;
+  transform: translateY(38%);
+  transform-origin: center bottom;
+  transition: transform 280ms var(--empty-ease);
+}
+
+.empty-pocket-hit:hover:not(:disabled) .empty-pocket-bun,
+.empty-pocket-hit.is-hover:not(:disabled) .empty-pocket-bun {
+  transform: translateY(28%);
+}
+
+.empty-pocket-hit:active:not(:disabled) .empty-pocket-bun,
+.empty-pocket-hit.is-active:not(:disabled) .empty-pocket-bun {
+  transform: translateY(42%) scale(0.96);
+}
+
+.empty-pocket.is-popped .empty-pocket-bun,
+.empty-pocket.is-popped .empty-pocket-hit:hover:not(:disabled) .empty-pocket-bun {
+  transform: translateY(-22%);
+}
+
+.empty-pocket.is-popped .empty-pocket-hit:active:not(:disabled) .empty-pocket-bun {
+  transform: translateY(-14%) scale(0.98);
+}
+
+.empty-pocket-hit:focus-visible,
+.empty-pocket-hit.is-focus {
+  outline: 3px solid var(--glass-accent);
+  outline-offset: 3px;
+  border-radius: var(--glass-radius-seg);
+}
+
+.empty-pocket-copy {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.empty-pocket-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--glass-ink);
+}
+
+.empty-pocket-body,
+.empty-pocket-line {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--glass-ink-muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.empty-pocket-line {
+  min-height: 1.45em;
+}
+
+.empty-pocket-actions {
+  align-self: center;
+}
+
+.empty-pocket-actions .btn {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-pocket-bun {
+    transition: none !important;
+    transform: translateY(-22%);
+  }
+
+  .empty-pocket-well {
+    overflow: visible;
+  }
+
+  .empty-pocket-hit:hover:not(:disabled) .empty-pocket-bun,
+  .empty-pocket-hit:active:not(:disabled) .empty-pocket-bun,
+  .empty-pocket.is-popped .empty-pocket-bun {
+    transform: translateY(-22%);
+  }
+}
+
+@media (max-width: 374px) {
+  .empty-pocket-title {
+    font-size: 1.15rem;
+  }
+
+  .empty-pocket-actions .btn {
+    height: auto;
+  }
+}

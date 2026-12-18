@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>仪表盘</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">随造</p>
+        <h1>仪表盘</h1>
+      </div>
+      <button type="button" class="icon-btn" id="btn-edit-home">改首页</button>
+    </header>
+
+    <section class="dash" aria-label="快捷">
+      <button type="button" class="dash-card" data-preset="today-workbench">
+        <strong>今日</strong>
+        <span>工作台</span>
+      </button>
+      <button type="button" class="dash-card" data-preset="zhuanchang">
+        <strong>出门</strong>
+        <span>转场</span>
+      </button>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>全部应用</h2>
+        <button type="button" class="linkish" id="btn-new">做新应用</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

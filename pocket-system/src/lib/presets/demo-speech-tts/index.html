@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>语音输出</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">语音输出</p>
+        <p class="tagline">把文字合成语音并播放</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <section class="provider-stage">
+      <p class="provider-kicker">合成供应商</p>
+      <div class="provider-row" id="provider-row" role="tablist" aria-label="合成供应商"></div>
+      <p class="provider-hint" id="provider-hint" hidden></p>
+    </section>
+    <section class="provider-stage" id="speaker-stage" hidden>
+      <p class="provider-kicker">音色</p>
+      <div class="provider-row" id="speaker-groups" role="tablist" aria-label="音色分组"></div>
+      <div class="provider-row speaker-row" id="speaker-row" role="radiogroup" aria-label="音色"></div>
+      <p class="provider-hint" id="speaker-hint" hidden></p>
+    </section>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">合成</p>
+      <h1 class="stage-title">朗读这段话</h1>
+      <p class="stage-lead">走宿主 sepzok.speech.speak。可在上方切换供应商和音色。未配对或未授权时诚实失败。</p>
+      <label class="field-label" for="text">文本</label>
+      <textarea id="text" rows="4" maxlength="400" autocomplete="off">你好，这是语音输出演示。</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-speak">朗读</button>
+        <button type="button" class="btn btn-ghost" id="btn-stop">停止</button>
+      </div>
+    </section>
+    <section class="stage">
+      <p class="stage-kicker">播放</p>
+      <h2 class="stage-title stage-title-sm">状态</h2>
+      <p class="transcript" id="status">尚未合成。</p>
+      <ul class="log" id="log"></ul>
+      <p class="empty" id="log-empty">还没有记录。</p>
+    </section>
+    <footer class="colophon">语音输出 · sepzok.speech.speak · 勿硬编码密钥</footer>
+  </div>
+  <script src="./speech-surface-errors.js"></script>
+  <script src="./speech-provider-ui.js"></script>
+  <script src="./speech-speaker-ui.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

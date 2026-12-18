@@ -1,0 +1,45 @@
+{
+  "methods": [
+    {
+      "name": "available",
+      "caller": "host"
+    },
+    {
+      "name": "start",
+      "caller": "host"
+    },
+    {
+      "name": "stop",
+      "caller": "host"
+    },
+    {
+      "name": "cancel",
+      "caller": "host"
+    },
+    {
+      "name": "snapshot",
+      "caller": "host"
+    },
+    {
+      "name": "oneshot",
+      "caller": "host"
+    },
+    {
+      "name": "level",
+      "caller": "host"
+    },
+    {
+      "name": "probe",
+      "caller": "host"
+    },
+    {
+      "name": "subscribe",
+      "caller": "host"
+    },
+    {
+      "name": "unsubscribe",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

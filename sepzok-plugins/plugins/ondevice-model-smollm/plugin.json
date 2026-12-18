@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "download",
+  "storeSafe": false,
+  "license": "MIT",
+  "provides": [],
+  "id": "ondevice-model-smollm",
+  "distribution": "open",
+  "requires": [
+    "ondevice-engine-llamacpp"
+  ]
+}

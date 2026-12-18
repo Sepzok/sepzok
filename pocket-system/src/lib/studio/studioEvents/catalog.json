@@ -1,0 +1,64 @@
+{
+  "actions": [
+    {
+      "id": "studio.ask",
+      "emit": ["model"],
+      "effects": ["pause", "transcript"]
+    },
+    {
+      "id": "studio.ask.dismiss",
+      "emit": ["host"],
+      "effects": ["resume"]
+    },
+    {
+      "id": "studio.plan.write",
+      "emit": ["model"],
+      "effects": ["gate.plan"]
+    },
+    {
+      "id": "studio.plan.revise",
+      "emit": ["model"],
+      "effects": ["gate.plan"]
+    },
+    {
+      "id": "studio.plan.quote",
+      "emit": ["host"],
+      "effects": ["quote.set"]
+    },
+    {
+      "id": "studio.spec.quote",
+      "emit": ["host"],
+      "effects": ["quote.set"]
+    },
+    {
+      "id": "studio.app.make",
+      "emit": ["host"],
+      "effects": ["gate.app", "gate.plan", "hint.make"]
+    },
+    {
+      "id": "studio.app.modify",
+      "emit": ["host"],
+      "effects": ["gate.app", "hint.modify"]
+    },
+    {
+      "id": "studio.turn.finish",
+      "emit": ["model", "host"],
+      "effects": ["seal"]
+    },
+    {
+      "id": "studio.idea.adopt",
+      "emit": ["host"],
+      "effects": ["transcript"]
+    },
+    {
+      "id": "studio.run.continue",
+      "emit": ["host"],
+      "effects": ["resume"]
+    },
+    {
+      "id": "studio.http_gateway.setup",
+      "emit": ["host"],
+      "effects": ["resume"]
+    }
+  ]
+}

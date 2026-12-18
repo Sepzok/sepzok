@@ -1,0 +1,425 @@
+.studio-create-plan {
+  display: grid;
+  gap: 12px;
+  color: var(--color-text);
+  min-width: 0;
+}
+
+.studio-create-plan-goal-field,
+.studio-create-plan-add {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.studio-create-plan-add {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.studio-create-plan-field-label {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.studio-create-plan-item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: start;
+  min-width: 0;
+}
+
+.studio-create-plan-check {
+  appearance: none;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  cursor: default;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+button.studio-create-plan-check::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.studio-create-plan-check.is-done {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 3px var(--color-bg);
+}
+
+.studio-create-plan-check.is-skipped {
+  border-color: var(--color-text-muted);
+  background: transparent;
+  position: relative;
+}
+
+.studio-create-plan-check.is-skipped::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-top: 2px solid var(--color-text-muted);
+  transform: rotate(-45deg);
+  transform-origin: center;
+}
+
+.studio-create-plan-check.is-add {
+  border-style: dashed;
+  background: transparent;
+  cursor: default;
+}
+
+.studio-create-plan-check:disabled {
+  cursor: default;
+}
+
+.studio-create-plan-item-index {
+  min-width: 1.1rem;
+  padding-top: 3px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan-item-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.studio-create-plan-item-input,
+.studio-create-plan-item-label,
+.studio-create-plan-preview-label {
+  min-width: 0;
+}
+
+.studio-create-plan-item.is-current .studio-create-plan-item-label,
+.studio-create-plan-item.is-active .studio-create-plan-item-label {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.studio-create-plan-check.is-pulse,
+.studio-create-plan-check[data-status='doing'] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Plan face live stream bar (composer band, not plan rows). */
+.studio-create-plan-live-bar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.studio-create-plan-live-bar-open {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-inline-size: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.studio-create-plan-live-bar-open:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-create-plan-live-bar-open > .studio-im-live {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-inline-size: 0;
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.studio-create-plan-live-bar-stop {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+
+.studio-create-plan-item[data-status='done'] .studio-create-plan-item-label,
+.studio-create-plan-item[data-status='done'] .studio-create-plan-preview-label {
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan-item[data-status='dropped'] .studio-create-plan-item-label,
+.studio-create-plan-item[data-status='dropped'] .studio-create-plan-preview-label {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.studio-create-plan-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.studio-create-plan-preview-label {
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.studio-create-plan-item-input.field-textarea,
+.studio-create-plan-add-input.field-textarea {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  /* Keep ≥16px so iOS does not focus-zoom the page sideways. */
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 6px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Editing a row swaps its label for this field. Same box, size, weight and
+   colour as the label, so the text neither moves nor re-wraps on tap. */
+.studio-create-plan-item-input.field-textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.studio-create-plan-item.is-current .studio-create-plan-item-input.field-textarea,
+.studio-create-plan-item.is-active .studio-create-plan-item-input.field-textarea {
+  font-weight: 700;
+}
+
+.studio-create-plan-item[data-status='done'] .studio-create-plan-item-input.field-textarea {
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan-item[data-status='dropped'] .studio-create-plan-item-input.field-textarea {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.studio-create-plan-item.is-selected .studio-create-plan-item-input.field-textarea {
+  color: var(--color-accent);
+}
+
+/* Editable rows read at the field's 16px (iOS zooms smaller focused fields);
+   read-only rows keep their own size. */
+.studio-create-plan:not(.is-readonly) .studio-create-plan-item-label {
+  font-size: 16px;
+}
+
+.studio-create-plan-status {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan-status[data-status='done'] {
+  opacity: 0.72;
+}
+
+.studio-create-plan-status[data-status='dropped'] {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.bubble-plan {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+
+.bubble-plan .bubble-body {
+  white-space: pre-wrap;
+}
+
+.studio-create-plan-empty,
+.studio-create-plan-noted,
+.studio-create-plan-scope {
+  margin: var(--space-3, 12px) 0 0;
+  padding: 0 var(--space-2, 8px);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.studio-create-sheet.is-plan-floor .studio-create-sheet-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  align-self: stretch;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Width comes from the column, never from the content. `width: auto` plus
+   auto side margins in a flex column shrinks the pin to its widest line, so
+   selecting a row (edit field, opinion dock) re-measured it and every row
+   re-wrapped. */
+.studio-create-plan-pin {
+  width: min(36rem, 100%);
+  max-width: min(36rem, 100%);
+  min-width: 0;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.studio-create-plan-pin > .studio-create-plan {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* The dock appears on selection; a scrollbar showing up with it must not
+     take width from the rows. */
+  scrollbar-gutter: stable;
+}
+
+.studio-create-plan-masthead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-seg);
+  box-sizing: border-box;
+}
+
+/* Corp home-r.css .plan + .think cards — companion / read-only full plan. */
+.studio-create-plan.is-readonly .studio-create-plan-groups {
+  gap: 10px;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-group {
+  gap: var(--space-1, 4px);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-group-title,
+.studio-create-plan.is-readonly .studio-create-plan-group-desc {
+  color: var(--color-text-muted);
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-group-title {
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-check,
+.studio-create-plan.is-readonly .studio-create-plan-item-index {
+  display: none;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-item {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-list {
+  gap: var(--space-1, 4px);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-item::before {
+  content: '·';
+  margin-right: 0.45em;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-item-label,
+.studio-create-plan.is-readonly .studio-create-plan-preview-label,
+.studio-create-plan.is-readonly .studio-create-plan-goal-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.studio-create-plan.is-readonly .studio-create-plan-goal-title {
+  margin: 0 0 var(--space-1, 4px);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}

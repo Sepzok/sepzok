@@ -1,0 +1,81 @@
+/* Home info row tip as a 「清透玻璃」 tip pill (glass-tip family): 13px text, one
+ * fixed height, a plate that hugs its text. The row itself keeps its fixed
+ * height (in-use-home.css), so a tip appearing or going away moves nothing.
+ *
+ * The pill, not the row, takes the blur: the row holds the device menu and must
+ * not carry a filter (Backdrop Root). Loaded right after in-use-home.css.
+ * `:root` lifts the ink above the wallpaper-tone text rules in host-chrome.css,
+ * whose stroke and shadow are meant for text drawn straight on the wallpaper. */
+
+.host-home-info-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  height: var(--glass-h-tip);
+  padding: 0 12px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-tip-bg);
+}
+
+html[data-backdrop-paint='ok'] .host-home-info-tip {
+  -webkit-backdrop-filter: var(--glass-tip-filter);
+  backdrop-filter: var(--glass-tip-filter);
+}
+
+.host-home-info-tip-mark {
+  flex: none;
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--glass-font-tip);
+  font-weight: 600;
+  line-height: calc(var(--glass-h-tip) - 2px);
+}
+
+.host-home-info-tip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--glass-font-tip);
+  line-height: calc(var(--glass-h-tip) - 2px);
+}
+
+:root .host-home-info-tip .host-home-info-tip-mark,
+:root .host-home-info-tip .host-home-info-tip-text {
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  text-shadow: none;
+}
+
+:root .host-home-info-tip .host-home-info-tip-mark {
+  color: var(--glass-ink-faint);
+}
+
+:root .host-home-info-tip .host-home-info-tip-text {
+  color: var(--glass-ink-muted);
+}
+
+:root .host-home-info-facet-body .host-home-info-tip {
+  flex: 0 1 auto;
+}
+
+/* The icon button already announces the localized unopened state. On the
+   launcher keep only a small corner mark, even across a full page of new apps.
+   Library rows retain the text badge and updates keep their separate label. */
+.in-use-home--launcher .apps-icon-badge-wrap .app-new-badge {
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  min-width: 0;
+  height: 8px;
+  padding: 0;
+  font-size: 0;
+  background-color: var(--glass-accent);
+}

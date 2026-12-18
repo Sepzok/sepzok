@@ -1,0 +1,15 @@
+{
+  "id": "module-play",
+  "gatewayBlockedSpaces": [
+    "module.play"
+  ],
+  "hostSpaces": [
+    {
+      "key": "play",
+      "id": "module.play"
+    }
+  ],
+  "hostPluginKinds": [
+    "host-module"
+  ]
+}

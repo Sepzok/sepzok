@@ -1,0 +1,133 @@
+.root-host-chat {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  pointer-events: auto;
+  min-width: 0;
+}
+
+.root-host-chat--hidden {
+  display: none;
+  pointer-events: none;
+}
+
+/* Conversation composer: lives in the host chat sheet foot, in flow. The sheet
+   backdrop owns safe-bottom / ime-bottom padding, so nothing here is offset
+   from the viewport edge. */
+.root-host-chat--sheet {
+  position: relative;
+  z-index: auto;
+  /* Same 16px inset as the home dock so the two bars line up across screens. */
+  padding: 8px 16px;
+}
+
+/* 输入条外观在 voice-first-composer.css（清透玻璃胶囊）；浮层里只管排版。 */
+.root-host-chat--sheet .host-chat-composer {
+  padding: 0;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.root-host-chat--sheet
+  .voice-first-composer-box
+  .voice-first-composer-input.field-textarea {
+  line-height: 20px;
+  padding: 10px 4px;
+  min-height: 40px;
+  font-size: var(--glass-font-body);
+}
+
+.root-host-chat--home-strip {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.root-host-chat--home-strip .host-chat-composer {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  background: transparent;
+  justify-content: center;
+}
+
+.root-host-chat--home-strip .host-chat-composer .voice-first-composer-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+/* Home strip is not the conversation composer dropped onto the home screen:
+   the glass dock row is the field. No inner card, no focus ring, quiet marks,
+   one filled send disc. The conversation page keeps its own bordered card. */
+.root-host-chat--home-strip .voice-first-composer-box {
+  --composer-icon-size: 32px;
+  min-height: 44px;
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 0 2px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.root-host-chat--home-strip .voice-first-composer-box:focus-within {
+  outline: none;
+}
+
+.root-host-chat--home-strip .voice-first-composer-box.is-multiline {
+  padding: 4px 2px 4px 4px;
+}
+
+.root-host-chat--home-strip
+  .voice-first-composer-box
+  .voice-first-composer-input.field-textarea {
+  /* 12 + 20 + 12 = 44: the ink centre lands on the slot centre, level with the
+     44px options and camera buttons on either side. */
+  line-height: 20px;
+  padding: 12px 4px;
+  min-height: 44px;
+  height: 44px;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.root-host-chat--home-strip
+  .voice-first-composer-box
+  .voice-first-composer-input.field-textarea::placeholder {
+  white-space: nowrap;
+  font-size: clamp(12px, 3.6vw, 15px);
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.root-host-chat--home-strip .voice-first-composer-trail {
+  gap: 2px;
+  padding-right: 2px;
+}
+
+/* Nothing to send from the home bar itself: the first tap opens the conversation
+   and the same textarea keeps the keyboard, so send lives there. Beats the
+   library composer's own `display: inline-flex` on source order alone otherwise. */
+.root-host-chat--home-strip .host-chat-composer .host-chat-composer-send {
+  display: none;
+}
+
+
+.root-host-chat-foot-spacer {
+  flex: 0 0 auto;
+  min-height: var(--root-host-chat-composer-height, 3.5rem);
+  width: 100%;
+  background: transparent;
+}

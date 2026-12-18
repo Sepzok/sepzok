@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>跨设备听写</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./voice-listening.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">跨设备听写</p>
+        <p class="tagline">按住说话；本机不够时用你的其它设备识别</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">听写</p>
+      <h1 class="stage-title" id="stage-title">按住说话</h1>
+      <p class="stage-lead">松开后识别成文字，结果写在下方。多台设备时点选设备名。</p>
+      <button type="button" class="hold-btn" id="hold-btn" data-testid="mesh-dictation-hold">按住说话</button>
+      <div class="voice-listening-strip" id="listening-strip" hidden>
+        <span class="voice-listening-dot" aria-hidden="true"></span>
+        <span id="listening-label">正在听…</span>
+      </div>
+      <label class="field-label" for="transcript">识别结果</label>
+      <p class="field-hint" id="device-label" hidden data-testid="mesh-dictation-device"></p>
+      <textarea id="transcript" rows="4" placeholder="识别结果会出现在这里" data-testid="mesh-dictation-result"></textarea>
+    </section>
+    <footer class="colophon">结果留在本页 · 勿在轻应用里自采麦克风</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

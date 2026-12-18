@@ -1,0 +1,19 @@
+{
+  "id": "image-ondevice-facade",
+  "lightAppConnections": [
+    "sepzok-image"
+  ],
+  "lightAppCapabilities": [
+    "image_generation",
+    "edit"
+  ],
+  "hostSpaces": [
+    {
+      "key": "imageOnDevice",
+      "id": "image.ondevice"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

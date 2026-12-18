@@ -1,0 +1,33 @@
+{
+  "id": "cloud-official",
+  "gatewayBlockedSpaces": [
+    "cloud.official"
+  ],
+  "runtimeFields": [
+    {
+      "name": "cloudEnabled",
+      "module": "./cloudRuntime.ts",
+      "export": "readCloudEnabled"
+    },
+    {
+      "name": "hasCloudSession",
+      "module": "./cloudRuntime.ts",
+      "export": "readHasCloudSession"
+    },
+    {
+      "name": "preferOfficialCloud",
+      "module": "./cloudRuntime.ts",
+      "export": "readPreferOfficialCloud",
+      "optional": true
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "cloudOfficial",
+      "id": "cloud.official"
+    }
+  ],
+  "hostPluginKinds": [
+    "cloud-api"
+  ]
+}

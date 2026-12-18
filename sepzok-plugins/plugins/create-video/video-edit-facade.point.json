@@ -1,0 +1,18 @@
+{
+  "id": "video-edit-facade",
+  "lightAppConnections": [
+    "sepzok-video"
+  ],
+  "lightAppCapabilities": [
+    "video_edit"
+  ],
+  "hostSpaces": [
+    {
+      "key": "videoEdit",
+      "id": "video.edit"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

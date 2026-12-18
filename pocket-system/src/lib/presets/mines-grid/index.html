@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#d7e4ef" />
+  <title>扫雷格</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="titleblock">
+      <div class="titleblock-meta">
+        <p class="kicker">Blueprint</p>
+        <h1 class="brand">扫雷格</h1>
+        <p class="tagline">点开空格 · 长按插旗 · 首点安全</p>
+      </div>
+      <dl class="dials">
+        <div class="dial">
+          <dt>雷</dt>
+          <dd id="mines-left">10</dd>
+        </div>
+        <div class="dial">
+          <dt>时</dt>
+          <dd id="timer">0:00</dd>
+        </div>
+        <div class="dial">
+          <dt>最佳</dt>
+          <dd id="best">—</dd>
+        </div>
+      </dl>
+    </header>
+
+    <p class="field-label" id="diff-label">规格</p>
+    <div class="chip-row" id="diff-row" role="group" aria-labelledby="diff-label">
+      <button type="button" class="chip is-on" data-diff="easy">9×9 / 10</button>
+      <button type="button" class="chip" data-diff="hard">16×16 / 40</button>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-rule" aria-hidden="true"></div>
+      <div class="board-scroll" id="board-scroll">
+        <div class="board" id="board" role="grid" aria-label="雷格" data-n="9"></div>
+      </div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">点格揭开 · 长按或开插旗</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-flag" aria-pressed="false">插旗关</button>
+      <button type="button" class="btn btn-primary" id="btn-new">新图</button>
+    </div>
+    <footer class="colophon">扫雷格 · pocket-mines-grid-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

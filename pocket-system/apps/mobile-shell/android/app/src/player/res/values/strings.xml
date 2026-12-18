@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POCKET_PLAYER_LABEL_PLACEHOLDER_XXXXXX</string>
+    <string name="share_import_label">打开</string>
+    <string name="call_alert_kicker">提醒</string>
+    <string name="call_alert_default_title">提醒</string>
+    <string name="app_update_install_permission">未授予「安装未知应用」权限；请先允许安装应用</string>
+    <string name="ime_label">听写</string>
+    <string name="ime_need_pack">请先在设置里下载语音识别</string>
+    <string name="ime_need_engine">请先在设置里安装语音引擎</string>
+    <string name="ime_need_app">请先选用一个输入法应用</string>
+    <string name="ime_open_app">打开应用</string>
+    <string name="task_keepalive_title_studio">正在改应用</string>
+    <string name="task_keepalive_title_stream">正在生成</string>
+    <string name="task_keepalive_title_app">正在运行</string>
+    <string name="task_keepalive_default_text">点按返回</string>
+    <string name="llm_download_text">点按返回</string>
+    <string name="image_download_text">点按返回</string>
+    <string name="remind_default_body">点按返回</string>
+</resources>

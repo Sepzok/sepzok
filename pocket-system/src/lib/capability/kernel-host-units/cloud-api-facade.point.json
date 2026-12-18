@@ -1,0 +1,15 @@
+{
+  "id": "cloud-api-facade",
+  "gatewayBlockedSpaces": [
+    "cloud.api"
+  ],
+  "hostSpaces": [
+    {
+      "key": "cloudApi",
+      "id": "cloud.api"
+    }
+  ],
+  "hostPluginKinds": [
+    "cloud-api"
+  ]
+}

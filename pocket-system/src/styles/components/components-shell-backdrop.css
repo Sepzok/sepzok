@@ -1,0 +1,465 @@
+/* Split from index.css — styles/components.css */
+/* On-device shell debug strip (pocket.debug.shell=1 or 帮助提升体验). */
+.shell-debug-hud {
+  position: fixed;
+  z-index: 2147483000;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 40%;
+  overflow: auto;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: rgba(10, 14, 22, 0.88);
+  color: #e8eefc;
+  font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Overlay only — clicks must reach the tab bar underneath. */
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+html.android-shell .shell-debug-hud {
+  padding-bottom: calc(6px + var(--android-inset-bottom, 0px));
+}
+
+.settings-nav-log {
+  margin: 0;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #11161f;
+  color: #e8eefc;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.runner-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--preview-frame-bg);
+}
+
+.runner-reload-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-scrim) 55%, transparent);
+}
+
+.runner-reload-flash-spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2.5px solid
+    color-mix(in srgb, var(--color-accent, #888) 35%, transparent);
+  border-top-color: var(--color-accent, #888);
+  border-radius: 50%;
+  animation: runner-reload-flash-spin 0.6s linear infinite;
+}
+
+@keyframes runner-reload-flash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.runner-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-chrome);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 41;
+}
+
+.runner-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.runner-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.runner-title-icon,
+.app-icon-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.app-icon-badge.is-masked,
+.app-icon-badge-glyph.is-masked {
+  border-radius: var(--icon-radius, 26%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Default / flat: strong plate when blur does not paint. ok: light tint.
+ * Icon plates use --glass-plate-*; wallpaper chrome (dock / menus / tips)
+ * use --host-*-glass-* so OEM WebViews that drop color-mix still get rgba. */
+html {
+  --glass-plate-alpha: 0.58;
+  --glass-plate-alpha-pct: 58%;
+  --host-dock-glass-alpha: 0.88;
+  --host-dock-glass-pct: 88%;
+  --host-tip-glass-alpha: 0.9;
+  --host-tip-glass-pct: 90%;
+  --host-panel-glass-alpha: 0.96;
+  --host-panel-glass-pct: 96%;
+  /* Popovers over app icons (options menu): opaque plate; blur cannot reach grid. */
+  --host-popover-glass-alpha: 0.96;
+  --host-popover-glass-pct: 96%;
+  /* Studio composer sheet over preview; hold-to-talk dim scrim. */
+  --host-sheet-glass-alpha: 0.96;
+  --host-sheet-glass-pct: 96%;
+  --host-dim-glass-alpha: 0.55;
+  --host-dim-glass-pct: 55%;
+  /* Home / dock tile: outer shadow only. Launcher icons do not stroke the
+     plate (Apple HIG, Android adaptive icons). One token for mask tiles and
+     baked PNGs — an inset ring would show only on the mask path. */
+  --depth-icon: 0 1px 2px rgba(30, 64, 175, calc(0.14 * var(--icon-shadow-k, 1))),
+    0 10px 16px -10px rgba(30, 64, 175, calc(0.4 * var(--icon-shadow-k, 1)));
+}
+html[data-host-wallpaper-tone='dark'] {
+  --glass-plate-alpha: 0.62;
+  --glass-plate-alpha-pct: 62%;
+  --depth-icon: 0 1px 2px rgba(0, 0, 0, calc(0.5 * var(--icon-shadow-k, 1))),
+    0 10px 16px -8px rgba(0, 0, 0, calc(0.7 * var(--icon-shadow-k, 1)));
+}
+html[data-backdrop-paint='ok'] {
+  --glass-plate-alpha: 0.2;
+  --glass-plate-alpha-pct: 20%;
+  --host-dock-glass-alpha: 0.22;
+  --host-dock-glass-pct: 22%;
+  --host-tip-glass-alpha: 0.56;
+  --host-tip-glass-pct: 56%;
+  /* Device list rows: light tint when blur paints wallpaper. */
+  --host-panel-glass-alpha: 0.72;
+  --host-panel-glass-pct: 72%;
+  --host-popover-glass-alpha: 0.94;
+  --host-popover-glass-pct: 94%;
+  --host-sheet-glass-alpha: 0.88;
+  --host-sheet-glass-pct: 88%;
+  --host-dim-glass-alpha: 0.28;
+  --host-dim-glass-pct: 28%;
+}
+html[data-backdrop-paint='ok'][data-host-wallpaper-tone='dark'] {
+  --glass-plate-alpha: 0.24;
+  --glass-plate-alpha-pct: 24%;
+}
+
+/* A backdrop-filter the GPU does not paint can drop the rgba plate on OEM
+   WebViews (Redmi). Blur only after the probe saw paint. Flat keeps the plate. */
+html:not([data-backdrop-paint='ok']) .launcher-dock::before,
+html:not([data-backdrop-paint='ok']) .sv-seat-dock,
+html:not([data-backdrop-paint='ok']) .launcher-dock-menu,
+html:not([data-backdrop-paint='ok']) .home-chat-dock-row::before,
+html:not([data-backdrop-paint='ok']) .home-device-menu-panel,
+html:not([data-backdrop-paint='ok']) .home-pager-chrome-search-bar,
+html:not([data-backdrop-paint='ok']) .home-chat-dock-search,
+html:not([data-backdrop-paint='ok']) .launcher-home-search-bar,
+html:not([data-backdrop-paint='ok']) .studio-dock,
+html:not([data-backdrop-paint='ok']) .app-icon-badge.is-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Android probe on the real dock: plate (thin) → control (opaque, no blur) → blur. */
+html[data-backdrop-paint-probe] {
+  --host-dock-glass-alpha: 0.35;
+  --host-dock-glass-pct: 35%;
+}
+html[data-backdrop-paint-probe='control'] { --host-dock-glass-alpha: 1; --host-dock-glass-pct: 100%; }
+html[data-backdrop-paint-probe='blur']:not([data-backdrop-paint='ok']) .launcher-dock::before,
+html[data-backdrop-paint-probe='blur']:not([data-backdrop-paint='ok']) .sv-seat-dock {
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+
+/* Backdrop Root: a backdrop-filter only sees what is painted inside the
+ * nearest ancestor that itself has backdrop-filter / filter / opacity / mask.
+ * Containers that hold menu panels (dock, chat dock row) therefore
+ * keep their blur on a ::before layer; the menus' own blur then reaches the
+ * wallpaper. The home info row is plain text and must not take a filter,
+ * or the device menu inside it would blur only that row.
+ * Per-container blur and hairline are set next to each container. */
+.launcher-dock,
+.home-chat-dock-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.launcher-dock::before,
+.home-chat-dock-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.app-icon-badge.is-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--icon-radius, 26%);
+  /* rgba first: OEM WebViews that drop color-mix still get a plate. JS also
+     sets backgroundColor from the slot/app plate for tinted dock icons. */
+  background-color: rgba(255, 255, 255, var(--glass-plate-alpha));
+  background: color-mix(
+    in srgb,
+    var(--icon-plate, #ffffff) var(--glass-plate-alpha-pct),
+    transparent
+  );
+  box-shadow: inset 0 0.6px 0 rgba(255, 255, 255, 0.55), var(--depth-icon);
+}
+
+html[data-backdrop-paint='ok'] .app-icon-badge.is-glass {
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+}
+
+.app-icon-badge.is-plated {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--icon-radius, 26%);
+  background: var(--icon-plate, #ffffff);
+  box-shadow: var(--depth-icon);
+}
+
+/* Non-seed launcher PNG / mask: same contact shadow as plated, no extra plate. */
+.app-icon-badge.is-launcher:not(.is-glass):not(.is-plated) {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--icon-radius, 26%);
+  box-shadow: var(--depth-icon);
+}
+
+.app-icon-badge.is-glass .app-icon-badge-glyph,
+.app-icon-badge.is-plated .app-icon-badge-glyph {
+  display: block;
+  width: var(--icon-glyph-scale, 82%);
+  height: var(--icon-glyph-scale, 82%);
+  border-radius: 0;
+}
+
+.app-icon-badge.is-glass.is-letter {
+  /* Accent rgba keeps a plate when OEM drops color-mix. */
+  background-color: rgba(37, 99, 235, var(--glass-plate-alpha));
+  background: color-mix(
+    in srgb,
+    var(--color-accent) var(--glass-plate-alpha-pct),
+    transparent
+  );
+  color: var(--color-text);
+}
+
+.app-icon-badge.is-glass.is-loading {
+  background-color: rgba(255, 255, 255, var(--glass-plate-alpha));
+  background: color-mix(
+    in srgb,
+    #ffffff var(--glass-plate-alpha-pct),
+    transparent
+  );
+}
+
+.app-icon-badge svg,
+.app-icon-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.app-icon-badge img {
+  border-radius: var(--icon-radius, 26%);
+}
+
+.app-icon-badge.is-loading {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-border) 55%, transparent);
+  opacity: 0.7;
+}
+
+.app-icon-badge.is-unavailable {
+  border-radius: 6px;
+  box-sizing: border-box;
+  border: 1px dashed var(--color-border);
+  background: transparent;
+}
+
+.app-icon-badge.is-letter {
+  box-sizing: border-box;
+  border-radius: var(--icon-radius, 26%);
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg-elevated));
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.runner-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: var(--space-3);
+  z-index: 40;
+  display: grid;
+  min-width: 11rem;
+  max-width: min(18rem, calc(100vw - 24px));
+  max-height: min(50vh, calc(var(--vvh, 100dvh) - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg-elevated);
+  box-shadow: var(--glass-card-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.runner-menu-item {
+  appearance: none;
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.runner-menu-item + .runner-menu-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--glass-divider);
+  pointer-events: none;
+}
+
+.runner-menu-item:hover {
+  background: var(--color-hover);
+  color: var(--color-accent);
+}
+
+.home-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+}
+
+.home-preset-card {
+  appearance: none;
+  border: 1px solid var(--glass-card-border);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+  min-height: 120px;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-preset-card:hover:not(:disabled) {
+  border-color: var(--glass-accent-edge);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.home-preset-card:active:not(:disabled) {
+  box-shadow: var(--glass-card-shadow);
+}
+
+.home-preset-card strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.home-preset-card span {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.home-preset-card em {
+  font-style: normal;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-family: var(--font-display);
+}
+
+.home-preset-card.is-active {
+  border-color: var(--color-accent-dim);
+  box-shadow: inset 0 0 0 1px var(--color-accent-dim);
+}
+
+.home-preset-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Test-build corner mark: fixed layer, never takes input. */
+.build-badge {
+  position: fixed;
+  top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 4px);
+  left: calc(var(--safe-left, env(safe-area-inset-left, 0px)) + 4px);
+  z-index: 95;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(214, 69, 65, 0.88);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.build-badge[data-shown='true'] {
+  opacity: 1;
+  transition-duration: 0.15s;
+}

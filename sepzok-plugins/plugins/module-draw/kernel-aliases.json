@@ -1,0 +1,6 @@
+[
+  {
+    "module": "src/views/drawEntry.ts",
+    "absent": "src/views/HostModuleUnavailable.tsx"
+  }
+]

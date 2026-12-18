@@ -1,0 +1,80 @@
+
+/*
+ * Mac create workbench (html.mac-shell, wide): transcript column + desk stage.
+ * Phone / narrow: desk stage stays display:none; process page stays single column.
+ */
+.studio-create-desk-stage {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  html.mac-shell .studio.is-create-sheet .studio-create-sheet-head {
+    background: var(--glass-sheet-bg);
+    color: var(--glass-ink);
+    border-bottom: 0;
+    padding-inline: max(var(--space-4), var(--safe-left, 0px))
+      max(var(--space-4), var(--safe-right, 0px));
+  }
+
+  html.mac-shell .studio.is-create-sheet .studio-create-sheet-body {
+    padding: var(--space-3) max(var(--space-4), var(--safe-right, 0px))
+      var(--space-3) max(var(--space-4), var(--safe-left, 0px));
+    background: var(--glass-decision-bg);
+    overflow: hidden;
+  }
+
+  html.mac-shell .studio-create-peer-page.is-process-page {
+    display: grid;
+    grid-template-columns: minmax(22rem, 34rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: 0;
+    background: transparent;
+  }
+
+  html.mac-shell .studio-create-peer-page.is-process-page .studio-create-desk-stage,
+  html.mac-shell
+    .studio-create-stage:has(> .studio-create-stage-making)
+    > .studio-create-desk-stage {
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  html.mac-shell .studio-create-stage:has(> .studio-create-stage-making) {
+    display: grid;
+    grid-template-columns: minmax(22rem, 34rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    background: transparent;
+  }
+
+  html.mac-shell
+    .studio-create-stage:has(> .studio-create-stage-making)
+    > .studio-create-stage-making {
+    position: relative;
+    inset: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Same columns as process page so composer sits under the transcript. */
+  html.mac-shell .studio-create-sheet-foot {
+    display: grid;
+    grid-template-columns: minmax(22rem, 34rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    justify-items: stretch;
+    padding-inline: max(var(--space-4), var(--safe-left, 0px))
+      max(var(--space-4), var(--safe-right, 0px));
+  }
+
+  html.mac-shell .studio-create-sheet-foot > * {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+  }
+}

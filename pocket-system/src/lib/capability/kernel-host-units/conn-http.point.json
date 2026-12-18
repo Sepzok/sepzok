@@ -1,0 +1,12 @@
+{
+  "id": "conn-http",
+  "hostSpaces": [
+    {
+      "key": "http",
+      "id": "capability.http"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

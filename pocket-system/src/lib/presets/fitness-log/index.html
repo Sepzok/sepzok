@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#1a2418" />
+  <title>健身打卡</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="today">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Forge Log</p>
+        <h1 class="brand">健身打卡</h1>
+        <p class="tagline">组数 × 次数 · 本周热力 · 只存本机</p>
+      </div>
+      <div class="mast-stats" aria-live="polite">
+        <p class="stat" id="week-stat">本周 0 天</p>
+        <p class="stat stat-soft" id="streak-stat">连续 0 天</p>
+      </div>
+    </header>
+
+    <nav class="seg" role="tablist" aria-label="视图切换">
+      <button type="button" class="seg-btn is-active" data-view="today" id="tab-today">今日</button>
+      <button type="button" class="seg-btn" data-view="history" id="tab-history">历史</button>
+    </nav>
+
+    <section class="view view-today" id="view-today">
+      <section class="panel heat-panel" aria-labelledby="week-label">
+        <div class="panel-head">
+          <h2 id="week-label" class="section-label">本周热力</h2>
+          <p class="hint" id="week-volume">容量 0</p>
+        </div>
+        <div class="week" id="week" role="list"></div>
+        <div class="volume-meter" aria-hidden="true">
+          <div class="volume-fill" id="volume-fill"></div>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="log-label">
+        <h2 id="log-label" class="section-label">记一组</h2>
+        <p class="field-label" id="move-label">动作</p>
+        <div class="chip-row" id="move-chips" role="group" aria-labelledby="move-label"></div>
+        <div class="custom-move" id="custom-move-wrap" hidden>
+          <label class="sr-only" for="custom-move">自定义动作</label>
+          <input id="custom-move" class="field" type="text" maxlength="24" placeholder="输入动作名" autocomplete="off" />
+        </div>
+
+        <div class="steppers">
+          <div class="stepper">
+            <p class="field-label" id="sets-label">组数</p>
+            <div class="stepper-ctrl" role="group" aria-labelledby="sets-label">
+              <button type="button" class="step-btn" id="sets-minus" aria-label="减少组数">−</button>
+              <span class="step-val" id="sets-val" aria-live="polite">3</span>
+              <button type="button" class="step-btn" id="sets-plus" aria-label="增加组数">+</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <p class="field-label" id="reps-label">次数</p>
+            <div class="stepper-ctrl" role="group" aria-labelledby="reps-label">
+              <button type="button" class="step-btn" id="reps-minus" aria-label="减少次数">−</button>
+              <span class="step-val" id="reps-val" aria-live="polite">10</span>
+              <button type="button" class="step-btn" id="reps-plus" aria-label="增加次数">+</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="field-label" for="note">备注（可选）</label>
+        <input id="note" class="field" type="text" maxlength="40" placeholder="如：体重 20kg / RPE 7" autocomplete="off" />
+
+        <div class="rest-row">
+          <p class="field-label" id="rest-label">组间休息</p>
+          <div class="chip-row rest-chips" id="rest-chips" role="group" aria-labelledby="rest-label">
+            <button type="button" class="chip" data-rest="0">关</button>
+            <button type="button" class="chip is-on" data-rest="60">60s</button>
+            <button type="button" class="chip" data-rest="90">90s</button>
+            <button type="button" class="chip" data-rest="120">120s</button>
+          </div>
+          <p class="rest-countdown" id="rest-countdown" hidden aria-live="polite"></p>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="btn-log">记下这一组</button>
+      </section>
+
+      <section class="panel" aria-labelledby="today-label">
+        <div class="panel-head">
+          <h2 id="today-label" class="section-label">今日列表</h2>
+          <p class="hint" id="today-count">0 条 · 容量 0</p>
+        </div>
+        <ul class="entry-list" id="today-list"></ul>
+        <div class="empty" id="today-empty">
+          <p class="empty-title">还没有记录</p>
+          <p class="empty-lead">选好动作与组数，点「记下这一组」。数据只在本机。</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="view view-history" id="view-history" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="section-label">最近记录</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-all">清空全部</button>
+        </div>
+        <p class="hint" id="history-count">0 条</p>
+        <ul class="entry-list" id="history-list"></ul>
+        <div class="empty" id="history-empty">
+          <p class="empty-title">历史是空的</p>
+          <p class="empty-lead">打卡后会出现在这里。清空后不会自动再种示例数据。</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="colophon">健身打卡 · pocket-fitness-log-* · 离线可用</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

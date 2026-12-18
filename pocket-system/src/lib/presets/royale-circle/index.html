@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="dark" />
+  <title>收圈求生</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hud">
+      <div class="brand">
+        <p class="eyebrow">本地 bot · 触摸移动</p>
+        <h1>收圈求生</h1>
+      </div>
+      <div class="meters">
+        <div class="meter">
+          <span class="meter-label">存活</span>
+          <strong id="alive">—</strong>
+        </div>
+        <div class="meter">
+          <span class="meter-label">毒圈</span>
+          <strong id="zone">—</strong>
+        </div>
+        <div class="meter meter-hp">
+          <span class="meter-label">生命</span>
+          <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+          <strong id="hp">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" width="400" height="400" aria-label="收圈战场"></canvas>
+      <div class="warn-flash" id="warn-flash" aria-hidden="true"></div>
+      <div class="score-pop" id="score-pop" hidden aria-hidden="true"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p class="overlay-kicker" id="overlay-kicker">本局结束</p>
+        <p class="overlay-title" id="overlay-text">—</p>
+        <p class="overlay-stats" id="overlay-stats">—</p>
+        <button type="button" class="btn" id="btn-again">再来一局</button>
+      </div>
+      <div class="empty-banner" id="empty-banner" hidden>画布不可用，请刷新后重试。</div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+      <button type="button" class="btn btn-ghost" id="btn-restart">重开</button>
+    </div>
+    <p class="hint">按住屏幕拖动移动。留在安全区内，坚持到只剩你一人。</p>
+    <footer class="colophon">收圈生存 · pocket-royale-circle-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

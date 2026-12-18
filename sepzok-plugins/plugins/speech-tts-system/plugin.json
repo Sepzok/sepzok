@@ -1,0 +1,10 @@
+{
+  "id": "speech-tts-system",
+  "apiVersion": "1",
+  "distribution": "open",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": []
+}

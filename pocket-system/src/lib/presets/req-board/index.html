@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>需求看板</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Pipeline</p>
+        <h1 class="brand">需求看板</h1>
+        <p class="tagline">三列流转 · 数据只在本机</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-open-add">新建</button>
+    </header>
+
+    <section class="progress-strip" aria-label="进度概览">
+      <div class="prog-meta">
+        <p class="prog-label">流转进度</p>
+        <p class="prog-count" id="prog-count">0 / 0 完成</p>
+      </div>
+      <div class="prog-bar" aria-hidden="true"><div class="prog-fill" id="prog-fill"></div></div>
+    </section>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="看板列"></nav>
+    <div class="board" id="board" aria-label="看板"></div>
+    <footer class="colophon">需求看板 · pocket-req-board-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="add-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="add-title" class="sheet-title">新建需求</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-add">关闭</button>
+      </div>
+      <form id="add-form" novalidate>
+        <label class="field-label" for="card-title">标题</label>
+        <input id="card-title" class="field" type="text" maxlength="80" placeholder="一句话说清要做什么" required autocomplete="off" />
+        <label class="field-label" for="card-desc">描述</label>
+        <textarea id="card-desc" class="field field-area" rows="4" maxlength="300" placeholder="范围、约束或验收要点（可选）"></textarea>
+        <p class="field-label" id="prio-label">优先级</p>
+        <div class="prio-row" id="prio-row" role="group" aria-labelledby="prio-label">
+          <button type="button" class="prio-chip is-on" data-prio="normal">普通</button>
+          <button type="button" class="prio-chip" data-prio="high">高</button>
+          <button type="button" class="prio-chip" data-prio="low">低</button>
+        </div>
+        <p class="form-error" id="form-error" hidden></p>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-add">取消</button>
+          <button type="submit" class="btn btn-primary">加入待办</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="detail-title" class="sheet-title">卡片详情</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-detail">关闭</button>
+      </div>
+      <p class="detail-col" id="detail-col">—</p>
+      <p class="detail-body" id="detail-body"></p>
+      <label class="field-label" for="detail-edit" id="detail-edit-label" hidden>改标题</label>
+      <input id="detail-edit" class="field" type="text" maxlength="80" hidden />
+      <div class="sheet-actions detail-actions" id="detail-actions"></div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

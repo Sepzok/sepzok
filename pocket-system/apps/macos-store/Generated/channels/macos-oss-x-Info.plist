@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SepzokChannelId</key>
+	<string>macos-oss-x</string>
+	<key>SepzokPageRegion</key>
+	<string>oss-x</string>
+	<key>SepzokLegalPack</key>
+	<string>en</string>
+	<key>SepzokCapabilities</key>
+	<string>ai.byok alarm.exact fileImport.external node.hosted speech.synthesis web.search</string>
+	<key>SepzokAppGroup</key>
+	<string>group.com.sepzok.app</string>
+	<key>SepzokKeychainSecure</key>
+	<string>app.sepzok.runtime.mac.secure</string>
+	<key>SepzokKeychainCredentialsLegacy</key>
+	<string>app.sepzok.runtime.ios.credentials</string>
+	<key>SepzokKeychainSessionLegacy</key>
+	<string>app.sepzok.runtime.ios.session</string>
+	<key>SepzokGatewayQueue</key>
+	<string>app.sepzok.runtime.mac.gateway.stream</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.sepzok.oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>sepzokapp</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

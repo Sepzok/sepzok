@@ -1,0 +1,168 @@
+/* Settings hint: icon trigger, desktop dialog, mobile bottom sheet. */
+
+/* Grid track, not the item: .modal-backdrop keeps align-content: center.
+   align-items alone leaves a top-rounded, flat-bottom sheet in mid-air. */
+.modal-backdrop[data-layer='hint-sheet'] {
+  align-items: end;
+  align-content: end;
+  justify-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+  padding-top: var(--safe-top, 0px);
+  padding-bottom: var(--ime-bottom, 0px);
+}
+
+.modal.settings-hint-layer {
+  width: min(28rem, 100%);
+  max-width: min(28rem, 100%);
+  padding: 0;
+  gap: 0;
+  max-height: min(88vh, calc(var(--vvh, 100vh) - 24px));
+  border: 1px solid var(--glass-sheet-edge);
+  border-radius: var(--glass-radius-card);
+  overflow: hidden;
+  background: var(--glass-sheet-bg);
+  box-shadow: var(--glass-sheet-shadow);
+}
+
+@supports (height: 100dvh) {
+  .modal.settings-hint-layer {
+    max-height: min(88dvh, calc(var(--vvh, 100dvh) - 24px));
+  }
+}
+
+/* Blur only where the host has proven it paints (host-webview-compat); flat otherwise. */
+html[data-backdrop-paint='ok'] .modal.settings-hint-layer,
+html[data-backdrop-paint='ok'] .settings-hint-sheet {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+.settings-hint-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.settings-hint-header h2 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--glass-font-body);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--glass-ink);
+}
+
+.settings-hint-close {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -10px -6px 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--glass-radius-pill);
+  background: transparent;
+  color: var(--glass-accent-ink);
+  font: inherit;
+  font-size: var(--glass-font-label);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.settings-hint-close:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.modal.settings-hint-layer .settings-hint-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  font-size: var(--glass-font-label);
+  line-height: 1.55;
+  color: var(--glass-ink-body);
+}
+
+.modal.settings-hint-layer .settings-hint-body p + p {
+  margin-top: var(--space-2);
+}
+
+.settings-hint-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(72vh, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4)
+    calc(var(--space-4) + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+  background-color: var(--glass-sheet-bg);
+  border-top: 1px solid var(--glass-sheet-edge);
+  border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
+  box-shadow: var(--glass-sheet-shadow);
+}
+
+@supports (height: 100dvh) {
+  .settings-hint-sheet {
+    max-height: min(72dvh, 100%);
+  }
+}
+
+.settings-hint-grabber {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--glass-grab-bg);
+}
+
+.settings-hint-sheet-title {
+  flex: 0 0 auto;
+  margin: 0;
+  padding-right: var(--space-2);
+  font-size: var(--glass-font-body);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--glass-ink);
+}
+
+.settings-hint-sheet-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--glass-font-label);
+  line-height: 1.55;
+  color: var(--glass-ink-body);
+}
+
+.settings-hint-sheet-body p {
+  margin: 0;
+}
+
+.settings-hint-sheet-body p + p {
+  margin-top: var(--space-1);
+}
+
+html.compact-overlays .settings-hint-sheet {
+  max-height: 100%;
+  gap: 4px;
+  padding-block: 6px max(6px, var(--safe-bottom, 0px));
+}
+
+html.compact-overlays .modal.settings-hint-layer .settings-hint-header {
+  padding-block: 0;
+  max-height: max(44px, calc(var(--overlay-height) * 0.3));
+}

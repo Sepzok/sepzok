@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2D 角色</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h1 class="title">2D 角色</h1>
+    <p class="sub" id="status" role="status">加载中…</p>
+  </header>
+  <div class="stage-wrap">
+    <canvas id="stage" data-pocket-screenshot aria-label="2D 角色舞台"></canvas>
+    <p class="hit" id="hit" hidden></p>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="chip" id="btnMotion">切换动作</button>
+    <span class="chip chip-readonly" id="motionLabel">动作</span>
+  </div>
+  <div id="error" class="error" hidden></div>
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/actor2dCore.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

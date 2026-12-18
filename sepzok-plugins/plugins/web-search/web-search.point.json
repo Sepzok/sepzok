@@ -1,0 +1,26 @@
+{
+  "id": "web-search",
+  "lightAppConnections": [
+    "sepzok-web"
+  ],
+  "lightAppCapabilities": [
+    "web_search"
+  ],
+  "runtimeFields": [
+    {
+      "name": "webSearchEngine",
+      "module": "./../../../pocket-system/src/lib/capability/extension-points/webSearchRuntime.ts",
+      "export": "readWebSearchEngine",
+      "optional": true
+    }
+  ],
+  "hostSpaces": [
+    {
+      "key": "webSearch",
+      "id": "web.search"
+    }
+  ],
+  "hostPluginKinds": [
+    "web-search"
+  ]
+}

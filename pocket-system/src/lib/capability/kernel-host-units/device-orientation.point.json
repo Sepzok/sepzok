@@ -1,0 +1,15 @@
+{
+  "id": "device-orientation",
+  "gatewayBlockedSpaces": [
+    "device.orientation"
+  ],
+  "hostSpaces": [
+    {
+      "key": "deviceOrientation",
+      "id": "device.orientation"
+    }
+  ],
+  "hostPluginKinds": [
+    "device-io"
+  ]
+}

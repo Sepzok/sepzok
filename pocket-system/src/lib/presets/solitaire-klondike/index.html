@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4efe4" />
+  <title>纸牌接龙</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Sage Felt</p>
+        <h1 class="brand">纸牌接龙</h1>
+        <p class="tagline">Klondike · 翻一张 · 本机</p>
+      </div>
+      <div class="hud">
+        <p class="hud-box">步数 <strong id="moves">0</strong></p>
+        <p class="hud-box">收牌 <strong id="home">0</strong>/52</p>
+      </div>
+    </header>
+
+    <div class="felt" id="felt" aria-label="牌桌">
+      <div class="felt-top">
+        <div class="pile-group">
+          <button type="button" class="slot" id="stock" aria-label="牌堆，点按翻一张"></button>
+          <button type="button" class="slot" id="waste" aria-label="翻开的牌"></button>
+        </div>
+        <div class="pile-group foundations" id="foundations" role="group" aria-label="收牌墩"></div>
+      </div>
+      <div class="tableau" id="tableau" role="group" aria-label="七列牌面"></div>
+    </div>
+
+    <p class="hint" id="status">桌面降序红黑相间 · 收牌同花色从 A 到 K</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-deselect">取消选中</button>
+      <button type="button" class="btn btn-primary" id="btn-new">新开一局</button>
+    </div>
+    <footer class="colophon">纸牌接龙 · pocket-solitaire-klondike-* · 离线</footer>
+
+    <div class="overlay" id="win-overlay" hidden>
+      <div class="overlay-card" role="dialog" aria-labelledby="win-title" aria-modal="true">
+        <p class="overlay-kicker">收齐</p>
+        <h2 class="overlay-title" id="win-title">四色都收到 K</h2>
+        <p class="overlay-lead" id="win-lead">—</p>
+        <button type="button" class="btn btn-primary btn-block" id="btn-win-new">再开一局</button>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

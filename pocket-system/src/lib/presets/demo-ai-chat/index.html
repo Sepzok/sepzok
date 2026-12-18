@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>随造短答</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">随造短答</p>
+        <p class="tagline">一次问清</p>
+      </div>
+      <span class="pill" id="conn-pill" aria-live="polite">检测中</span>
+    </header>
+
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="provider-stage">
+      <p class="provider-kicker">对话模型</p>
+      <div class="provider-row" id="provider-row" role="tablist" aria-label="对话模型"></div>
+      <p class="provider-hint" id="provider-hint" hidden></p>
+    </section>
+
+    <section class="stage chat-stage">
+      <p class="stage-kicker">对话</p>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <p class="empty" id="empty" hidden>还没有消息。点下方快捷问题，或直接输入。</p>
+
+      <p class="field-label" id="quick-label">快捷问题</p>
+      <div class="chips" id="quick-chips" role="group" aria-labelledby="quick-label">
+        <button type="button" class="chip" data-q="用一句话介绍随造轻应用">介绍随造</button>
+        <button type="button" class="chip" data-q="列三条写官方模板时要注意的点">模板要点</button>
+        <button type="button" class="chip" data-q="什么时候该用 chat，什么时候用 chatStream？">chat 对比</button>
+      </div>
+
+      <div class="composer">
+        <label class="sr-only" for="prompt">问题</label>
+        <textarea id="prompt" rows="2" maxlength="800" placeholder="写一个短问题…" autocomplete="off"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-send">发送</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">清空对话</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">随造短答 · 数据仅存本机 · 勿硬编码密钥</footer>
+  </div>
+  <script src="./voice-input.js"></script>
+  <script src="./llm-provider-ui.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* Host SPA: no rubber-band / scroll-chain that pulls wallpaper under elevated
+   panes (manage / settings / discover). Scroll still works; edge bounce is off.
+   #root * beats class-level overscroll-behavior: contain leftovers.
+   Pair with .host-launcher-app { overflow: hidden } so the sheet itself is not
+   the scrollport. */
+#root,
+#root * {
+  overscroll-behavior: none;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  max-height: 100%;
+  min-height: 100%;
+  /* Document never rubber-bands — elevated panes sit over wallpaper. */
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  /* Kill mobile WebView tap flash / long-press selection chrome. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, var(--color-accent-glow), transparent 55%),
+    linear-gradient(180deg, var(--color-bg-wash) 0%, var(--color-bg) 40%);
+}
+
+/* safe-area-exempt: html[data-host-wallpaper]::before 壁纸铺满，要盖住状态栏区域 */
+html[data-host-wallpaper]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--host-wallpaper);
+  background-size: cover;
+  background-position: center;
+}
+
+/*
+ * Prefetch: hosted URL may be refused (Content-Disposition: attachment).
+ * Solid --host-wallpaper-fallback comes from the active preset (user setting
+ * or default soft-prism) — not a hard-coded soft-bloom wash. Blob hydrate
+ * flips dataset to =1 and drops the fallback var.
+ */
+html[data-host-wallpaper='default']::before {
+  background-color: var(--host-wallpaper-fallback);
+  background-image: var(--host-wallpaper);
+  filter: none;
+}
+
+/*
+ * Desktop canvas (DSH embed / Mac shell): use 2560×1440 soft-prism-desktop instead
+ * of upscaling the phone soft-prism PNG. Phone live surfaces still use --host-wallpaper.
+ */
+html.dsh-desktop-embed[data-host-wallpaper-desktop='1']::before,
+html.mac-shell[data-host-wallpaper-desktop='1']::before {
+  background-image: var(--host-wallpaper-desktop);
+  background-size: cover;
+  background-position: center;
+}
+
+html.dsh-desktop-embed[data-host-wallpaper-desktop='1'][data-host-wallpaper='default']::before,
+html.mac-shell[data-host-wallpaper-desktop='1'][data-host-wallpaper='default']::before {
+  background-color: var(--host-wallpaper-fallback);
+  background-image: var(--host-wallpaper-desktop);
+  filter: none;
+}
+
+html[data-host-wallpaper],
+html[data-host-wallpaper] body {
+  background: transparent;
+  background-image: none;
+}
+
+html[data-host-wallpaper] #root {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+html[data-host-wallpaper] .host-page.in-use-home {
+  background: transparent;
+}
+
+html[data-host-wallpaper] .host-page:not(.in-use-home),
+html[data-host-wallpaper] .page.settings-page,
+html[data-host-wallpaper] .studio.studio-stage,
+html[data-host-wallpaper] .host-launcher-app {
+  /* Stay in the .app-shell padded box — same top as the run/preview iframe.
+     Color comes from --host-sheet-bg so a grouped page cannot diverge from
+     its safe strips. Cards on settings stay elevated against --color-bg. */
+  background: var(--host-sheet-bg);
+}
+
+/* Create chrome paints --color-bg on sheet, pages, process well, and fades.
+   Alias that token on the studio tree so those layers match the host page. */
+html[data-host-wallpaper] .studio {
+  --color-bg: var(--host-sheet-bg);
+}
+
+/* Wallpaper launcher labels: flip ink by tone. Library overlay stays --color-text. */
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .apps-icon-name,
+html[data-host-wallpaper-tone='light'] .launcher-icon-look-preview .apps-icon-name,
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .empty-pocket-title,
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .home-remix-title,
+html[data-host-wallpaper-tone='light'] .launcher-dock-label,
+html[data-host-wallpaper-tone='light'] .host-home-info-device-btn,
+html[data-host-wallpaper-tone='light'] .host-home-info-device-name,
+html[data-host-wallpaper-tone='light'] .host-home-info-linked-title,
+html[data-host-wallpaper-tone='light'] .host-home-info-page-label {
+  color: #0f172a;
+  -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.55);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 1.5px rgba(255, 255, 255, 0.7);
+}
+
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .apps-icon-name,
+html[data-host-wallpaper-tone='dark'] .launcher-icon-look-preview .apps-icon-name,
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .empty-pocket-title,
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .home-remix-title,
+html[data-host-wallpaper-tone='dark'] .launcher-dock-label,
+html[data-host-wallpaper-tone='dark'] .host-home-info-device-btn,
+html[data-host-wallpaper-tone='dark'] .host-home-info-device-name,
+html[data-host-wallpaper-tone='dark'] .host-home-info-linked-title,
+html[data-host-wallpaper-tone='dark'] .host-home-info-page-label {
+  color: #f8fafc;
+  /* Glyph-shaped contrast: hairline stroke + short drop. No wide halo. */
+  -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.5);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.62);
+}
+
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .empty-pocket-body,
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .empty-pocket-line,
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .home-remix-body,
+html[data-host-wallpaper-tone='light'] .host-home-info-tip-mark,
+html[data-host-wallpaper-tone='light'] .host-home-info-tip-text,
+html[data-host-wallpaper-tone='light'] .host-home-info-linked-sub {
+  color: rgba(15, 23, 42, 0.78);
+  -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.45);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 1.5px rgba(255, 255, 255, 0.6);
+}
+
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .empty-pocket-body,
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .empty-pocket-line,
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .home-remix-body,
+html[data-host-wallpaper-tone='dark'] .host-home-info-tip-mark,
+html[data-host-wallpaper-tone='dark'] .host-home-info-tip-text,
+html[data-host-wallpaper-tone='dark'] .host-home-info-linked-sub {
+  color: rgba(248, 250, 252, 0.78);
+  -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.42);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.55);
+}
+
+html[data-host-wallpaper-tone='light'] .in-use-home--launcher .apps-icon-cell.is-selected .apps-icon-name,
+html[data-host-wallpaper-tone='dark'] .in-use-home--launcher .apps-icon-cell.is-selected .apps-icon-name {
+  color: var(--color-accent);
+}
+
+html[data-host-wallpaper-tone='dark'] .app-icon-badge.is-glass {
+  background-color: rgba(255, 255, 255, var(--glass-plate-alpha));
+  background: color-mix(
+    in srgb,
+    var(--icon-plate, #ffffff) var(--glass-plate-alpha-pct),
+    transparent
+  );
+}
+
+html[data-host-wallpaper-tone='light'] .app-icon-badge.is-glass.is-letter {
+  color: #0f172a;
+}
+
+html[data-host-wallpaper-tone='dark'] .app-icon-badge.is-glass.is-letter {
+  color: #f8fafc;
+}
+
+html[data-host-wallpaper] .launcher-home-search-bar,
+html[data-host-wallpaper] .home-chat-dock-row,
+html[data-host-wallpaper] .home-chat-dock-search,
+html[data-host-wallpaper] .home-pager-chrome-search-bar {
+  /* Same rgba + tip vars as base; keep ink only here. */
+  background-color: rgba(248, 250, 252, var(--host-tip-glass-alpha));
+  background: color-mix(
+    in srgb,
+    #f8fafc var(--host-tip-glass-pct),
+    transparent
+  );
+  color: #0f172a;
+}
+
+html[data-host-wallpaper] .launcher-home-search-input,
+html[data-host-wallpaper] .launcher-home-search-lead,
+html[data-host-wallpaper] .launcher-home-search-clear,
+html[data-host-wallpaper] .launcher-home-search-scan.library-search-toggle {
+  color: #0f172a;
+}
+
+html[data-host-wallpaper] .home-pager-chrome-search-input,
+html[data-host-wallpaper] .home-pager-chrome-search-lead,
+html[data-host-wallpaper] .home-pager-chrome-tool-btn,
+html[data-host-wallpaper] .home-chat-dock-search-input,
+html[data-host-wallpaper] .home-chat-dock-search-lead,
+html[data-host-wallpaper] .home-chat-dock-search-clear,
+html[data-host-wallpaper] .home-chat-dock-search-chip {
+  color: #0f172a;
+}
+
+html[data-host-wallpaper] .root-host-chat--home-strip .voice-first-composer {
+  color: #0f172a;
+}
+
+html[data-host-wallpaper] .home-chat-dock-options {
+  color: rgba(15, 23, 42, 0.55);
+}
+
+html[data-host-wallpaper] .home-chat-dock-search-cancel {
+  color: #0f172a;
+}
+
+html[data-host-wallpaper] .home-chat-dock-search-chip.is-on {
+  color: var(--color-accent);
+}
+
+html[data-host-wallpaper] .home-pager-chrome-tool-btn.is-on,
+html[data-host-wallpaper] .home-pager-chrome-tool-btn.is-active,
+html[data-host-wallpaper] .host-home-info-device-btn[aria-expanded='true'] {
+  color: var(--color-accent);
+}
+
+html[data-host-wallpaper] .launcher-home-search-input::placeholder,
+html[data-host-wallpaper] .home-pager-chrome-search-input::placeholder,
+html[data-host-wallpaper] .home-chat-dock-search-input::placeholder {
+  color: rgba(15, 23, 42, 0.55);
+}
+
+#root {
+  min-height: var(--vvh, 100dvh);
+  max-height: var(--vvh, 100dvh);
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+  /* Align shell with iOS visual viewport when the soft keyboard opens */
+  transform: translateY(var(--vv-offset-top, 0px));
+}
+
+html.android-shell #root,
+html.ios-shell #root {
+  transform: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/*
+ * iOS WKWebView / Safari zoom focused fields under 16px, which shifts the
+ * visual viewport sideways (whole page looks spilled off the right edge).
+ * Keep body at 15px; only text-entry controls bump to 16px.
+ */
+input:not([type='button']):not([type='submit']):not([type='reset']):not(
+    [type='checkbox']
+  ):not([type='radio']):not([type='range']):not([type='color']):not(
+    [type='file']
+  ):not([type='image']):not([type='hidden']),
+textarea,
+select {
+  font-size: 16px;
+}

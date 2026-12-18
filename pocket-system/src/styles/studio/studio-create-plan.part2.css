@@ -1,0 +1,127 @@
+.studio-create-plan-goal-title,
+.studio-create-plan-item-label {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: text;
+}
+
+.studio-create-plan-goal-title {
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--glass-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-item-label {
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.studio-create-plan-groups {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.studio-create-plan-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.studio-create-plan-group-title,
+.studio-create-plan-group-title-input.field-textarea {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.studio-create-plan-group.is-selected .studio-create-plan-group-title,
+.studio-create-plan-item.is-selected .studio-create-plan-item-label {
+  color: var(--color-accent);
+}
+
+.studio-create-plan-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.studio-create-plan-need {
+  appearance: none;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-card-bg);
+  box-shadow: var(--glass-card-shadow);
+  color: var(--glass-ink);
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.studio-create-plan-need.is-selected {
+  border-color: var(--color-accent);
+  outline: 1px solid var(--color-accent);
+}
+
+.studio-create-plan-skip-reason {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--glass-ink-muted);
+}
+
+.studio-create-plan-dock {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.studio-create-plan-opinions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.studio-create-plan-opinions .studio-create-plan-add-input.field-textarea {
+  flex: 1 1 8rem;
+  min-width: 8rem;
+}
+
+.studio-create-plan-add-group {
+  min-width: 0;
+}
+
+.studio-create-plan-add-row {
+  align-items: center;
+}

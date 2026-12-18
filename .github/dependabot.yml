@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /pocket-system
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /pocket-system/e2e
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directory: /pocket-system/apps/mobile-shell/android
+    schedule:
+      interval: weekly

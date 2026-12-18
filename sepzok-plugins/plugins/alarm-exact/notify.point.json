@@ -1,0 +1,12 @@
+{
+  "id": "notify",
+  "hostSpaces": [
+    {
+      "key": "notifyRemind",
+      "id": "notify.remind"
+    }
+  ],
+  "hostPluginKinds": [
+    "notify"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "familyId": "needle",
+  "titleKey": "settings.ondevice.family.needle",
+  "hintKey": "settings.ondevice.family.needleHint",
+  "order": 15,
+  "variants": [
+    {
+      "id": "needle2",
+      "catalogOrder": 60,
+      "kind": "tool",
+      "titleKey": "settings.ondevice.model.needle2",
+      "summaryKey": "settings.ondevice.model.needle2.summary",
+      "promptFamily": "action_tools",
+      "license": "Apache-2.0",
+      "minTotalRamMb": 256,
+      "minAvailMb": 64,
+      "kvPerTokenKb": 3,
+      "replyDefault": 64,
+      "replyCap": 256,
+      "context": [
+        { "nCtx": 256 }
+      ],
+      "modelScopeId": "",
+      "skipCnMirror": true,
+      "settings": false,
+      "files": [
+        {
+          "path": "needle2.cact",
+          "role": "llm",
+          "sha256": "b43aabfcaf1a6db6acf488076eab71d823c08697c7af4521fc1d174b60ede5ba",
+          "sizeBytes": 13737807
+        }
+      ]
+    }
+  ]
+}

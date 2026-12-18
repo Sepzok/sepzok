@@ -1,0 +1,447 @@
+/* Home bottom dock in 「清透玻璃」: one glass composer bar (options menu, field
+ * slot, camera) that looks the same in every home tier and in manage state.
+ * Tokens come from glass-tokens.css; the blur stays on the row's ::before layer
+ * (Backdrop Root, see components-shell-backdrop.css) so the options menu, a
+ * descendant, is not trapped by the row's own filter. Loaded right after
+ * in-use-home.css.
+ *
+ * `:root` raises specificity above the wallpaper rules in host-chrome.css
+ * (`html[data-host-wallpaper] .home-chat-dock-row`), which would otherwise put
+ * the old slab plate back. */
+
+/* Keep both controls in one composited layer when WKWebView resumes.
+   The fixed textarea is painted separately at the measured slot. */
+html.ios-shell .home-bottom-stack--with-dock {
+  transform: translateZ(0);
+}
+
+/* Share the page strip with the launcher shortcut. Leave the composer slot
+   and its two 44px ends untouched, including on a 320px phone. */
+.home-pager-chrome-bar--mobile {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.home-bottom-stack--with-dock .home-pager-chrome-dots {
+  position: relative;
+  justify-content: flex-start;
+  max-width: 100%;
+  height: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.home-bottom-stack--with-dock .home-pager-chrome-dots::-webkit-scrollbar {
+  display: none;
+}
+
+.home-bottom-stack--with-dock .apps-screen-dot {
+  flex: 0 0 16px;
+}
+
+.home-pager-chrome-bar--mobile .home-pager-chrome-dots[hidden] {
+  display: none;
+}
+
+.home-pager-search-shortcut,
+.home-chat-dock-options {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-pager-search-shortcut {
+  flex: none;
+  height: 44px;
+}
+
+.home-pager-search-shortcut .glass-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--glass-ink);
+  font-weight: 500;
+}
+
+.home-pager-search-shortcut:focus-visible {
+  outline: none;
+}
+
+.home-pager-search-shortcut:focus-visible .glass-tip {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.home-pager-search-shortcut:active .glass-tip {
+  background-color: var(--glass-control-bg);
+}
+
+.home-chat-dock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Match .host-home-info horizontal inset so tip + dock share one edge.
+   * Prefer --safe-bottom over env(safe-area-inset-bottom): WKWebView often
+   * reports 0 for env() while BridgeScript keeps --safe-bottom accurate. */
+  padding: 0 16px calc(8px + var(--safe-bottom, 0px));
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+}
+
+.home-chat-dock-dots {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+
+.home-chat-dock-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 3.25rem;
+  padding: 4px 6px;
+  border-radius: var(--glass-radius-pill);
+  border: 1px solid var(--glass-composer-border);
+  box-shadow: 0 6px 20px rgba(var(--glass-shadow-rgb), 0.12);
+  transition: border-color var(--glass-motion), box-shadow var(--glass-motion);
+}
+
+:root .home-chat-dock > .home-chat-dock-row {
+  background: var(--glass-composer-bg);
+  color: var(--glass-ink);
+}
+
+/* Keyboard focus lands inside the portaled field: soft ring, no inner box. */
+:root .home-chat-dock > .home-chat-dock-row:focus-within {
+  border-color: var(--glass-accent-edge);
+  box-shadow:
+    0 6px 20px rgba(var(--glass-shadow-rgb), 0.12),
+    0 0 0 3px rgba(var(--glass-accent-rgb), 0.18);
+}
+
+/* Blur lives on a layer, not on the row: the options menu below is a
+   descendant, and a descendant backdrop-filter only blurs what is painted
+   inside the nearest ancestor that has one (Backdrop Root). Shared layer
+   geometry is in components.css. Write blur only when the probe says ok. */
+html[data-backdrop-paint='ok'] .home-chat-dock-row::before {
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.home-chat-dock-row .root-host-chat--home-strip .voice-first-composer-box .voice-first-composer-input.field-textarea {
+  color: var(--glass-ink);
+}
+
+.home-chat-dock-row .root-host-chat--home-strip .voice-first-composer-box .voice-first-composer-input.field-textarea::placeholder {
+  color: var(--glass-ink-placeholder);
+  opacity: 1;
+}
+
+.home-chat-dock-leading,
+.home-chat-dock-trailing {
+  position: relative;
+  z-index: 2;
+  /* Equal ends, with or without the camera, so the field stays centred. */
+  flex: 0 0 44px;
+  width: 44px;
+}
+
+.home-chat-dock-options {
+  border-radius: var(--glass-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  /* Both ends of the row are the same 44px icon button (options left, camera
+     right), so the field sits between two equal marks. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  transition: color var(--glass-motion), background-color var(--glass-motion);
+}
+
+:root .home-chat-dock .home-chat-dock-options {
+  color: var(--glass-ink-placeholder);
+}
+
+.home-chat-dock-options:active {
+  background-color: rgba(var(--glass-ink-rgb), 0.08);
+}
+
+.home-chat-dock-options:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+}
+
+:root .home-chat-dock .home-chat-dock-options.is-open,
+:root .home-chat-dock .home-chat-dock-options.is-done {
+  color: var(--glass-accent-ink);
+}
+
+.home-chat-dock-options.is-open {
+  background-color: var(--glass-tag-bg);
+}
+
+.home-chat-dock-options:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.home-chat-dock-options svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* Anchored overflow over the app grid. It sits above icons the row blur cannot
+   reach, so the plate is the near-opaque tint of the sheet family (no filter on
+   a descendant of the row's Backdrop Root), never pure white. */
+.home-chat-dock-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 14px);
+  box-sizing: border-box;
+  width: min(12.5rem, 100vw - 48px);
+  max-height: calc(var(--menu-space, 100vh) - var(--safe-top, 0px) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+  padding: 6px;
+  border-radius: calc(var(--glass-radius-seg) + 6px);
+  border: 1px solid var(--glass-sheet-edge);
+  color: var(--glass-ink);
+  isolation: isolate;
+  background-color: rgba(var(--glass-tint-rgb), 0.98);
+  box-shadow: var(--glass-card-shadow), 0 2px 6px rgba(var(--glass-shadow-rgb), 0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+
+.home-chat-dock-menu-divider {
+  flex: 0 0 1px;
+  margin: 5px 12px;
+  background: var(--glass-divider);
+}
+
+.home-chat-dock-menu-item {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: none;
+  border-radius: var(--glass-radius-seg);
+  background: transparent;
+  color: var(--glass-ink);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  min-height: 46px;
+  flex: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion);
+}
+
+.home-chat-dock-menu-item > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--glass-ink-muted);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-chat-dock-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .home-chat-dock-menu-item:enabled:hover {
+    background-color: var(--glass-tag-bg);
+  }
+}
+
+.home-chat-dock-menu-item:enabled:active {
+  background-color: var(--glass-accent-soft);
+}
+
+.home-chat-dock-menu-item:focus-visible {
+  background-color: var(--glass-tag-bg);
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: -2px;
+}
+
+.home-chat-dock-menu-badge {
+  margin-inline-start: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-accent);
+  flex: 0 0 auto;
+}
+
+.home-chat-dock-center {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.home-chat-dock-composer-slot {
+  min-height: 44px;
+  pointer-events: none;
+}
+
+/* Replaces the composer field in manage mode: the same bar, one soft accent
+   action across the centre. */
+.home-chat-dock-organize {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--glass-accent-edge);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-accent-soft);
+  color: var(--glass-accent-ink);
+  font: inherit;
+  font-size: var(--glass-font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--glass-motion);
+}
+
+.home-chat-dock-organize:active {
+  background-color: rgba(var(--glass-accent-rgb), 0.26);
+}
+
+.home-chat-dock-organize:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+html.keyboard-open .home-chat-dock {
+  padding-bottom: calc(8px + var(--ime-bottom, 0px));
+}
+
+/* Search-open state: the same dock, now holding the search field and the
+   time / category switch. Field = the composer pill, switch = glass-seg--sm,
+   plate = the sheet tint. Beats the wallpaper ink and plate rules the same way
+   as the row above. */
+.home-bottom-stack .home-chat-dock[data-search-open='true'] {
+  background-color: var(--glass-sheet-bg);
+  background-image: none;
+  border-top: 1px solid var(--glass-sheet-edge);
+}
+
+html:not([data-backdrop-paint='ok']) .home-bottom-stack .home-chat-dock[data-search-open='true'] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-backdrop-paint='ok'] .home-bottom-stack .home-chat-dock[data-search-open='true'] {
+  -webkit-backdrop-filter: var(--glass-sheet-filter);
+  backdrop-filter: var(--glass-sheet-filter);
+}
+
+:root .home-chat-dock .home-chat-dock-search {
+  border: 1px solid var(--glass-composer-border);
+  border-radius: var(--glass-radius-pill);
+  padding-inline-start: 16px;
+  background: var(--glass-composer-bg);
+  box-shadow: none;
+  color: var(--glass-ink);
+  transition: border-color var(--glass-motion), box-shadow var(--glass-motion);
+}
+
+html:not([data-backdrop-paint='ok']) .home-chat-dock .home-chat-dock-search {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root .home-chat-dock .home-chat-dock-search:focus-within {
+  outline: none;
+  border-color: var(--glass-accent-edge);
+  box-shadow: 0 0 0 3px rgba(var(--glass-accent-rgb), 0.18);
+}
+
+:root .home-chat-dock .home-chat-dock-search-input {
+  color: var(--glass-ink);
+}
+
+:root .home-chat-dock .home-chat-dock-search-input::placeholder {
+  color: var(--glass-ink-placeholder);
+}
+
+:root .home-chat-dock .home-chat-dock-search-lead,
+:root .home-chat-dock .home-chat-dock-search-clear {
+  color: var(--glass-ink-placeholder);
+}
+
+:root .home-chat-dock .home-chat-dock-search-cancel {
+  color: var(--glass-accent-ink);
+}
+
+.home-chat-dock .home-chat-dock-search-mode {
+  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+}
+
+.home-chat-dock .home-chat-dock-search-seg {
+  min-width: var(--glass-seg-sm-item-min);
+  height: var(--glass-h-seg-sm);
+  min-height: 0;
+  border-radius: var(--glass-radius-seg-inner);
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-label);
+}
+
+.home-chat-dock .home-chat-dock-search-seg.is-on {
+  background-color: var(--glass-select-sm-bg);
+  box-shadow: var(--glass-select-sm-shadow);
+  color: var(--glass-ink);
+}

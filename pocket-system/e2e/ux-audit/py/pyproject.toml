@@ -1,0 +1,21 @@
+[project]
+name = "pocket-ux-audit"
+version = "0.1.0"
+description = "On-demand Sepzok UX audit: SystemOne nav + LLM/browser-use judge"
+requires-python = ">=3.11"
+dependencies = [
+  "playwright==1.49.1",
+  "httpx==0.28.1",
+  "openai==1.82.0",
+  "pydantic==2.10.6",
+]
+
+[project.optional-dependencies]
+browser-use = ["browser-use>=0.1.40"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pocket_ux_audit*"]

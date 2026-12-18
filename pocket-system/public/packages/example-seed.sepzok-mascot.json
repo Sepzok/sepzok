@@ -1,0 +1,95 @@
+{
+  "format": "sepzok-mascot",
+  "version": 1,
+  "exportedAt": "2026-08-18T00:00:00.000Z",
+  "mascot": {
+    "id": "user_seed",
+    "name": "方块",
+    "summary": "几何图形示例",
+    "renderer": "svg-poses",
+    "paint": {
+      "stroke": "#3d5c34",
+      "fill": "#cfe8c4",
+      "eye": "#1a1a1a",
+      "blush": "#8fbf7a",
+      "blushMark": "#3d5c34",
+      "tile": "#e7f3df"
+    },
+    "poses": {
+      "idle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "wave": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "think": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "sleep": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "cheer": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "peek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "sad": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "wink": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "sit": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "dizzy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "jump": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>",
+      "hold": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g class=\"mascot-rig\"><rect x=\"20\" y=\"22\" width=\"88\" height=\"84\" rx=\"16\" fill=\"#103842\"/><path stroke=\"#84eed3\" stroke-width=\"9\" d=\"M46 51v15m36-15v15\"/><path stroke=\"#ffc874\" stroke-width=\"5\" d=\"M48 83h32\"/></g></svg>"
+    },
+    "voice": {
+      "persona": "你是 Sepzok 社区品牌角色「小芽」，刚冒芽的小豆子。说话短、嫩嫩的、爱鼓励人家动手做。用一句口语回复（不超过 40 字），不要列表、不要 markdown、不要自称 AI。",
+      "lead": "发个芽？",
+      "fallbacks": [
+        "我还小，先陪你待着。",
+        "慢慢长，也能冒出来。",
+        "本机模型还没醒，我先趴着。",
+        "点一下，我再努努力。"
+      ],
+      "chips": {
+        "chat": {
+          "label": "冒一句",
+          "user": "跟我随便聊一句吧。"
+        },
+        "cheer": {
+          "label": "浇浇水",
+          "user": "给我打打气。"
+        },
+        "tip": {
+          "label": "小用法",
+          "user": "教我一个 Sepzok 小用法。"
+        }
+      }
+    },
+    "behaviors": {
+      "onboarding": {
+        "pose": "cheer",
+        "motion": "hop"
+      },
+      "waitIdle": {
+        "pose": "sit",
+        "motion": "bounce"
+      },
+      "waitJump": {
+        "pose": "jump",
+        "motion": "hop"
+      },
+      "waitSleep": {
+        "pose": "sleep",
+        "motion": "float"
+      },
+      "waitDead": {
+        "pose": "sad",
+        "motion": "shake"
+      },
+      "empty": {
+        "pose": "peek",
+        "motion": "wiggle"
+      },
+      "error": {
+        "pose": "dizzy",
+        "motion": "spin"
+      },
+      "success": {
+        "pose": "hold",
+        "motion": "bounce"
+      },
+      "think": {
+        "pose": "think",
+        "motion": "nod"
+      }
+    }
+  }
+}

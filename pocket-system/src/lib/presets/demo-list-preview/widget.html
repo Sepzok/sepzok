@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>摘要</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      color: #1a2744;
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: #f4f7fb;
+    }
+    .card {
+      box-sizing: border-box;
+      height: 100%;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3b5b8c;
+    }
+    .line {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: #5b6b82;
+    }
+    button {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: #3b5b8c;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      min-height: 32px;
+      border-radius: 8px;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <p class="kicker">摘要</p>
+      <p class="line" id="line">还没有写过</p>
+    </div>
+    <div>
+      <p class="hint" id="hint">点空白处打开</p>
+      <button type="button" id="refresh">刷新</button>
+    </div>
+  </div>
+  <script>
+    var PREFIX = 'sepzap-demo-list-preview-'
+    var KEYS = { draft: PREFIX + 'draft' }
+    function readDraft() {
+      try {
+        var raw = localStorage.getItem(KEYS.draft)
+        if (raw == null) return ''
+        var parsed = JSON.parse(raw)
+        return typeof parsed === 'string' ? parsed : String(parsed || '')
+      } catch (e) {
+        return ''
+      }
+    }
+    function paint() {
+      var text = String(readDraft() || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+      document.getElementById('line').textContent = text || '还没有写过'
+    }
+    document.getElementById('refresh').addEventListener('click', function (ev) {
+      ev.stopPropagation()
+      paint()
+    })
+    paint()
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "assetKits"
+  ],
+  "id": "asset-library",
+  "bridgeRole": "asset-pack",
+  "distribution": "open",
+  "platforms": ["android"],
+  "androidPackage": "app.sepzok.plugin.assetlibrary",
+  "androidEntry": "app.sepzok.plugin.assetlibrary.AssetKitPlugin"
+}

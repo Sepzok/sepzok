@@ -1,0 +1,25 @@
+{
+  "methods": [
+    {
+      "name": "keepAwake",
+      "caller": "host"
+    },
+    {
+      "name": "releaseAwake",
+      "caller": "host"
+    },
+    {
+      "name": "releaseAll",
+      "caller": "host"
+    },
+    {
+      "name": "vibrate",
+      "caller": "host"
+    },
+    {
+      "name": "available",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

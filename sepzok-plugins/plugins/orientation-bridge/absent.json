@@ -1,0 +1,7 @@
+{
+  "default": {
+    "ok": false,
+    "status": 404,
+    "body": { "error": "当前安装包不能锁定屏幕方向" }
+  }
+}

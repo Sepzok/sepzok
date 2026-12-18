@@ -1,0 +1,18 @@
+sherpa-onnx web speech glue
+
+Source: https://github.com/k2-fsa/sherpa-onnx
+npm package: sherpa-onnx
+License: Apache License 2.0 (see LICENSE-APACHE-2.0 in this directory)
+
+scripts/fetch-sherpa-wasm.mjs copies these files from that npm package at the version named in the script (currently 1.13.7) and writes the SPDX header:
+
+- sherpa-onnx-asr.js
+- sherpa-onnx-tts.js
+- sherpa-onnx-wave.js
+- sherpa-onnx-wasm-nodejs.js
+
+The copied files do not contain a copyright holder line. This notice does not add one.
+
+The Android archive fetched by scripts/fetch-sherpa-onnx-android.sh is the same upstream project and is pinned separately. Do not treat that archive version as the version of these JavaScript files.
+
+sepzok-speech-worker.js and zaoget-speech-worker.js are first-party Sepzok workers under the MIT license at the repository root.

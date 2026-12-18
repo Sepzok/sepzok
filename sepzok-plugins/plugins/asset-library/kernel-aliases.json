@@ -1,0 +1,10 @@
+[
+  {
+    "module": "src/lib/assetKits/ondevice.ts",
+    "absent": "src/lib/assetKits/ondeviceAbsent.ts"
+  },
+  {
+    "module": "src/lib/onDeviceHostBridge.ts",
+    "absent": "src/lib/onDeviceHostBridgeAbsent.ts"
+  }
+]

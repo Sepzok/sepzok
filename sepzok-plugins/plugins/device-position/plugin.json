@@ -1,0 +1,15 @@
+{
+  "apiVersion": "1",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [
+    "location"
+  ],
+  "id": "device-position",
+  "distribution": "open",
+  "platforms": ["android"],
+  "androidPackage": "app.sepzok.plugin.deviceposition",
+  "androidEntry": "app.sepzok.plugin.deviceposition.LocationPlugin"
+}

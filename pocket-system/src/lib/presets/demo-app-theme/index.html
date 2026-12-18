@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4f6fa" />
+  <title>应用内换色</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">应用内换色</p>
+        <p class="tagline">浅色、深色或跟随系统</p>
+      </div>
+      <span class="pill" id="cap-pill">浅色</span>
+    </header>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">这一页</p>
+      <h1 class="stage-title">换一种底</h1>
+      <p class="stage-lead">设置里没有单独一项。整机浅色深色仍在设置 → 显示。这里只改这一页。</p>
+      <div class="chips" id="modes" role="tablist" aria-label="颜色">
+        <button type="button" class="chip" data-mode="light">浅色</button>
+        <button type="button" class="chip" data-mode="dark">深色</button>
+        <button type="button" class="chip" data-mode="system">跟随系统</button>
+      </div>
+      <p class="result" id="hint">—</p>
+    </section>
+    <footer class="colophon">应用内换色 · 数据只在本机</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.build/
+Generated/active-channel.txt
+Generated/active-Info.plist
+Generated/targets/
+.swiftpm/
+*.xcodeproj/
+DerivedData/

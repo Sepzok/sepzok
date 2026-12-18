@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>今日随造</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <p class="brand">随造</p>
+      <h1 id="date-line">今天</h1>
+      <p class="sub">打开就能做事 · 数据只在这台设备</p>
+    </header>
+
+    <section class="entries" aria-label="常用入口">
+      <button type="button" class="entry" data-preset="today-workbench">
+        <span class="entry-title">今日工作台</span>
+        <span class="entry-desc">待办、笔记、番茄钟</span>
+      </button>
+      <button type="button" class="entry" data-preset="zhuanchang">
+        <span class="entry-title">转场</span>
+        <span class="entry-desc">出门前设好回来要做的事</span>
+      </button>
+    </section>
+
+    <section class="mine" aria-label="我的应用">
+      <div class="section-head">
+        <h2>我的应用</h2>
+        <button type="button" class="linkish" id="btn-create">做新应用</button>
+      </div>
+      <div class="strip" id="app-strip"></div>
+      <p class="empty" id="strip-empty" hidden>还没有其它应用。可先装上面的入口，或点「做新应用」。</p>
+      <button type="button" class="linkish" id="btn-edit">改首页</button>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

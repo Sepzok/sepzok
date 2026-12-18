@@ -1,0 +1,9 @@
+{
+  "id": "mine",
+  "hostSpaces": [
+    {
+      "key": "nodeMine",
+      "id": "node.mine"
+    }
+  ]
+}

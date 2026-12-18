@@ -1,0 +1,7 @@
+[
+  {
+    "module": "src/lib/points/pointsOffers.ts",
+    "absent": "src/lib/points/pointsOffersAbsent.ts",
+    "implement": "web/lib/pointsOffers.ts"
+  }
+]

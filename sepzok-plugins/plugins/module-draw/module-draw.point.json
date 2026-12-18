@@ -1,0 +1,12 @@
+{
+  "id": "module-draw",
+  "hostSpaces": [
+    {
+      "key": "draw",
+      "id": "module.draw"
+    }
+  ],
+  "hostPluginKinds": [
+    "host-module"
+  ]
+}

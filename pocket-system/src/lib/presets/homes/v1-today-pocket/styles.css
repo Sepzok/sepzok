@@ -1,0 +1,165 @@
+/* Hallmark · home-v1 · Hum · playful */
+:root {
+  --paper: oklch(97% 0.012 75);
+  --paper-2: oklch(94% 0.02 70);
+  --ink: oklch(28% 0.03 40);
+  --muted: oklch(48% 0.025 45);
+  --line: oklch(88% 0.02 70);
+  --accent: oklch(62% 0.16 35);
+  --accent-ink: oklch(99% 0.01 80);
+  --surface: oklch(99.5% 0.005 80);
+  --vvh: 100dvh;
+  --font: "Plus Jakarta Sans", "Avenir Next", "PingFang SC", "Segoe UI", sans-serif;
+  --touch: 44px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(900px 420px at 90% -10%, oklch(94% 0.04 40), transparent 55%),
+    linear-gradient(165deg, var(--paper), var(--paper-2));
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+button { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+
+.app {
+  min-height: var(--vvh, 100dvh);
+  max-width: 480px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.brand {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 6px 0 4px;
+  font-size: clamp(1.7rem, 6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.sub { margin: 0; color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+
+.mine { min-width: 0; }
+
+.entries { display: grid; gap: 10px; }
+
+.entry {
+  text-align: left;
+  min-height: 72px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+  box-shadow: 0 8px 24px oklch(28% 0.03 40 / 0.06);
+}
+
+.entry:active { transform: translateY(1px); }
+.entry-title { font-weight: 700; font-size: 1.05rem; }
+.entry-desc { color: var(--muted); font-size: 0.88rem; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-head h2 { margin: 0; font-size: 0.95rem; }
+.linkish { color: var(--accent); font-weight: 600; min-height: var(--touch); padding: 0 8px; }
+
+.strip {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chip {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: 132px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  display: grid;
+  gap: 2px;
+}
+
+.chip strong { font-size: 0.92rem; }
+.chip span { color: var(--muted); font-size: 0.75rem; }
+
+.empty { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+.bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: oklch(97% 0.012 75 / 0.92);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.bar-btn {
+  min-height: var(--touch);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.bar-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  max-width: 90vw;
+}
+.toast[hidden] { display: none !important; }

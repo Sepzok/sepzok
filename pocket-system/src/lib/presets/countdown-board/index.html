@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f4ecd4" />
+  <title>倒数日</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">Tear-off</p>
+        <h1 class="brand">倒数日</h1>
+        <p class="tagline">钉一件大事在日历上</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-add">加日期</button>
+    </header>
+
+    <section class="hero" id="hero" aria-labelledby="hero-title" hidden>
+      <p class="hero-month" id="hero-month">—</p>
+      <p class="hero-num" id="hero-num">—</p>
+      <h2 class="hero-title" id="hero-title">—</h2>
+      <p class="hero-delta" id="hero-delta">—</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-hero-edit">改</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-hero-unpin">取消置顶</button>
+      </div>
+    </section>
+
+    <section class="list-block" aria-labelledby="list-label">
+      <div class="section-head">
+        <h2 id="list-label" class="section-label">日期表</h2>
+        <p class="hint" id="list-count">0 件</p>
+      </div>
+      <ul class="event-list" id="event-list"></ul>
+      <div class="empty" id="empty">
+        <p class="empty-title">还没有倒数</p>
+        <p class="empty-lead">点「加日期」，写下名称与日子。可置顶一件作主页。数据只在本机。</p>
+      </div>
+    </section>
+    <footer class="colophon">倒数日 · pocket-countdown-board-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="sheet-title" class="sheet-title">加日期</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close">关闭</button>
+      </div>
+      <div id="sheet-form">
+        <label class="field-label" for="ev-title">名称</label>
+        <input id="ev-title" class="field" type="text" maxlength="24" placeholder="例如 国庆出发" />
+        <p class="field-label" id="date-label">日期</p>
+        <div class="date-row" role="group" aria-labelledby="date-label">
+          <label class="date-cell">
+            <span class="date-k">年</span>
+            <input id="d-y" class="field field-date" type="text" inputmode="numeric" maxlength="4" />
+          </label>
+          <label class="date-cell">
+            <span class="date-k">月</span>
+            <input id="d-m" class="field field-date" type="text" inputmode="numeric" maxlength="2" />
+          </label>
+          <label class="date-cell">
+            <span class="date-k">日</span>
+            <input id="d-d" class="field field-date" type="text" inputmode="numeric" maxlength="2" />
+          </label>
+        </div>
+        <button type="button" class="chip-toggle" id="btn-pin-toggle" aria-pressed="false">置顶为封面</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-save">记下</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-ask-remove" hidden>删掉这一天</button>
+      </div>
+      <div id="sheet-confirm" hidden>
+        <p class="confirm-lead">删掉后无法恢复。</p>
+        <div class="confirm-row">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-no">留下</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-yes">删掉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

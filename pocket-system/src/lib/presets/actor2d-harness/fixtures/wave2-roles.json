@@ -1,0 +1,92 @@
+{
+  "id": "wave2-roles",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Role Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 },
+      "tapRole": "onceNod"
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "neck", "parent": "root", "x": 0, "y": 30, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "face",
+          "bone": "neck",
+          "texture": "textures/face.png",
+          "width": 40,
+          "height": 40,
+          "originX": 0.5,
+          "originY": 0.8,
+          "depth": 1
+        }
+      ]
+    },
+    "params": {
+      "gazeH": {
+        "min": -20,
+        "max": 20,
+        "default": 0,
+        "role": "lookX",
+        "bind": [{ "bone": "neck", "prop": "rotation.z", "scale": 1 }]
+      },
+      "gazeV": {
+        "min": -12,
+        "max": 12,
+        "default": 0,
+        "role": "lookY",
+        "bind": [{ "bone": "neck", "prop": "x", "scale": 0.4 }]
+      }
+    },
+    "motions": {
+      "breathe": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 2,
+        "loop": true,
+        "tracks": [{ "target": "bone", "id": "root", "prop": "y", "keys": [[0, 0], [1, 3], [2, 0]] }]
+      },
+      "onceNod": {
+        "format": "pocket-2d-motion",
+        "version": 1,
+        "duration": 0.3,
+        "loop": false,
+        "tracks": [{ "target": "bone", "id": "neck", "prop": "rotation.z", "keys": [[0, 0], [0.15, 12], [0.3, 0]] }]
+      }
+    },
+    "textures": { "textures/face.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "look-roles-drive-params",
+      "evaluate": { "look": { "x": 10, "y": -6 } },
+      "expect": [
+        { "path": "params.gazeH", "approx": 10, "eps": 0.01 },
+        { "path": "params.gazeV", "approx": -6, "eps": 0.01 },
+        { "path": "bones.neck.rotation", "approx": 10, "eps": 0.01 },
+        { "path": "bones.neck.x", "approx": -2.4, "eps": 0.05 }
+      ]
+    },
+    {
+      "id": "look-clamped-to-param-range",
+      "evaluate": { "look": { "x": 80, "y": -40 } },
+      "expect": [
+        { "path": "params.gazeH", "approx": 20, "eps": 0.01 },
+        { "path": "params.gazeV", "approx": -12, "eps": 0.01 }
+      ]
+    },
+    {
+      "id": "no-look-roles-means-no-follow",
+      "evaluate": {},
+      "expect": [
+        { "path": "params.gazeH", "eq": 0 },
+        { "path": "params.gazeV", "eq": 0 }
+      ]
+    }
+  ]
+}

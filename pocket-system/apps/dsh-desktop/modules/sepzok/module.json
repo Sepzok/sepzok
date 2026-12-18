@@ -1,0 +1,36 @@
+{
+  "id": "sepzok",
+  "title": "Sepzok",
+  "version": "1.0.0",
+  "depends": ["base"],
+  "dshPlugin": "sepzok-dsh-desktop",
+  "client_actions": [
+    "sepzok-phone",
+    "sepzok-desktop",
+    "sepzok-node",
+    "sepzok-app-run",
+    "sepzok-studio",
+    "sepzok-discover",
+    "sepzok-settings"
+  ],
+  "phone": {
+    "hosts": [
+      {
+        "slot": "sepzok.workspace",
+        "entry": "phone_host_workspace.mjs"
+      }
+    ],
+    "actions": {
+      "sepzok.action_phone": { "surface": "list" },
+      "sepzok.action_desktop": { "surface": "desktop_only" },
+      "sepzok.action_node": { "surface": "desktop_only" },
+      "sepzok.action_enter_studio": { "surface": "desktop_only" },
+      "sepzok.action_discover": { "surface": "list" },
+      "sepzok.action_settings": { "surface": "list" },
+      "sepzok.action_workspace": {
+        "surface": "remote",
+        "slot": "sepzok.workspace"
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>今日</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      color: #1a2744;
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: #eef3f7;
+    }
+    .card {
+      box-sizing: border-box;
+      height: 100%;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2f6f78;
+    }
+    .num {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: #5b6b82;
+    }
+    button {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: #2f6f78;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      min-height: 32px;
+      border-radius: 8px;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <p class="kicker">今日</p>
+      <p class="num" id="count">0</p>
+    </div>
+    <div>
+      <p class="hint" id="hint">点空白处打开</p>
+      <button type="button" id="plus">加一</button>
+    </div>
+  </div>
+  <script>
+    var PREFIX = 'sepzap-demo-home-widget-'
+    var KEYS = { count: PREFIX + 'count', day: PREFIX + 'day' }
+    function todayKey() {
+      var d = new Date()
+      return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()
+    }
+    function readCount() {
+      try {
+        var day = JSON.parse(localStorage.getItem(KEYS.day) || '""')
+        var n = JSON.parse(localStorage.getItem(KEYS.count) || '0')
+        if (day !== todayKey()) return 0
+        return typeof n === 'number' && isFinite(n) ? Math.max(0, Math.floor(n)) : 0
+      } catch (e) {
+        return 0
+      }
+    }
+    function writeCount(n) {
+      try {
+        localStorage.setItem(KEYS.day, JSON.stringify(todayKey()))
+        localStorage.setItem(KEYS.count, JSON.stringify(n))
+      } catch (e) {}
+    }
+    function paint() {
+      var n = readCount()
+      document.getElementById('count').textContent = String(n)
+    }
+    document.getElementById('plus').addEventListener('click', function (ev) {
+      ev.stopPropagation()
+      writeCount(readCount() + 1)
+      paint()
+    })
+    paint()
+  </script>
+</body>
+</html>

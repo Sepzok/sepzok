@@ -1,0 +1,472 @@
+/* Split from index.css — styles/host-chrome.css */
+/* Hallmark · host chrome · global skins (data-skin) */
+:root {
+  --radius: 4px;
+  /* Labeled chrome chips / tool buttons (not tracks or icon circles). */
+  --radius-chrome: 12px;
+  --radius-chrome-sm: 10px;
+  --radius-chrome-md: 14px;
+  --radius-sheet: 16px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
+  --radius-mark: 22%;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --touch: 44px;
+  /* Soft-keyboard-aware viewport (set by src/lib/viewport.ts / installed apps) */
+  --vvh: 100dvh;
+  /* Layout height with keyboard closed; create underlay keeps this when IME opens. */
+  --vvh-closed: 100dvh;
+  --vv-offset-top: 0px;
+  --keyboard-inset: 0px;
+  /* Residual --ime-overlap (from viewport.ts) wins once set; otherwise raw IME. */
+  --ime-bottom: max(
+    var(--ime-overlap, var(--keyboard-inset, 0px)),
+    var(--ime-overlap, var(--android-ime-bottom, 0px)),
+    var(--ime-overlap, var(--ios-keyboard-bottom, 0px))
+  );
+  --topbar-h: 72px;
+  --bottom-nav-h: 56px;
+  /* Browser default. Installed apps write inline --safe-* on documentElement.
+     Do not remap these from --android-inset-* / --ios-inset-*. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --overlay-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + var(--space-3));
+  --safe-left: env(safe-area-inset-left, 0px);
+  --preview-frame-bg: #f5f7fa;
+  /* Default chrome = logo brand (cobalt). Sync fills with src/lib/logoPalette.ts. */
+  --color-bg: #f3f6fb;
+  --chat-sheet-bg: #f3f5f9;
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #e8eef8;
+  --color-border: #d5deee;
+  --color-border-strong: #a8b8d4;
+  --color-text: #0f172a;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, var(--color-bg-elevated));
+  --color-accent: #3b82f6;
+  --color-accent-dim: #1e40af;
+  --color-accent-soft: #dbeafe;
+  --color-accent-glow: rgba(59, 130, 246, 0.14);
+  --color-hover: #eef3fb;
+  --color-chrome: rgba(243, 246, 251, 0.92);
+  --color-nav-bg: rgba(243, 246, 251, 0.96);
+  --color-nav-active: #3b82f6;
+  --color-tab-accent: #3b82f6;
+  --color-tab-accent-fg: #ffffff;
+  --color-logo: #3b82f6;
+  --color-logo-fg: #ffffff;
+  --color-btn-fg: #ffffff;
+  --color-btn-primary-hover: #1e40af;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(15, 23, 42, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(15, 23, 42, 0.08);
+  --font-display: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+  color-scheme: light;
+}
+[data-skin='hum'] {
+  --color-bg: #ededed;
+  --chat-sheet-bg: var(--color-bg);
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #e5e5e5;
+  --color-border: #e5e5e5;
+  --color-border-strong: #d9d9d9;
+  --color-text: #191919;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, var(--color-bg-elevated));
+  --color-accent: #191919;
+  --color-accent-dim: #333333;
+  --color-accent-soft: #f3f3f3;
+  --color-accent-glow: #f3f3f3;
+  --color-hover: #f7f7f7;
+  --color-chrome: #f7f7f7;
+  --color-nav-bg: #f7f7f7;
+  --color-nav-active: #191919;
+  --color-tab-accent: #5c3a24;
+  --color-tab-accent-fg: #fff9ed;
+  --color-logo: #5c3a24;
+  --color-logo-fg: #fff9ed;
+  --color-btn-fg: #ffffff;
+  --color-btn-primary-hover: #333333;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(40, 28, 18, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(40, 28, 18, 0.08);
+  --font-display: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 12px 40px rgba(40, 28, 18, 0.1);
+  color-scheme: light;
+}
+[data-appearance='dark'] {
+  --color-bg: #111111;
+  --chat-sheet-bg: var(--color-bg);
+  --color-bg-elevated: #1c1c1e;
+  --color-bg-panel: #1c1c1e;
+  --color-bg-wash: #000000;
+  --color-border: #2c2c2e;
+  --color-border-strong: #3a3a3c;
+  --color-text: #f5f5f7;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, var(--color-bg-elevated));
+  --color-accent: #f5f5f7;
+  --color-accent-dim: #d1d1d6;
+  --color-accent-soft: #2c2c2e;
+  --color-accent-glow: #2c2c2e;
+  --color-hover: #2c2c2e;
+  --color-chrome: #1c1c1e;
+  --color-nav-bg: #1c1c1e;
+  --color-nav-active: #f5f5f7;
+  --color-tab-accent: #fde4bf;
+  --color-tab-accent-fg: #5c3a24;
+  --color-logo: #5c3a24;
+  --color-logo-fg: #fff9ed;
+  --color-btn-fg: #111111;
+  --color-btn-primary-hover: #d1d1d6;
+  --color-warn: #f0c674;
+  --color-warn-border: #6a5530;
+  --color-danger: #ff6b6b;
+  --color-danger-border: #7a3030;
+  --color-info: #7ec8ff;
+  --color-info-border: #3a4650;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.55);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+[data-skin='cobalt'] {
+  /* Logo brand pack (light). Fills: #3b82f6 / #1e40af / #93c5fd / #60a5fa / #4f8ff7 */
+  --color-bg: #f3f6fb;
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #e8eef8;
+  --color-border: #d5deee;
+  --color-border-strong: #a8b8d4;
+  --color-text: #0f172a;
+  --color-text-muted: #5b6b86;
+  --color-accent: #3b82f6;
+  --color-accent-dim: #1e40af;
+  --color-accent-soft: #dbeafe;
+  --color-accent-glow: rgba(59, 130, 246, 0.14);
+  --color-hover: #eef3fb;
+  --color-chrome: rgba(243, 246, 251, 0.92);
+  --color-nav-bg: rgba(243, 246, 251, 0.96);
+  --color-nav-active: #3b82f6;
+  --color-logo: #3b82f6;
+  --color-logo-fg: #ffffff;
+  --color-btn-fg: #ffffff;
+  --color-btn-primary-hover: #1e40af;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(15, 23, 42, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(15, 23, 42, 0.08);
+  --font-display: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+  color-scheme: light;
+}
+
+[data-skin='cobalt-dark'] {
+  --color-bg: #0b1220;
+  --color-bg-elevated: #141c2e;
+  --color-bg-panel: #161f33;
+  --color-bg-wash: #080e18;
+  --color-border: #243049;
+  --color-border-strong: #3a4d6e;
+  --color-text: #e8eef6;
+  --color-text-muted: #8b9bb8;
+  --color-accent: #60a5fa;
+  --color-accent-dim: #3b82f6;
+  --color-accent-soft: #1a2744;
+  --color-accent-glow: rgba(96, 165, 250, 0.18);
+  --color-hover: #1a2744;
+  --color-chrome: rgba(11, 18, 32, 0.92);
+  --color-nav-bg: rgba(11, 18, 32, 0.96);
+  --color-nav-active: #60a5fa;
+  --color-logo: #60a5fa;
+  --color-logo-fg: #0b1220;
+  --color-btn-fg: #0b1220;
+  --color-btn-primary-hover: #93c5fd;
+  --color-warn: #f0c674;
+  --color-warn-border: #6a5530;
+  --color-danger: #ff6b6b;
+  --color-danger-border: #7a3030;
+  --color-info: #7ec8ff;
+  --color-info-border: #3a4650;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.55);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+  --font-display: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+[data-skin='editorial'] {
+  --color-bg: #fafaf8;
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #f0f1eb;
+  --color-border: #e2e4dc;
+  --color-border-strong: #c5c9bc;
+  --color-text: #1a1f18;
+  --color-text-muted: #6a7264;
+  --color-accent: #2f6b4f;
+  --color-accent-dim: #24563f;
+  --color-accent-soft: #e6f0ea;
+  --color-accent-glow: rgba(47, 107, 79, 0.12);
+  --color-hover: #f0f1eb;
+  --color-chrome: rgba(250, 250, 248, 0.92);
+  --color-nav-bg: rgba(250, 250, 248, 0.96);
+  --color-nav-active: #2f6b4f;
+  --color-logo: #2f6b4f;
+  --color-logo-fg: #ffffff;
+  --color-btn-fg: #ffffff;
+  --color-btn-primary-hover: #24563f;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(26, 31, 24, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(26, 31, 24, 0.08);
+  --font-display: Georgia, 'Songti SC', 'Noto Serif SC', serif;
+  --font-body: 'IBM Plex Sans', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 12px 40px rgba(26, 31, 24, 0.1);
+  color-scheme: light;
+}
+
+[data-skin='bloom'] {
+  --color-bg: oklch(22% 0.02 40);
+  --color-bg-elevated: oklch(26% 0.02 40);
+  --color-bg-panel: oklch(26% 0.02 40);
+  --color-bg-wash: oklch(18% 0.018 45);
+  --color-border: oklch(32% 0.02 40);
+  --color-border-strong: oklch(42% 0.03 45);
+  --color-text: oklch(94% 0.02 80);
+  --color-text-muted: oklch(72% 0.02 70);
+  --color-accent: oklch(72% 0.14 55);
+  --color-accent-dim: oklch(62% 0.12 55);
+  --color-accent-soft: oklch(32% 0.04 50);
+  --color-accent-glow: oklch(35% 0.06 40 / 0.55);
+  --color-hover: oklch(28% 0.02 42);
+  --color-chrome: oklch(22% 0.02 40 / 0.92);
+  --color-nav-bg: oklch(22% 0.02 40 / 0.96);
+  --color-nav-active: oklch(72% 0.14 55);
+  --color-logo: oklch(72% 0.14 55);
+  --color-logo-fg: #1a1208;
+  --color-btn-fg: #1a1208;
+  --color-btn-primary-hover: oklch(78% 0.14 55);
+  --color-warn: #f0c674;
+  --color-warn-border: #6a5530;
+  --color-danger: #ff6b6b;
+  --color-danger-border: #7a3030;
+  --color-info: #7ec8ff;
+  --color-info-border: #3a4650;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.55);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+  --font-display: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-skin='terminal'] {
+  --color-bg: #f7f7f8;
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #eef1ef;
+  --color-border: #e2e6e3;
+  --color-border-strong: #c5cdc8;
+  --color-text: #0f1412;
+  --color-text-muted: #5c6b63;
+  --color-accent: #0f8f5c;
+  --color-accent-dim: #0c7a4e;
+  --color-accent-soft: #e6f5ee;
+  --color-accent-glow: rgba(15, 143, 92, 0.1);
+  --color-hover: #eef1ef;
+  --color-chrome: rgba(247, 247, 248, 0.92);
+  --color-nav-bg: rgba(247, 247, 248, 0.96);
+  --color-nav-active: #0f8f5c;
+  --color-logo: #0f8f5c;
+  --color-logo-fg: #ffffff;
+  --color-btn-fg: #ffffff;
+  --color-btn-primary-hover: #0c7a4e;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(15, 20, 18, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(15, 20, 18, 0.08);
+  --font-display: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --radius: 4px;
+  --shadow: 0 12px 40px rgba(15, 20, 18, 0.1);
+  color-scheme: light;
+}
+
+[data-skin='plain'] {
+  --color-bg: #f2f2f7;
+  --color-bg-elevated: #ffffff;
+  --color-bg-panel: #ffffff;
+  --color-bg-wash: #e5e5ea;
+  --color-border: #e5e5ea;
+  --color-border-strong: #d1d1d6;
+  --color-text: #000000;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, var(--color-bg-elevated));
+  /* Lifted cocoa: same hue as the mark, light enough that pressed chips are not black. */
+  --color-accent: #8d5a32;
+  --color-accent-dim: #734624;
+  --color-accent-soft: #f4ebe3;
+  --color-accent-glow: rgba(141, 90, 50, 0.14);
+  --color-hover: #efe8e1;
+  --color-chrome: #f2f2f7;
+  --color-nav-bg: #f2f2f7;
+  --color-nav-active: #8d5a32;
+  --color-tab-accent: #8d5a32;
+  --color-tab-accent-fg: #fff9ed;
+  --color-logo: #8d5a32;
+  --color-logo-fg: #fff9ed;
+  --color-btn-fg: #fff9ed;
+  --color-btn-primary-hover: #734624;
+  --color-warn: #9a6b12;
+  --color-warn-border: #d4b56a;
+  --color-danger: #c23b3b;
+  --color-danger-border: #d48a8a;
+  --color-info: #1f6f9f;
+  --color-info-border: #9bb4c4;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.4);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.08);
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+[data-skin='plain-dark'] {
+  --color-bg: #000000;
+  --color-bg-elevated: #1c1c1e;
+  --color-bg-panel: #1c1c1e;
+  --color-bg-wash: #000000;
+  --color-border: #38383a;
+  --color-border-strong: #48484a;
+  --color-text: #ffffff;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 68%, var(--color-bg-elevated));
+  --color-accent: #e4b483;
+  --color-accent-dim: #c49262;
+  --color-accent-soft: #3a2c22;
+  --color-accent-glow: rgba(228, 180, 131, 0.22);
+  --color-hover: #2a221c;
+  --color-chrome: #1c1c1e;
+  --color-nav-bg: #1c1c1e;
+  --color-nav-active: #e4b483;
+  --color-tab-accent: #e4b483;
+  --color-tab-accent-fg: #3a2416;
+  --color-logo: #e4b483;
+  --color-logo-fg: #3a2416;
+  --color-btn-fg: #3a2416;
+  --color-btn-primary-hover: #c49262;
+  --color-warn: #f0c674;
+  --color-warn-border: #6a5530;
+  --color-danger: #ff6b6b;
+  --color-danger-border: #7a3030;
+  --color-info: #7ec8ff;
+  --color-info-border: #3a4650;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.55);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --radius: 8px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+[data-skin='terminal-dark'] {
+  --color-bg: #0b1210;
+  --color-bg-elevated: #121a17;
+  --color-bg-panel: #16201c;
+  --color-bg-wash: #0d1613;
+  --color-border: #24312c;
+  --color-border-strong: #355046;
+  --color-text: #e7f2ec;
+  --color-text-muted: #8aa399;
+  --color-accent: #3dffa8;
+  --color-accent-dim: #1f8f5f;
+  --color-accent-soft: #1d3a2d;
+  --color-accent-glow: rgba(61, 255, 168, 0.08);
+  --color-hover: #1a2822;
+  --color-chrome: rgba(11, 18, 16, 0.92);
+  --color-nav-bg: rgba(11, 18, 16, 0.96);
+  --color-nav-active: #3dffa8;
+  --color-logo: #3dffa8;
+  --color-logo-fg: #04110b;
+  --color-btn-fg: #04110b;
+  --color-btn-primary-hover: #6dffc0;
+  --color-warn: #f0c674;
+  --color-warn-border: #6a5530;
+  --color-danger: #ff6b6b;
+  --color-danger-border: #7a3030;
+  --color-info: #7ec8ff;
+  --color-info-border: #3a4650;
+  --color-on-danger: #ffffff;
+  --color-scrim: rgba(0, 0, 0, 0.55);
+  --color-panel-foot-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+  --font-display: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --radius: 4px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-skin]:not([data-skin='hum']) {
+  --color-tab-accent: var(--color-accent);
+  --color-tab-accent-fg: var(--color-btn-fg);
+  --color-logo: var(--color-accent);
+  --color-logo-fg: var(--color-btn-fg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

@@ -1,0 +1,38 @@
+{
+  "default": {
+    "ok": false,
+    "status": 403,
+    "body": { "error": "当前安装包没有输入法" }
+  },
+  "methods": {
+    "status": {
+      "ok": true,
+      "status": 200,
+      "body": {
+        "available": false,
+        "enabled": false,
+        "current": false,
+        "engineInstalled": false,
+        "asrPackId": "",
+        "asrReady": false,
+        "micGranted": false,
+        "presenceLevel": 50,
+        "title": "",
+        "holdLabel": "",
+        "readyHint": "",
+        "claimedAppId": "",
+        "currentKeyboardAppId": "",
+        "keyboardApps": [],
+        "hasKeyboard": false,
+        "inputViewActive": false,
+        "secret": false,
+        "inputType": 0,
+        "keyboardHeightPx": 280,
+        "secretPad": true,
+        "keySound": true,
+        "keyHaptics": true,
+        "surface": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "sepzok-dsh-desktop",
+  "version": "0.1.0",
+  "description": "Sepzok DSH 端：项目栏轻应用文件夹 + 宫格/运行分栏",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/adopt-legacy-session-store.test.mjs test/app-screen-pager.test.mjs test/client-contract.test.mjs test/create-seat-request.test.mjs test/dataRoot.test.mjs test/ensure-host-task.test.mjs test/host-service-data-root.test.mjs test/host-service.test.mjs test/install-base-replica.test.mjs test/listApps.test.mjs test/locales.test.mjs test/mcp-core.test.mjs test/menu-chat.test.mjs test/mine-local.test.mjs test/module-install-scope.test.mjs test/product-session-modules.test.mjs test/safe-open-right-tab.test.mjs test/select-app-for-run.test.mjs test/sepzok-embed-pool.test.mjs test/sepzok-host-gate.test.mjs test/space-home-layer.test.mjs test/studio-dialog.test.mjs test/workspace-bridge.test.mjs test/workspace-material.test.mjs",
+    "start": "node scripts/start.mjs",
+    "start:session-data": "node scripts/start-session-data.mjs",
+    "host": "node scripts/host-service.mjs",
+    "ensure-host-task": "node scripts/ensure-host-task.mjs",
+    "mcp": "node mcp/server.mjs",
+    "install-mcp": "node scripts/install-dsh-mcp.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "record-view"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "license": "MIT"
+}

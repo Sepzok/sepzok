@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e8d5b5" />
+  <title>移格十五</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <p class="kicker">Oakgrain</p>
+      <h1 class="brand">移格十五</h1>
+      <p class="tagline">邻格滑入空位 · 还原 1–15</p>
+    </header>
+
+    <div class="plaques">
+      <p class="plaque">步 <strong id="moves">0</strong></p>
+      <p class="plaque">时 <strong id="timer">0:00</strong></p>
+      <p class="plaque">最佳 <strong id="best">—</strong></p>
+    </div>
+
+    <div class="frame" id="frame">
+      <div class="well" id="board" role="grid" aria-label="十五格"></div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite">点空位旁的木块滑动</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="btn-new">重洗</button>
+    </div>
+    <footer class="colophon">移格十五 · pocket-slide-fifteen-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

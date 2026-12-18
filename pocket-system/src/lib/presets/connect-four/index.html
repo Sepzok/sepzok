@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3ead8" />
+  <title>四子棋</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-view="menu">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="view view-menu" id="view-menu">
+      <header class="mast">
+        <p class="kicker">Playground</p>
+        <h1 class="brand">四子棋</h1>
+        <p class="tagline">7×6 · 点列落子 · 连四即胜</p>
+      </header>
+      <div class="stats" aria-live="polite">
+        <p class="stat coral"><span class="stat-k">珊瑚胜</span><span id="stat-coral">0</span></p>
+        <p class="stat teal"><span class="stat-k">青绿胜</span><span id="stat-teal">0</span></p>
+      </div>
+      <p class="field-label" id="mode-label">对局</p>
+      <div class="chip-row" id="mode-row" role="group" aria-labelledby="mode-label">
+        <button type="button" class="chip is-on" data-mode="ai">对简易电脑</button>
+        <button type="button" class="chip" data-mode="hotseat">双人同机</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-start">开局</button>
+      <footer class="colophon">四子棋 · pocket-connect-four-* · 离线</footer>
+    </section>
+
+    <section class="view view-play" id="view-play" hidden>
+      <header class="play-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-menu">菜单</button>
+        <div class="turn-box">
+          <p class="turn-label" id="turn-label">珊瑚行棋</p>
+          <p class="turn-mode" id="turn-mode">人机</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-restart">再来</button>
+      </header>
+      <div class="rack" id="rack" aria-hidden="true"></div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="四子棋盘"></div>
+      </div>
+      <p class="status" id="status" aria-live="polite">点一列落下棋子</p>
+    </section>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

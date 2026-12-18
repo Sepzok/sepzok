@@ -1,0 +1,83 @@
+/* Feedback diagnostic result — modal card (not host toast). */
+
+.feedback-diagnostic-dialog.modal {
+  width: min(22.5rem, 100%);
+  max-width: min(22.5rem, 100%);
+  gap: 12px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.feedback-diagnostic-dialog-message {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--glass-ink);
+  text-align: start;
+}
+
+.feedback-diagnostic-dialog-code-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (min-width: 22rem) {
+  .feedback-diagnostic-dialog-code-block {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feedback-diagnostic-dialog-code-block .btn {
+    flex: none;
+  }
+}
+
+.feedback-diagnostic-dialog-code {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--glass-radius-seg);
+  border: 1px solid var(--glass-control-border);
+  background-color: var(--glass-control-bg);
+  color: var(--glass-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  text-align: start;
+  box-sizing: border-box;
+}
+
+.feedback-diagnostic-dialog-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--glass-ink-muted);
+  text-align: start;
+}
+
+.feedback-diagnostic-dialog .modal-body {
+  gap: 12px;
+}
+
+.feedback-diagnostic-dialog .modal-actions {
+  margin-top: 2px;
+}
+
+.feedback-diagnostic-dialog .modal-actions-end {
+  width: 100%;
+  justify-content: flex-end;
+}

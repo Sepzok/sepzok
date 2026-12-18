@@ -1,0 +1,37 @@
+{
+  "familyId": "smollm",
+  "titleKey": "settings.ondevice.family.smollm",
+  "hintKey": "settings.ondevice.family.smollmHint",
+  "order": 30,
+  "variants": [
+    {
+      "id": "smollm-135m",
+      "catalogOrder": 50,
+      "kind": "text",
+      "titleKey": "settings.ondevice.model.smollm_135m",
+      "summaryKey": "settings.ondevice.model.smollm_135m.summary",
+      "promptFamily": "qwen35_chatml",
+      "capabilityTier": "fast",
+      "license": "Apache-2.0",
+      "minTotalRamMb": 1024,
+      "minAvailMb": 400,
+      "kvPerTokenKb": 3,
+      "replyDefault": 256,
+      "replyCap": 512,
+      "context": [
+        { "minTotalRamMb": 1, "maxTotalRamMb": 3999, "nCtx": 256 },
+        { "nCtx": 512 }
+      ],
+      "modelScopeId": "unsloth/SmolLM2-135M-Instruct-GGUF",
+      "settings": true,
+      "files": [
+        {
+          "path": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+          "role": "llm",
+          "sha256": "ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747",
+          "sizeBytes": 105454144
+        }
+      ]
+    }
+  ]
+}

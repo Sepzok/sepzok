@@ -1,0 +1,29 @@
+{
+  "styles": [
+    {
+      "id": "openai_chat",
+      "role": "OpenAI-compatible chat completions body shaping",
+      "surfaces": ["node", "kotlin", "swift"]
+    },
+    {
+      "id": "anthropic_messages",
+      "role": "Anthropic Messages API body shaping (OpenAI-shaped input → Anthropic wire)",
+      "surfaces": ["node", "kotlin", "swift"]
+    },
+    {
+      "id": "json_body",
+      "role": "Plain JSON POST from body or lifted top-level fields",
+      "surfaces": ["node", "kotlin", "swift"]
+    },
+    {
+      "id": "mcp_tools_call",
+      "role": "MCP tools/call (connection.type=mcp)",
+      "surfaces": ["node", "kotlin", "swift"]
+    },
+    {
+      "id": "json_map",
+      "role": "Declarative field rename; no community JS",
+      "surfaces": ["node", "kotlin", "swift"]
+    }
+  ]
+}

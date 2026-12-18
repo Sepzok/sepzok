@@ -1,0 +1,16 @@
+/* Plate fill comes from .modal.decision-surface. Row chrome in shell-nav.css. */
+.modal.capability-grant-prompt-modal {
+  border-radius: var(--glass-radius-sheet);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.modal.capability-grant-prompt-modal .modal-header h2 {
+  color: var(--glass-ink);
+}
+
+.capability-grant-prompt-modal .capability-grant-prompt-lead {
+  margin: 0;
+  color: var(--glass-ink-muted);
+  font-size: var(--glass-font-body);
+  line-height: 1.45;
+}

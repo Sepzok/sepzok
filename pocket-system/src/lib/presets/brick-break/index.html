@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>打砖块</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <header class="mast">
+      <div>
+        <p class="kicker">Neon Arcade</p>
+        <h1 class="brand">打砖块</h1>
+        <p class="tagline">挡板接球 · 清层过关 · 本机最高关</p>
+      </div>
+      <div class="hud">
+        <p class="hud-item">关 <strong id="level">1</strong></p>
+        <p class="hud-item">命 <strong id="lives">3</strong></p>
+        <p class="hud-item">最高 <strong id="best">1</strong></p>
+      </div>
+    </header>
+    <div class="stage-wrap">
+      <canvas id="stage" width="360" height="520" role="img" aria-label="打砖块场地"></canvas>
+    </div>
+    <p class="hint" id="status">拖动挡板或点场地发球</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+      <button type="button" class="btn btn-primary" id="btn-new">重开</button>
+    </div>
+    <footer class="colophon">打砖块 · pocket-brick-break-* · 离线</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

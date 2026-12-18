@@ -1,0 +1,14 @@
+{
+  "name": "pocket-e2e",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types --test guided-docs/speed.test.mjs guided-docs/jobs.test.mjs guided-docs/locale.test.mjs guided-docs/origin.test.mjs guided-docs/hostCopy.test.mjs guided-docs/hostLegal.test.mjs run-iter.test.mjs && node --experimental-strip-types run.mjs --mode fast",
+    "test:fast": "node --experimental-strip-types --test guided-docs/speed.test.mjs guided-docs/jobs.test.mjs guided-docs/locale.test.mjs guided-docs/origin.test.mjs guided-docs/hostCopy.test.mjs guided-docs/hostLegal.test.mjs run-iter.test.mjs && node --experimental-strip-types run.mjs --mode fast",
+    "test:slow": "node --experimental-strip-types run.mjs --mode slow --only create-expense",
+    "test:iter-unit": "node --experimental-strip-types --test run-iter.test.mjs",
+    "iter": "node --experimental-strip-types run-iter.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

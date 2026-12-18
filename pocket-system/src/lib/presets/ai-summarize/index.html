@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>笔记摘要</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="tool-head">
+      <div class="brand-block">
+        <p class="stamp">BRIEFING</p>
+        <h1>笔记摘要</h1>
+        <p class="lede">粘贴长文，抽出要点卡片。一次请求，结果保存在本机。</p>
+      </div>
+      <button type="button" class="btn btn-quiet" id="btn-clear-seed" hidden>清除示例</button>
+    </header>
+
+    <div class="banner" id="api-banner" hidden role="status">
+      <p class="banner-title">宿主 AI 未就绪</p>
+      <p class="banner-body" id="api-banner-body"></p>
+    </div>
+
+    <div class="status-row">
+      <p class="status" id="status" role="status" aria-live="polite">就绪</p>
+      <span class="pulse" id="pulse" hidden aria-hidden="true"></span>
+    </div>
+
+    <div class="workbench">
+      <section class="sheet sheet-in" aria-labelledby="src-label">
+        <div class="sheet-bar">
+          <h2 id="src-label">原文</h2>
+          <span class="meta" id="src-count">0 字</span>
+        </div>
+        <textarea id="src" placeholder="粘贴会议纪要、长文或笔记…" rows="12"></textarea>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-primary" id="btn-go">生成要点</button>
+          <button type="button" class="btn btn-ghost" id="btn-cancel" disabled>取消</button>
+          <button type="button" class="btn btn-quiet" id="btn-clear-src">清空原文</button>
+        </div>
+      </section>
+
+      <section class="sheet sheet-out" aria-labelledby="out-label">
+        <div class="sheet-bar">
+          <h2 id="out-label">要点卡片</h2>
+          <button type="button" class="btn btn-quiet" id="btn-copy" disabled>复制全部</button>
+        </div>
+        <div class="cards" id="cards" aria-live="polite">
+          <p class="empty" id="cards-empty">尚未生成摘要。要点将以编号卡片显示。</p>
+        </div>
+        <div class="skeleton" id="skeleton" hidden aria-hidden="true">
+          <div class="skel-line"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line short"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="recent" aria-labelledby="recent-label">
+      <div class="recent-head">
+        <h2 id="recent-label">最近摘要</h2>
+        <button type="button" class="btn btn-quiet" id="btn-clear-recent">清空记录</button>
+      </div>
+      <ul class="recent-list" id="recent-list"></ul>
+    </section>
+      <footer class="colophon">笔记摘要 · pocket-ai-summarize-* · 本地</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

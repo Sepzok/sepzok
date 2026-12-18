@@ -1,0 +1,66 @@
+{
+  "id": "wave5-physics",
+  "bundle": {
+    "manifest": {
+      "format": "sepzap-2d-actor",
+      "version": 1,
+      "name": "Physics Fixture",
+      "meshLevel": "none",
+      "canvas": { "width": 256, "height": 256 }
+    },
+    "rig": {
+      "bones": [
+        { "id": "root", "parent": null, "x": 0, "y": 0, "rotation": 0 },
+        { "id": "nape", "parent": "root", "x": 0, "y": 20, "rotation": 0 },
+        { "id": "tassel", "parent": "nape", "x": 0, "y": -16, "rotation": 0 }
+      ],
+      "parts": [
+        {
+          "id": "cloth",
+          "bone": "tassel",
+          "texture": "textures/cloth.png",
+          "width": 16,
+          "height": 28,
+          "originX": 0.5,
+          "originY": 0,
+          "depth": 0
+        }
+      ]
+    },
+    "params": {
+      "swayIn": { "min": -30, "max": 30, "default": 0, "bind": [] }
+    },
+    "physics": {
+      "groups": [
+        {
+          "id": "tasselChain",
+          "input": { "param": "swayIn" },
+          "output": { "bone": "tassel", "prop": "rotation" },
+          "nodes": [{ "id": "n0", "stiffness": 12, "length": 0, "damping": 0.8, "mass": 1 }]
+        }
+      ]
+    },
+    "motions": {},
+    "textures": { "textures/cloth.png": "data:image/png;base64,AA==" }
+  },
+  "cases": [
+    {
+      "id": "zero-steps-stays-rest",
+      "evaluate": { "params": { "swayIn": 18 }, "physicsSteps": 0 },
+      "expect": [{ "path": "bones.tassel.rotation", "approx": 0, "eps": 0.01 }]
+    },
+    {
+      "id": "fixed-dt-moves-output",
+      "evaluate": { "params": { "swayIn": 18 }, "physicsSteps": 8, "physicsDt": 0.0166666667 },
+      "expect": [
+        { "path": "bones.tassel.rotation", "notZero": true },
+        { "path": "bones.tassel.rotation", "between": [0.1, 18] }
+      ]
+    },
+    {
+      "id": "same-steps-reproducible",
+      "evaluate": { "params": { "swayIn": 18 }, "physicsSteps": 8, "physicsDt": 0.0166666667 },
+      "expect": [{ "path": "bones.tassel.rotation", "between": [0.1, 18] }]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "speech-tts-system",
+  "gatewayBlockedSpaces": [
+    "speech.tts.system"
+  ],
+  "hostSpaces": [
+    {
+      "key": "speechTtsSystem",
+      "id": "speech.tts.system"
+    }
+  ],
+  "hostPluginKinds": [
+    "speech-io"
+  ]
+}

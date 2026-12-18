@@ -1,0 +1,18 @@
+{
+  "id": "decision-ondevice-facade",
+  "lightAppConnections": [
+    "sepzok-decision"
+  ],
+  "lightAppCapabilities": [
+    "watch"
+  ],
+  "hostSpaces": [
+    {
+      "key": "decisionEngine",
+      "id": "decision.ondevice"
+    }
+  ],
+  "hostPluginKinds": [
+    "capability"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "methods": [
+    {
+      "name": "set",
+      "caller": "host"
+    },
+    {
+      "name": "clear",
+      "caller": "host"
+    }
+  ],
+  "events": []
+}

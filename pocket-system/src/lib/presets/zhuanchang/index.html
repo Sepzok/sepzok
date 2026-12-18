@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>转场</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app" data-stage="setup">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">转场</p>
+        <p class="tagline" id="tagline">转移好过停止 · 堵不如疏</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-notify" aria-live="polite">
+        开启提醒
+      </button>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- SETUP -->
+    <section class="stage stage-setup" aria-labelledby="setup-title">
+      <h1 id="setup-title" class="stage-title">回来后做什么？</h1>
+      <p class="stage-lead">先写下一件真实可做的事，再给自己一段外放时间。</p>
+
+      <label class="field-label" for="anchor-input">锚点任务</label>
+      <textarea
+        id="anchor-input"
+        class="field field-area"
+        rows="3"
+        maxlength="200"
+        placeholder="例如：写完周报第一段 / 回两封邮件 / 拉伸五分钟"
+        autocomplete="off"
+      ></textarea>
+      <p class="field-hint"><span id="anchor-count">0</span>/200</p>
+      <div id="anchor-error" class="inline-error" hidden></div>
+
+      <p class="field-label" id="dur-label">外放多久</p>
+      <div class="dur-row" role="group" aria-labelledby="dur-label">
+        <button type="button" class="chip" data-min="5">5 分</button>
+        <button type="button" class="chip is-active" data-min="10">10 分</button>
+        <button type="button" class="chip" data-min="15">15 分</button>
+        <button type="button" class="chip" data-min="25">25 分</button>
+        <button type="button" class="chip" data-min="custom">自定</button>
+      </div>
+      <div class="custom-dur" id="custom-dur" hidden>
+        <label class="field-label" for="custom-min">分钟</label>
+        <div class="custom-row">
+          <input
+            id="custom-min"
+            class="field field-num"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="3"
+            placeholder="3–180"
+            autocomplete="off"
+          />
+          <span class="unit">分钟</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-depart">
+        出发外放
+      </button>
+      <p class="foot-note">去别的 App 没关系。到点会唤你回来做这件事——不是叫你停，是帮你换场。</p>
+    </section>
+
+    <!-- AWAY -->
+    <section class="stage stage-away" aria-labelledby="away-title" hidden>
+      <p class="stage-kicker">外放中</p>
+      <h1 id="away-title" class="stage-title">去吧</h1>
+      <p class="stage-lead">到点回来做：<strong id="away-task"></strong></p>
+
+      <div class="ring-wrap" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-progress" id="ring-progress" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-center">
+          <span class="countdown" id="countdown">10:00</span>
+          <span class="countdown-sub">剩余</span>
+        </div>
+      </div>
+
+      <p class="ends-at" id="ends-at"></p>
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary btn-block" id="btn-return-early">
+          提前回来
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-cancel-away">
+          取消外放
+        </button>
+      </div>
+    </section>
+
+    <!-- DUE -->
+    <section class="stage stage-due" aria-labelledby="due-title" hidden>
+      <div class="due-pulse" aria-hidden="true"></div>
+      <p class="stage-kicker due-kicker">时间到</p>
+      <h1 id="due-title" class="stage-title">该回来了</h1>
+      <p class="stage-lead">外放结束。下一场是：</p>
+      <blockquote class="landed-task" id="due-task"></blockquote>
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary btn-block" id="btn-due-land">
+          我回来了
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-snooze-due">
+          再延 5 分钟
+        </button>
+      </div>
+    </section>
+
+    <!-- LANDED -->
+    <section class="stage stage-landed" aria-labelledby="landed-title" hidden>
+      <p class="stage-kicker">落地</p>
+      <h1 id="landed-title" class="stage-title">开这一场</h1>
+      <blockquote class="landed-task" id="landed-task"></blockquote>
+      <p class="stage-lead">不用一次做完。先迈最小一步就行。</p>
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary btn-block" id="btn-start-focus">
+          开始做（25 分）
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-snooze">
+          再延 5 分钟
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-swap">
+          换一件事
+        </button>
+        <button type="button" class="btn btn-quiet btn-block" id="btn-done">
+          先到这里
+        </button>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section class="stage stage-focus" aria-labelledby="focus-title" hidden>
+      <p class="stage-kicker">在场</p>
+      <h1 id="focus-title" class="stage-title">做着</h1>
+      <p class="stage-lead"><strong id="focus-task"></strong></p>
+
+      <div class="ring-wrap ring-focus" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-progress" id="focus-ring" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-center">
+          <span class="countdown" id="focus-countdown">25:00</span>
+          <span class="countdown-sub">专注</span>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary btn-block" id="btn-focus-done">
+          做完了 / 告一段落
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-focus-abort">
+          结束专注，回设置
+        </button>
+      </div>
+    </section>
+
+    <details class="history" id="history-panel">
+      <summary class="history-summary">
+        <span class="history-summary-main">
+          <span class="history-title">最近锚点</span>
+          <span class="history-count" id="history-count">0</span>
+        </span>
+        <span class="history-chevron" aria-hidden="true"></span>
+      </summary>
+      <ul class="history-list" id="history-list"></ul>
+      <p class="empty" id="history-empty" hidden>还没有记录。完成或取消一次外放后会出现在这里。</p>
+      <button type="button" class="btn btn-quiet btn-sm" id="btn-clear-history" hidden>
+        清空记录
+      </button>
+    </details>
+
+    <footer class="colophon">
+      <p>转场 · 本地提醒 · 数据只在这台设备</p>
+    </footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

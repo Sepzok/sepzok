@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sepzok 素材庭院</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="error" class="error" hidden></div>
+  <div id="hud" class="hud">
+    <div class="hud-left">
+      <div id="hearts" class="hearts" aria-label="生命"></div>
+      <div class="score-row">
+        <img id="coin-icon" class="coin-icon" alt="" />
+        <span id="score">0 / 8</span>
+      </div>
+    </div>
+    <div id="talk" class="talk" hidden>
+      <img id="talk-por" class="talk-por" alt="" />
+      <div class="talk-body">
+        <div id="talk-name" class="talk-name"></div>
+        <p id="talk-line" class="talk-line"></p>
+      </div>
+    </div>
+  </div>
+  <p id="hint" class="hint">WASD 移动 · 走近人对话 · 收集发光道具</p>
+  <script src="../../src/lib/presets/webgl-shared/three.min.js"></script>
+  <script src="../../src/lib/presets/webgl-shared/vfxKit.js"></script>
+  <script src="../../src/lib/presets/webgl-shared/portraitKit.js"></script>
+  <script src="../../src/lib/presets/webgl-shared/sfxAssets.js"></script>
+  <script src="../../src/lib/presets/webgl-shared/cc0Pbr.js"></script>
+  <script src="../../src/lib/presets/webgl-shared/cc0Hdri.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

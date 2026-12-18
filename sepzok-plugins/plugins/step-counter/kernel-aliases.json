@@ -1,0 +1,6 @@
+[
+  {
+    "module": "src/lib/activityHostBridge.ts",
+    "absent": "src/lib/activityHostBridgeAbsent.ts"
+  }
+]

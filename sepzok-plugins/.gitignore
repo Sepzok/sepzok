@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+plugins/*/android/build/
+plugins/*/android/.gradle/
+/plugins/pack-apk/android/src/main/assets/player-template.apk

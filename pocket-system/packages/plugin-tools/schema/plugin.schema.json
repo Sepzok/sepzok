@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sepzok.com/schemas/plugin.json",
+  "title": "Sepzok plugin manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "apiVersion", "provides", "distribution"],
+  "properties": {
+    "guards": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Module paths relative to the plugin directory. Each exports checks, capabilityExceptions, or channelPluginsFor (see plugin-guards.mjs)."
+    },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "apiVersion": { "const": "1" },
+    "provides": { "type": "array", "items": { "type": "string" } },
+    "requires": { "type": "array", "items": { "type": "string" } },
+    "requiresAny": { "type": "array", "items": { "type": "string" } },
+    "conflicts": { "type": "array", "items": { "type": "string" } },
+    "slots": { "type": "array", "items": { "type": "string" } },
+    "distribution": { "enum": ["open", "commercial"] },
+    "platforms": {
+      "description": "Native platforms this plugin compiles. Omit when it has no android/build.gradle.kts and no Swift under apple/, ios/, or macos/. Web is not a value.",
+      "type": "array",
+      "items": { "enum": ["android", "ios", "macos"] },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "status": { "enum": ["active", "wip"] },
+    "delivery": { "enum": ["compiled", "bundled", "download"] },
+    "storeSafe": { "type": "boolean" },
+    "servesPlatform": {
+      "description": "Channel platform this plugin serves before it has native sources. Omit once platforms lists those sources.",
+      "enum": ["android", "ios", "macos", "web"]
+    },
+    "webBytesMax": {
+      "description": "Optional upper limit in bytes for the non-test source under this plugin's web/ directory (.ts, .tsx, .js, .jsx, .css, .mjs). Undeclared plugins are not measured.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "license": { "type": "string" },
+    "androidPackage": { "type": "string" },
+    "androidEntry": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$" },
+    "androidRegister": { "type": "string" },
+    "playerAssets": {
+      "description": "Template zip prefixes this plugin's capability needs. A packed player drops them when no requested capability uses this plugin. Each prefix starts with assets/ and ends with /.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^assets/.*/$", "not": { "pattern": "\\.\\." } }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "providerId", "name", "baseUrl", "hostIncludes", "protocol", "models", "defaultModel", "visionModel", "proModel", "aliases"],
+      "properties": {
+        "default": { "type": "boolean" },
+        "providerId": { "type": "string" },
+        "name": { "type": "string" },
+        "baseUrl": { "type": "string" },
+        "hostIncludes": { "type": "string" },
+        "protocol": { "enum": ["openai", "anthropic"] },
+        "models": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "defaultModel": { "type": "string" },
+        "visionModel": { "type": "string" },
+        "proModel": { "type": "string" },
+        "aliases": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "exclusive": { "type": "boolean" },
+    "enablesHostUnits": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Host unit ids (the file name under web/host-units/ in another plugin directory) that this plugin also runs. The unit file stays where it is; this plugin is added as an owner."
+    },
+    "stub": { "type": "boolean" },
+    "legacyIds": {
+      "description": "Renamed ids whose old values may still sit in user data. Each row maps a retired id to its current id; the host rewrites stored values once.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "from", "to"],
+        "properties": {
+          "kind": { "enum": ["officialTemplate", "hostPlugin", "userSkin", "connectionId", "hostApi"] },
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gatewayBlockedSpaces": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "lightAppConnections": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "lightAppCapabilities": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "runtimeFields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "module", "export"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "module": { "type": "string", "minLength": 1 },
+              "export": { "type": "string", "minLength": 1 },
+              "optional": { "type": "boolean" }
+            }
+          }
+        },
+        "hostSpaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "id"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1 },
+              "id": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "hostPluginKinds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "registrars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["module", "export", "order"],
+            "properties": {
+              "module": { "type": "string", "minLength": 1 },
+              "export": { "type": "string", "minLength": 1 },
+              "order": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "legalPatches": {
+          "type": "array",
+          "description": "HTML fragments merged into kernel public/legal pages at slot markers when this plugin ships on a channel.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["doc", "pack", "slot", "file"],
+            "properties": {
+              "doc": {
+                "type": "string",
+                "enum": [
+                  "user-agreement",
+                  "privacy-policy",
+                  "children-privacy",
+                  "personal-info-list",
+                  "third-party-sharing",
+                  "refund-policy"
+                ]
+              },
+              "pack": { "enum": ["zh-CN", "en"] },
+              "slot": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "file": { "type": "string", "minLength": 1 },
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "capability": { "type": "string", "minLength": 1 },
+                  "state": { "enum": ["on", "off"] },
+                  "profiles": {
+                    "type": "array",
+                    "items": { "type": "string", "minLength": 1 },
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

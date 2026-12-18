@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e6eef2" />
+  <title>记账</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <header class="mast">
+      <div class="mast-text">
+        <p class="kicker">本机</p>
+        <h1 class="brand">记账</h1>
+        <div class="month-nav" role="group" aria-label="月份">
+          <button type="button" class="btn btn-ghost btn-icon" id="btn-prev-month" aria-label="上个月">←</button>
+          <p class="tagline" id="month-label">本月</p>
+          <button type="button" class="btn btn-ghost btn-icon" id="btn-next-month" aria-label="下个月">→</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-add">记一笔</button>
+    </header>
+
+    <section class="totals" aria-labelledby="totals-label">
+      <h2 id="totals-label" class="visually-hidden">本月合计</h2>
+      <div class="total-cell">
+        <p class="total-k">入</p>
+        <p class="total-v is-in" id="sum-in">0.00</p>
+      </div>
+      <div class="total-cell">
+        <p class="total-k">出</p>
+        <p class="total-v is-out" id="sum-out">0.00</p>
+      </div>
+      <div class="total-cell">
+        <p class="total-k">结余</p>
+        <p class="total-v is-bal" id="sum-bal">0.00</p>
+      </div>
+    </section>
+
+    <button type="button" class="btn btn-ghost" id="ask-ai">请 AI 分析当月收支合计</button>
+    <div role="status" id="ai-answer" style="overflow-wrap:anywhere;white-space:pre-wrap"></div>
+    <section class="filter-block" aria-labelledby="filter-label">
+      <div class="section-head">
+        <h2 id="filter-label" class="section-label">分类</h2>
+        <div class="head-actions">
+          <button type="button" class="link-btn" id="btn-export">导出</button>
+          <button type="button" class="link-btn" id="btn-cats">改分类</button>
+          <button type="button" class="link-btn" id="btn-clear-month">清空本月</button>
+        </div>
+      </div>
+      <div class="chip-row" id="filter-row" role="group" aria-labelledby="filter-label"></div>
+    </section>
+
+    <section class="day-block" aria-labelledby="list-label">
+      <div class="section-head">
+        <h2 id="list-label" class="section-label">本月账目</h2>
+        <p class="hint" id="month-count">0 笔</p>
+      </div>
+      <div id="ledger-wrap"></div>
+      <div class="empty" id="empty">
+        <p class="empty-title">这个月还没有账</p>
+        <p class="empty-lead">点「记一笔」，写下金额与分类。数据只在本机。</p>
+      </div>
+    </section>
+    <footer class="colophon">记账 · sepzok-ledger-* · 离线可用</footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="sheet-title" class="sheet-title">记一笔</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close">关闭</button>
+      </div>
+
+      <div id="sheet-form">
+        <p class="field-label" id="type-label">方向</p>
+        <div class="chip-row" id="type-row" role="group" aria-labelledby="type-label"></div>
+        <label class="field-label" for="amount">金额</label>
+        <input id="amount" class="field field-amount" type="text" inputmode="decimal" maxlength="12" placeholder="0.00" autocomplete="off" />
+        <p class="field-label" id="cat-label">分类</p>
+        <div class="chip-row" id="cat-row" role="group" aria-labelledby="cat-label"></div>
+        <p class="field-label" id="day-label">日期</p>
+        <div class="chip-row" id="day-row" role="group" aria-labelledby="day-label"></div>
+        <div id="day-custom-wrap" hidden>
+          <label class="field-label" for="day-custom">更早（年-月-日）</label>
+          <input id="day-custom" class="field" type="text" maxlength="10" placeholder="2026-08-01" autocomplete="off" />
+        </div>
+        <label class="field-label" for="note">备注（可选）</label>
+        <input id="note" class="field" type="text" maxlength="40" placeholder="一句话就够" />
+        <button type="button" class="btn btn-primary btn-block" id="btn-save">入账</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-form-del" hidden>删除这笔</button>
+      </div>
+
+      <div id="sheet-confirm" hidden>
+        <p class="confirm-lead" id="confirm-lead">清空本月全部账目？此操作无法撤销。</p>
+        <div class="confirm-row">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-no">留下</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-yes">清空本月</button>
+        </div>
+      </div>
+
+      <div id="sheet-cats" hidden>
+        <ul class="cat-admin" id="cat-admin"></ul>
+        <label class="field-label" for="cat-new">新分类</label>
+        <div class="add-row">
+          <input id="cat-new" class="field" type="text" maxlength="8" placeholder="最多 8 字" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-cat-add">添加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./daily-ai.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

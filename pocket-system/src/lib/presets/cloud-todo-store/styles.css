@@ -1,0 +1,90 @@
+:root {
+  --color-bg: #f3f5f7;
+  --color-ink: #1a1c1e;
+  --color-muted: #5c6570;
+  --color-line: #d8dde3;
+  --color-accent: #1f6feb;
+  --color-accent-ink: #fff;
+  --color-surface: #fff;
+  --color-ok: #0a7a3e;
+  --color-danger: #b42318;
+  --color-warn: #9a6700;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --touch: 44px;
+  --vvh: 100dvh;
+  --font: "PingFang SC", "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%; color: var(--color-ink); font-family: var(--font);
+  background: linear-gradient(165deg, #f7f9fb, var(--color-bg));
+}
+button, input { font: inherit; color: inherit; appearance: none; -webkit-appearance: none; }
+button { border: 0; background: none; cursor: pointer; padding: 0; }
+input {
+  width: 100%; border: 1px solid var(--color-line); border-radius: 10px;
+  padding: 10px 14px; background: #fafbfc; min-height: var(--touch);
+}
+.app {
+  min-height: var(--vvh); max-width: 440px; margin: 0 auto;
+  padding: calc(16px + var(--safe-t, env(safe-area-inset-top, 0px))) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.mast { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+.brand { margin: 0; font-weight: 750; font-size: 1.55rem; letter-spacing: -0.03em; }
+.tagline { margin: 4px 0 0; color: var(--color-muted); font-size: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface);
+  font-size: 0.78rem; font-weight: 650; color: var(--color-muted);
+}
+.pill.is-ok { color: var(--color-ok); border-color: color-mix(in srgb, var(--color-ok) 35%, var(--color-line)); }
+.pill.is-err { color: var(--color-danger); }
+.banner {
+  padding: 12px 14px; border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--color-warn) 40%, var(--color-line));
+  background: #fff8e8; color: var(--color-warn); font-size: 0.9rem;
+}
+.banner[hidden], .toast[hidden], .empty[hidden] { display: none !important; }
+.toast {
+  position: sticky; top: calc(8px + var(--safe-t, env(safe-area-inset-top, 0px))); z-index: 40;
+  padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-ink); color: #fff; font-size: 0.9rem;
+}
+.toast.is-ok { background: var(--color-ok); }
+.toast.is-err { background: var(--color-danger); }
+.stage {
+  background: var(--color-surface); border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg); padding: 20px 16px;
+}
+.stage-kicker { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); }
+.stage-title { margin: 0; font-weight: 750; font-size: 1.35rem; letter-spacing: -0.02em; }
+.stage-lead { margin: 8px 0 14px; color: var(--color-muted); font-size: 0.9rem; }
+.field-label { display: block; margin: 0 0 8px; font-weight: 650; font-size: 0.9rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--touch); padding: 0 16px; border-radius: 12px; font-weight: 700;
+}
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-ghost { border: 1px solid var(--color-line); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row .btn { flex: 1 1 120px; }
+.todo-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.todo-item {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  border: 1px solid var(--color-line); border-radius: 12px; background: #fafbfc;
+}
+.todo-item.is-done .todo-text { text-decoration: line-through; color: var(--color-muted); }
+.todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.todo-check {
+  width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--color-accent);
+  flex-shrink: 0; display: grid; place-items: center; font-size: 0.75rem; font-weight: 800;
+}
+.todo-item.is-done .todo-check { background: var(--color-accent); color: #fff; }
+.empty { margin: 14px 0 0; text-align: center; color: var(--color-muted); font-size: 0.92rem; }
+.result {
+  margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--color-line);
+  background: #f4f6f8; font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem;
+  white-space: pre-wrap; word-break: break-all;
+}
+.colophon { margin: 0; text-align: center; color: var(--color-muted); font-size: 0.78rem; }

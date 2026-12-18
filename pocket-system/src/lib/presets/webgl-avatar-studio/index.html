@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>捏脸工坊</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="error" class="error" hidden></div>
+  <aside class="studio" id="studio" aria-label="捏脸工坊">
+    <header class="studio-head">
+      <div>
+        <h1>捏脸工坊</h1>
+        <p>拖动画布绕视 · 切环境验形体与光影</p>
+      </div>
+    </header>
+    <div class="studio-scroll">
+      <details class="block" open>
+        <summary>
+          <span>脸型</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body" id="face-sliders"></div>
+      </details>
+      <details class="block" open>
+        <summary>
+          <span>造型</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body">
+          <div class="field-label">服装</div>
+          <div class="chips" id="look-chips"></div>
+          <div class="field-label">体型</div>
+          <div class="chips" id="variant-chips"></div>
+          <div class="field-label">肤色</div>
+          <div class="chips" id="skin-chips"></div>
+        </div>
+      </details>
+      <details class="block" open>
+        <summary>
+          <span>环境</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="block-body">
+          <div class="chips" id="env-chips"></div>
+        </div>
+      </details>
+      <div class="actions">
+        <button type="button" id="btn-idle" aria-pressed="true">待机</button>
+        <button type="button" id="btn-walk" aria-pressed="false">走秀</button>
+        <button type="button" id="btn-random">随机脸</button>
+        <button type="button" id="btn-reset">重置</button>
+      </div>
+    </div>
+  </aside>
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/starterAssets.js"></script>
+  <script src="./lib/prettyPipeline.js"></script>
+  <script src="./lib/characterKit.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+/* Points sheet. The shared modal backdrop already pads --safe-top / --safe-bottom. */
+/* Keep the frame and footer anchored while account and catalog requests settle. */
+.modal.quota-topup-modal {
+  height: min(34rem, 86vh);
+}
+
+.modal.store-picker {
+  height: min(40rem, 90vh);
+}
+
+.quota-topup-placeholder {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-rows: 6rem auto;
+}
+
+.quota-topup--embedded {
+  min-block-size: 25rem;
+}
+
+.modal.quota-topup-modal .quota-topup > * {
+  flex-shrink: 0;
+}
+
+.modal.quota-topup-modal .quota-topup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.quota-topup-balance,
+.quota-topup-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.quota-topup-balance {
+  padding: var(--space-3);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+}
+
+.quota-topup p,
+.quota-topup h3,
+.quota-topup ul {
+  margin: 0;
+}
+
+.quota-topup-balance-total {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.quota-topup-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.quota-topup-section h3 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.quota-topup-note {
+  color: var(--glass-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.modal.quota-topup-modal .quota-topup-error {
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.quota-topup-renew {
+  color: var(--color-warn);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.quota-topup-plans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.quota-topup-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--touch);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+}
+
+.quota-topup-plan.is-current {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.quota-topup-plan-copy {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  line-height: 1.4;
+}
+
+.quota-topup-plan-badge {
+  flex: 0 0 auto;
+  color: var(--color-accent-dim);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.quota-topup-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.quota-topup-actions > .btn {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: var(--touch);
+  padding-block: var(--space-2);
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  text-align: center;
+}
+
+button.quota-topup-plan {
+  inline-size: 100%;
+  text-align: start;
+  font: inherit;
+  color: var(--glass-ink);
+}
+
+button.quota-topup-plan[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.quota-plan-mark {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--glass-radius-pill);
+  border: 1px solid var(--glass-ink-muted);
+  box-sizing: border-box;
+}
+
+[aria-pressed="true"] > .quota-plan-mark {
+  border: 5px solid var(--color-accent);
+}
+
+.store-products {
+  display: grid;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.store-products .store-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.store-options > .btn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: auto;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: var(--space-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.store-options > .btn:only-child {
+  grid-column: 1 / -1;
+}
+
+.store-picker .store-options > .btn {
+  background-color: var(--glass-accent-soft);
+  border-color: var(--glass-accent);
+}
+
+.quota-topup-modal.is-picking {
+  visibility: hidden;
+}
+
+.store-catalog {
+  overflow: auto;
+  padding: 4px;
+  margin: -4px;
+}
+
+.store-catalog,
+.store-placeholder {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.store-placeholder p,
+.store-placeholder span {
+  margin: 0;
+  padding: var(--space-2);
+  box-sizing: border-box;
+  min-block-size: var(--touch);
+  border-radius: var(--glass-radius-seg);
+  background-color: var(--glass-control-bg);
+}
+
+.store-placeholder .store-options {
+  margin-top: 3rem;
+  min-block-size: 4rem;
+}
+
+.store-picker .store-products {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2);
+  line-height: 1.35;
+}
+
+.store-picker .store-catalog > p {
+  margin: 0;
+}
+
+.store-picker select.store-tier {
+  inline-size: 100%;
+  min-block-size: var(--touch);
+  height: var(--touch);
+  padding-inline: var(--space-2);
+  font: inherit;
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-seg);
+  background-color: rgba(var(--glass-ink-rgb), 0.08);
+}
+
+.store-options strong {
+  font-size: 1.125rem;
+}
+
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.store-picker .store-terms,
+.store-links button {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.store-links button {
+  padding: 0;
+  min-block-size: var(--touch);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  border: 0;
+  background-color: var(--glass-decision-bg);
+  color: var(--glass-accent-ink);
+}
+
+.store-support > p {
+  margin: 0;
+  min-block-size: 2.8em;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.store-account-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.store-account-actions .btn {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--glass-accent-ink);
+}
+
+.store-account-actions .btn,
+.store-picker .modal-actions .btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: var(--touch);
+  padding-inline: var(--space-1);
+}

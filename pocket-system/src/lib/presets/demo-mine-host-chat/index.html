@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>问我的设备</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div class="mast-text">
+        <p class="brand">问我的设备</p>
+        <p class="tagline">本机不够时，用你的其它随造作答</p>
+      </div>
+      <span class="pill" id="conn-pill" aria-live="polite">检测中</span>
+    </header>
+
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="stage chat-stage">
+      <p class="stage-kicker">对话</p>
+      <div class="messages" id="messages" aria-live="polite" data-testid="mesh-chat-messages"></div>
+      <p class="empty" id="empty" hidden>还没有消息。写一句短问题发送。</p>
+
+      <div class="composer">
+        <label class="sr-only" for="prompt">问题</label>
+        <textarea id="prompt" rows="2" maxlength="800" placeholder="写一个短问题…" autocomplete="off" data-testid="mesh-chat-prompt"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-send" data-testid="mesh-chat-send">发送</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">清空对话</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">回答出现在上方 · 多台设备时点选设备名</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

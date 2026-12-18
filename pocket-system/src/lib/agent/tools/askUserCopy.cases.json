@@ -1,0 +1,27 @@
+[
+  {
+    "question": "请先 check_preview",
+    "options": [],
+    "expectRewrite": true
+  },
+  {
+    "question": "请先 interact_preview",
+    "options": [],
+    "expectRewrite": true
+  },
+  {
+    "question": "改一下 index.html",
+    "options": [],
+    "expectRewrite": true
+  },
+  {
+    "question": "列表要显示客户名称还是公司简称？",
+    "options": [],
+    "expectRewrite": false
+  },
+  {
+    "question": "Show customer name or company short name?",
+    "options": [],
+    "expectRewrite": false
+  }
+]

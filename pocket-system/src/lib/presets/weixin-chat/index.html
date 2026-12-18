@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ebe6d8" />
+  <title>口信</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <p class="banner" id="banner" hidden></p>
+
+    <section class="stage" id="offline-stage">
+      <header class="mast">
+        <div class="seal" aria-hidden="true">口</div>
+        <p class="kicker">Kouxin</p>
+        <h1>口信</h1>
+        <p class="tagline">随造里的即时通讯。要先登录线上服务才能跟人聊。</p>
+      </header>
+      <p class="lead" id="offline-lead">现在连不上线上服务。打开随造的设置，登录之后再回来。</p>
+    </section>
+
+    <section class="stage stage-main" id="main-stage" hidden>
+      <header class="bar" id="bar-list">
+        <div class="bar-text">
+          <h1 class="bar-title" id="bar-title">口信</h1>
+          <p class="bar-sub" id="bar-sub">信匣</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-add" aria-label="开一场">+</button>
+      </header>
+
+      <div class="pane" id="tab-chats">
+        <div class="seek" id="seek-chats">
+          <label class="sr-only" for="chat-seek">查找信匣</label>
+          <input class="seek-input" id="chat-seek" maxlength="40" autocomplete="off" placeholder="查找一场或一句" />
+        </div>
+        <ul class="rows" id="chat-list"></ul>
+        <div class="empty" id="chats-empty">
+          <div class="seal seal-lg" aria-hidden="true">口</div>
+          <p class="empty-title">信匣还是空的</p>
+          <p class="empty-lead">右上角开一场，接通电脑上的助手，或写入别人的邀请码。</p>
+        </div>
+      </div>
+
+      <div class="pane" id="tab-contacts" hidden>
+        <div class="seek" id="seek-contacts">
+          <label class="sr-only" for="people-seek">查找往来</label>
+          <input class="seek-input" id="people-seek" maxlength="40" autocomplete="off" placeholder="查找称呼" />
+        </div>
+        <ul class="rows" id="contact-list"></ul>
+        <div class="empty" id="contacts-empty" hidden>
+          <p class="empty-title">还没有往来</p>
+          <p class="empty-lead">有人进了同一场，就会出现在这里。</p>
+        </div>
+      </div>
+
+      <div class="pane pane-me" id="tab-me" hidden>
+        <div class="me-card">
+          <div class="avatar avatar-lg" id="me-avatar">口</div>
+          <div class="me-card-text">
+            <p class="me-name" id="me-name">过客</p>
+            <p class="me-id" id="me-id"></p>
+            <p class="me-stat" id="me-stat"></p>
+          </div>
+        </div>
+        <label class="field-label" for="me-nick">称呼</label>
+        <input class="field" id="me-nick" maxlength="20" autocomplete="nickname" />
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btn-save-nick">改称呼</button>
+          <button type="button" class="btn btn-ghost" id="btn-copy-id">复制身份</button>
+        </div>
+        <section class="about">
+          <h2 class="about-title">关于口信</h2>
+          <p>口信是随造里的即时通讯：开一场、发邀请，对方用浏览器就能回。消息存在云上。</p>
+        </section>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="口信">
+        <button type="button" class="tab is-on" data-tab="chats" id="nav-chats">
+          <span class="tab-mark" aria-hidden="true">匣</span>
+          <span>信匣</span>
+        </button>
+        <button type="button" class="tab" data-tab="contacts" id="nav-contacts">
+          <span class="tab-mark" aria-hidden="true">往</span>
+          <span>往来</span>
+        </button>
+        <button type="button" class="tab" data-tab="me" id="nav-me">
+          <span class="tab-mark" aria-hidden="true">我</span>
+          <span>我</span>
+        </button>
+      </nav>
+    </section>
+
+    <section class="thread" id="thread-stage" hidden>
+      <header class="bar bar-thread">
+        <button type="button" class="icon-btn" id="btn-back" aria-label="返回">‹</button>
+        <div class="bar-text">
+          <h1 class="bar-title" id="thread-title">这场</h1>
+          <p class="bar-sub" id="thread-sub"></p>
+        </div>
+        <button type="button" class="icon-btn icon-text" id="btn-invite">这场</button>
+      </header>
+      <div class="bubbles" id="bubbles"></div>
+      <div class="dock">
+        <textarea class="composer" id="composer" rows="1" maxlength="800" autocomplete="off" placeholder="写一句"></textarea>
+        <button type="button" class="btn btn-primary btn-send" id="btn-send">送出</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="add-sheet" role="dialog" aria-modal="true" aria-labelledby="add-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="add-title" class="sheet-title">开一场</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-add-close">关闭</button>
+      </div>
+
+      <section class="block">
+        <p class="block-kicker">自己开</p>
+        <label class="field-label" for="new-title">给这场起个名</label>
+        <input class="field" id="new-title" maxlength="24" autocomplete="off" placeholder="空着也行，会用对方的称呼" />
+        <button type="button" class="btn btn-primary btn-block" id="btn-create">发起</button>
+      </section>
+
+      <section class="block">
+        <p class="block-kicker">接通电脑</p>
+        <p class="sheet-hint">对准电脑上的登录码。连上后可以邀请别人一起聊。原来的电脑会话不受影响。</p>
+        <div id="oc-reuse-wrap" hidden>
+          <button type="button" class="btn btn-primary btn-block" id="btn-oc-reuse">用已经连上的电脑助手</button>
+        </div>
+        <textarea class="field field-area" id="oc-qr" rows="3" maxlength="4000" placeholder="也可以把登录码贴在这里"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btn-oc-scan">扫码接通</button>
+          <button type="button" class="btn btn-ghost" id="btn-oc-claim">用这张码</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <p class="block-kicker">别人请你来</p>
+        <label class="field-label" for="join-code">邀请码</label>
+        <input class="field" id="join-code" maxlength="8" autocomplete="off" placeholder="八位邀请码" />
+        <button type="button" class="btn btn-ghost btn-block" id="btn-join">加入</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="sheet" id="room-sheet" role="dialog" aria-modal="true" aria-labelledby="room-title" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="room-title" class="sheet-title">这场</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-room-close">关闭</button>
+      </div>
+      <p class="sheet-hint" id="room-lead"></p>
+      <ul class="people" id="room-people"></ul>
+      <div class="code-card">
+        <p class="field-label">邀请码</p>
+        <p class="code-value" id="room-code"></p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-share">发出邀请</button>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btn-copy-code">复制邀请码</button>
+        <button type="button" class="btn btn-ghost" id="btn-copy-link">复制链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scan-overlay" id="scan-overlay" hidden>
+    <div class="scan-sheet">
+      <div class="scan-head">
+        <p class="scan-title">对准电脑上的登录码</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-scan-close">关闭</button>
+      </div>
+      <div class="scan-video-wrap">
+        <video id="scan-video" playsinline muted autoplay></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+      </div>
+      <p class="scan-hint" id="scan-hint">对准电脑屏幕上的码</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btn-scan-photo">拍照识码</button>
+        <button type="button" class="btn btn-ghost" id="btn-scan-album">从相册选</button>
+      </div>
+    </div>
+  </div>
+  <input id="scan-file" class="sr-only" type="file" accept="image/*" tabindex="-1" />
+
+  <script src="./parseQr.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

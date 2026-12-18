@@ -1,0 +1,439 @@
+/* Corp「说得出，造得出」think panel (plan) + skeleton/scan (preview device) — home-r.css. */
+
+.studio-plan-view-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 28%, transparent);
+  text-underline-offset: 3px;
+}
+
+.studio-plan-view-toggle:hover,
+.studio-plan-view-toggle:focus-visible {
+  color: var(--glass-ink);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+/* Plan: one chapter at a time (immersion) + optional chapter chips. */
+.studio-plan-chapters-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-plan-chapter-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0 2px 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.studio-plan-chapter-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-plan-chapter-tab {
+  appearance: none;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--glass-card-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--glass-ink) 4%, transparent);
+  color: var(--glass-ink-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.studio-plan-chapter-tab.is-active {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: var(--color-accent);
+  color: var(--glass-on-accent);
+}
+
+.studio-plan-chapter-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.studio-plan-chapters-wrap.has-more-below::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--glass-sheet-bg) 0%, transparent),
+    color-mix(in srgb, var(--glass-sheet-bg) 72%, transparent)
+  );
+}
+
+.studio-plan-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 4px;
+  /* Immersion: one chapter fills the scrollport; no stacked snap pages. */
+  scroll-snap-type: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.studio-plan-chapters.is-immersive {
+  background: var(--glass-sheet-bg);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--glass-radius-card);
+  padding: 12px 12px 14px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--glass-card-border) 55%, transparent) inset;
+}
+
+.studio-plan-chapters-wrap.has-more-below .studio-plan-chapters {
+  padding-bottom: 2rem;
+}
+
+.studio-plan-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: transparent;
+  color: var(--glass-ink);
+}
+
+/* Plain chapter label — no tinted strip, no logo. */
+.studio-plan-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  min-height: 0;
+  margin: 0 0 var(--space-1, 4px);
+  padding: 0 2px;
+  background: transparent;
+}
+
+.studio-plan-chapter-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.98rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--glass-ink);
+}
+
+.studio-plan-chapter-status {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--glass-ink-muted);
+}
+
+.studio-plan-chapter-goal {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--glass-ink-muted);
+}
+
+/* A bare chevron over the fade: no circle, so the bounce can never leave a frame.
+   The glyph is an SVG drawn symmetric about its own box centre, and the button
+   is a larger touch target with the same centre. */
+.studio-plan-chapter-next {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  z-index: 2;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted, #5b6b86);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.studio-plan-chapter-next:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.studio-plan-chapter-next-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.18s ease;
+}
+
+.studio-plan-chapter-next:hover .studio-plan-chapter-next-chevron,
+.studio-plan-chapter-next:focus-visible .studio-plan-chapter-next-chevron {
+  transform: translateY(2px);
+}
+
+.studio-plan-chapter-next-chevron-mark {
+  display: block;
+  width: 18px;
+  height: 18px;
+  opacity: 0.55;
+}
+
+.studio-plan-chapter-next:hover .studio-plan-chapter-next-chevron-mark,
+.studio-plan-chapter-next:focus-visible .studio-plan-chapter-next-chevron-mark {
+  opacity: 0.85;
+}
+
+.studio-plan-chapter-lines {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2px;
+}
+
+.studio-plan-chapter-lines li {
+  position: relative;
+  padding: 7px 8px 7px 18px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--glass-ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.studio-plan-chapter-lines li.on {
+  opacity: 1;
+  transform: none;
+}
+
+.studio-plan-chapter-lines li::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--glass-ink-muted) 55%, transparent);
+  background: transparent;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+}
+
+.studio-plan-chapter-lines li.is-active {
+  font-weight: 600;
+  color: var(--glass-ink);
+}
+
+.studio-plan-chapter-lines li.is-active::before {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.studio-plan-chapter-line-label {
+  display: block;
+}
+
+.studio-plan-chapter-lines li.is-quoteable button.studio-plan-chapter-line-label {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.studio-plan-chapter-lines li.is-selected {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.studio-plan-chapter-lines li.is-selected::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.studio-plan-chapter-lines li.is-selected button.studio-plan-chapter-line-label {
+  color: var(--color-accent, #2563eb);
+}
+
+@keyframes studio-think-bounce {
+  50% {
+    transform: translateY(-5px) scale(1.08);
+  }
+}
+
+/* Preview device: literal port of corp home-r.css .phone .inner / .screen scan.
+   --scan-scale = cssWidth / 190 so the 3px line + 14px glow keep corp weight. */
+.preview-float-screen[data-scan] {
+  background: #f6f8fc;
+}
+
+.preview-scan-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Corp .inner::before — scan line */
+.preview-scan-layer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(3px * var(--scan-scale, 1));
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #4b8dfa, transparent);
+  box-shadow: 0 0 calc(14px * var(--scan-scale, 1)) calc(2px * var(--scan-scale, 1))
+    rgba(59, 130, 246, 0.55);
+  pointer-events: none;
+}
+
+/* Corp .inner::after — skeleton */
+.preview-scan-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background:
+    linear-gradient(#dde5f2, #dde5f2) 12% 13% / 34% 5% no-repeat,
+    linear-gradient(#dde5f2, #dde5f2) 12% 23% / 58% 15% no-repeat,
+    linear-gradient(#e6ecf6, #e6ecf6) 12% 47% / 76% 6% no-repeat,
+    linear-gradient(#e6ecf6, #e6ecf6) 12% 57% / 76% 6% no-repeat,
+    linear-gradient(#e6ecf6, #e6ecf6) 12% 67% / 76% 6% no-repeat,
+    linear-gradient(#dde5f2, #dde5f2) 12% 83% / 76% 8% no-repeat,
+    #f6f8fc;
+}
+
+.preview-float-screen[data-scan='1'] .preview-scan-layer::after {
+  opacity: 1;
+  animation: studio-preview-skel 1.1s ease-in-out infinite alternate;
+}
+
+/* Corp: transition is live for any data-build, before state 2 flips the clip. */
+.preview-float-screen[data-scan]:not([data-scan-native]) > .preview-float-scene {
+  transition:
+    clip-path 1.2s linear,
+    opacity 0.4s;
+}
+
+.preview-float-screen[data-scan='0']:not([data-scan-native]) > .preview-float-scene,
+.preview-float-screen[data-scan='1']:not([data-scan-native]) > .preview-float-scene {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.preview-float-screen[data-scan='2']:not([data-scan-native]) > .preview-float-scene {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.preview-float-screen[data-scan='2']:not([data-scan-native]) .preview-scan-layer::before {
+  animation: studio-preview-scan 1.2s linear forwards;
+}
+
+@keyframes studio-preview-skel {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes studio-preview-scan {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-plan-chapter-next-chevron {
+    transition: none;
+  }
+
+  .studio-plan-chapter-next:hover .studio-plan-chapter-next-chevron,
+  .studio-plan-chapter-next:focus-visible .studio-plan-chapter-next-chevron {
+    transform: none;
+  }
+
+  .studio-plan-chapter-lines li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

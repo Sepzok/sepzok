@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>已配对连接</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">已配对连接</p>
+        <p class="tagline">口信扫过的，这里接着用</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">接着用</p>
+      <h1 class="stage-title">已经扫过的连接</h1>
+      <p class="stage-lead">设置里没有单独一项。没有连接时，到「口信」扫一次登录码。对面不用装随造，也能从链接回你。</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-list">查看已配对</button>
+      <p class="result" id="out">还没有查看。</p>
+    </section>
+    <footer class="colophon">已配对连接 · 先登录</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

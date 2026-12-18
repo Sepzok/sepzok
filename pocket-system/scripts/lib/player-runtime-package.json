@@ -1,0 +1,9 @@
+{
+  "packageName": "app.packrun.runtime",
+  "alarmActionPrefix": "app.packrun.runtime",
+  "jsBridgeName": "PackrunAndroid",
+  "nativeLibStem": "packrun",
+  "bundledAsset": "player/bundled.app.json",
+  "bundledEntry": "assets/player/bundled.app.json",
+  "hostSharePackage": "com.sepzok.app.oss.x"
+}

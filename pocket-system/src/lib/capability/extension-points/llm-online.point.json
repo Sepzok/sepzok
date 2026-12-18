@@ -1,0 +1,15 @@
+{
+  "id": "llm-online",
+  "gatewayBlockedSpaces": [
+    "llm.online"
+  ],
+  "hostSpaces": [
+    {
+      "key": "llmOnline",
+      "id": "llm.online"
+    }
+  ],
+  "hostPluginKinds": [
+    "llm-provider"
+  ]
+}

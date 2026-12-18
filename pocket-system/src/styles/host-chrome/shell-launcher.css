@@ -1,0 +1,748 @@
+/* Beat denser component overrides on touch devices (studio plan fields etc.). */
+@media (any-pointer: coarse) {
+  input:not([type='button']):not([type='submit']):not([type='reset']):not(
+      [type='checkbox']
+    ):not([type='radio']):not([type='range']):not([type='color']):not(
+      [type='file']
+    ):not([type='image']):not([type='hidden']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/*
+ * Chrome controls: no long-press text selection / callout (desktop + mobile).
+ * Desktop body text stays selectable. Mobile defaults to none below — only
+ * editables and the copy allowlist reopen selection / system callout.
+ */
+button,
+a,
+[role='button'],
+[role='tab'],
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Mobile / installed shell: kill browser long-press copy unless opted in. */
+html.android-shell,
+html.ios-shell {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/*
+ * Copy allowlist: editables, dumps (pre), pairing codes, help body, explicit
+ * [data-copyable]. Chat bubbles stay non-selectable on mobile by design.
+ */
+input,
+textarea,
+[contenteditable='true'],
+[data-copyable],
+pre,
+.pair-code,
+.linked-home-sheet-local-code,
+.linked-home-peer-code,
+.mine-lan-code,
+.help-article,
+.help-article a,
+.studio-create-plan-archive-modal,
+[data-copyable] a {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Live dock pager owns scrolling in its panes. Class-driven (not :has) —
+ * Chromium <105 / OEM WebView 97 has no :has(); parked pager must not clip
+ * sibling plugin host pages / invite). App sets .shell-main-live-pager
+ * only while the swipe pager is live. */
+.app-shell > main.shell-main-live-pager {
+  overflow: hidden;
+}
+
+.shell-pager-host {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-pager {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.shell-pager-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(var(--shell-pager-drag, 0px), 0, 0);
+}
+
+.shell-pager[data-axis='y'] .shell-pager-track {
+  transform: translate3d(0, var(--shell-pager-drag, 0px), 0);
+}
+
+.shell-pager-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  /* Frame only — home/run/scene scroll inside their own panes.
+   * Pane-level auto let a drag lift the whole surface over wallpaper. */
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+.shell-pager-pane[data-side='after'] {
+  transform: translate3d(100%, 0, 0);
+}
+
+.shell-pager-pane[data-side='before'] {
+  transform: translate3d(-100%, 0, 0);
+}
+
+.shell-pager-pane[data-side='parked'] {
+  display: none;
+  pointer-events: none;
+}
+
+/* Park home under launcher overlays without display:none — tearing down the
+ * dock grid on tab open froze the enter animation then snapped to the end. */
+.shell-pager-parked {
+  visibility: hidden;
+  pointer-events: none;
+  content-visibility: hidden;
+}
+
+/* Exit sheet already moving (or overlay idle paint): paint the mounted grid
+ * under it. Stay non-interactive until the slide ends. `visible` (not `auto`)
+ * so a covered pager is still laid out. */
+.shell-pager-preparing {
+  visibility: visible;
+  pointer-events: none;
+  content-visibility: visible;
+}
+
+.shell-pager[data-axis='y'] .shell-pager-pane[data-side='after'] {
+  transform: translate3d(0, 100%, 0);
+}
+
+.shell-pager[data-axis='y'] .shell-pager-pane[data-side='before'] {
+  transform: translate3d(0, -100%, 0);
+}
+
+.app-shell {
+  /* Opaque sheet. Grouped pages override this once (settings-surface). */
+  --host-sheet-bg: var(--color-bg-elevated);
+  --host-sheet-bottom: 0px;
+  position: relative;
+  min-height: var(--vvh, 100dvh);
+  max-height: var(--vvh, 100dvh);
+  display: grid;
+  /* Single row by default. Do not use :has() for shell row height — WebView
+   * Chrome <105 (e.g. Redmi Note 8) drops those rules, and a lone main in
+   * `auto 1fr` collapses to 0 when children are position:absolute (settings).
+   * Row count is class-driven: has-bottom-nav / app-shell-immersive only. */
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+  /* Top strip under transparent status bar follows light-app themeColor when set. */
+  background:
+    linear-gradient(
+      var(--pocket-status-bar-bg, var(--color-bg)),
+      var(--pocket-status-bar-bg, var(--color-bg))
+    )
+      0 0 / 100% var(--safe-top, 0px) no-repeat,
+    var(--color-bg);
+  padding-top: var(--safe-top);
+  padding-right: var(--safe-right);
+  padding-left: var(--safe-left);
+  /* Residual IME + home indicator. In-flow composers must not pad these again. */
+  padding-bottom: max(var(--safe-bottom), var(--ime-bottom, 0px));
+}
+
+.app-shell.has-bottom-nav {
+  grid-template-rows: minmax(0, 1fr) auto; /* main + bar */
+  padding-bottom: 0;
+}
+
+.app-shell.has-bottom-nav.app-shell-immersive {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+/*
+ * WKWebView window/layout 100% can sit short of the view bounds (home
+ * indicator). Native --ios-layout-height / --vvh fill edge-to-edge so
+ * overflow:hidden on html does not clip the wallpaper ::before and leave a
+ * white systemBackground strip under the dock.
+ */
+html.ios-shell,
+html.ios-shell body {
+  height: var(--vvh, 100%);
+  max-height: var(--vvh, 100%);
+  min-height: var(--vvh, 100%);
+}
+
+/* safe-area-exempt: html.ios-shell[data-host-wallpaper]::before 壁纸铺满视口高度 */
+html.ios-shell[data-host-wallpaper]::before {
+  inset: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--vvh, 100%);
+  min-height: var(--ios-layout-height, var(--vvh, 100%));
+}
+
+/*
+ * Android WebView innerHeight can sit short of the view bounds (status bar
+ * and gesture nav). Native --android-layout-height / --vvh fill edge-to-edge
+ * so overflow:hidden on html does not clip the wallpaper ::before.
+ */
+html.android-shell,
+html.android-shell body {
+  height: var(--vvh, 100%);
+  max-height: var(--vvh, 100%);
+  min-height: var(--vvh, 100%);
+}
+
+/* safe-area-exempt: html.android-shell[data-host-wallpaper]::before 壁纸铺满视口高度 */
+html.android-shell[data-host-wallpaper]::before {
+  inset: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--vvh, 100%);
+  min-height: var(--android-layout-height, var(--vvh, 100%));
+}
+
+.app-shell-immersive {
+  grid-template-rows: minmax(0, 1fr);
+  /* Light-app themeColor paints the whole immersive shell — not only the
+   * safe-top strip — so status bar and runner do not seam (warm strip / cool body). */
+  background: var(--pocket-status-bar-bg, var(--color-bg));
+}
+
+.app-shell-immersive > main.main-immersive,
+.app-shell-immersive .runner-shell,
+.app-shell-immersive .runner-shell-bare .runner-frame,
+.app-shell-immersive .runner-shell-bare .preview-frame {
+  background: var(--pocket-status-bar-bg, var(--color-bg));
+}
+
+/*
+ * Home / library / etc. are immersive, so the wallpaper transparent rule must
+ * override .app-shell-immersive (not only non-immersive shells). Runner keeps
+ * its own opaque fill via .runner-shell.
+ *
+ * Home keeps a transparent strip (wallpaper shows). Opaque host surfaces set
+ * data-status-bar-fill=chrome so both strips read --host-sheet-bg (the same
+ * token as the page). Do not use :has() — pager keeps neighbors mounted.
+ * Light-app --pocket-status-bar-bg wins on both strips when set. The bottom
+ * length stays its own variable; only the color follows the top strip.
+ */
+html[data-host-wallpaper] .app-shell,
+html[data-host-wallpaper] .app-shell-immersive > main.main-immersive {
+  background:
+    linear-gradient(
+      var(--pocket-status-bar-bg, transparent),
+      var(--pocket-status-bar-bg, transparent)
+    )
+      0 0 / 100% var(--safe-top, 0px) no-repeat,
+    transparent;
+}
+
+html[data-host-wallpaper] .app-shell[data-status-bar-fill='chrome'] {
+  --host-sheet-bottom: 0px;
+  background:
+    linear-gradient(
+      var(--pocket-status-bar-bg, var(--host-sheet-bg)),
+      var(--pocket-status-bar-bg, var(--host-sheet-bg))
+    )
+      0 0 / 100% var(--safe-top, 0px) no-repeat,
+    linear-gradient(
+      var(--pocket-status-bar-bg, var(--host-sheet-bg)),
+      var(--pocket-status-bar-bg, var(--host-sheet-bg))
+    )
+      bottom / 100% var(--host-sheet-bottom) no-repeat,
+    transparent;
+}
+
+/* No dock: paint the home-indicator pad. Dock pages keep the length at 0. */
+html[data-host-wallpaper] .app-shell:not(.has-bottom-nav)[data-status-bar-fill='chrome'] {
+  --host-sheet-bottom: max(var(--safe-bottom, 0px), var(--ime-bottom, 0px));
+}
+
+/* Wallpaper home/scene: in-content dock owns --safe-bottom; no shell pad. */
+html[data-host-wallpaper] .app-shell[data-status-bar-fill='wallpaper'] {
+  padding-bottom: 0;
+}
+
+.app-shell > main {
+  position: relative;
+  min-height: 0;
+  /* Host chrome frame — never the scrollport. Studio/create and other
+   * non-pager pages rubber-banded here and exposed wallpaper under the
+   * elevated sheet. Inner regions (process log, settings list, …) scroll. */
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+  padding-bottom: var(--keyboard-inset, 0px);
+}
+
+.host-launcher-app {
+  --host-launcher-ms: 320ms;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  /* Frame is fixed; pages inside own the scrollport. Rubber-banding this
+   * sheet over wallpaper was the manage / settings / discover leak. */
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-bg);
+  /* Resting pose — motion classes override via animation. Do not leave a
+   * half-travel (e.g. 10%) keyframe as the only visible motion. */
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  /* Own containing block so enter transform can run on the compositor. */
+  contain: layout style paint;
+}
+
+/* Launcher children fill the frame and scroll themselves. */
+.host-launcher-app > .host-page,
+.host-launcher-app > .page {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: none;
+}
+
+/* Library is a flex column with an inner scroller — do not double-scroll. */
+.host-launcher-app > .library-store.host-page {
+  overflow: hidden;
+}
+
+/* Settings → 个性化 → 切换动画 (html[data-host-ui-motion]). */
+html[data-host-ui-motion='off'] .host-launcher-app {
+  --host-launcher-ms: 0ms;
+}
+
+html[data-host-ui-motion='fast'] .host-launcher-app {
+  --host-launcher-ms: 180ms;
+}
+
+html[data-host-ui-motion='slow'] .host-launcher-app {
+  --host-launcher-ms: 640ms;
+}
+
+/* Full-height sheet: bottom tabs slide the whole surface, not a 10% nudge. */
+@keyframes host-launcher-enter {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes host-launcher-exit {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+/* Keep layout when parked — display:none on show caused a reflow hitch that
+ * froze the enter animation then jumped to the end keyframe. */
+.host-launcher-app.is-parked {
+  visibility: hidden;
+  pointer-events: none;
+  content-visibility: hidden;
+  z-index: 3;
+  /* Park off-screen so a late unpark never flashes mid-slide. */
+  transform: translate3d(0, 100%, 0);
+}
+
+.host-launcher-app.is-entering,
+.host-launcher-app.is-exiting {
+  will-change: transform;
+}
+
+.host-launcher-app.is-entering {
+  z-index: 5;
+  animation: host-launcher-enter var(--host-launcher-ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.host-launcher-app.is-exiting {
+  z-index: 4;
+  animation: host-launcher-exit var(--host-launcher-ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Match data-host-ui-motion specificity so OS reduce wins over user speed. */
+  html[data-host-ui-motion] .host-launcher-app,
+  .host-launcher-app {
+    --host-launcher-ms: 0ms;
+  }
+
+  .host-launcher-app.is-entering,
+  .host-launcher-app.is-exiting {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* A press that opens a page (home hold) replaces the home sheet in one frame:
+ * no slide. animationend still fires, so the enter phase ends as usual. Exit
+ * keeps its motion; the flag clears before the user can go back. */
+@keyframes host-launcher-enter-snap {
+  from,
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-home-hold-snap] .host-launcher-app.is-entering {
+  animation-name: host-launcher-enter-snap;
+  animation-duration: 0.01ms;
+}
+
+/* Until the opened page has mounted, the frame stays out of sight so the
+ * panel already under the home sheet is what shows. */
+html[data-home-hold-snap] .host-launcher-app:empty {
+  visibility: hidden;
+}
+
+.main-immersive {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0 !important;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* .app-shell already pads residual --ime-bottom / --safe-bottom.
+ * Immersive main must not pad --keyboard-inset again. */
+
+.runner-shell {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-bg);
+  overflow-x: clip;
+}
+
+.runner-shell-bare .runner-frame,
+.runner-shell-bare .preview-frame {
+  flex: 1;
+  min-height: 0;
+}
+
+.runner-web-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.runner-web-landscape {
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.runner-web-landscape .runner-frame {
+  flex: 0 0 auto;
+  width: min(100cqw, calc(100cqh * 844 / 390));
+  height: min(100cqh, calc(100cqw * 390 / 844));
+  aspect-ratio: 844 / 390;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.run-player-launch {
+  flex: 1;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+.player-cloud-login-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: auto;
+  overscroll-behavior: none;
+  background: var(--color-bg);
+  padding: max(16px, var(--safe-top)) max(16px, var(--safe-right))
+    max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+}
+
+.player-cloud-legal-frame {
+  width: 100%;
+  min-height: 60vh;
+  border: 0;
+  background: #fff;
+}
+
+.run-open-boot {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Standalone / shortcut entry: host chrome is hidden; keep a return control. */
+.runner-host-exit {
+  position: absolute;
+  top: max(8px, var(--safe-top));
+  left: max(8px, var(--safe-left));
+  z-index: 50;
+}
+
+/* Ghost plates beat later .page-back / .btn resets: compound selectors + parent scope. */
+.runner-host-exit .page-back.runner-host-exit-btn,
+.runner-host-more .runner-host-reload-btn.btn,
+.runner-host-more .runner-host-more-btn.btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  color: var(--glass-ink-label);
+  box-shadow: var(--glass-card-shadow);
+  font-size: var(--glass-font-label);
+}
+
+.runner-host-exit .page-back.runner-host-exit-btn,
+.runner-host-more .runner-host-reload-btn.btn {
+  min-width: var(--glass-ghost-min-width);
+}
+
+.runner-host-exit .page-back.runner-host-exit-btn {
+  padding: 0 14px 0 8px;
+}
+
+.runner-host-more .runner-host-reload-btn.btn {
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.runner-host-more .runner-host-more-btn.btn {
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+}
+
+.runner-host-exit .page-back.runner-host-exit-btn:hover,
+.runner-host-more .runner-host-reload-btn.btn:hover,
+.runner-host-more .runner-host-more-btn.btn:hover {
+  background-color: var(--glass-ghost-bg);
+}
+
+.runner-host-exit .page-back.runner-host-exit-btn:active,
+.runner-host-more .runner-host-reload-btn.btn:active,
+.runner-host-more .runner-host-more-btn.btn:active {
+  opacity: 0.8;
+  transform: none;
+}
+
+.runner-host-exit .page-back.runner-host-exit-btn:focus-visible,
+.runner-host-more .runner-host-reload-btn.btn:focus-visible,
+.runner-host-more .runner-host-more-btn.btn:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.runner-host-more {
+  position: absolute;
+  top: max(8px, var(--safe-top));
+  right: max(8px, var(--safe-right));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.landscape-workbench-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Portrait workbench gate for landscape apps (after peeling standalone). */
+.landscape-workbench-gate {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.landscape-workbench-gate-title {
+  margin: 0;
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.landscape-workbench-gate-lede {
+  margin: 0 0 8px;
+  max-width: 28rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--color-text);
+  opacity: 0.78;
+}
+
+.runner-shell-home,
+.runner-shell-home .runner-frame {
+  background: var(--color-bg);
+}
+
+/* Web fallback when host cannot lock Activity orientation (no APK bridge).
+   Rotates the whole SPA so landscape games work while the phone is held upright.
+   Must override #root / .app-shell min-height:var(--vvh): portrait --vvh is the
+   long side; leaving it set makes the rotated stage ~square (e.g. 844×844) so
+   iframe content centers in the tall box and clips off the short visible edge. */
+@media (orientation: portrait) {
+  html.pocket-force-landscape,
+  html.pocket-force-landscape body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* safe-area-exempt: html.pocket-force-landscape #root 旋转舞台，安全区在旋转后的内容里算 */
+  html.pocket-force-landscape #root {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    height: 100vw;
+    min-height: 0;
+    max-width: 100vh;
+    max-height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  html.pocket-force-landscape .app-shell {
+    min-height: 100%;
+    max-height: 100%;
+    height: 100%;
+  }
+}
+
+@media (orientation: landscape) {
+  html.pocket-force-portrait,
+  html.pocket-force-portrait body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html.pocket-force-portrait #root {
+    position: fixed;
+    top: 100vh;
+    left: 0;
+    width: 100vh;
+    height: 100vw;
+    min-height: 0;
+    max-width: 100vh;
+    max-height: 100vw;
+    transform: rotate(-90deg);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  html.pocket-force-portrait .app-shell {
+    min-height: 100%;
+    max-height: 100%;
+    height: 100%;
+  }
+}
+
+/* Native shell: Activity orientation is authoritative — never CSS-rotate #root
+   (conflicts with SENSOR_LANDSCAPE/PORTRAIT and blanks the SPA). */
+html.android-shell.pocket-force-landscape #root,
+html.android-shell.pocket-force-portrait #root,
+html.ios-shell.pocket-force-landscape #root,
+html.ios-shell.pocket-force-portrait #root {
+  position: static;
+  inset: auto;
+  top: auto;
+  left: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  transform: none;
+  overflow: visible;
+}

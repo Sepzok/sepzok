@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>今日步数</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">今日步数</p>
+        <p class="tagline">本机计步，点一下再读</p>
+      </div>
+      <span class="pill" id="cap-pill">检测中</span>
+    </header>
+    <div class="banner" id="api-banner" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <section class="bib" aria-labelledby="today-label">
+      <p class="bib-kicker" id="today-label">今日</p>
+      <p class="bib-num" id="today-steps">—</p>
+      <p class="bib-unit">步</p>
+      <p class="bib-note" id="today-note">还没读取</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-read">读取今日步数</button>
+    </section>
+
+    <section class="tickets" aria-label="其它区间">
+      <article class="ticket">
+        <p class="ticket-kicker">打开后</p>
+        <p class="ticket-num" id="session-steps">—</p>
+        <p class="ticket-unit">步</p>
+      </article>
+      <article class="ticket">
+        <p class="ticket-kicker">开机后</p>
+        <p class="ticket-num" id="boot-steps">—</p>
+        <p class="ticket-unit">步</p>
+      </article>
+    </section>
+
+    <footer class="colophon">今日步数 · 只读本机计步器</footer>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>

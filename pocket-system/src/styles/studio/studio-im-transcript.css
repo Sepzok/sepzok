@@ -1,0 +1,542 @@
+.studio-im-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  --bubble-stamp-slot: 1rem;
+}
+
+.studio-im-expand-block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: var(--bubble-stamp-slot);
+}
+
+/* Stamp slot moves to the block; avoid 1rem gap between bubble and meta row. */
+.studio-im-transcript .studio-im-expand-block > .studio-im-row {
+  margin-bottom: 0;
+}
+
+.ai-generated-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background-color: var(--glass-control-bg);
+  border: 1px solid var(--glass-divider);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* Create preview host chrome: corner label, outside the light app and its float window. */
+.preview-float-host .ai-generated-badge.preview-float-aigc {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* The running scene measures its host. Reserve the label above that viewport. */
+.preview-float-host.is-create-stage[data-create-run='true'] {
+  --create-label-row: calc(1.08rem + 10px);
+  top: var(--create-label-row);
+}
+
+.preview-float-host[data-create-run='true'] .ai-generated-badge.preview-float-aigc {
+  top: calc(4px - var(--create-label-row));
+}
+
+/* Pinned in the create foot under the composer; never inside the scrolling transcript. */
+.studio-aigc-footer {
+  flex-shrink: 0;
+  padding: 0 var(--space-2);
+  color: var(--glass-ink-faint);
+  opacity: 0.85;
+  font-size: var(--glass-font-small);
+  line-height: 1.4;
+  text-align: center;
+  background: transparent;
+}
+
+/* Parent foot uses gap: var(--space-2). Pull up so only ~2px remains above this line. */
+.studio-create-sheet-foot > .studio-aigc-footer {
+  margin-top: calc(-1 * var(--space-2) + 2px);
+}
+
+.studio-im-transcript .studio-im-row {
+  margin-bottom: var(--bubble-stamp-slot);
+}
+
+.studio-im-row + .studio-im-row {
+  margin-top: 0;
+}
+
+.studio-im-row.is-side-change {
+  margin-top: 0;
+}
+
+.studio-im-process {
+  align-self: flex-start;
+  width: min(100%, 36rem);
+  border: 1px solid var(--glass-card-border);
+  border-radius: var(--radius-card);
+  background-color: var(--glass-card-bg);
+  box-shadow: 0 2px 10px rgba(var(--glass-shadow-rgb), 0.1);
+  padding: 8px 10px;
+}
+
+.studio-im-process-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.studio-im-process-summary {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.studio-im-process-lead {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.studio-im-process-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.studio-im-process.is-running .studio-im-process-stack {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.35em;
+}
+
+.studio-im-process.is-running .studio-im-process-lead {
+  flex: 0 1 auto;
+  max-width: 40%;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.studio-im-process.is-running .studio-im-live {
+  flex: 1 1 auto;
+}
+
+.studio-im-process.is-running .studio-im-process-head {
+  align-items: center;
+}
+
+.studio-im-pending-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.studio-im-pending-dots span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: studio-hud-dot-bounce 1.1s ease-in-out infinite;
+}
+
+.studio-im-pending-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.studio-im-pending-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.studio-im-live {
+  --studio-im-live-wave: 1.6s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 1.35em;
+}
+
+.studio-im-live-clip {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+.studio-im-live-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.studio-im-live-viewport {
+  height: 1.35em;
+  overflow: hidden;
+}
+
+.studio-im-live-roll.is-rolling {
+  animation-name: studio-im-live-roll;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.studio-im-live-line {
+  height: 1.35em;
+  line-height: 1.35em;
+}
+
+.studio-im-live-marquee {
+  display: inline-flex;
+  width: max-content;
+}
+
+.studio-im-live.is-overflow .studio-im-live-marquee {
+  animation-name: studio-im-live-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.studio-im-live:hover .studio-im-live-marquee,
+.studio-im-live:focus-within .studio-im-live-marquee {
+  animation-play-state: paused;
+}
+
+.studio-im-live.is-overflow .studio-im-live-copy {
+  padding-right: 2.5em;
+}
+
+.studio-im-live-text {
+  display: inline-block;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-text-muted) 62%, var(--color-bg-panel)) 0%,
+    color-mix(in srgb, var(--color-text-muted) 62%, var(--color-bg-panel)) 36%,
+    var(--color-text) 44%,
+    color-mix(in srgb, var(--color-accent) 78%, var(--color-text)) 50%,
+    var(--color-text) 56%,
+    color-mix(in srgb, var(--color-text-muted) 62%, var(--color-bg-panel)) 64%,
+    color-mix(in srgb, var(--color-text-muted) 62%, var(--color-bg-panel)) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: studio-im-live-shine var(--studio-im-live-wave) linear infinite;
+}
+
+.studio-im-live-tip-mark {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.studio-im-live.is-tip .studio-im-live-text {
+  color: var(--color-text-muted);
+  background-image: none;
+  background-clip: unset;
+  -webkit-background-clip: unset;
+  animation: none;
+}
+
+.studio-im-live .studio-im-pending-dots span {
+  opacity: 0.35;
+  animation: studio-im-live-ripple var(--studio-im-live-wave) ease-out infinite;
+  animation-delay: calc(var(--studio-im-live-wave) * 0.56);
+}
+
+.studio-im-live .studio-im-pending-dots span:nth-child(2) {
+  animation-delay: calc(var(--studio-im-live-wave) * 0.6);
+}
+
+.studio-im-live .studio-im-pending-dots span:nth-child(3) {
+  animation-delay: calc(var(--studio-im-live-wave) * 0.64);
+}
+
+@keyframes studio-im-live-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  40% {
+    background-position: 35% 0;
+  }
+  56% {
+    background-position: 0% 0;
+  }
+  70%,
+  100% {
+    background-position: -45% 0;
+  }
+}
+
+@keyframes studio-im-live-ripple {
+  0%,
+  8% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.18);
+  }
+  22%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes studio-im-live-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes studio-im-live-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.35em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-im-live-text,
+  .studio-im-live.is-overflow .studio-im-live-marquee,
+  .studio-im-live-roll.is-rolling,
+  .studio-im-live .studio-im-pending-dots span,
+  .studio-im-process.is-running .studio-im-pending-dots span {
+    animation: none;
+  }
+
+  .studio-im-live-text {
+    color: var(--color-text-muted);
+    background-image: none;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+  }
+}
+
+.studio-im-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.studio-im-process.is-running .studio-im-toggle {
+  align-self: center;
+}
+
+.studio-im-transcript .bubble.has-attached-process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 4px;
+}
+
+.studio-im-transcript .bubble.has-attached-process > * {
+  grid-column: 1;
+}
+
+.studio-im-transcript .bubble.has-attached-process .studio-im-chat-process {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin: 0;
+}
+
+.studio-im-chevron {
+  transition: transform 0.16s ease;
+}
+
+.studio-im-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.studio-im-error-fold {
+  margin-top: 8px;
+}
+
+.studio-im-error-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.studio-im-error-copy {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  min-height: 44px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.studio-im-error-detail {
+  margin: 8px 0 0;
+  padding: 8px;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text-muted);
+  background-color: var(--glass-control-bg);
+  border: 1px solid var(--glass-divider);
+  border-radius: 6px;
+}
+
+/* 气泡里的小号轻按钮：查看计划 / 查看预览 / 过程入口同一档——同高、同最小宽，
+   不随文字长短变。外观是半透明胶囊，不是填色块。 */
+.studio-bubble-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.studio-bubble-page-link,
+.studio-im-transcript .studio-im-chat-process {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--glass-h-ghost);
+  min-width: var(--glass-ghost-min-width);
+  max-width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--glass-control-border);
+  border-radius: var(--glass-radius-pill);
+  background-color: var(--glass-ghost-bg);
+  box-shadow: none;
+  color: var(--glass-accent-ink);
+  font: inherit;
+  font-size: var(--glass-font-label);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: visible;
+  cursor: pointer;
+  transition: background-color var(--glass-motion), border-color var(--glass-motion);
+}
+
+/* 过程入口只有图标：同高，宽度取档位最小宽的一半，点按范围向外补到 44px。 */
+.studio-im-transcript .studio-im-chat-process {
+  min-width: var(--glass-h-ghost);
+  width: var(--glass-h-ghost);
+  padding: 0;
+  margin: 0;
+  color: var(--glass-ink-muted);
+}
+
+.studio-bubble-page-link::after,
+.studio-im-transcript .studio-im-chat-process::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.studio-bubble-page-link:focus-visible,
+.studio-im-transcript .studio-im-chat-process:focus-visible {
+  outline: 2px solid var(--glass-focus-ring);
+  outline-offset: 2px;
+}
+
+.studio-im-transcript .chat-timeline,
+.studio-archive-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.studio-im-transcript .chat-timeline {
+  flex: none;
+}
+
+.studio-archive-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-archive-head .chat-timeline-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-archive-head .chat-timeline-row span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio-archive-head .studio-im-toggle {
+  margin: 0;
+  align-self: center;
+  width: auto;
+  min-width: 44px;
+}
+
+.studio-archive > .studio-archive-content {
+  max-height: 36vh;
+  overflow-y: auto;
+}
+
+.studio-archive-content > .bubble {
+  flex: none;
+}

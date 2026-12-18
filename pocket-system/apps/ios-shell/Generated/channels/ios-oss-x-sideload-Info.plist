@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SepzokChannelId</key>
+	<string>ios-oss-x-sideload</string>
+	<key>SepzokPageRegion</key>
+	<string>oss-x</string>
+	<key>SepzokLegalPack</key>
+	<string>en</string>
+	<key>SepzokCapabilities</key>
+	<string>activity.steps ai.byok alarm.exact alert.fullscreen cast.display composition.input fileImport.external lan.rooms nearby.transfer node.mesh node.mine node.nearby speech.synthesis web.search</string>
+	<key>SepzokAppGroup</key>
+	<string>group.com.sepzok.app</string>
+	<key>SepzokKeychainSecure</key>
+	<string>app.sepzok.ios.secure</string>
+	<key>SepzokKeychainCredentialsLegacy</key>
+	<string></string>
+	<key>SepzokKeychainSessionLegacy</key>
+	<string></string>
+	<key>SepzokGatewayQueue</key>
+	<string>app.sepzok.ios.gateway.stream</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Sepzok</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Sepzok</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.360</string>
+	<key>CFBundleVersion</key>
+	<string>360</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<!-- Privacy usage strings merged from channel plugins -->
+	<key>NSMotionUsageDescription</key>
+	<string>Sepzok needs motion access when a light app reads the step count.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Sepzok uses Bluetooth to find nearby devices on the same network when Wi‑Fi discovery is unavailable.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Sepzok uses Bluetooth to find nearby devices on the same network when Wi‑Fi discovery is unavailable.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Sepzok uses the local network to find nearby devices and transfer files or light apps on the same Wi‑Fi.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_sepzok._tcp</string>
+		<string>_sepzok-lan._tcp</string>
+		<string>_sepzok-xfer._tcp</string>
+		<string>_sepzod._tcp</string>
+		<string>_sepzod-lan._tcp</string>
+	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Sepzok needs permission to save photos and videos when a light app writes to your album.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.sepzok.runtime.ios.open</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>sepzokapp</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Sepzok App Package</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.json</string>
+				<string>public.text</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>json</string>
+				<string>sepzok.json</string>
+				<string>sepzod.json</string>
+			</array>
+		</dict>
+	</array>
+	<key>RewardedNetworkAppId</key>
+	<string>$(REWARDED_NETWORK_APP_ID)</string>
+	<key>RewardedNetworkCodeId</key>
+	<string>$(REWARDED_NETWORK_CODE_ID)</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>238da6jt44.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>22mmun2rn5.skadnetwork</string>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- Standard HTTPS / OS crypto only; not proprietary encryption. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>

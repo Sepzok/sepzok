@@ -1,0 +1,1178 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1204E8D8E8856F8137C8E0BA /* libPods-Sepzok.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 253C5FD0F0B5D1F0D07C6E7A /* libPods-Sepzok.a */; };
+		A10000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000021 /* AppDelegate.swift */; };
+		A10000000000000000000002 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000022 /* RootViewController.swift */; };
+		A10000000000000000000003 /* AssetSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000023 /* AssetSchemeHandler.swift */; };
+		A10000000000000000000004 /* BridgeScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000024 /* BridgeScript.swift */; };
+		A100000000000000000000E8 /* EmuDevSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E7 /* EmuDevSession.swift */; };
+		A10000000000000000000005 /* GatewayCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000025 /* GatewayCore.swift */; };
+		A10000000000000000000006 /* GatewayModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000026 /* GatewayModels.swift */; };
+		A10000000000000000000007 /* GatewayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000027 /* GatewayStore.swift */; };
+		A10000000000000000000008 /* GatewayPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000028 /* GatewayPolicy.swift */; };
+		A10000000000000000000009 /* GatewayRateLimit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000029 /* GatewayRateLimit.swift */; };
+		A1000000000000000000000A /* GatewayAudit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002A /* GatewayAudit.swift */; };
+		A1000000000000000000000B /* HttpInvoker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002B /* HttpInvoker.swift */; };
+		A1000000000000000000000C /* McpHttpClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002C /* McpHttpClient.swift */; };
+		A1000000000000000000000E /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002E /* KeychainHelper.swift */; };
+		A1000000000000000000000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000030 /* Assets.xcassets */; };
+		A10000000000000000000010 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* www */; };
+		A10000000000000000000011 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* WebKit.framework */; };
+		A10000000000000000000012 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000033 /* SceneDelegate.swift */; };
+		A10000000000000000000013 /* ShellRpc.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000034 /* ShellRpc.swift */; };
+		A10000000000000000000014 /* OrientationBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* OrientationBridge.swift */; };
+		A10000000000000000000015 /* LocaleBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000036 /* LocaleBridge.swift */; };
+		A10000000000000000000016 /* ShareBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000037 /* ShareBridge.swift */; };
+		A10000000000000000000017 /* PinShortcutBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000038 /* PinShortcutBridge.swift */; };
+		A1000000000000000000001C /* DataStoreCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003D /* DataStoreCore.swift */; };
+		A1000000000000000000001D /* SecureStoreCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003E /* SecureStoreCore.swift */; };
+		A1000000000000000000001E /* PublicFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003F /* PublicFileStore.swift */; };
+		A1000000000000000000001F /* UserFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000041 /* UserFileStore.swift */; };
+		A1000000000000000000004B /* ProviderIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004A /* ProviderIndex.swift */; };
+		A1000000000000000000004D /* OfficialIds.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004C /* OfficialIds.swift */; };
+		A1000000000000000000005E /* ChatProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000005F /* ChatProtocols.swift */; };
+		A100000000000000000000C2 /* ClipboardCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A2 /* ClipboardCore.swift */; };
+		A100000000000000000000C3 /* DeviceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A3 /* DeviceCore.swift */; };
+		A100000000000000000000C4 /* PermissionCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A4 /* PermissionCore.swift */; };
+		A100000000000000000000C5 /* SpeechRecordCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A5 /* SpeechRecordCore.swift */; };
+		A100000000000000000000C6 /* HostHttpCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A6 /* HostHttpCore.swift */; };
+		A100000000000000000000C7 /* AppLogCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A7 /* AppLogCore.swift */; };
+		A100000000000000000000C8 /* NetworkAuditCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A8 /* NetworkAuditCore.swift */; };
+		A100000000000000000000C9 /* TaskKeepAliveCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000A9 /* TaskKeepAliveCore.swift */; };
+		A100000000000000000000CF /* OnDeviceStubCores.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000AF /* OnDeviceStubCores.swift */; };
+		A100000000000000000000D4 /* MotionCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B6 /* MotionCore.swift */; };
+		A100000000000000000000D5 /* NativeCrashLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B7 /* NativeCrashLog.swift */; };
+		A100000000000000000000D6 /* MemoryInfoCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B8 /* MemoryInfoCore.swift */; };
+		A100000000000000000000E6 /* ChannelBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E0 /* ChannelBoot.swift */; };
+		A100000000000000000000FA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000FB /* PrivacyInfo.xcprivacy */; };
+/* BEGIN APPLE CHANNEL BUILD FILES */
+		E9FCFCB16BC337D242553976 /* AuthSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B41343B1D13E40CA887104D /* AuthSurface.swift */; };
+		7FB6BD834F6113A1C3360781 /* StoreSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F0FB5C0BFEE2787C066348 /* StoreSurface.swift */; };
+		2B2D7C9077B7B799091A3618 /* DeepSeekPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475B68C853F313B58B3CAE7B /* DeepSeekPreset.swift */; };
+		C15C3DFAEA42DDAE966E26ED /* AnthropicWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A3C8E9B3F441A2509D74CC /* AnthropicWire.swift */; };
+		338CC1F03D7C7FDA63C087E1 /* OpenAiWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FD6985A8501996C8652FC9 /* OpenAiWire.swift */; };
+		7697FF6A327509FBC98E1507 /* IosRemindCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6825B1116A2BBAEC085DD5A2 /* IosRemindCore.swift */; };
+		7BE930239292C7A17CD2D318 /* AlertCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1EEC4B4781A796F95153E1 /* AlertCore.swift */; };
+		F65D7EB2B67BEA33FDD657AA /* CastDisplayBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECF56655C93981E34B0264B /* CastDisplayBoot.swift */; };
+		6683324C01B7A37A4E542E99 /* DisplayLanCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89FF51302C207E5820346C25 /* DisplayLanCore.swift */; };
+		2694780A3B1FEE9519CFBA97 /* DisplayRooms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C61EF46DE959EDA394BE6BD /* DisplayRooms.swift */; };
+		E1EEF83D64E4985A5C74CCF9 /* ImeCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFCAA2DF833EC5BFBA6643D2 /* ImeCore.swift */; };
+		FEE3AA4AEF70C71571EC8BAE /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C7C4030BE8CE1DA20A71F2 /* KeyboardViewController.swift */; };
+		70D55478B9057BDA1CFF7364 /* ImeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A004EEE1EE5F15B43E54BC6 /* ImeStore.swift */; };
+		BCEEA15F8029DE7FF01DF115 /* LanCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A8CB8EFADF3674B13CB483 /* LanCore.swift */; };
+		24A0DCF41801735871B91641 /* LanRoomsBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6302FF810B6FF32F8B3F85ED /* LanRoomsBoot.swift */; };
+		505D12D22E6A33BC6A87684F /* WsTextConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E64CE2460051BB95A43F04 /* WsTextConnection.swift */; };
+		1C2201FD566D7CDCB56F0393 /* NearbyTransferBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76624D45B149AAD3A4F3735 /* NearbyTransferBoot.swift */; };
+		FE77A0FEF1288D83917A90DF /* PackageTransferCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF0656951B6A292D6652E77F /* PackageTransferCore.swift */; };
+		1AF4A60326E7E804EAB12AC4 /* CapabilityRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D5076297865158A1395C8D /* CapabilityRegistry.swift */; };
+		856AA7627EA47C763C83739D /* CapabilityVerdict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E020D6CCEEF8A09E8A819C5 /* CapabilityVerdict.swift */; };
+		B7EBFF4A630C42FEB291243A /* DeliveryCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6490A9C2E3A7B4817E5A09 /* DeliveryCache.swift */; };
+		A487F833E9C531923535528B /* MineHostCapabilityMesh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC5DE5BD70371355A024ADA /* MineHostCapabilityMesh.swift */; };
+		A69FEAA8F5AE514D1495849F /* NodeMeshBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4F3638578985F1BA5C7A2A /* NodeMeshBoot.swift */; };
+		E4DCFA08B01FB6E25FAF8794 /* SessionDataHttp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17651890E2DF002071D5D5F /* SessionDataHttp.swift */; };
+		9A296D5A1C458AB09843E63E /* SlotAlias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CEDB58F4A4D9829189A0359 /* SlotAlias.swift */; };
+		5111D39F6DF7221BCB68C686 /* LanAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92327C0020F70FFD7DE49635 /* LanAddress.swift */; };
+		51917DD7B1EDE3BEBD49908F /* MineClaimBroker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974D6C4F116F42F29B902D39 /* MineClaimBroker.swift */; };
+		234E0A0AE7CD8B479AEFD622 /* NearbyReplicaBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99122A15A3048FB469D77085 /* NearbyReplicaBoot.swift */; };
+		304DB8B2483550BCE3686929 /* OapBeacon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF7948263DF33A02D7FB2FEB /* OapBeacon.swift */; };
+		D30D338C5252E51C94F5B52B /* OapBleLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB66289B7EE8B8687B62812D /* OapBleLink.swift */; };
+		78D9253C0057D2450CC8FA3D /* OapBleWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12D89645A8911BA0B4C4A392 /* OapBleWire.swift */; };
+		DDA39F3F52210197A1882D62 /* OpenAppReplicaRpc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14958A174350F86A08ACF7B0 /* OpenAppReplicaRpc.swift */; };
+		E481B71193D29DD5943CF358 /* PackageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A954BDD56C7B16DC21EC5C /* PackageStore.swift */; };
+		4F6B3A064700D4010684443A /* PairBroker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512932D4594FF6A0AD99B836 /* PairBroker.swift */; };
+		591D6ABD60AB0CCF96C5B42D /* ReplicaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7FBE6504F22288F28D0DE5 /* ReplicaClient.swift */; };
+		D5A8C0F45E8D86676A870824 /* ReplicaHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE86635608526DD9C17FDF97 /* ReplicaHost.swift */; };
+		4F0E66F67799775FF449E622 /* ReplicaHttp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1E68B62CE99CB45C396F97 /* ReplicaHttp.swift */; };
+		076B11E90A3A2B4511F7E433 /* SpeechRecordProbeMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB7B6C6820EFD44F14634EB2 /* SpeechRecordProbeMath.swift */; };
+		F029B8535C83D26B1E55FC04 /* StorageRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829D59BD74A30233733FFF09 /* StorageRecords.swift */; };
+		CC4E04157BF295250A11EBE1 /* WorkspaceAppCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75833E208EBD0B1619BA97E /* WorkspaceAppCatalog.swift */; };
+		5FB0CD04B5AA9090D0DC46BC /* ActivityCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD8D6E24EA1342680DEDE11F /* ActivityCore.swift */; };
+		C2634C2B4A4EFA63621AE555 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C7C4030BE8CE1DA20A71F2 /* KeyboardViewController.swift */; };
+		8F2927B1F2915DB38043BB33 /* ImeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A004EEE1EE5F15B43E54BC6 /* ImeStore.swift */; };
+		B595870BF14F3DF2DD82838E /* ios-oss-x-sideload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2055319D46D0CC800A589E /* ios-oss-x-sideload.swift */; };
+/* END APPLE CHANNEL BUILD FILES */
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A100000000000000000000F6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000080 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A100000000000000000000F0;
+			remoteInfo = SepzokKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A100000000000000000000F4 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0ADED7CEACFD942A86CDD94B /* Pods-Sepzok.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Sepzok.debug.xcconfig"; path = "Target Support Files/Pods-Sepzok/Pods-Sepzok.debug.xcconfig"; sourceTree = "<group>"; };
+		253C5FD0F0B5D1F0D07C6E7A /* libPods-Sepzok.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Sepzok.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000020 /* Sepzok.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sepzok.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000021 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A10000000000000000000022 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000023 /* AssetSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetSchemeHandler.swift; sourceTree = "<group>"; };
+		A10000000000000000000024 /* BridgeScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeScript.swift; sourceTree = "<group>"; };
+		A100000000000000000000E7 /* EmuDevSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmuDevSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000025 /* GatewayCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayCore.swift; sourceTree = "<group>"; };
+		A10000000000000000000026 /* GatewayModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayModels.swift; sourceTree = "<group>"; };
+		A10000000000000000000027 /* GatewayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000028 /* GatewayPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayPolicy.swift; sourceTree = "<group>"; };
+		A10000000000000000000029 /* GatewayRateLimit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayRateLimit.swift; sourceTree = "<group>"; };
+		A1000000000000000000002A /* GatewayAudit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayAudit.swift; sourceTree = "<group>"; };
+		A1000000000000000000002B /* HttpInvoker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HttpInvoker.swift; sourceTree = "<group>"; };
+		A1000000000000000000002C /* McpHttpClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = McpHttpClient.swift; sourceTree = "<group>"; };
+		A1000000000000000000002E /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		A1000000000000000000002F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000030 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000031 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = ../www; sourceTree = "<group>"; };
+		A10000000000000000000032 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		A10000000000000000000033 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		A10000000000000000000034 /* ShellRpc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellRpc.swift; sourceTree = "<group>"; };
+		A10000000000000000000035 /* OrientationBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationBridge.swift; sourceTree = "<group>"; };
+		A10000000000000000000036 /* LocaleBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocaleBridge.swift; sourceTree = "<group>"; };
+		A10000000000000000000037 /* ShareBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareBridge.swift; sourceTree = "<group>"; };
+		A10000000000000000000038 /* PinShortcutBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinShortcutBridge.swift; sourceTree = "<group>"; };
+		A1000000000000000000003D /* DataStoreCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStoreCore.swift; sourceTree = "<group>"; };
+		A1000000000000000000003E /* SecureStoreCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureStoreCore.swift; sourceTree = "<group>"; };
+		A1000000000000000000003F /* PublicFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicFileStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000041 /* UserFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFileStore.swift; sourceTree = "<group>"; };
+		A1000000000000000000004A /* ProviderIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderIndex.swift; sourceTree = "<group>"; };
+		A1000000000000000000004C /* OfficialIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficialIds.swift; sourceTree = "<group>"; };
+		A1000000000000000000005F /* ChatProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChatProtocols.swift; path = "../../../../packages/plugin-api-apple/ChatProtocols.swift"; sourceTree = "<group>"; };
+		A100000000000000000000A2 /* ClipboardCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A3 /* DeviceCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A4 /* PermissionCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A5 /* SpeechRecordCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecordCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A6 /* HostHttpCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostHttpCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A7 /* AppLogCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A8 /* NetworkAuditCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkAuditCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000A9 /* TaskKeepAliveCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskKeepAliveCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000AF /* OnDeviceStubCores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceStubCores.swift; sourceTree = "<group>"; };
+		A100000000000000000000B0 /* Sepzok.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sepzok.entitlements; sourceTree = "<group>"; };
+		A100000000000000000000B2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A100000000000000000000B3 /* SepzokKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SepzokKeyboard.entitlements; sourceTree = "<group>"; };
+		A100000000000000000000B4 /* SepzokKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SepzokKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A100000000000000000000B6 /* MotionCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000B7 /* NativeCrashLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCrashLog.swift; sourceTree = "<group>"; };
+		A100000000000000000000B8 /* MemoryInfoCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryInfoCore.swift; sourceTree = "<group>"; };
+		A100000000000000000000E0 /* ChannelBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelBoot.swift; sourceTree = "<group>"; };
+		A100000000000000000000FB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B822B34F0898418D83ACDF29 /* Pods-Sepzok.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Sepzok.release.xcconfig"; path = "Target Support Files/Pods-Sepzok/Pods-Sepzok.release.xcconfig"; sourceTree = "<group>"; };
+/* BEGIN APPLE CHANNEL FILE REFS */
+		2B41343B1D13E40CA887104D /* AuthSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSurface.swift; sourceTree = "<group>"; };
+		E4F0FB5C0BFEE2787C066348 /* StoreSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreSurface.swift; sourceTree = "<group>"; };
+		475B68C853F313B58B3CAE7B /* DeepSeekPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeepSeekPreset.swift; path = ../../plugins/ai-preset-deepseek/apple/DeepSeekPreset.swift; sourceTree = SOURCE_ROOT; };
+		44A3C8E9B3F441A2509D74CC /* AnthropicWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AnthropicWire.swift; path = ../../plugins/ai-protocol-anthropic/apple/AnthropicWire.swift; sourceTree = SOURCE_ROOT; };
+		92FD6985A8501996C8652FC9 /* OpenAiWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OpenAiWire.swift; path = ../../plugins/ai-protocol-openai/apple/OpenAiWire.swift; sourceTree = SOURCE_ROOT; };
+		6825B1116A2BBAEC085DD5A2 /* IosRemindCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IosRemindCore.swift; path = ../../plugins/alarm-exact/ios/IosRemindCore.swift; sourceTree = SOURCE_ROOT; };
+		EE1EEC4B4781A796F95153E1 /* AlertCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlertCore.swift; path = ../../plugins/alert-fullscreen/apple/AlertCore.swift; sourceTree = SOURCE_ROOT; };
+		6ECF56655C93981E34B0264B /* CastDisplayBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CastDisplayBoot.swift; path = ../../plugins/cast-display/ios/CastDisplayBoot.swift; sourceTree = SOURCE_ROOT; };
+		89FF51302C207E5820346C25 /* DisplayLanCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DisplayLanCore.swift; path = ../../plugins/cast-display/ios/DisplayLanCore.swift; sourceTree = SOURCE_ROOT; };
+		7C61EF46DE959EDA394BE6BD /* DisplayRooms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DisplayRooms.swift; path = ../../plugins/cast-display/ios/DisplayRooms.swift; sourceTree = SOURCE_ROOT; };
+		DFCAA2DF833EC5BFBA6643D2 /* ImeCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ImeCore.swift; path = ../../plugins/composition-input/apple/ImeCore.swift; sourceTree = SOURCE_ROOT; };
+		B7C7C4030BE8CE1DA20A71F2 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeyboardViewController.swift; path = ../../plugins/composition-input/apple/KeyboardViewController.swift; sourceTree = SOURCE_ROOT; };
+		7A004EEE1EE5F15B43E54BC6 /* ImeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ImeStore.swift; path = ../../plugins/composition-input/ios/ImeStore.swift; sourceTree = SOURCE_ROOT; };
+		75A8CB8EFADF3674B13CB483 /* LanCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LanCore.swift; path = ../../plugins/lan-core/ios/LanCore.swift; sourceTree = SOURCE_ROOT; };
+		6302FF810B6FF32F8B3F85ED /* LanRoomsBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LanRoomsBoot.swift; path = ../../plugins/lan-core/ios/LanRoomsBoot.swift; sourceTree = SOURCE_ROOT; };
+		37E64CE2460051BB95A43F04 /* WsTextConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WsTextConnection.swift; path = ../../plugins/lan-core/ios/WsTextConnection.swift; sourceTree = SOURCE_ROOT; };
+		F76624D45B149AAD3A4F3735 /* NearbyTransferBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NearbyTransferBoot.swift; path = ../../plugins/nearby-transfer/ios/NearbyTransferBoot.swift; sourceTree = SOURCE_ROOT; };
+		FF0656951B6A292D6652E77F /* PackageTransferCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PackageTransferCore.swift; path = ../../plugins/nearby-transfer/ios/PackageTransferCore.swift; sourceTree = SOURCE_ROOT; };
+		63D5076297865158A1395C8D /* CapabilityRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CapabilityRegistry.swift; path = ../../plugins/node-mesh/ios/CapabilityRegistry.swift; sourceTree = SOURCE_ROOT; };
+		1E020D6CCEEF8A09E8A819C5 /* CapabilityVerdict.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CapabilityVerdict.swift; path = ../../plugins/node-mesh/ios/CapabilityVerdict.swift; sourceTree = SOURCE_ROOT; };
+		1B6490A9C2E3A7B4817E5A09 /* DeliveryCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeliveryCache.swift; path = ../../plugins/node-mesh/ios/DeliveryCache.swift; sourceTree = SOURCE_ROOT; };
+		8FC5DE5BD70371355A024ADA /* MineHostCapabilityMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MineHostCapabilityMesh.swift; path = ../../plugins/node-mesh/ios/MineHostCapabilityMesh.swift; sourceTree = SOURCE_ROOT; };
+		DD4F3638578985F1BA5C7A2A /* NodeMeshBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NodeMeshBoot.swift; path = ../../plugins/node-mesh/ios/NodeMeshBoot.swift; sourceTree = SOURCE_ROOT; };
+		F17651890E2DF002071D5D5F /* SessionDataHttp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SessionDataHttp.swift; path = ../../plugins/node-mesh/ios/SessionDataHttp.swift; sourceTree = SOURCE_ROOT; };
+		2CEDB58F4A4D9829189A0359 /* SlotAlias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlotAlias.swift; path = ../../plugins/node-mesh/ios/SlotAlias.swift; sourceTree = SOURCE_ROOT; };
+		92327C0020F70FFD7DE49635 /* LanAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LanAddress.swift; path = ../../plugins/node-nearby/ios/LanAddress.swift; sourceTree = SOURCE_ROOT; };
+		974D6C4F116F42F29B902D39 /* MineClaimBroker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MineClaimBroker.swift; path = ../../plugins/node-nearby/ios/MineClaimBroker.swift; sourceTree = SOURCE_ROOT; };
+		99122A15A3048FB469D77085 /* NearbyReplicaBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NearbyReplicaBoot.swift; path = ../../plugins/node-nearby/ios/NearbyReplicaBoot.swift; sourceTree = SOURCE_ROOT; };
+		AF7948263DF33A02D7FB2FEB /* OapBeacon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OapBeacon.swift; path = ../../plugins/node-nearby/ios/OapBeacon.swift; sourceTree = SOURCE_ROOT; };
+		DB66289B7EE8B8687B62812D /* OapBleLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OapBleLink.swift; path = ../../plugins/node-nearby/ios/OapBleLink.swift; sourceTree = SOURCE_ROOT; };
+		12D89645A8911BA0B4C4A392 /* OapBleWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OapBleWire.swift; path = ../../plugins/node-nearby/ios/OapBleWire.swift; sourceTree = SOURCE_ROOT; };
+		14958A174350F86A08ACF7B0 /* OpenAppReplicaRpc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OpenAppReplicaRpc.swift; path = ../../plugins/node-nearby/ios/OpenAppReplicaRpc.swift; sourceTree = SOURCE_ROOT; };
+		74A954BDD56C7B16DC21EC5C /* PackageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PackageStore.swift; path = ../../plugins/node-nearby/ios/PackageStore.swift; sourceTree = SOURCE_ROOT; };
+		512932D4594FF6A0AD99B836 /* PairBroker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PairBroker.swift; path = ../../plugins/node-nearby/ios/PairBroker.swift; sourceTree = SOURCE_ROOT; };
+		CC7FBE6504F22288F28D0DE5 /* ReplicaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReplicaClient.swift; path = ../../plugins/node-nearby/ios/ReplicaClient.swift; sourceTree = SOURCE_ROOT; };
+		BE86635608526DD9C17FDF97 /* ReplicaHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReplicaHost.swift; path = ../../plugins/node-nearby/ios/ReplicaHost.swift; sourceTree = SOURCE_ROOT; };
+		FA1E68B62CE99CB45C396F97 /* ReplicaHttp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReplicaHttp.swift; path = ../../plugins/node-nearby/ios/ReplicaHttp.swift; sourceTree = SOURCE_ROOT; };
+		EB7B6C6820EFD44F14634EB2 /* SpeechRecordProbeMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpeechRecordProbeMath.swift; path = ../../plugins/node-nearby/ios/SpeechRecordProbeMath.swift; sourceTree = SOURCE_ROOT; };
+		829D59BD74A30233733FFF09 /* StorageRecords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StorageRecords.swift; path = ../../plugins/node-nearby/ios/StorageRecords.swift; sourceTree = SOURCE_ROOT; };
+		B75833E208EBD0B1619BA97E /* WorkspaceAppCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WorkspaceAppCatalog.swift; path = ../../plugins/node-nearby/ios/WorkspaceAppCatalog.swift; sourceTree = SOURCE_ROOT; };
+		CD8D6E24EA1342680DEDE11F /* ActivityCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ActivityCore.swift; path = ../../plugins/step-counter/ios/ActivityCore.swift; sourceTree = SOURCE_ROOT; };
+		49123A1D20143681F401FF8E /* kernel.debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = kernel.debug.xcconfig; path = Generated/channels/kernel.debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		8C68D3DF4DAA147637A2FDD2 /* kernel.debug.keyboard.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = kernel.debug.keyboard.xcconfig; path = Generated/channels/kernel.debug.keyboard.xcconfig; sourceTree = SOURCE_ROOT; };
+		D330B32B59BF6B041930EC4D /* kernel.release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = kernel.release.xcconfig; path = Generated/channels/kernel.release.xcconfig; sourceTree = SOURCE_ROOT; };
+		4A5319AB8B26238DE6603116 /* kernel.release.keyboard.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = kernel.release.keyboard.xcconfig; path = Generated/channels/kernel.release.keyboard.xcconfig; sourceTree = SOURCE_ROOT; };
+		D9B755C16111711116DB58D4 /* ios-oss-x-sideload.debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ios-oss-x-sideload.debug.xcconfig; path = Generated/channels/ios-oss-x-sideload.debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		35DEA558323CF5B0D0F2155E /* ios-oss-x-sideload.debug.keyboard.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ios-oss-x-sideload.debug.keyboard.xcconfig; path = Generated/channels/ios-oss-x-sideload.debug.keyboard.xcconfig; sourceTree = SOURCE_ROOT; };
+		1A872952B8AF703CD9F1B92A /* ios-oss-x-sideload.release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ios-oss-x-sideload.release.xcconfig; path = Generated/channels/ios-oss-x-sideload.release.xcconfig; sourceTree = SOURCE_ROOT; };
+		C6AE3030B3D65A38062E6B9C /* ios-oss-x-sideload.release.keyboard.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = ios-oss-x-sideload.release.keyboard.xcconfig; path = Generated/channels/ios-oss-x-sideload.release.keyboard.xcconfig; sourceTree = SOURCE_ROOT; };
+		0B2055319D46D0CC800A589E /* ios-oss-x-sideload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ios-oss-x-sideload.swift; path = Generated/register/ios-oss-x-sideload.swift; sourceTree = SOURCE_ROOT; };
+/* END APPLE CHANNEL FILE REFS */
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000040 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000011 /* WebKit.framework in Frameworks */,
+				1204E8D8E8856F8137C8E0BA /* libPods-Sepzok.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A100000000000000000000F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0361195448F5E16E15BC9DA0 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				0ADED7CEACFD942A86CDD94B /* Pods-Sepzok.debug.xcconfig */,
+				B822B34F0898418D83ACDF29 /* Pods-Sepzok.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000050 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000051 /* Sepzok */,
+				A100000000000000000000E5 /* SepzokKeyboard */,
+				A10000000000000000000052 /* Frameworks */,
+				A10000000000000000000053 /* Products */,
+				0361195448F5E16E15BC9DA0 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000051 /* Sepzok */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000021 /* AppDelegate.swift */,
+				A10000000000000000000033 /* SceneDelegate.swift */,
+				A1000000000000000000002F /* Info.plist */,
+				A100000000000000000000FB /* PrivacyInfo.xcprivacy */,
+				A10000000000000000000030 /* Assets.xcassets */,
+				A10000000000000000000054 /* Shell */,
+				A10000000000000000000055 /* Gateway */,
+				A10000000000000000000057 /* Alert */,
+				A10000000000000000000058 /* Store */,
+				A100000000000000000000E1 /* Host */,
+				A100000000000000000000E3 /* Ime */,
+				A100000000000000000000E4 /* OnDevice */,
+				A200000000000000000000A3 /* Ads */,
+/* BEGIN APPLE CHANNEL GROUP REF */
+				F1A45F42FBC0341BD7BA2735 /* ChannelPlugins */,
+/* END APPLE CHANNEL GROUP REF */
+				A100000000000000000000B0 /* Sepzok.entitlements */,
+				A10000000000000000000031 /* www */,
+			);
+			path = Sepzok;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000052 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000032 /* WebKit.framework */,
+				253C5FD0F0B5D1F0D07C6E7A /* libPods-Sepzok.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000053 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000020 /* Sepzok.app */,
+				A100000000000000000000B4 /* SepzokKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000054 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000022 /* RootViewController.swift */,
+				A10000000000000000000023 /* AssetSchemeHandler.swift */,
+				A10000000000000000000024 /* BridgeScript.swift */,
+				A100000000000000000000E7 /* EmuDevSession.swift */,
+				A100000000000000000000E0 /* ChannelBoot.swift */,
+/* BEGIN APPLE SHELL REFS */
+				2B41343B1D13E40CA887104D /* AuthSurface.swift */,
+				E4F0FB5C0BFEE2787C066348 /* StoreSurface.swift */,
+/* END APPLE SHELL REFS */
+				A10000000000000000000034 /* ShellRpc.swift */,
+				A10000000000000000000035 /* OrientationBridge.swift */,
+				A10000000000000000000036 /* LocaleBridge.swift */,
+				A10000000000000000000037 /* ShareBridge.swift */,
+				A10000000000000000000038 /* PinShortcutBridge.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000055 /* Gateway */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000025 /* GatewayCore.swift */,
+				A10000000000000000000026 /* GatewayModels.swift */,
+				A10000000000000000000027 /* GatewayStore.swift */,
+				A10000000000000000000028 /* GatewayPolicy.swift */,
+				A10000000000000000000029 /* GatewayRateLimit.swift */,
+				A1000000000000000000002A /* GatewayAudit.swift */,
+				A1000000000000000000002B /* HttpInvoker.swift */,
+				A1000000000000000000005F /* ChatProtocols.swift */,
+				A1000000000000000000002C /* McpHttpClient.swift */,
+				A1000000000000000000004A /* ProviderIndex.swift */,
+				A1000000000000000000004C /* OfficialIds.swift */,
+				A1000000000000000000002E /* KeychainHelper.swift */,
+			);
+			path = Gateway;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000057 /* Alert */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Alert;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000058 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000003D /* DataStoreCore.swift */,
+				A1000000000000000000003E /* SecureStoreCore.swift */,
+				A1000000000000000000003F /* PublicFileStore.swift */,
+				A10000000000000000000041 /* UserFileStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		A100000000000000000000E1 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				A100000000000000000000A2 /* ClipboardCore.swift */,
+				A100000000000000000000A3 /* DeviceCore.swift */,
+				A100000000000000000000A4 /* PermissionCore.swift */,
+				A100000000000000000000A5 /* SpeechRecordCore.swift */,
+				A100000000000000000000A6 /* HostHttpCore.swift */,
+				A100000000000000000000A7 /* AppLogCore.swift */,
+				A100000000000000000000A8 /* NetworkAuditCore.swift */,
+				A100000000000000000000A9 /* TaskKeepAliveCore.swift */,
+				A100000000000000000000B6 /* MotionCore.swift */,
+				A100000000000000000000B7 /* NativeCrashLog.swift */,
+				A100000000000000000000B8 /* MemoryInfoCore.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		A100000000000000000000E3 /* Ime */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Ime;
+			sourceTree = "<group>";
+		};
+		A100000000000000000000E4 /* OnDevice */ = {
+			isa = PBXGroup;
+			children = (
+				A100000000000000000000AF /* OnDeviceStubCores.swift */,
+			);
+			path = OnDevice;
+			sourceTree = "<group>";
+		};
+		A100000000000000000000E5 /* SepzokKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				A100000000000000000000B2 /* Info.plist */,
+				A100000000000000000000B3 /* SepzokKeyboard.entitlements */,
+			);
+			path = SepzokKeyboard;
+			sourceTree = "<group>";
+		};
+		A200000000000000000000A3 /* Ads */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Ads;
+			sourceTree = "<group>";
+		};
+/* BEGIN APPLE CHANNEL GROUP */
+		F1A45F42FBC0341BD7BA2735 /* ChannelPlugins */ = {
+			isa = PBXGroup;
+			children = (
+				475B68C853F313B58B3CAE7B /* DeepSeekPreset.swift */,
+				44A3C8E9B3F441A2509D74CC /* AnthropicWire.swift */,
+				92FD6985A8501996C8652FC9 /* OpenAiWire.swift */,
+				6825B1116A2BBAEC085DD5A2 /* IosRemindCore.swift */,
+				EE1EEC4B4781A796F95153E1 /* AlertCore.swift */,
+				6ECF56655C93981E34B0264B /* CastDisplayBoot.swift */,
+				89FF51302C207E5820346C25 /* DisplayLanCore.swift */,
+				7C61EF46DE959EDA394BE6BD /* DisplayRooms.swift */,
+				DFCAA2DF833EC5BFBA6643D2 /* ImeCore.swift */,
+				B7C7C4030BE8CE1DA20A71F2 /* KeyboardViewController.swift */,
+				7A004EEE1EE5F15B43E54BC6 /* ImeStore.swift */,
+				75A8CB8EFADF3674B13CB483 /* LanCore.swift */,
+				6302FF810B6FF32F8B3F85ED /* LanRoomsBoot.swift */,
+				37E64CE2460051BB95A43F04 /* WsTextConnection.swift */,
+				F76624D45B149AAD3A4F3735 /* NearbyTransferBoot.swift */,
+				FF0656951B6A292D6652E77F /* PackageTransferCore.swift */,
+				63D5076297865158A1395C8D /* CapabilityRegistry.swift */,
+				1E020D6CCEEF8A09E8A819C5 /* CapabilityVerdict.swift */,
+				1B6490A9C2E3A7B4817E5A09 /* DeliveryCache.swift */,
+				8FC5DE5BD70371355A024ADA /* MineHostCapabilityMesh.swift */,
+				DD4F3638578985F1BA5C7A2A /* NodeMeshBoot.swift */,
+				F17651890E2DF002071D5D5F /* SessionDataHttp.swift */,
+				2CEDB58F4A4D9829189A0359 /* SlotAlias.swift */,
+				92327C0020F70FFD7DE49635 /* LanAddress.swift */,
+				974D6C4F116F42F29B902D39 /* MineClaimBroker.swift */,
+				99122A15A3048FB469D77085 /* NearbyReplicaBoot.swift */,
+				AF7948263DF33A02D7FB2FEB /* OapBeacon.swift */,
+				DB66289B7EE8B8687B62812D /* OapBleLink.swift */,
+				12D89645A8911BA0B4C4A392 /* OapBleWire.swift */,
+				14958A174350F86A08ACF7B0 /* OpenAppReplicaRpc.swift */,
+				74A954BDD56C7B16DC21EC5C /* PackageStore.swift */,
+				512932D4594FF6A0AD99B836 /* PairBroker.swift */,
+				CC7FBE6504F22288F28D0DE5 /* ReplicaClient.swift */,
+				BE86635608526DD9C17FDF97 /* ReplicaHost.swift */,
+				FA1E68B62CE99CB45C396F97 /* ReplicaHttp.swift */,
+				EB7B6C6820EFD44F14634EB2 /* SpeechRecordProbeMath.swift */,
+				829D59BD74A30233733FFF09 /* StorageRecords.swift */,
+				B75833E208EBD0B1619BA97E /* WorkspaceAppCatalog.swift */,
+				CD8D6E24EA1342680DEDE11F /* ActivityCore.swift */,
+				49123A1D20143681F401FF8E /* kernel.debug.xcconfig */,
+				8C68D3DF4DAA147637A2FDD2 /* kernel.debug.keyboard.xcconfig */,
+				D330B32B59BF6B041930EC4D /* kernel.release.xcconfig */,
+				4A5319AB8B26238DE6603116 /* kernel.release.keyboard.xcconfig */,
+				D9B755C16111711116DB58D4 /* ios-oss-x-sideload.debug.xcconfig */,
+				35DEA558323CF5B0D0F2155E /* ios-oss-x-sideload.debug.keyboard.xcconfig */,
+				1A872952B8AF703CD9F1B92A /* ios-oss-x-sideload.release.xcconfig */,
+				C6AE3030B3D65A38062E6B9C /* ios-oss-x-sideload.release.keyboard.xcconfig */,
+				0B2055319D46D0CC800A589E /* ios-oss-x-sideload.swift */,
+			);
+			name = ChannelPlugins;
+			sourceTree = "<group>";
+		};
+/* END APPLE CHANNEL GROUP */
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000060 /* Sepzok */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000070 /* Build configuration list for PBXNativeTarget "Sepzok" */;
+			buildPhases = (
+				23CB2A6DEE66A18D7B0D5BF0 /* [CP] Check Pods Manifest.lock */,
+				A10000000000000000000061 /* Sources */,
+				A10000000000000000000040 /* Frameworks */,
+				A10000000000000000000062 /* Resources */,
+				F20000000000000000000001 /* Embed Fusion Auth */,
+				A100000000000000000000F4 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sepzok;
+			productName = Sepzok;
+			productReference = A10000000000000000000020 /* Sepzok.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A100000000000000000000F0 /* SepzokKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A100000000000000000000F7 /* Build configuration list for PBXNativeTarget "SepzokKeyboard" */;
+			buildPhases = (
+				A100000000000000000000F1 /* Sources */,
+				A100000000000000000000F2 /* Frameworks */,
+				A100000000000000000000F3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SepzokKeyboard;
+			productName = SepzokKeyboard;
+			productReference = A100000000000000000000B4 /* SepzokKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000080 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1700;
+				LastUpgradeCheck = 1700;
+				TargetAttributes = {
+					A10000000000000000000060 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000071 /* Build configuration list for PBXProject "Sepzok" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000050;
+			productRefGroup = A10000000000000000000053 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000060 /* Sepzok */,
+				A100000000000000000000F0 /* SepzokKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000062 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000F /* Assets.xcassets in Resources */,
+				A100000000000000000000FA /* PrivacyInfo.xcprivacy in Resources */,
+				A10000000000000000000010 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A100000000000000000000F3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		23CB2A6DEE66A18D7B0D5BF0 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Sepzok-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F20000000000000000000001 /* Embed Fusion Auth */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/embed-channel-extra.sh",
+			);
+			name = "Embed Channel Extra";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/scripts/embed-channel-extra.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* AppDelegate.swift in Sources */,
+				A10000000000000000000012 /* SceneDelegate.swift in Sources */,
+				A10000000000000000000002 /* RootViewController.swift in Sources */,
+				A10000000000000000000003 /* AssetSchemeHandler.swift in Sources */,
+				A10000000000000000000004 /* BridgeScript.swift in Sources */,
+				A100000000000000000000E8 /* EmuDevSession.swift in Sources */,
+				A100000000000000000000E6 /* ChannelBoot.swift in Sources */,
+				A10000000000000000000013 /* ShellRpc.swift in Sources */,
+				A10000000000000000000014 /* OrientationBridge.swift in Sources */,
+				A10000000000000000000015 /* LocaleBridge.swift in Sources */,
+				A10000000000000000000016 /* ShareBridge.swift in Sources */,
+				A10000000000000000000017 /* PinShortcutBridge.swift in Sources */,
+				A10000000000000000000005 /* GatewayCore.swift in Sources */,
+				A10000000000000000000006 /* GatewayModels.swift in Sources */,
+				A10000000000000000000007 /* GatewayStore.swift in Sources */,
+				A10000000000000000000008 /* GatewayPolicy.swift in Sources */,
+				A10000000000000000000009 /* GatewayRateLimit.swift in Sources */,
+				A1000000000000000000000A /* GatewayAudit.swift in Sources */,
+				A1000000000000000000000B /* HttpInvoker.swift in Sources */,
+				A1000000000000000000005E /* ChatProtocols.swift in Sources */,
+				A1000000000000000000000C /* McpHttpClient.swift in Sources */,
+				A1000000000000000000004B /* ProviderIndex.swift in Sources */,
+				A1000000000000000000004D /* OfficialIds.swift in Sources */,
+				A1000000000000000000000E /* KeychainHelper.swift in Sources */,
+				A1000000000000000000001C /* DataStoreCore.swift in Sources */,
+				A1000000000000000000001D /* SecureStoreCore.swift in Sources */,
+				A1000000000000000000001E /* PublicFileStore.swift in Sources */,
+				A1000000000000000000001F /* UserFileStore.swift in Sources */,
+				A100000000000000000000C2 /* ClipboardCore.swift in Sources */,
+				A100000000000000000000C3 /* DeviceCore.swift in Sources */,
+				A100000000000000000000C4 /* PermissionCore.swift in Sources */,
+				A100000000000000000000C5 /* SpeechRecordCore.swift in Sources */,
+				A100000000000000000000C6 /* HostHttpCore.swift in Sources */,
+				A100000000000000000000C7 /* AppLogCore.swift in Sources */,
+				A100000000000000000000C8 /* NetworkAuditCore.swift in Sources */,
+				A100000000000000000000C9 /* TaskKeepAliveCore.swift in Sources */,
+				A100000000000000000000D4 /* MotionCore.swift in Sources */,
+				A100000000000000000000D5 /* NativeCrashLog.swift in Sources */,
+				A100000000000000000000D6 /* MemoryInfoCore.swift in Sources */,
+				A100000000000000000000CF /* OnDeviceStubCores.swift in Sources */,
+/* BEGIN APPLE CHANNEL SOURCES */
+				E9FCFCB16BC337D242553976 /* AuthSurface.swift in Sources */,
+				7FB6BD834F6113A1C3360781 /* StoreSurface.swift in Sources */,
+				2B2D7C9077B7B799091A3618 /* DeepSeekPreset.swift in Sources */,
+				C15C3DFAEA42DDAE966E26ED /* AnthropicWire.swift in Sources */,
+				338CC1F03D7C7FDA63C087E1 /* OpenAiWire.swift in Sources */,
+				7697FF6A327509FBC98E1507 /* IosRemindCore.swift in Sources */,
+				7BE930239292C7A17CD2D318 /* AlertCore.swift in Sources */,
+				F65D7EB2B67BEA33FDD657AA /* CastDisplayBoot.swift in Sources */,
+				6683324C01B7A37A4E542E99 /* DisplayLanCore.swift in Sources */,
+				2694780A3B1FEE9519CFBA97 /* DisplayRooms.swift in Sources */,
+				E1EEF83D64E4985A5C74CCF9 /* ImeCore.swift in Sources */,
+				FEE3AA4AEF70C71571EC8BAE /* KeyboardViewController.swift in Sources */,
+				70D55478B9057BDA1CFF7364 /* ImeStore.swift in Sources */,
+				BCEEA15F8029DE7FF01DF115 /* LanCore.swift in Sources */,
+				24A0DCF41801735871B91641 /* LanRoomsBoot.swift in Sources */,
+				505D12D22E6A33BC6A87684F /* WsTextConnection.swift in Sources */,
+				1C2201FD566D7CDCB56F0393 /* NearbyTransferBoot.swift in Sources */,
+				FE77A0FEF1288D83917A90DF /* PackageTransferCore.swift in Sources */,
+				1AF4A60326E7E804EAB12AC4 /* CapabilityRegistry.swift in Sources */,
+				856AA7627EA47C763C83739D /* CapabilityVerdict.swift in Sources */,
+				B7EBFF4A630C42FEB291243A /* DeliveryCache.swift in Sources */,
+				A487F833E9C531923535528B /* MineHostCapabilityMesh.swift in Sources */,
+				A69FEAA8F5AE514D1495849F /* NodeMeshBoot.swift in Sources */,
+				E4DCFA08B01FB6E25FAF8794 /* SessionDataHttp.swift in Sources */,
+				9A296D5A1C458AB09843E63E /* SlotAlias.swift in Sources */,
+				5111D39F6DF7221BCB68C686 /* LanAddress.swift in Sources */,
+				51917DD7B1EDE3BEBD49908F /* MineClaimBroker.swift in Sources */,
+				234E0A0AE7CD8B479AEFD622 /* NearbyReplicaBoot.swift in Sources */,
+				304DB8B2483550BCE3686929 /* OapBeacon.swift in Sources */,
+				D30D338C5252E51C94F5B52B /* OapBleLink.swift in Sources */,
+				78D9253C0057D2450CC8FA3D /* OapBleWire.swift in Sources */,
+				DDA39F3F52210197A1882D62 /* OpenAppReplicaRpc.swift in Sources */,
+				E481B71193D29DD5943CF358 /* PackageStore.swift in Sources */,
+				4F6B3A064700D4010684443A /* PairBroker.swift in Sources */,
+				591D6ABD60AB0CCF96C5B42D /* ReplicaClient.swift in Sources */,
+				D5A8C0F45E8D86676A870824 /* ReplicaHost.swift in Sources */,
+				4F0E66F67799775FF449E622 /* ReplicaHttp.swift in Sources */,
+				076B11E90A3A2B4511F7E433 /* SpeechRecordProbeMath.swift in Sources */,
+				F029B8535C83D26B1E55FC04 /* StorageRecords.swift in Sources */,
+				CC4E04157BF295250A11EBE1 /* WorkspaceAppCatalog.swift in Sources */,
+				5FB0CD04B5AA9090D0DC46BC /* ActivityCore.swift in Sources */,
+				B595870BF14F3DF2DD82838E /* ios-oss-x-sideload.swift in Sources */,
+/* END APPLE CHANNEL SOURCES */
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A100000000000000000000F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+/* BEGIN APPLE CHANNEL KEYBOARD SOURCES */
+				C2634C2B4A4EFA63621AE555 /* KeyboardViewController.swift in Sources */,
+				8F2927B1F2915DB38043BB33 /* ImeStore.swift in Sources */,
+/* END APPLE CHANNEL KEYBOARD SOURCES */
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A100000000000000000000F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A100000000000000000000F0 /* SepzokKeyboard */;
+			targetProxy = A100000000000000000000F6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000090 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A10000000000000000000091 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A100000000000000000000F8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8C68D3DF4DAA147637A2FDD2 /* kernel.debug.keyboard.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SepzokKeyboard/SepzokKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SepzokKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID).keyboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A100000000000000000000F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A5319AB8B26238DE6603116 /* kernel.release.keyboard.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SepzokKeyboard/SepzokKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SepzokKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID).keyboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* BEGIN APPLE CHANNEL CONFIGS */
+		881DFE63ACB9C0B97BC646BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 49123A1D20143681F401FF8E /* kernel.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sepzok/Sepzok.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sepzok/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B6C91040C323FB0EB189F51E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D330B32B59BF6B041930EC4D /* kernel.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sepzok/Sepzok.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sepzok/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		313B20BC98347C252AD6D86E /* Debug-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D9B755C16111711116DB58D4 /* ios-oss-x-sideload.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sepzok/Sepzok.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Debug-ios-oss-x-sideload";
+		};
+		B01722E5C58B515E1A243AF7 /* Debug-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = "Debug-ios-oss-x-sideload";
+		};
+		788518D817FF9CB85A8FEB71 /* Debug-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 35DEA558323CF5B0D0F2155E /* ios-oss-x-sideload.debug.keyboard.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SepzokKeyboard/SepzokKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SepzokKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID).keyboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Debug-ios-oss-x-sideload";
+		};
+		488DF010610EC3BB807FEF39 /* Release-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1A872952B8AF703CD9F1B92A /* ios-oss-x-sideload.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Sepzok/Sepzok.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Release-ios-oss-x-sideload";
+		};
+		CC08DA56073B8652DFAC645E /* Release-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = "Release-ios-oss-x-sideload";
+		};
+		FBD90ACD101BE8784E32372D /* Release-ios-oss-x-sideload */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6AE3030B3D65A38062E6B9C /* ios-oss-x-sideload.release.keyboard.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SepzokKeyboard/SepzokKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 366;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SepzokKeyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.366;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEPZOK_HOST_BUNDLE_ID).keyboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Release-ios-oss-x-sideload";
+		};
+/* END APPLE CHANNEL CONFIGS */
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000070 /* Build configuration list for PBXNativeTarget "Sepzok" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881DFE63ACB9C0B97BC646BB /* Debug */,
+				B6C91040C323FB0EB189F51E /* Release */,
+				313B20BC98347C252AD6D86E /* Debug-ios-oss-x-sideload */,
+				488DF010610EC3BB807FEF39 /* Release-ios-oss-x-sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000071 /* Build configuration list for PBXProject "Sepzok" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000090 /* Debug */,
+				A10000000000000000000091 /* Release */,
+				B01722E5C58B515E1A243AF7 /* Debug-ios-oss-x-sideload */,
+				CC08DA56073B8652DFAC645E /* Release-ios-oss-x-sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A100000000000000000000F7 /* Build configuration list for PBXNativeTarget "SepzokKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A100000000000000000000F8 /* Debug */,
+				A100000000000000000000F9 /* Release */,
+				788518D817FF9CB85A8FEB71 /* Debug-ios-oss-x-sideload */,
+				FBD90ACD101BE8784E32372D /* Release-ios-oss-x-sideload */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000080 /* Project object */;
+}

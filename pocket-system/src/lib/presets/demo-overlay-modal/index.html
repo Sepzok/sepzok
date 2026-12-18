@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light" />
+  <title>居中弹层</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="mast">
+      <div>
+        <p class="brand">居中弹层</p>
+        <p class="tagline">矮屏上也露出版钮</p>
+      </div>
+      <span class="pill is-ok">预览</span>
+    </header>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <section class="stage">
+      <p class="stage-kicker">舞台</p>
+      <h1 class="stage-title">先看开局面板</h1>
+      <p class="stage-lead">设置里没有单独一项。矮屏上也要完整露出「开始」。</p>
+      <p class="result" id="score">还没开始。</p>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-again">再看一次开局面板</button>
+    </section>
+    <footer class="colophon">居中弹层 · 数据只在本机</footer>
+  </div>
+  <div id="start" class="overlay">
+    <div class="overlay-center">
+      <div class="panel">
+        <div class="panel-body">
+          <h2 class="panel-title">开局面板</h2>
+          <p class="panel-lead">短横屏也要把按钮留在画面里。可以说「开始面板要完整露出来」。</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary btn-block" id="btn-go">开始</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./main.js"></script>
+</body>
+</html>
