@@ -6,6 +6,10 @@ Build small web apps in plain language and run them in a sandbox. Sepzok combine
 
 [下载社区版 · Download](https://github.com/Sepzok/sepzok/releases/latest) · [中文上手](README.zh-CN.md) · [Android build](pocket-system/README.md#android-debug-build) · [Plugin API](pocket-system/docs/plugin-contract/README.md) · [Security](SECURITY.md)
 
+[![Four buttons. One band. Watch the 22-second film](https://en.sepzok.com/promo/tap-band/cover-en.jpg)](https://en.sepzok.com/projects.html?lang=en#tap-band)
+
+[Watch Tap Band · 22 seconds](https://en.sepzok.com/projects.html?lang=en#tap-band) · [Play the four instruments](https://en.sepzok.com/promo/tap-band/play.html?lang=en)
+
 ## Try it without building
 
 Download **sepzok-web.zip** from [Releases](https://github.com/Sepzok/sepzok/releases/latest). Unzip it and run this command inside the extracted folder with Python 3:
