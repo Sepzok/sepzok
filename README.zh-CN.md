@@ -2,6 +2,10 @@
 
 用自然语言制作计时器、购物清单、记账工具等轻应用。仓库包含网页端、Android 宿主、插件和渠道清单。[English](README.md)
 
+[![四个按键，一支乐队 · 播放 22 秒短片](https://sepzok.com/promo/tap-band/cover-zh.jpg)](https://sepzok.com/projects.html?lang=zh#tap-band)
+
+[看短片 · 22 秒](https://sepzok.com/projects.html?lang=zh#tap-band) · [亲手试试这支乐队](https://sepzok.com/promo/tap-band/play.html?lang=zh)
+
 ## 不编译，直接试用
 
 1. 在[下载页](https://github.com/Sepzok/sepzok/releases/latest)选择 `sepzok-web.zip`，解压到本地。
