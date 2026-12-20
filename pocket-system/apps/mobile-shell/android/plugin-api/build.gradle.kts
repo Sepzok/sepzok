@@ -37,5 +37,5 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.1")
     testImplementation("junit:junit:4.13.2")
     // android.jar org.json is a stub under unit tests; JSONObject chains need the real impl.
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20261213")
 }
