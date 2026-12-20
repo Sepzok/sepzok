@@ -10,6 +10,7 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.OutputStream
 import java.util.UUID
 
 /**
@@ -52,6 +53,8 @@ class PublicFileStore(
         synchronized(lock) {
             session?.let { abandon(it) }
             val dir = File(context.cacheDir, TEMP_DIR).apply { mkdirs() }
+            val pending = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) pendingDirectory() else null
+            prepareDirectory(dir, pending)
             val temp = File(dir, "${UUID.randomUUID()}-$name")
             FileOutputStream(temp).use { }
             val next =
@@ -60,6 +63,7 @@ class PublicFileStore(
                     name = name,
                     mime = mime,
                     temp = temp,
+                    backup = body.optBoolean("backupZip", false) && mime == "application/zip" && name.endsWith(".zip"),
                 )
             session = next
             return JSONObject().put("id", next.id)
@@ -84,10 +88,16 @@ class PublicFileStore(
         synchronized(lock) {
             val current = session ?: throw PublicFileException(404, "保存会话已结束")
             if (current.id != id) throw PublicFileException(404, "保存会话已结束")
-            if (current.bytes + bytes.size > MAX_TOTAL_BYTES) {
+            val next = current.bytes + bytes.size
+            if (current.temp.length() != current.bytes) {
                 abandon(current)
                 session = null
-                throw PublicFileException(413, "文件太大")
+                throw PublicFileException(500, "临时文件不完整，请重新导出")
+            }
+            if (!fits(next, current.backup, current.temp.usableSpace, bytes.size)) {
+                abandon(current)
+                session = null
+                throw PublicFileException(413, if (current.backup) "空间不足，请分批导出" else "文件太大")
             }
             FileOutputStream(current.temp, true).use { it.write(bytes) }
             current.bytes += bytes.size
@@ -128,6 +138,9 @@ class PublicFileStore(
         return JSONObject().put("ok", true)
     }
 
+    private fun pendingDirectory() =
+        File(File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), FOLDER), ".sepzok-publish")
+
     private fun publish(current: Session) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val values = ContentValues()
@@ -145,11 +158,13 @@ class PublicFileStore(
                 ) ?: throw PublicFileException(500, "存不到这台手机")
             try {
                 context.contentResolver.openOutputStream(uri)?.use { out ->
-                    FileInputStream(current.temp).use { it.copyTo(out) }
+                    copyChecked(current.temp, current.bytes, out)
                 } ?: throw PublicFileException(500, "存不到这台手机")
                 val done = ContentValues()
                 done.put(MediaStore.MediaColumns.IS_PENDING, 0)
-                context.contentResolver.update(uri, done, null, null)
+                if (context.contentResolver.update(uri, done, null, null) != 1) {
+                    throw PublicFileException(500, "存不到这台手机")
+                }
             } catch (e: Throwable) {
                 try {
                     context.contentResolver.delete(uri, null, null)
@@ -164,8 +179,14 @@ class PublicFileStore(
         if (!dir.exists() && !dir.mkdirs()) {
             throw PublicFileException(500, "存不到这台手机")
         }
-        FileInputStream(current.temp).use { input ->
-            FileOutputStream(File(dir, current.name)).use { input.copyTo(it) }
+        val staging = pendingDirectory()
+        if (!staging.exists() && !staging.mkdirs()) throw PublicFileException(500, "存不到这台手机")
+        val pending = File.createTempFile(".sepzok-", ".tmp", staging)
+        try {
+            FileOutputStream(pending).use { copyChecked(current.temp, current.bytes, it) }
+            if (!pending.renameTo(File(dir, current.name))) throw PublicFileException(500, "存不到这台手机")
+        } finally {
+            pending.delete()
         }
     }
 
@@ -181,6 +202,7 @@ class PublicFileStore(
         val name: String,
         val mime: String,
         val temp: File,
+        val backup: Boolean,
         var bytes: Long = 0,
     )
 
@@ -201,6 +223,30 @@ class PublicFileStore(
         const val TEMP_DIR = "public-save"
         const val MAX_CHUNK_BYTES = 256 * 1024
         const val MAX_TOTAL_BYTES = 64L * 1024 * 1024
+
+        private var prepared = false
+
+        // The first session after process death reclaims abandoned transfers.
+        // Subsequent sessions must not unlink files still being published.
+        @Synchronized
+        internal fun prepareDirectory(dir: File, pending: File?) {
+            if (prepared) return
+            dir.listFiles()?.filter { it.isFile }?.forEach { it.delete() }
+            pending?.listFiles()?.filter { it.isFile && it.name.startsWith(".sepzok-") && it.name.endsWith(".tmp") }
+                ?.forEach { it.delete() }
+            prepared = true
+        }
+
+        internal fun fits(next: Long, backup: Boolean, free: Long, incoming: Int): Boolean {
+            // Downloads may share the cache volume. Reserve a second copy for publication.
+            return if (backup) next < 0xffffffffL && free >= next + incoming else next <= MAX_TOTAL_BYTES
+        }
+
+        internal fun copyChecked(file: File, expected: Long, output: OutputStream) {
+            if (file.length() != expected || FileInputStream(file).use { it.copyTo(output) } != expected) {
+                throw PublicFileException(500, "临时文件不完整，请重新导出")
+            }
+        }
 
         fun sanitizeFileName(raw: String): String {
             val base =

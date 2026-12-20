@@ -99,6 +99,16 @@ describe('lightAppCapabilityMap', () => {
     )
   })
 
+  it('maps sepzok-store to the light-app space', () => {
+    assert.deepEqual(
+      hostSpacesForCapabilityRequest({
+        connectionId: 'sepzok-store',
+        capabilities: ['store_read'],
+      }),
+      [HOST_SPACES.lightApp],
+    )
+  })
+
   it('maps sepzok-llm to llm.chat', () => {
     assert.deepEqual(
       hostSpacesForCapabilityRequest({

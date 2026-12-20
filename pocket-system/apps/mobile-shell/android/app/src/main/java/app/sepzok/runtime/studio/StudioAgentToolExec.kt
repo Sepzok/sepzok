@@ -171,8 +171,11 @@ internal object StudioAgentToolExec {
             workspace.needsTruncatedAppendPaths.remove(path)
         }
         StudioFileToolShape.applyFirstWriteReveal(workspace, path, "")
+        val hint = if (path == "db-schema.json" && !workspace.startedUsable) {
+            StudioHostBridgeContract.storeSchemaRepair(next, workspace.locale == "en")
+        } else null
         return StudioToolResult(
-            StudioCreatePlan.appendOpenItemsReceipt(
+            (hint?.let { "$it\n" } ?: "") + StudioCreatePlan.appendOpenItemsReceipt(
                 StudioAgentToolFs.withMissingHtmlIdNote(
                     StudioFileToolShape.successReceipt(
                         workspace.locale,
@@ -455,6 +458,7 @@ internal object StudioAgentToolExec {
             workspace.lastPreviewCheckOk = false
             return StudioToolResult("本轮 check_preview 已达上限（$max）。", isError = true)
         }
+        StudioHostBridgeContract.prepareStarterRecords(workspace)
         workspace.checkPreviewCount += 1
         StudioEmptyStarter.previewGate(workspace)?.let {
             workspace.lastPreviewUnsupported = false

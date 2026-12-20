@@ -80,6 +80,8 @@ export const AGENT_TOOL_DESCRIPTIONS_EN: Record<string, string> = {
     'Read one on-device record key for this light app. About 8000 characters per call; longer values are truncated. Call list_app_storage first.',
   run_data_migration:
     'Upgrade or roll back this light app’s on-device records using workspace data-schema.json and migrations/<n>.js. Omit to to reach the workspace expected format. Both up and down are required. Missing down refuses rollback and does not wipe records. Inspect with list_app_storage / read_app_storage before writing scripts.',
+  run_db_migration:
+    'Preview an upgrade without modifying this light app’s object store using workspace db-schema.json and db-migrations/<n>.js (APP_DB_MIGRATIONS). Omit to to reach the workspace expected format. The target must match the manifest. Do not use run_data_migration for the object store.',
   list_app_versions:
     'List previous on-device editions of this light app (no file bodies). Restore with restore_app_version.',
   restore_app_version:
@@ -271,6 +273,9 @@ export const AGENT_TOOL_PARAM_DESCRIPTIONS_EN: Record<string, Record<string, str
   },
   run_data_migration: {
     to: 'Target format integer. Omit to use workspace data-schema.json',
+  },
+  run_db_migration: {
+    to: 'Target object-store format integer. Omit to use workspace db-schema.json',
   },
   restore_app_version: {
     versionId: 'Version id from list_app_versions',

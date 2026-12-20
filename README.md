@@ -20,6 +20,12 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 
 Open [localhost](http://127.0.0.1:4173/). On Windows use `py -3` in place of `python3`. Stop the server with Ctrl+C. To see a small app without an API key, open `counter.html` beside the site folder. It runs on its own without a server. The release includes SHA-256 checksums.
 
+### Try the object store without a model
+
+Open **Discover → Create a sample notebook**. Save a note with a small text file, reload the page and reopen **随手记**. Each new notebook has its own data. The static build stores it in IndexedDB for this browser and origin. Use the same host and port when you come back.
+
+[Build with records.js](pocket-system/docs/records.md) · [中文对象库指南](pocket-system/docs/records.zh-CN.md) · [Notebook source](pocket-system/examples/notes.sepzok.json)
+
 ## Build from source
 
 Use Node.js 22, npm, Git and Bash on macOS, Linux or WSL. Clone once with symlinks enabled. The host, plugins and channels are included. Use Git for development because the checks read its index. GitHub's automatic source ZIP does not include that index.
@@ -29,6 +35,8 @@ git clone https://github.com/Sepzok/sepzok.git
 cd sepzok/pocket-system
 npm ci
 SEPZOK_PLUGIN_LOCK_VERIFY=1 npm run plugin:check
+npm run test:records
+npm run build:oss-x
 npm run dev:oss-x
 ```
 

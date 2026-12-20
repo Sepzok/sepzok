@@ -108,6 +108,7 @@ export const libraryZh: Record<string, string> = {
 
   // ── Menus ─────────────────────────────────────────────────────────────
   'library.menu.nearby': '附近互传',
+  'library.menu.newNotesExample': '新建随手记示例',
   'library.menu.importFile': '导入文件',
   'library.menu.importClipboard': '从剪贴板导入',
 

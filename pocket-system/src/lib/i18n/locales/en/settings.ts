@@ -235,7 +235,6 @@ export const settingsEn: Record<string, string> = {
     'When on, the file will contain secrets. Do not send it to others. Turn on only if you need keys after reinstall.',
   'settings.localData.catalogTitle': 'Choose what to export',
   'settings.localData.catalogConfirm': 'Export selected',
-  'settings.localData.catalogEstimate': 'About {size}',
   'settings.localData.catalog.apps': 'Apps',
   'settings.localData.catalog.sessions': 'Chats',
   'settings.localData.catalog.journal': 'Journal',

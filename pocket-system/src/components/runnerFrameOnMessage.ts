@@ -111,6 +111,8 @@ import {
   handleFilesBridgeRequest,
   isFilesBridgeRequest,
 } from '../lib/runtime/filesBridgeHost.ts'
+import { isStoreBridgeRequest } from '../lib/runtime/storeBridgeHost.ts'
+import { respondToStore } from './runnerFrameStore.ts'
 import {
   ackCameraFrame,
   handleCameraBridgeRequest,
@@ -196,6 +198,7 @@ export type RunnerFrameOnMessageCtx = {
     | 'presetId'
     | 'files'
     | 'requestedCapabilities'
+    | 'recordContractVersion'
     | 'ports'
     | 'acceptShare'
     | 'acceptKeyboard'
@@ -1011,7 +1014,6 @@ const onMessage = (event: MessageEvent) => {
             rewriteOfficialConnectionId(c.connectionId) === 'sepzok-session',
         )
         const hasReadCap =
-          sessionReqs.length === 0 ||
           sessionReqs.some((c) =>
             (c.capabilities || []).includes('session_data'),
           ) ||
@@ -1025,9 +1027,8 @@ const onMessage = (event: MessageEvent) => {
           appId: String(ctx.appId || '').trim(),
           appName: String(ctx.title || ctx.appId || '').trim() || String(ctx.appId || ''),
           frameKey: (event.source as object) || iframeWin || {},
-          hasReadCap:
-            hasReadCap ||
-            Boolean(ctx.bridgeIntent.sessionBridge),
+          recordContractVersion: ctx.lightAppBridgeSource?.recordContractVersion,
+          hasReadCap,
           hasWriteCap,
         })
         reply(event.source, req.id, result, undefined, 'sepzok-session')
@@ -1038,6 +1039,7 @@ const onMessage = (event: MessageEvent) => {
           undefined,
           ctx.bridgeFail('host', err, ['bridge', 'session']),
           'sepzok-session',
+          (err as {code?:string})?.code,
         )
       }
     })()
@@ -1122,6 +1124,15 @@ const onMessage = (event: MessageEvent) => {
         )
       }
     })()
+    return
+  }
+
+  if (
+    ctx.bridgeIntent.storeBridge &&
+    scopedAppId &&
+    isStoreBridgeRequest(event.data)
+  ) {
+    void respondToStore(ctx, event.source, event.data, persistId || scopedAppId, reply)
     return
   }
 

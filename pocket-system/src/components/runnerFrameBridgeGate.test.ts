@@ -182,6 +182,7 @@ describe('RunnerFrame wiring', () => {
       isDetectBridgeRequest: 'sepzok-detect',
       isMediaBridgeRequest: 'sepzok-media',
       isFilesBridgeRequest: 'sepzok-files',
+      isStoreBridgeRequest: 'sepzok-store',
       isPortBridgeRequest: 'sepzap-ports',
       isLanBridgeRequest: 'sepzap-lan',
       isCapabilityBridgeRequest: 'sepzap-capability',

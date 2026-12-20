@@ -113,6 +113,7 @@ filesBridge: derivedBridges
       (body) =>
         typeof body === 'string' && body.includes('sepzok.files'),
     ),
+storeBridge: derivedBridges?.storeBridge ?? false,
 cameraBridge: derivedBridges
   ? derivedBridges.cameraBridge
   : isHostSpaceActive(HOST_SPACES.deviceMedia) &&

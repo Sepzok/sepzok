@@ -28,7 +28,10 @@ import {
 } from '../lib/discoverNav.ts'
 import { useT } from '../lib/i18n/react'
 import { installOrUpdateFromPackage } from '../lib/appsDedupe'
-import { parsePackage } from '../lib/exportImport'
+import { parsePackage, packageToApp } from '../lib/exportImport'
+import { putApp } from '../lib/db.ts'
+import { activeChannelId } from '../lib/capability/query.ts'
+import notesExample from '../../examples/notes.sepzok.json?raw'
 import { parseInstallableLightAppPackage } from '../lib/openApp/parse.ts'
 import {
   bindPopstate,
@@ -304,6 +307,22 @@ export const DiscoverView = memo(function DiscoverView({
     }
   }
 
+  const createNotesExample = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      // Install a fresh copy. Never merge a bundled example into an existing app.
+      const app = packageToApp(parsePackage(notesExample), true)
+      await putApp(app)
+      await onRefresh()
+      onOpenApp(app.id)
+    } catch (err) {
+      setError(recordAndSoftMessage(err, { kind: 'host', tags: ['discover'] }))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const pasteImport = async () => {
     setBusy(true)
     setError('')
@@ -432,6 +451,12 @@ export const DiscoverView = memo(function DiscoverView({
           <h1 className="host-page-title">{t('chrome.tab.discover')}</h1>
         </header>
         <nav className="discover-pin-actions">
+          {activeChannelId() === 'web-oss-x' && (
+            <button type="button" className="discover-pin-btn" disabled={busy}
+              data-testid="discover-records-example" onClick={() => void createNotesExample()}>
+              {t('library.menu.newNotesExample')}
+            </button>
+          )}
           {isOfficialBuiltinShelfEnabled() ? (
             <button
               type="button"

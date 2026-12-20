@@ -4,6 +4,12 @@
 
 Run the commands below in `pocket-system/` after cloning the complete repository. Use Node.js 22. The sibling channel lock refers to the Git tree of `sepzok-plugins/`. For separate external repositories, the lock continues to use their commit IDs.
 
+## Records and attachments
+
+[English guide](docs/records.md) · [中文指南](docs/records.zh-CN.md) · [Notebook example](examples/notes.sepzok.json)
+
+Run `npm run test:records` after `npm ci`. For the IndexedDB integration test, install Google Chrome and run `npm ci --prefix e2e` followed by `node --test e2e/indexed-db-vfs.test.mjs`. Run `npm run build:oss-x` for a static site in `dist/`. Serve that directory over HTTP on loopback. The static and development builds use different storage backends.
+
 ## Android debug build
 
 The Android app is the primary delivery surface; the desktop browser is for

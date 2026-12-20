@@ -91,7 +91,9 @@ class StudioToolHost(
         }
         workspace.interactPreviewCount += 1
         val timeoutMs = args.optInt("timeoutMs", 1500).coerceIn(0, 4_000)
-        val hash = StudioAppTests.interactHash(workspace)
+        StudioHostBridgeContract.prepareStarterRecords(workspace)
+        val hash = StudioAppTests.interactHash(workspace) +
+            "|permissions=" + workspace.requestedCapabilitiesJson + "|" + workspace.recordDeclaration
         val page = ensureLivePage(workspace, hash)
         val rebuilt = page.rebuilt
         val commandWait = (timeoutMs + 2_000).coerceIn(2_000, 8_000).toLong()
@@ -606,6 +608,7 @@ class StudioToolHost(
         extras: List<String>,
         testLatch: CountDownLatch?,
     ): HostBridge {
+        StudioHostBridgeContract.prepareStarterRecords(workspace)
         val bridge =
             HostBridge(
                 context = context,
@@ -648,7 +651,7 @@ class StudioToolHost(
                         val body =
                             if (mime.contains("html")) {
                                 StudioAgentHarness.inject(
-                                    raw,
+                                    StudioAgentHarness.withPreviewRecords(raw, workspace),
                                     helpers = injectHelpers,
                                     interact = injectInteract,
                                     test = injectTest,

@@ -332,6 +332,7 @@ object StudioCreatePlan {
 
     fun markMutated(workspace: StudioWorkspace, path: String? = null) {
         if (StudioPlanFiles.isPlanDoc(path)) return
+        if (path != null) workspace.pendingEditionWrites.remove(path)
         workspace.mutatedThisRun = true
         val plan = parse(workspace.createPlanJson) ?: return
         if (plan.optBoolean("editionRewritePending")) return
@@ -348,7 +349,7 @@ object StudioCreatePlan {
     fun previewPassed(workspace: StudioWorkspace): Boolean {
         val previewOk = workspace.lastPreviewCheckOk || workspace.lastPreviewUnsupported
         if (!previewOk) return false
-        if (StudioAppTests.testsFinishReason(workspace) != null) return false
+        if (finishBlockReason(workspace) != null) return false
         return StudioAppTests.gateSatisfied(
             workspace,
             requirePresent =
@@ -359,6 +360,14 @@ object StudioCreatePlan {
 
     /** Empty starter / empty voxel world remain separate. Open todo/doing items also block finish. */
     fun finishBlockReason(workspace: StudioWorkspace): String? {
+        if (workspace.pendingEditionWrites.isNotEmpty()) {
+            val files = workspace.pendingEditionWrites.joinToString(", ")
+            return if (workspace.locale == "en") {
+                "Complete the plan, retry the deferred changes to $files, then check the preview."
+            } else {
+                "$files 的修改未执行。请补全计划，重新修改这些文件，再检查预览。"
+            }
+        }
         return StudioAppTests.testsFinishReason(workspace)
     }
 

@@ -11,6 +11,43 @@ import org.junit.Test
 
 class StudioCreatePlanChecklistTest {
     @Test
+    fun numberedTasksSurviveMetadataTypoAndEmptyPlanOnUpdate() {
+        val items = JSONArray()
+            .put(JSONObject().put("id", "i1").put("label", "Add an expense").put("status", "todo"))
+            .put(JSONObject().put("id", "i2").put("label", "Show the total").put("status", "todo"))
+        val group = JSONObject().put("id", "g1").put("kind", "meta").put("items", items)
+        val args = JSONObject().put("groups", JSONArray().put(group))
+        fun workspace() = StudioWorkspace(
+            files = mutableMapOf(), entry = "index.html", name = "Expenses", description = "",
+            tools = setOf("update_create_plan"), maxCheckPreview = 3, requirePreview = true,
+            requireTests = "never", workspaceTag = "app",
+        )
+        val duplicate = JSONObject(args.toString()).put("plan", JSONArray().put("Add an expense").put("Show the total"))
+        assertFalse(StudioExtraPlanTools.normalizeChecklistArgs(duplicate).has("plan"))
+        duplicate.getJSONArray("plan").put(0, "different")
+        assertTrue(StudioExtraPlanTools.normalizeChecklistArgs(duplicate) === duplicate)
+        val initial = workspace()
+        val result = StudioExtraPlanTools.updateCreatePlan(args, initial)
+        assertFalse(result.isError)
+        assertEquals("meta", group.getString("kind"))
+        val saved = JSONObject(initial.createPlanJson!!)
+        assertEquals("region", saved.getJSONArray("groups").getJSONObject(0).getString("kind"))
+        val next = workspace().apply { createPlanJson = saved.toString() }
+        for (i in 0..1) items.getJSONObject(i).put("status", "done")
+        val update = JSONObject().put("plan", JSONArray()).put("items", items)
+        assertFalse(StudioExtraPlanTools.updateCreatePlan(update, next).isError)
+        val restored = JSONObject(next.createPlanJson!!).getJSONArray("items")
+        assertEquals(2, restored.length())
+        for (i in 0..1) assertEquals("done", restored.getJSONObject(i).getString("status"))
+        group.put("id", "meta")
+        assertTrue(StudioExtraPlanTools.normalizeChecklistArgs(args) === args)
+        group.put("id", "g1")
+        items.getJSONObject(1).put("id", "i1")
+        assertTrue(StudioExtraPlanTools.normalizeChecklistArgs(args) === args)
+        assertTrue(StudioExtraPlanTools.updateCreatePlan(JSONObject().put("plan", JSONArray()), workspace()).isError)
+    }
+
+    @Test
     fun explicitTitleSurvivesPlanWorkspaceAndReveal() {
         val workspace = StudioWorkspace(
             files = mutableMapOf(),
@@ -332,17 +369,30 @@ class StudioCreatePlanChecklistTest {
         val opened = StudioCreatePlan.openNextEdition(sealed)
         val workspace =
             StudioWorkspace(
-                files = mutableMapOf(),
+                files = mutableMapOf("index.html" to "<!doctype html><title>记花销</title><main>合计</main>"),
                 entry = "index.html",
                 name = "记花销",
                 description = "",
-                tools = setOf("update_create_plan", "write_file"),
+                tools = setOf("update_create_plan", "write_file", "edit_file", "delete_file"),
                 maxCheckPreview = 3,
                 requirePreview = true,
                 requireTests = "never",
                 workspaceTag = "app",
             )
         workspace.createPlanJson = opened.toString()
+        val write = """{"path":"ok.js","contents":"const n = 1;"}"""
+        StudioAgentTools.dispatch("write_file", write, workspace)
+        assertFalse(workspace.hasFile("ok.js"))
+        for (path in listOf("./tests/ui.js", "/tests/ui.js", "./ok.js", "/style.css", "../bad", "")) {
+            val held = StudioAgentTools.dispatch("write_file", JSONObject().put("path", path).put("contents", "body {}").toString(), workspace)
+            if (path.isEmpty() || path == "../bad") assertTrue(held.isError)
+        }
+        for (name in listOf("edit_file", "delete_file")) {
+            val result = StudioAgentTools.dispatch(name, """{"path":"typo.js"}""", workspace)
+            assertTrue(result.isError)
+            assertTrue(result.content.contains("typo.js"))
+        }
+        assertEquals(setOf("ok.js", "style.css"), workspace.pendingEditionWrites)
         val ticked =
             StudioExtraPlanTools.updateCreatePlan(
                 JSONObject()
@@ -367,5 +417,16 @@ class StudioCreatePlanChecklistTest {
         assertFalse(next.optBoolean("editionRewritePending"))
         assertTrue(StudioCreatePlan.hasUsable(next))
         assertEquals(2, StudioCreatePlan.edition(next))
+        assertTrue(StudioCreatePlan.finishBlockReason(workspace) != null)
+        StudioCreatePlan.markMutated(workspace, "tests/ui.js")
+        assertFalse(StudioCreatePlan.previewPassed(workspace))
+        val retried = StudioAgentTools.dispatch("write_file", write, workspace)
+        assertFalse(retried.content, retried.isError)
+        assertTrue(retried.content, workspace.hasFile("ok.js"))
+        assertEquals(setOf("style.css"), workspace.pendingEditionWrites)
+        assertTrue(StudioCreatePlan.finishBlockReason(workspace) != null)
+        val css = StudioAgentTools.dispatch("write_file", """{"path":"./style.css","contents":"body {}"}""", workspace)
+        assertFalse(css.content, css.isError)
+        assertTrue(StudioCreatePlan.finishBlockReason(workspace) == null)
     }
 }

@@ -50,6 +50,8 @@ internal class RunState(
     var description = input.description
     var iconJson: String? = input.iconJson
     var iconTouched = false
+    var recordDeclaration: String? = input.recordDeclaration
+    var recordContractVersion: Int? = input.recordContractVersion
     var requestedCapabilitiesJson: String? = input.requestedCapabilitiesJson
     var createPlanJson: String? = input.createPlanJson
     var quickActionsJson: String? = input.quickActionsJson

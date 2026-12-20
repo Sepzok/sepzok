@@ -182,6 +182,7 @@ export type PeerInvokeTestHooks = {
 }
 
 export type SessionDataBinding = {
+  supportsRecordV1?:boolean
   kind: 'local' | 'peer'
   peerOrigin?: string
   sessionId?: string

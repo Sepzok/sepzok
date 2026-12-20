@@ -1,10 +1,8 @@
-export type DurableBackend = 'native' | 'http' | 'memory'
+export type DurableBackend = 'native' | 'http' | 'memory' | 'indexeddb'
 
 /**
- * Web default is never OPFS. Desktop `npm run dev` / `vite preview` must use
- * HTTP → disk `sepzok-data` so third-party agents open the same folder
- * (`AGENTS.md`, `create-app.mjs`). A browser without that service stays on
- * memory and does not persist. Installed app uses native.
+ * The development server exposes sepzok-data over HTTP. The static community
+ * build uses IndexedDB without a data service. Installed apps use native storage.
  */
 export function chooseDurableBackend(input: {
   hasNative: boolean

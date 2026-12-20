@@ -246,7 +246,9 @@ internal object StudioAgentLoopWhile {
                                 entry = s.workspace.entry,
                                 name = s.workspace.name,
                                 icon = s.workspace.iconJson,
-                                requestedCapabilities = s.workspace.requestedCapabilitiesJson,
+                                recordDeclaration = s.workspace.recordDeclaration,
+                            recordContractVersion = s.workspace.recordContractVersion,
+                            requestedCapabilities = s.workspace.requestedCapabilitiesJson,
                                 appSpec = s.workspace.appSpecJson,
                             ),
                         )
@@ -569,6 +571,8 @@ internal object StudioAgentLoopWhile {
                             entry = s.workspace.entry,
                             name = s.workspace.name,
                             icon = s.workspace.iconJson,
+                            recordDeclaration = s.workspace.recordDeclaration,
+                            recordContractVersion = s.workspace.recordContractVersion,
                             requestedCapabilities = s.workspace.requestedCapabilitiesJson,
                             quickActions = s.workspace.quickActionsJson,
                             emitQuickActions =

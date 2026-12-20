@@ -196,15 +196,22 @@ export function planSessionDataHttp(
 
   const model = assertSafeSessionIdPart(String(safe.model || ''), '模型')
 
+  const modern = safe.recordContractVersion === 1 || safe.ifRevision !== undefined
+  const prefix = modern ? '/v1/records-v1/models' : '/v1/models'
+  const condition = modern ? {query:{ifRevision:String(safe.ifRevision ?? '')}} : {}
   if (verb === 'search') {
-    const domain = safe.domain
+    let domain = safe.domain
+    if (domain != null && !Array.isArray(domain)) {
+      if (typeof domain !== 'object') throw Object.assign(new Error('查询条件无效'),{code:'store_schema_mismatch'})
+      domain = Object.entries(domain).map(([key,value])=>[key,'=',value])
+    }
     const query: Record<string, string> = {}
     if (domain != null) query.domain = JSON.stringify(domain)
-    if (safe.limit != null) query.limit = String(Number(safe.limit) || 80)
-    if (safe.offset != null) query.offset = String(Number(safe.offset) || 0)
+    if (safe.limit != null) query.limit = modern ? String(safe.limit) : String(Number(safe.limit) || 80)
+    if (safe.offset != null) query.offset = modern ? String(safe.offset) : String(Number(safe.offset) || 0)
     return {
       method: 'GET',
-      path: `/v1/models/${encodeURIComponent(model)}/search`,
+      path: `${prefix}/${encodeURIComponent(model)}/search`,
       query,
       headers: {
         ...commonHeaders,
@@ -218,7 +225,7 @@ export function planSessionDataHttp(
     const id = assertSafeSessionIdPart(String(safe.id || ''), '记录')
     return {
       method: 'GET',
-      path: `/v1/models/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
+      path: `${prefix}/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
       headers: {
         ...commonHeaders,
         'x-user-id': callerId,
@@ -234,7 +241,7 @@ export function planSessionDataHttp(
         : {}
     return {
       method: 'POST',
-      path: `/v1/models/${encodeURIComponent(model)}/records`,
+      path: `${prefix}/${encodeURIComponent(model)}/records`,
       headers: {
         ...commonHeaders,
         'x-user-id': callerId,
@@ -252,7 +259,8 @@ export function planSessionDataHttp(
         : {}
     return {
       method: 'PATCH',
-      path: `/v1/models/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
+      ...condition,
+      path: `${prefix}/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
       headers: {
         ...commonHeaders,
         'x-user-id': callerId,
@@ -266,7 +274,8 @@ export function planSessionDataHttp(
     const id = assertSafeSessionIdPart(String(safe.id || ''), '记录')
     return {
       method: 'DELETE',
-      path: `/v1/models/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
+      ...condition,
+      path: `${prefix}/${encodeURIComponent(model)}/records/${encodeURIComponent(id)}`,
       headers: {
         ...commonHeaders,
         'x-user-id': callerId,
@@ -281,18 +290,26 @@ export function planSessionDataHttp(
   })
 }
 
-export async function probeSessionDataHealth(
-  fetchImpl: typeof fetch = fetch,
-): Promise<boolean> {
+export async function probeSessionDataHealth(fetchImpl: typeof fetch = fetch): Promise<boolean> {
+  return (await probeSessionDataService(fetchImpl)).ok
+}
+
+export async function probeSessionDataService(fetchImpl: typeof fetch = fetch) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 12000)
+  const offline = { ok: false, supportsRecordV1: false }
   try {
-    const res = await fetchImpl(`${SESSION_DATA_BASE}/health`, {
-      method: 'GET',
+    const res = await fetchImpl(SESSION_DATA_BASE + '/health', {
+      method: 'GET', signal: controller.signal,
     })
-    if (!res.ok) return false
-    const body = (await res.json()) as { ok?: boolean; apiVersion?: string }
-    return body?.ok === true && String(body.apiVersion || '') === '0.2'
+    if (!res.ok) return offline
+    const body = await res.json()
+    if (body?.ok !== true || body.apiVersion !== '0.2') return offline
+    return { ok: true, supportsRecordV1: body.recordContractVersion === 1 }
   } catch {
-    return false
+    return offline
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -306,24 +323,19 @@ export async function executeSessionDataHttp(
       url.searchParams.set(k, v)
     }
   }
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(),12000)
   try {
     const res = await fetchImpl(url.toString(), {
-      method: plan.method,
+      method: plan.method, signal:controller.signal,
       headers: plan.headers,
       body:
         plan.body != null && plan.method !== 'GET' && plan.method !== 'DELETE'
           ? JSON.stringify(plan.body)
           : undefined,
     })
-    let body: Record<string, unknown> = {}
-    try {
-      const parsed = await res.json()
-      if (parsed && typeof parsed === 'object') {
-        body = parsed as Record<string, unknown>
-      }
-    } catch {
-      body = {}
-    }
+    const body = await res.json()
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw Error('空间返回的数据无效')
     return { ok: res.ok, status: res.status, body }
   } catch (err) {
     return {
@@ -331,8 +343,8 @@ export async function executeSessionDataHttp(
       status: 502,
       body: {
         error: err instanceof Error ? err.message : String(err),
-        code: 'session_data_unreachable',
+        code: plan.method === 'GET' ? 'session_data_unreachable' : 'session_result_unknown',
       },
     }
-  }
+   } finally { clearTimeout(timer) }
 }

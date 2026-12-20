@@ -1,3 +1,4 @@
+import { storeSchemaRepair } from '../../hostBridgeContract.ts'
 import {
   assertClassicRuntime,
   assertScriptSyntax,
@@ -347,10 +348,13 @@ export function execWriteFile(
   if (isAppend) {
     workspace.needsTruncatedAppend.delete(p)
   }
+  const hint = p === 'db-schema.json' && !workspace.startedUsable
+    ? storeSchemaRepair(next, locale)
+    : null
   return fileToolSuccess(
     workspace,
     call,
-    withMissingHtmlIdNote(
+    (hint ? hint + '\n' : '') + withMissingHtmlIdNote(
       writeFileSuccessReceipt(p, next, {
         append: isAppend,
         existed,

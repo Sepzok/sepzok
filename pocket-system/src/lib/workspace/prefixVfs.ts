@@ -47,6 +47,11 @@ export class PrefixVfs implements Vfs {
     return this.inner.rmrf(this.wrap(dir))
   }
 
+  async commitHead(from:string,to:string,expected:string|null):Promise<boolean> {
+    if(!this.inner.commitHead)throw Error('当前环境不支持持久保存')
+    return this.inner.commitHead(this.wrap(from),this.wrap(to),expected)
+  }
+
   async rename(from: string, to: string): Promise<void> {
     return this.inner.rename(this.wrap(from), this.wrap(to))
   }

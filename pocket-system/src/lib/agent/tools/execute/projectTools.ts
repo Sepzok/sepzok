@@ -102,7 +102,7 @@ export async function execProjectAwareWriteFile(
   try {
     const before = await readProjectBody(path)
     await projectWrite(path, contents)
-    markMutated(workspace)
+    markMutated(workspace, path)
     noteTurnBodies(workspace, path, before, contents)
     workspace.readPaths.add(path)
     return {
@@ -133,7 +133,7 @@ export async function execProjectAwareEditFile(
   try {
     const before = await readProjectBody(path)
     await projectEdit(path, oldString, newString)
-    markMutated(workspace)
+    markMutated(workspace, path)
     noteTurnBodies(workspace, path, before, await readProjectBody(path))
     return {
       toolCallId: call.id,
@@ -161,7 +161,7 @@ export async function execProjectAwareDeleteFile(
   try {
     const before = await readProjectBody(path)
     await projectDelete(path)
-    markMutated(workspace)
+    markMutated(workspace, path)
     noteTurnBodies(workspace, path, before, null)
     return {
       toolCallId: call.id,

@@ -49,7 +49,7 @@ object SessionDataHttp {
         return out
     }
 
-    fun probeHealth(): Boolean {
+    fun probeHealth(requireRecordV1: Boolean = false): Boolean {
         return try {
             val conn = (URL("$BASE/health").openConnection() as HttpURLConnection)
             conn.requestMethod = "GET"
@@ -59,13 +59,17 @@ object SessionDataHttp {
             if (conn.responseCode !in 200..299) return false
             val text = conn.inputStream.bufferedReader().use { it.readText() }
             val obj = JSONObject(text)
-            obj.optBoolean("ok", false) && obj.optString("apiVersion", "") == "0.2"
+            obj.optBoolean("ok", false) && obj.optString("apiVersion", "") == "0.2" &&
+                (!requireRecordV1 || obj.opt("recordContractVersion") == 1)
         } catch (_: Exception) {
             false
         }
     }
 
     fun dispatch(method: String, body: JSONObject): JSONObject {
+        val modern = body.optInt("recordContractVersion")==1 || body.has("ifRevision")
+        val prefix = if(modern) "/v1/records-v1/models" else "/v1/models"
+        val condition = if(modern) "?ifRevision="+enc(body.optString("ifRevision","")) else ""
         val verb = method.trim()
         if (verb in REJECTED || verb.contains('/')) {
             return fail(403, "verb_rejected", "不允许的操作")
@@ -117,11 +121,20 @@ object SessionDataHttp {
                     assertSafeId(spaceId, "空间")
                     assertSafeId(model, "模型")
                     val q = linkedMapOf<String, String>()
-                    if (body.has("domain")) q["domain"] = body.get("domain").toString()
-                    if (body.has("limit")) q["limit"] = body.optInt("limit", 80).toString()
-                    if (body.has("offset")) q["offset"] = body.optInt("offset", 0).toString()
+                    if (!body.isNull("domain")) {
+                        val domain=body.get("domain")
+                        q["domain"]=when(domain) {
+                            is JSONArray -> domain.toString()
+                            is JSONObject -> JSONArray().apply {
+                                for(key in domain.keys()) put(JSONArray().put(key).put("=").put(domain.get(key)))
+                            }.toString()
+                            else -> return fail(400,"store_schema_mismatch","查询条件无效")
+                        }
+                    }
+                    if (body.has("limit")) q["limit"] = if(modern) body.get("limit").toString() else body.optInt("limit", 80).toString()
+                    if (body.has("offset")) q["offset"] = if(modern) body.get("offset").toString() else body.optInt("offset", 0).toString()
                     getJson(
-                        "/v1/models/${enc(model)}/search",
+                        "$prefix/${enc(model)}/search",
                         mapOf(
                             "x-space-id" to spaceId,
                             "x-user-id" to callerId,
@@ -138,7 +151,7 @@ object SessionDataHttp {
                     assertSafeId(model, "模型")
                     assertSafeId(id, "记录")
                     getJson(
-                        "/v1/models/${enc(model)}/records/${enc(id)}",
+                        "$prefix/${enc(model)}/records/${enc(id)}",
                         mapOf(
                             "x-space-id" to spaceId,
                             "x-user-id" to callerId,
@@ -153,7 +166,7 @@ object SessionDataHttp {
                     assertSafeId(model, "模型")
                     val values = body.optJSONObject("values") ?: JSONObject()
                     postJson(
-                        "/v1/models/${enc(model)}/records",
+                        "$prefix/${enc(model)}/records",
                         mapOf(
                             "x-space-id" to spaceId,
                             "x-user-id" to callerId,
@@ -171,7 +184,7 @@ object SessionDataHttp {
                     assertSafeId(id, "记录")
                     val values = body.optJSONObject("values") ?: JSONObject()
                     patchJson(
-                        "/v1/models/${enc(model)}/records/${enc(id)}",
+                        "$prefix/${enc(model)}/records/${enc(id)}$condition",
                         mapOf(
                             "x-space-id" to spaceId,
                             "x-user-id" to callerId,
@@ -188,7 +201,7 @@ object SessionDataHttp {
                     assertSafeId(model, "模型")
                     assertSafeId(id, "记录")
                     deleteJson(
-                        "/v1/models/${enc(model)}/records/${enc(id)}",
+                        "$prefix/${enc(model)}/records/${enc(id)}$condition",
                         mapOf(
                             "x-space-id" to spaceId,
                             "x-user-id" to callerId,

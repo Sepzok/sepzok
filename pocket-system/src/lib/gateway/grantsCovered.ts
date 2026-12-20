@@ -49,6 +49,7 @@ const OPTIONAL_WHEN_MIXED = new Set(['sepzok-llm', 'sepzok-reply'])
 export const HOST_LOCAL_CONNECTION_IDS = [
   'sepzok-media',
   'sepzok-files',
+  'sepzok-store',
   'sepzok-activity',
   'sepzok-motion',
   'sepzok-gamepad',

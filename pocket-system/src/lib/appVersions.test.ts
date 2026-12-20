@@ -414,3 +414,16 @@ describe('appVersions', () => {
     )
   })
 })
+
+it('passes restored declarations through Studio checkpoint and final save', async () => {
+  const { settingsAtSave, restoredSettings } = await import('./recordSettings.ts')
+  const current = app({ recordContractVersion: 1, recordDeclaration: 'managed',
+    requestedCapabilities: [{ connectionId: 'sepzok-store', capabilities: ['store_read'] }] })
+  const restored = app({ recordDeclaration: 'cleared', requestedCapabilities: [] })
+  const draft = { ...current }
+  Object.assign(draft, restoredSettings(restored))
+  assert.deepEqual(settingsAtSave(current, draft), {
+    recordDeclaration: 'cleared', recordContractVersion: undefined, requestedCapabilities: [],
+  })
+  assert.equal(settingsAtSave(current, {}).recordContractVersion, 1)
+})

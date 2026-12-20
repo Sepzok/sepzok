@@ -33,7 +33,7 @@ import type { PocketScene } from '../scene/types.ts'
 import type { LibraryChrome } from '../durableStore/types.ts'
 import { saveHomePluginId } from '../hostHome.ts'
 import { changeLocale } from '../i18n/changeLocale.ts'
-import { gunzip as fflateGunzip, gzip as fflateGzip } from 'fflate'
+import { backupJson, compressBackupText, decompressBackupText } from './backupCodec.ts'
 import { isLocale, LOCALE_STORAGE_KEY, readStoredLocale } from '../i18n/storage.ts'
 import { loadLayoutId, setLayoutId, tryGetLayoutMeta } from '../layout.ts'
 import { loadSpeechIoPrefs, saveSpeechIoPrefs, type SpeechIoPrefs } from '../speech/ioPrefs.ts'
@@ -72,9 +72,19 @@ function readHostSecretForBackup(key: string): string | null {
 /** Must stay aligned with cloud/shared/user-app-backup-store.mjs */
 export const USER_BACKUP_MAX_BYTES = 64 * 1024 * 1024
 
+export type UserBackupAppDb = {
+  digest?:string
+  schemaVersion: number
+  collections: Record<string, unknown[]>
+  blobs?: Record<string, { mime: string; dataBase64: string }>
+}
+
 export type UserBackupAppEntry = {
   package: PocketPackage
   appStorage?: Record<string, string>
+  /** Object store (db/ + blobs/) when db-schema.json exists; not a substitute for bag storage alone. */
+  appDb?: UserBackupAppDb
+  recordData?: 'included' | 'excluded'
   localAppId?: string
   packageKey?: string
   archivedAt?: number | null
@@ -116,7 +126,7 @@ export type UserBackupVoxelEntry = {
 
 export type UserBackupDocument = {
   format: UserBackupFormat
-  version: 1 | 2 | 3
+  version: 1 | 2 | 3 | 4
   exportedAt: string
   deviceHint?: string
   apps: UserBackupAppEntry[]
@@ -162,6 +172,7 @@ export type UserBackupProgress = {
 }
 
 export type BuildUserBackupOptions = {
+  writeAttachment?: (app: number, id: string, bytes: Uint8Array) => Promise<void>
   includeStorage?: boolean
   includeMessages?: boolean
   includeWorks?: boolean
@@ -173,6 +184,7 @@ export type BuildUserBackupOptions = {
 
 export type GzipUserBackupOptions = {
   maxBytes?: number | null
+  maxExpandedBytes?:number
   onProgress?: (ev: UserBackupProgress) => void
 }
 
@@ -377,6 +389,18 @@ export async function buildUserBackup(
     if (includeStorage) {
       entry.appStorage = await getAppStorageSnapshot(fullApp.id)
     }
+    if (Object.prototype.hasOwnProperty.call(fullApp.files,'db-schema.json')) {
+      entry.recordData = includeStorage ? 'included' : 'excluded'
+      if (includeStorage) {
+        const { durableTreeIfReady,isTransientTree } = await import('../durableStore/runtime.ts')
+        const tree = await durableTreeIfReady()
+        if (!tree || isTransientTree(tree)) throw Error('应用数据暂时无法读取')
+        const data = await tree.exportAppDbBackup(fullApp.id, fullApp.files,
+          options.writeAttachment ? (id, bytes) => options.writeAttachment!(entries.length, id, bytes) : undefined)
+        if (!data) throw Error('应用数据备份不完整')
+        entry.appDb = data
+      }
+    }
     if (fullApp.restorePoint && isAppRestorePoint(fullApp.restorePoint)) {
       entry.restorePoint = fullApp.restorePoint
     }
@@ -389,7 +413,7 @@ export async function buildUserBackup(
   }
   const doc: UserBackupDocument = {
     format: USER_BACKUP_FORMAT,
-    version: 3,
+    version: entries.some(entry=>entry.recordData) ? 4 : 3,
     exportedAt: new Date().toISOString(),
     deviceHint: options.deviceHint,
     apps: entries,
@@ -562,7 +586,7 @@ function sanitizeCloudSessionValue(value: unknown, path: string[]): unknown {
   const out: Record<string, unknown> = {}
   for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
     if (containsCloudSessionStorageKey(key)) continue
-    if (isAppFileMap(path, key)) {
+    if (isAppFileMap(path, key) || (key==='appDb' && path.length===2 && path[0]==='apps')) {
       out[key] = child
       continue
     }
@@ -576,11 +600,16 @@ export function sanitizeUserBackup(doc: UserBackupDocument): UserBackupDocument 
   return sanitizeCloudSessionValue(doc, []) as UserBackupDocument
 }
 
-export function assertNoSessionTokens(doc: UserBackupDocument): void {
-  const raw = JSON.stringify(doc)
-  if (containsCloudSessionStorageKey(raw)) {
-    throw new UserBackupSessionTokenError()
+// Pieces only meet at JSON punctuation, never inside a key or a value.
+function* checkedBackupJson(doc: UserBackupDocument) {
+  for (const piece of backupJson(doc)) {
+    if (containsCloudSessionStorageKey(piece)) throw new UserBackupSessionTokenError()
+    yield piece
   }
+}
+
+export function assertNoSessionTokens(doc: UserBackupDocument): void {
+  for (const _piece of checkedBackupJson(doc)) { /* validate without retaining the document text */ }
 }
 
 function prepareUserBackup(doc: UserBackupDocument): UserBackupDocument {
@@ -603,7 +632,7 @@ export function parseUserBackup(raw: string | ArrayBuffer | Uint8Array): UserBac
   const data = JSON.parse(text) as UserBackupDocument
   if (
     !isUserBackupFormat(data.format) ||
-    (data.version !== 1 && data.version !== 2 && data.version !== 3)
+    (data.version !== 1 && data.version !== 2 && data.version !== 3 && data.version !== 4)
   ) {
     throw new Error('unrecognized user backup format')
   }
@@ -642,28 +671,20 @@ export function omitBackupRestorePoints(doc: UserBackupDocument): {
   return omitted ? { doc: { ...doc, apps }, omitted } : { doc, omitted: 0 }
 }
 
-/** Android WebView CompressionStream('gzip') can hang the main thread. */
-function gzipBytes(input: Uint8Array): Promise<Uint8Array> {
-  return new Promise((resolve, reject) => {
-    fflateGzip(input, (err, data) => {
-      if (err) reject(err)
-      else resolve(data)
-    })
-  })
-}
-
 async function gzipUserBackupUnchecked(
   doc: UserBackupDocument,
-  opts: { onProgress?: (ev: UserBackupProgress) => void } = {},
+  opts: GzipUserBackupOptions = {},
 ): Promise<{
   body: Uint8Array
   sha256: string
 }> {
-  const clean = prepareUserBackup(doc)
+  const clean = sanitizeUserBackup(doc)
   await reportProgress(opts.onProgress, { phase: 'compress' })
-  const json = JSON.stringify(clean)
-  const body = await gzipBytes(new TextEncoder().encode(json))
-  const digest = await crypto.subtle.digest('SHA-256', body.slice())
+  const body = await compressBackupText(checkedBackupJson(clean), (size) => {
+    if (opts.maxExpandedBytes != null && size > opts.maxExpandedBytes)
+      throw new UserBackupTooLargeError(opts.maxExpandedBytes)
+  })
+  const digest = await crypto.subtle.digest('SHA-256', body)
   const sha256 = [...new Uint8Array(digest)]
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('')
@@ -677,7 +698,7 @@ export async function gzipUserBackup(
   body: Uint8Array
   sha256: string
 }> {
-  const packed = await gzipUserBackupUnchecked(doc, { onProgress: opts.onProgress })
+  const packed = await gzipUserBackupUnchecked(doc, opts)
   const cap = opts.maxBytes === undefined ? USER_BACKUP_MAX_BYTES : opts.maxBytes
   if (cap != null && packed.body.length > cap) {
     throw new UserBackupTooLargeError(cap)
@@ -714,13 +735,7 @@ export async function gunzipToText(body: ArrayBuffer | Uint8Array): Promise<stri
   if (input.length < 2 || input[0] !== 0x1f || input[1] !== 0x8b) {
     return new TextDecoder().decode(input)
   }
-  const raw = await new Promise<Uint8Array>((resolve, reject) => {
-    fflateGunzip(input, (err, data) => {
-      if (err) reject(err)
-      else resolve(data)
-    })
-  })
-  return new TextDecoder().decode(raw)
+  return decompressBackupText(input)
 }
 
 export async function restoreUserBackup(
@@ -749,22 +764,57 @@ export async function restoreUserBackup(
       total: restoreTotal,
       name: entry.package.app.name,
     })
-    const { app } = await deps.installOrUpdateFromPackage(entry.package, {
-      preferredId: rewriteOfficialAppId(entry.localAppId || '') || entry.localAppId,
-      replaceExisting: true,
-    })
-    if (entry.localAppId) {
-      idMap.set(entry.localAppId, app.id)
-      idMap.set(rewriteOfficialAppId(entry.localAppId), app.id)
+    const hasDb=Object.prototype.hasOwnProperty.call(entry.package.app.files,'db-schema.json')
+    if (doc.version===4 && hasDb && !['included','excluded'].includes(entry.recordData ?? '')) throw Error('缺少应用记录清单')
+    if ((entry.recordData==='included' && !entry.appDb) || (entry.recordData==='excluded' && entry.appDb)) throw Error('应用记录清单不一致')
+    let dbTree
+    let snapshot
+    if (entry.appDb) {
+      const {prepareRestoreSnapshot}=await import('../durableStore/appDbTree.ts')
+      const {isLegacyBackupEntry}=await import('./backupBundle.ts')
+      snapshot = await prepareRestoreSnapshot(entry.package.app.files, entry.appDb, doc.version === 4 && !isLegacyBackupEntry(entry))
+      const {durableTreeIfReady,isTransientTree}=await import('../durableStore/runtime.ts')
+      dbTree=await durableTreeIfReady()
+      if (!dbTree || isTransientTree(dbTree)) throw Error('应用数据暂时无法恢复')
     }
-    idMap.set(app.id, app.id)
-    if (entry.appStorage && typeof entry.appStorage === 'object') {
-      await replaceAppStorage(
-        app.id,
-        rewriteLightAppStorageMap(entry.appStorage) || entry.appStorage,
-      )
+    let preferredId=rewriteOfficialAppId(entry.localAppId || '') || entry.localAppId
+    let journal
+    if (hasDb) {
+      const {durableTreeIfReady,isTransientTree}=await import('../durableStore/runtime.ts')
+      const tree=dbTree ?? await durableTreeIfReady()
+      if(!tree || isTransientTree(tree))throw Error('应用数据暂时无法恢复')
+      const {findExistingByIdentity}=await import('../appsDedupe.ts')
+      const existing=findExistingByIdentity(await tree.listApps(),entry.package.app)
+      preferredId=existing?.id || preferredId || crypto.randomUUID()
+      if(entry.appDb) {
+        const {beginRecordRestore}=await import('../durableStore/recordRestore.ts')
+        journal=await beginRecordRestore(tree,preferredId)
+      } else if(await tree.vfs.exists('apps/'+preferredId+'/db/meta.json')) {
+        // An excluded or older backup cannot silently change the live schema.
+        await tree.exportAppDbBackup(preferredId,entry.package.app.files, async () => {})
+      }
     }
-    await persistBackupAppExtras(app, entry)
+    try {
+      const { app } = await deps.installOrUpdateFromPackage(entry.package, {
+        preferredId,replaceExisting:true,
+      })
+      if(journal && app.id!==preferredId)throw Error('恢复目标应用不匹配')
+      if (entry.localAppId) {
+        idMap.set(entry.localAppId, app.id)
+        idMap.set(rewriteOfficialAppId(entry.localAppId), app.id)
+      }
+      idMap.set(app.id, app.id)
+      if (entry.appStorage && typeof entry.appStorage === 'object') {
+        await replaceAppStorage(app.id,rewriteLightAppStorageMap(entry.appStorage) || entry.appStorage)
+      }
+      await persistBackupAppExtras(app, entry)
+      if (snapshot && dbTree && journal) {
+        await dbTree.importAppDbBackup(app.id, snapshot, journal)
+        await journal.finish()
+      }
+    } catch(error) {
+      if(!journal || !await journal.cancel())throw error
+    }
     restored += 1
   }
   const hasExtras =

@@ -90,6 +90,10 @@ export class HttpVfs implements Vfs {
     await rpc('rmrf', { path: assertSafeRelPath(dir) })
   }
 
+  async commitHead(from:string,to:string,expected:string|null):Promise<boolean> {
+    return (await rpc('commitHead',{from:assertSafeRelPath(from),to:assertSafeRelPath(to),expected})).committed===true
+  }
+
   async rename(from: string, to: string): Promise<void> {
     await rpc('rename', {
       from: assertSafeRelPath(from),

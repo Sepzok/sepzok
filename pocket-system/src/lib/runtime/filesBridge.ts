@@ -77,14 +77,18 @@ export function installFilesBridge(): string {
     }
     var name = String(raw.name || '').trim();
     if (!name) throw new Error('需要文件名');
-    var parsed = decodeDataUrl(raw.dataUrl);
+    var blob = raw.blob instanceof Blob ? raw.blob : null;
+    var parsed = blob ? { mime: blob.type } : decodeDataUrl(raw.dataUrl);
+    var size = blob ? blob.size : parsed.bytes.length;
+    if (!size) throw new Error('文件内容为空');
+    if (size > MAX) throw new Error('文件太大');
     var mimeType = String(raw.mimeType || parsed.mime || 'application/octet-stream').toLowerCase();
     var began = await call('begin', { name: name, mimeType: mimeType });
     var id = began && began.id;
     if (!id) throw new Error('保存会话无效');
     try {
-      for (var offset = 0; offset < parsed.bytes.length; offset += CHUNK) {
-        var slice = parsed.bytes.subarray(offset, offset + CHUNK);
+      for (var offset = 0; offset < size; offset += CHUNK) {
+        var slice = blob ? new Uint8Array(await blob.slice(offset, offset + CHUNK).arrayBuffer()) : parsed.bytes.subarray(offset, offset + CHUNK);
         await call('append', { id: id, base64: bytesToBase64(slice) });
       }
       return await call('finish', { id: id });

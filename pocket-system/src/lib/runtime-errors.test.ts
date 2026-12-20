@@ -599,6 +599,31 @@ describe('srcdoc script HTML boundary', () => {
     assert.doesNotMatch(omitted.srcdoc, /__sepzokFilesInjected/)
   })
 
+  it('stamps sepzok.store when storeBridge is on and not by default', () => {
+    const withStore = buildRuntimeDocument(
+      {
+        'index.html':
+          '<!doctype html><html><head></head><body></body></html>',
+      },
+      'index.html',
+      { storeBridge: true },
+    )
+    assert.match(withStore.srcdoc, /__sepzokStoreInjected/)
+    assert.match(withStore.srcdoc, /sepzok\.store/)
+    assert.match(withStore.srcdoc, /call\('search'/)
+    assert.doesNotMatch(withStore.srcdoc, /call\('open'/)
+
+    const omitted = buildRuntimeDocument(
+      {
+        'index.html':
+          '<!doctype html><html><head></head><body></body></html>',
+      },
+      'index.html',
+      {},
+    )
+    assert.doesNotMatch(omitted.srcdoc, /__sepzokStoreInjected/)
+  })
+
   it('stamps sepzok.media when mediaBridge is on', () => {
     const withMedia = buildRuntimeDocument(
       {

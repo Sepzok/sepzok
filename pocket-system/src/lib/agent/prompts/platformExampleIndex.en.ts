@@ -41,7 +41,7 @@ const PLATFORM_EXAMPLE_INDEX_EN_BODY = `Common ids:
 - mine-host-camera：Mine-device camera (sepzok.camera.start; this device by default; the person on the capture device taps the shutter)
 - phone-photo：Take a photo with the phone (sepzok.camera.start; switch to the phone; the person taps the shutter; the picture stays on this page)
 - phone-workspace：Phone controls the project workspace (files stay in the node directory; the phone reads the same snapshot; the node only posts a material todo)
-- session-data：session data (sepzok.session.open/search/read; needs sepzok-session + session_data; add session_data_write to modify; never type URL/space id/user headers)
+- session-data：session data (sepzok.session.open/search/read; needs sepzok-session + session_data; add session_data_write to modify; never type URL/space id/user headers) · model / ifRevision
 - openclaw-weixin-channel：chat in Sepzok with the assistant on the computer; prefer sepzok.media.scanQr (recognize while aiming); album/camera fallback sepzok.media.pick; online root via login code or sepzok.cloud.getApiBase, do not type an address; send images as local bubbles, the channel still sends text; after pairing sepzok.connections.publish kind=openclaw
 - connections-reuse：reuse a paired connection across light apps (sepzok.connections publish/list/get); the host records the publishing app and that app’s get returns the payload; another app’s get asks the user first and a refusal fails; list stays public; Kouxin keeps chatting with kind=openclaw
 - weixin-desk-cloud：shop desk lives on a claimed peer; sepzok.cloud.getApiBase for the online root, do not type an address; when official shop open returns shop_selfhost_only, ask the user to sign in to the online service; shop owner fetch /v1/weixin-desk; guest opens cloud-function HTML; share via sepzok.share.send; do not collect payments
@@ -57,8 +57,9 @@ const PLATFORM_EXAMPLE_INDEX_EN_BODY = `Common ids:
 - cloud-fn-rpc：declarative short RPC (sepzok.cloud.fn.invoke); only pick a signed-in backendId
 - cloud-fn-pair：service/customer inbox needs a self-hosted cloud-selfhost backend (heartbeat/enqueue/pull/putState); official pair is unavailable; closed hours may queue, full/rate-limit rejects; host may remind; do not type an address
 - cloud-fn-room：declarative room (createRoom/joinRoom/send/poll); polling, not WebSocket; do not type an address
-- local-storage-prefix：local storage key prefix and failure copy (short records; files use files-save, do not store a data URL)
+- local-storage-prefix：local storage key prefix and failure copy (small state; use sepzok-store for record lists; files use files-save, do not store a data URL)
 - data-schema-migrate：inspect live records, then write data-schema.json and up/down migrations; run_data_migration; missing down does not wipe
+- sepzok-store：object store db-schema.json + sepzok-store caps (store_read/write/blob); run_db_migration; blobs via putBlob · model / ifRevision
 - list-preview：manage-list / home-grid long-press one-line summary (sepzok.listPreview.set; on-device field, do not write into description / set_meta)
 - list-preview：manage list / home grid long-press one-line summary (sepzok.listPreview.set; local fields, do not write into description / set_meta)
 - home-quick-actions：home grid long-press and manage-list quick actions (set_meta quickActions; sepzok.quickAction.consume once yields { id, arguments? })

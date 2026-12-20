@@ -2,6 +2,7 @@
  * Map light-app requestedCapabilities to host inject spaces for reconcile / catalog.
  * Host-local: sepzok-media → device.media,
  * sepzok-files → runtime.light-app,
+ * sepzok-store → runtime.light-app,
  * sepzok-activity → device.activity,
  * sepzok-motion → device.motion,
  * sepzok-shake → device.motion,
@@ -44,6 +45,7 @@ const CONNECTION_HOST_SPACES: Record<string, string[]> = {
   'sepzok-web': [HOST_SPACES.webSearch, HOST_SPACES.http],
   'sepzok-media': [HOST_SPACES.deviceMedia],
   'sepzok-files': [HOST_SPACES.lightApp],
+  'sepzok-store': [HOST_SPACES.lightApp],
   'sepzok-activity': [HOST_SPACES.deviceActivity],
   'sepzok-motion': [HOST_SPACES.deviceMotion],
   'sepzok-shake': [HOST_SPACES.deviceMotion],

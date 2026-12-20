@@ -50,6 +50,7 @@ export type AgentToolName =
   | 'list_app_storage'
   | 'read_app_storage'
   | 'run_data_migration'
+  | 'run_db_migration'
   | 'list_app_versions'
   | 'restore_app_version'
   | 'commit_app_version'
@@ -122,6 +123,8 @@ export interface WorkspaceMeta {
    * Declared gateway capabilities for first-run grant UX.
    * null clears; omit leaves unchanged on set_meta.
    */
+  recordContractVersion?: 1
+  recordDeclaration?: 'managed' | 'explicit' | 'cleared'
   requestedCapabilities?: CapabilityRequest[] | null
   /**
    * Host force-orientation while RunView is open (game-style).
@@ -261,6 +264,8 @@ export interface WorkspaceState {
   ideaDiscussActive: boolean
   /** A write was held because the usable plan still waits for start (not an error). */
   writeHeldForPlanStart: boolean
+  /** A sealed edition deferred an app write. Plan and test updates cannot replace it. */
+  pendingEditionWrites?: Set<string>
   /** This loop already called adopt_idea. */
   ideaDiscussAdopted: boolean
   /** This run's user prompt is the host start-making text. */

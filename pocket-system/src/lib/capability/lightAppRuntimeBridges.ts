@@ -22,6 +22,7 @@ export interface LightAppRuntimeBridgeFlags {
   shareBridge: boolean
   mediaBridge: boolean
   filesBridge: boolean
+  storeBridge: boolean
   cameraBridge: boolean
   detectBridge: boolean
   decisionBridge: boolean
@@ -150,6 +151,8 @@ export function resolveLightAppRuntimeBridgeFlags(
     filesBridge:
       requestsHostConnection(requests, 'sepzok-files') ||
       sourceUsesBridge(source, 'sepzok.files'),
+    storeBridge:
+      requestsHostConnection(requests, 'sepzok-store'),
     cameraBridge:
       requestsHostConnection(requests, 'sepzok-camera') ||
       sourceUsesBridge(source, 'sepzok.camera'),
@@ -243,6 +246,7 @@ export function resolveLightAppRuntimeDocumentOptions(
   shareBridge: boolean
   mediaBridge: boolean
   filesBridge: boolean
+  storeBridge: boolean
   cameraBridge: boolean
   detectBridge: boolean
   decisionBridge: boolean
@@ -275,6 +279,7 @@ export function resolveLightAppRuntimeDocumentOptions(
     mediaBridge:
       flags.mediaBridge && isHostSpaceActive(HOST_SPACES.deviceMedia),
     filesBridge: flags.filesBridge,
+    storeBridge: flags.storeBridge && Boolean(appId),
     cameraBridge:
       flags.cameraBridge && isHostSpaceActive(HOST_SPACES.deviceMedia),
     detectBridge:

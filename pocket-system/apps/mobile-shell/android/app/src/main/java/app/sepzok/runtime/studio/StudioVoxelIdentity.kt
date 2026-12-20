@@ -53,6 +53,8 @@ object StudioVoxelIdentity {
                 continue
             }
             val body = workspace.file(path) ?: continue
+            // Only the unchanged built-in script is part of the blank starter.
+            if (path == "shared/records.js" && (body == StudioAgentHarness.starterRecords || body == StudioAgentHarness.recordsV2)) continue
             if (
                 (path == "index.html" || path == "styles.css" || path == "main.js") &&
                     StudioEmptyStarter.isPrefabFile(path, body)

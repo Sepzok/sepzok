@@ -227,7 +227,6 @@ export const settingsZh: Record<string, string> = {
     '开启后文件将包含密钥，请勿转发给他人。需要重装后继续用原密钥时再勾选。',
   'settings.localData.catalogTitle': '选择要导出的项目',
   'settings.localData.catalogConfirm': '导出选中项',
-  'settings.localData.catalogEstimate': '大约 {size}',
   'settings.localData.catalog.apps': '应用',
   'settings.localData.catalog.sessions': '对话',
   'settings.localData.catalog.journal': '记录',

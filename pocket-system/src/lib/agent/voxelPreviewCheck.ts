@@ -84,6 +84,7 @@ export async function runVoxelPreviewCheck(options: {
   files: AppFileMap
   entry: string
   appId: string
+  recordContractVersion?: PocketApp['recordContractVersion']
   requestedCapabilities?: PocketApp['requestedCapabilities']
   packageKey?: string
   harnessPackId?: string
@@ -171,6 +172,8 @@ export async function runVoxelPreviewCheck(options: {
   try {
     const result = await runPreviewCheck({
       files: overlayFiles,
+      recordContractVersion: options.recordContractVersion,
+      requestedCapabilities: options.requestedCapabilities,
       entry: overlayEntry,
       waitMs: options.waitMs,
       previewHost: host,

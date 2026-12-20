@@ -354,11 +354,23 @@ export function assembleAppHtml(files, entry) {
     if (p.endsWith('.css')) cssFiles.push([p, files[p]])
     if (p.endsWith('.js') || p.endsWith('.mjs')) jsFiles.push([p, files[p]])
   }
-  var orderedJs = orderJsFilesForInline(htmlRaw, jsFiles)
+  // A generated page may replace every script tag or put its code inline.
+  // Preserve arbitrary user scripts with the same filename in their original order.
+  var starter = files['shared/records.js']
+  var preload = starter && /^;\(function installAppRecordsV[12]\(\) \{/.test(starter)
+  var orderedJs = orderJsFilesForInline(htmlRaw, preload
+    ? jsFiles.filter(function (row) { return row[0] !== 'shared/records.js' })
+    : jsFiles)
   var assetPaths = cssFiles.concat(jsFiles).map(function (row) {
     return row[0]
   })
   var html = stripUnresolvedRelativeAssetTags(removeAssetTags(htmlRaw, assetPaths))
+  if (preload) {
+    var bootstrap = embedWorkspaceScript('shared/records.js', starter)
+    html = /<head\b[^>]*>/i.test(html)
+      ? html.replace(/<head\b[^>]*>/i, function (head) { return head + bootstrap })
+      : html.replace(/^(\s*<!doctype[^>]*>)?/i, function (prefix) { return prefix + bootstrap })
+  }
   var styleBlock = cssFiles
     .map(function (row) {
       return '<style>\n' + row[1] + '\n</style>'

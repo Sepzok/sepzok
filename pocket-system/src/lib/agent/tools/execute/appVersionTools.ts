@@ -14,6 +14,7 @@ import {
 } from '../../../appVersionHost.ts'
 import { getApp, getAppStorageSnapshot, replaceAppStorage } from '../../../db.ts'
 import type { ToolCall, ToolResult, WorkspaceState } from '../types.ts'
+import { restoredSettings, settingsAtSave } from '../../../recordSettings.ts'
 import { parseArgs } from '../workspace.ts'
 
 function requireAppId(workspace: WorkspaceState): string {
@@ -136,6 +137,7 @@ export async function execRestoreAppVersion(
   if (!app) throw new Error('缺少当前应用')
   const restored = await restoreAppVersionById(app, versionId.trim())
   workspace.files = { ...restored.files }
+  Object.assign(workspace.meta, restoredSettings(restored))
   if (restored.entry) workspace.meta.entry = restored.entry
   workspace.meta.createPlan = restored.createPlan ?? null
   workspace.meta.appSpec = restored.appSpec ?? null
@@ -159,6 +161,7 @@ export async function execCommitAppVersion(
   const meta = await commitLabeledAppVersion({
     app: {
       ...app,
+      ...settingsAtSave(app, workspace.meta),
       files: workspace.files,
       createPlan: workspace.meta.createPlan ?? app.createPlan,
       appSpec: workspace.meta.appSpec ?? app.appSpec,

@@ -159,6 +159,8 @@ export function captureCodeRestorePoint(
     packageKey: app.packageKey,
     description: app.description,
     ports: app.ports ? [...app.ports] : undefined,
+    recordContractVersion: app.recordContractVersion,
+    recordDeclaration: app.recordDeclaration,
     requestedCapabilities: app.requestedCapabilities
       ? [...app.requestedCapabilities]
       : undefined,
@@ -195,6 +197,8 @@ export function applyCodeRestorePoint(
     packageKey: point.packageKey ?? app.packageKey,
     description: point.description ?? app.description,
     ports: point.ports,
+    recordContractVersion: point.recordContractVersion,
+    recordDeclaration: point.recordDeclaration,
     requestedCapabilities: point.requestedCapabilities,
     acceptShare: point.acceptShare,
     acceptScan: point.acceptScan,
@@ -319,6 +323,11 @@ export async function restoreAppToPrevious(
   if (!latest) throw new Error('restore_point_app_missing')
   if (latest.archivedAt) throw new Error('restore_point_archived')
   if (isTrialApp(latest)) throw new Error('restore_point_trial')
+  const target = latest.restorePoint?.files ?? app.files
+  if (latest.files['db-schema.json'] || target['db-schema.json']) {
+    const { checkRecordHistory } = await import('./durableStore/recordHistory.ts')
+    await checkRecordHistory(latest.id, latest.files, target)
+  }
   if (!latest.restorePoint) {
     if (!leftoverHasFiles(app)) throw new Error('restore_point_missing')
     const revived = {

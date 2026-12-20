@@ -84,6 +84,7 @@ import {
   execRestoreAppVersion,
   execRunDataMigration,
 } from './tools/execute/appVersionTools.ts'
+import { execRunDbMigration } from './tools/execute/appDbTools.ts'
 import { execFetchWebPage } from './tools/execute/webPageTools.ts'
 import { canonicalAgentToolName } from './tools/aliases.ts'
 
@@ -184,7 +185,15 @@ export async function executeTool(
         createPlan: workspace.meta.createPlan,
       })
     ) {
+      const path = cleanPath(workspacePathFromArgs(call.arguments))
+      if (name !== 'write_file' && !workspace.projectRootLabel?.trim() && !(path in workspace.files)) {
+        throw new Error(`文件不存在：${path}`)
+      }
       openPlanEditionBeforeAppWrite(workspace)
+      if (!path.startsWith('tests/')) {
+        workspace.pendingEditionWrites ??= new Set()
+        workspace.pendingEditionWrites.add(path)
+      }
       workspace.writeHeldForPlanStart = true
       const loc = workspace.locale === 'en' ? 'en' : 'zh-CN'
       return {
@@ -291,6 +300,8 @@ export async function executeTool(
         return await execReadAppStorage(workspace, call)
       case 'run_data_migration':
         return await execRunDataMigration(workspace, call)
+      case 'run_db_migration':
+        return await execRunDbMigration(workspace, call)
       case 'list_app_versions':
         return await execListAppVersions(workspace, call)
       case 'restore_app_version':

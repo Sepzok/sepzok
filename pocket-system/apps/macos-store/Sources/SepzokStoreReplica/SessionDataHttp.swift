@@ -35,7 +35,7 @@ public enum SessionDataHttp {
     return out
   }
 
-  public static func probeHealth() -> Bool {
+  public static func probeHealth(requireRecordV1: Bool = false) -> Bool {
     guard let url = URL(string: "\(base)/health") else { return false }
     var req = URLRequest(url: url)
     req.httpMethod = "GET"
@@ -49,12 +49,17 @@ public enum SessionDataHttp {
             let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
       else { return }
       ok = obj["ok"] as? Bool == true && String(describing: obj["apiVersion"] ?? "") == "0.2"
+        && (!requireRecordV1 || obj["recordContractVersion"] as? Int == 1)
     }.resume()
     _ = sem.wait(timeout: .now() + 1.0)
     return ok
   }
 
   public static func dispatch(method: String, body: [String: Any]) -> [String: Any] {
+    let modern = body["recordContractVersion"] as? Int == 1 || body["ifRevision"] != nil
+    let route = modern ? "/v1/records-v1/models" : "/v1/models"
+    let expected = (body["ifRevision"] as? String ?? "").addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+    let condition = modern ? "?ifRevision=" + expected : ""
     let verb = method.trimmingCharacters(in: .whitespacesAndNewlines)
     if rejected.contains(verb) || verb.contains("/") {
       return fail(403, "verb_rejected", "不允许的操作")
@@ -105,17 +110,19 @@ public enum SessionDataHttp {
         try assertSafeId(spaceId, label: "空间")
         try assertSafeId(model, label: "模型")
         var q: [String: String] = [:]
-        if let domain = body["domain"] {
-          if let data = try? JSONSerialization.data(withJSONObject: domain),
-             let s = String(data: data, encoding: .utf8)
-          {
-            q["domain"] = s
-          }
+        if let domain = body["domain"], !(domain is NSNull) {
+          let terms: Any
+          if let map = domain as? [String: Any] {
+            terms = map.map { [$0.key, "=", $0.value] as [Any] }
+          } else if let array = domain as? [Any] {
+            terms = array
+          } else { return fail(400, "store_schema_mismatch", "查询条件无效") }
+          q["domain"] = String(decoding: try JSONSerialization.data(withJSONObject: terms), as: UTF8.self)
         }
         if let limit = body["limit"] { q["limit"] = "\(limit)" }
         if let offset = body["offset"] { q["offset"] = "\(offset)" }
         return try getJSON(
-          path: "/v1/models/\(enc(model))/search",
+          path: "\(route)/\(enc(model))/search",
           headers: [
             "x-space-id": spaceId,
             "x-user-id": callerId,
@@ -131,7 +138,7 @@ public enum SessionDataHttp {
         try assertSafeId(model, label: "模型")
         try assertSafeId(id, label: "记录")
         return try getJSON(
-          path: "/v1/models/\(enc(model))/records/\(enc(id))",
+          path: "\(route)/\(enc(model))/records/\(enc(id))",
           headers: [
             "x-space-id": spaceId,
             "x-user-id": callerId,
@@ -145,7 +152,7 @@ public enum SessionDataHttp {
         try assertSafeId(model, label: "模型")
         let values = body["values"] as? [String: Any] ?? [:]
         return try postJSON(
-          path: "/v1/models/\(enc(model))/records",
+          path: "\(route)/\(enc(model))/records",
           headers: [
             "x-space-id": spaceId,
             "x-user-id": callerId,
@@ -163,7 +170,7 @@ public enum SessionDataHttp {
         let values = body["values"] as? [String: Any] ?? [:]
         return try requestJSON(
           method: "PATCH",
-          path: "/v1/models/\(enc(model))/records/\(enc(id))",
+          path: "\(route)/\(enc(model))/records/\(enc(id))" + condition,
           headers: [
             "x-space-id": spaceId,
             "x-user-id": callerId,
@@ -180,7 +187,7 @@ public enum SessionDataHttp {
         try assertSafeId(id, label: "记录")
         return try requestJSON(
           method: "DELETE",
-          path: "/v1/models/\(enc(model))/records/\(enc(id))",
+          path: "\(route)/\(enc(model))/records/\(enc(id))" + condition,
           headers: [
             "x-space-id": spaceId,
             "x-user-id": callerId,

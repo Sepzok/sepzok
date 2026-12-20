@@ -58,6 +58,26 @@ class DataStoreCore(
                     rmrf(resolve(body.stringPath()))
                     ok(JSONObject())
                 }
+                "commitHead" -> {
+                    val from = resolve(body.reqString("from"))
+                    val to = resolve(body.reqString("to"))
+                    require(to.name == "meta.json" && to.parentFile?.name == "db" &&
+                        from.parentFile == to.parentFile && from.extension == "tmp")
+                    val prior = if (body.isNull("expected")) null else body.getString("expected")
+                    val committed = synchronized(DataStoreCore::class.java) {
+                        java.io.RandomAccessFile(File(to.parentFile, ".commit.lock"), "rw").use { file ->
+                            file.channel.lock().use {
+                                val current = if (to.exists()) to.readText() else null
+                                if (current != prior) false else {
+                                    java.io.RandomAccessFile(from, "rw").use { it.fd.sync() }
+                                    Files.move(from.toPath(), to.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+                                    true
+                                }
+                            }
+                        }
+                    }
+                    ok(JSONObject().put("committed", committed))
+                }
                 "rename" -> {
                     rename(resolve(body.reqString("from")), resolve(body.reqString("to")))
                     ok(JSONObject())

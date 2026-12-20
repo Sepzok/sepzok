@@ -2885,7 +2885,6 @@ class OpenAppReplicaCore(private val context: Context) {
                 )
         }
     }
-
     /**
      * Owner-side session.data open: list spaces here, pick display name, consent, ensure identity.
      * Peer response includes only the chosen space id/name — never the full id list.
@@ -3013,6 +3012,7 @@ class OpenAppReplicaCore(private val context: Context) {
                     .put("slot", "session.data")
                     .put("spaceId", chosen.id)
                     .put("spaceName", chosen.name)
+                    .put("recordContractVersion", if (SessionDataHttp.probeHealth(requireRecordV1 = true)) 1 else 0)
                     .put("ttlMs", MineHostCapabilityMesh.SESSION_TTL_MS),
             )
     }

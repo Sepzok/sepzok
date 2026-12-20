@@ -1,154 +1,77 @@
-/**
- * Live smoke against loopback dsh-session-data (127.0.0.1:4531).
- * Skips when the service is down so offline unit runs stay green.
- */
+/** Runs only against an ephemeral service composed from sibling checkouts. */
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { it } from 'node:test'
+import { once } from 'node:events'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import {
   executeSessionDataHttp,
   planSessionDataHttp,
   probeSessionDataHealth,
-  SESSION_DATA_BASE,
+  probeSessionDataService,
 } from './sessionDataVerb.ts'
 
-const ACCEPT_SPACE_TITLE = '会话数据验收'
-const CALLER_ID = 'live-session-data-test'
-const CALLER_NAME = '会话数据验收应用'
-
-async function findOrCreateAcceptSpace(): Promise<{ id: string; name: string }> {
-  const list = await executeSessionDataHttp(
-    planSessionDataHttp(
-      'listSpaces',
-      {},
-      {
-        spaceId: '',
-        callerId: CALLER_ID,
-        callerName: CALLER_NAME,
-        allowWrite: false,
-      },
-    ),
-  )
-  assert.equal(list.ok, true, `listSpaces failed: ${JSON.stringify(list.body)}`)
-  const spaces = Array.isArray(list.body.spaces) ? list.body.spaces : []
-  for (const row of spaces) {
-    if (!row || typeof row !== 'object') continue
-    const r = row as Record<string, unknown>
-    const title = String(r.title || r.name || '').trim()
-    if (title === ACCEPT_SPACE_TITLE) {
-      return { id: String(r.id), name: title }
-    }
+it('performs session CRUD and preserves conditions in a temporary space', async (t) => {
+  const root = resolve(import.meta.dirname, '../../../../record-store')
+  if (!existsSync(root) && !process.env.SEPZOK_ASSEMBLY_ROOT) {
+    return t.skip('Standalone checkout without the optional record-store service')
   }
-  const created = await fetch(`${SESSION_DATA_BASE}/v1/spaces`, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-user-id': 'admin',
-      'x-user-name': 'admin',
-    },
-    body: JSON.stringify({ title: ACCEPT_SPACE_TITLE }),
+  const { createTestApp } = await import(pathToFileURL(join(root, 'test/test-app.js')).href)
+  const dir = mkdtempSync(join(tmpdir(), 'session-records-'))
+  const app = await createTestApp({
+    store: 'file',
+    storePath: join(dir, 'data'),
+    host: '127.0.0.1',
+    port: 0,
+    modulePaths: [],
+    builtinModulesDir: join(root, 'modules'),
   })
-  const body = (await created.json()) as {
-    space?: { id?: string; title?: string }
+  t.after(async () => {
+    app.server.close()
+    await app.projects.closeAll()
+    rmSync(dir, { recursive: true, force: true })
+  })
+  app.server.listen(0, '127.0.0.1')
+  await once(app.server, 'listening')
+  const transport: typeof fetch = (input, opts) => {
+    const url = new URL(String(input))
+    url.hostname = '127.0.0.1'
+    url.port = String(app.server.address().port)
+    return fetch(url, opts)
   }
-  assert.ok(created.ok, `create space failed: ${JSON.stringify(body)}`)
-  const id = String(body.space?.id || '').trim()
-  assert.ok(id, 'created space missing id')
-  return { id, name: ACCEPT_SPACE_TITLE }
-}
-
-async function ensureNoteModule(spaceId: string): Promise<void> {
-  const res = await fetch(
-    `${SESSION_DATA_BASE}/v1/modules/note/install`,
-    {
-      method: 'POST',
-      headers: {
-        'x-space-id': spaceId,
-        'x-user-id': 'admin',
-        'x-user-name': 'admin',
-      },
-    },
+  assert.equal(await probeSessionDataHealth(transport), true)
+  assert.equal((await probeSessionDataService(transport)).supportsRecordV1, true)
+  const space = await app.spaces.create({ title: '验收' })
+  await app.projects.install(space.id, 'note')
+  const opts = {
+    spaceId: space.id,
+    callerId: 'test-notes',
+    callerName: '临时应用',
+    allowWrite: true,
+  }
+  const run = (verb: string, args = {}) =>
+    executeSessionDataHttp(
+      planSessionDataHttp(verb, { recordContractVersion: 1, model: 'note.note', ...args }, opts),
+      transport,
+    )
+  assert.equal((await run('ensureIdentity')).ok, true)
+  const { body } = await run('create', { values: { name: 'First', active: false } })
+  const id = (body.record as { id: string }).id
+  assert.ok(body.revision)
+  assert.equal((await run('create', { values: { name: 'Second', active: true } })).ok, true)
+  assert.equal((await run('search', { domain: { active: false } })).body.total, 1)
+  assert.equal(
+    (await run('search', { domain: { active: false }, recordContractVersion: undefined })).body
+      .total,
+    1,
   )
-  const body = (await res.json().catch(() => ({}))) as Record<string, unknown>
-  assert.ok(res.ok, `install note failed: ${JSON.stringify(body)}`)
-}
-
-describe('sessionData live loopback', () => {
-  it('open path: ensure identity, search, create note.note', async (t) => {
-    const healthy = await probeSessionDataHealth()
-    if (!healthy) {
-      t.skip('dsh-session-data not healthy on 127.0.0.1:4531')
-      return
-    }
-    const space = await findOrCreateAcceptSpace()
-    await ensureNoteModule(space.id)
-
-    const ensured = await executeSessionDataHttp(
-      planSessionDataHttp(
-        'ensureIdentity',
-        {},
-        {
-          spaceId: space.id,
-          callerId: CALLER_ID,
-          callerName: CALLER_NAME,
-          allowWrite: true,
-        },
-      ),
-    )
-    assert.equal(
-      ensured.ok,
-      true,
-      `ensureIdentity failed: ${JSON.stringify(ensured.body)}`,
-    )
-
-    const noteName = `live-${Date.now().toString(36)}`
-    const created = await executeSessionDataHttp(
-      planSessionDataHttp(
-        'create',
-        { model: 'note.note', values: { name: noteName } },
-        {
-          spaceId: space.id,
-          callerId: CALLER_ID,
-          callerName: CALLER_NAME,
-          allowWrite: true,
-        },
-      ),
-    )
-    assert.equal(
-      created.ok,
-      true,
-      `create failed: ${JSON.stringify(created.body)}`,
-    )
-    assert.equal(created.status, 201)
-
-    const searched = await executeSessionDataHttp(
-      planSessionDataHttp(
-        'search',
-        {
-          model: 'note.note',
-          domain: [['name', '=', noteName]],
-          limit: 20,
-        },
-        {
-          spaceId: space.id,
-          callerId: CALLER_ID,
-          callerName: CALLER_NAME,
-          allowWrite: true,
-        },
-      ),
-    )
-    assert.equal(
-      searched.ok,
-      true,
-      `search failed: ${JSON.stringify(searched.body)}`,
-    )
-    const records = Array.isArray(searched.body.records)
-      ? searched.body.records
-      : []
-    const hit = records.some((row) => {
-      if (!row || typeof row !== 'object') return false
-      const r = row as Record<string, unknown>
-      return String(r.name || '') === noteName
-    })
-    assert.ok(hit, `created note ${noteName} missing from search`)
-  })
+  const read = await run('read', { id })
+  assert.equal(read.body.revision, body.revision)
+  const saved = await run('write', { id, values: { name: 'Edited' }, ifRevision: body.revision })
+  assert.equal(saved.ok, true)
+  assert.equal((await run('unlink', { id, ifRevision: body.revision })).status, 409)
+  assert.equal((await run('unlink', { id, ifRevision: saved.body.revision })).ok, true)
+  assert.equal((await run('read', { id })).status, 404)
 })

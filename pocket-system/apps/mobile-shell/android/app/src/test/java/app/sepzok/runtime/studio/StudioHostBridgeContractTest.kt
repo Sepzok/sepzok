@@ -25,6 +25,43 @@ class StudioHostBridgeContractTest {
         )
 
     @Test
+    fun nativePreviewHonorsRecordContractIndependentlyOfHelper() {
+        val html = "<script>sepzok.store.search({collection:'notes'})</script>"
+        val ws = workspace(mutableMapOf("index.html" to html, "db-schema.json" to StudioAgentHarness.starterSchema))
+        ws.startedUsable = true
+        ws.requestedCapabilitiesJson = """[{"connectionId":"sepzok-store","capabilities":["store_read"]}]"""
+        fun preview() = StudioAgentHarness.withPreviewRecords(html, ws)
+        val legacy = preview()
+        assertTrue(legacy.contains("StudioPreviewStore.install("))
+        assertTrue(legacy.contains("},undefined)"))
+        assertFalse(legacy.contains("installAppRecordsV1"))
+        ws.recordContractVersion = 1
+        assertTrue(preview().contains("},1)"))
+        ws.putFile("shared/records.js", StudioAgentHarness.starterRecords)
+        val modern = preview()
+        assertTrue(modern.indexOf("StudioPreviewStore.install(") in 0 until modern.indexOf("installAppRecordsV1"))
+        assertTrue(modern.contains("},1)"))
+        ws.recordDeclaration = "cleared"
+        assertFalse(preview().contains("StudioPreviewStore.install("))
+    }
+
+    @Test
+    fun newStoreAppsGetActionableSchemaFeedback() {
+        val files = mutableMapOf("db-schema.json" to """{"version":1,"models":{"notes":{}}}""",
+            "main.js" to "// sepzok.store\nindexedDB.open('notes')")
+        val ws = workspace(files)
+        assertNull(StudioHostBridgeContract.finishGate(ws))
+        ws.requestedCapabilitiesJson = """[{"connectionId":"sepzok-store","capabilities":["store_read"]}]"""
+        val hint = StudioHostBridgeContract.finishGate(ws).orEmpty()
+        assertTrue(hint.contains("collections") && hint.contains("store.search") && hint.contains("indexedDB"))
+        ws.startedUsable = true
+        assertNull(StudioHostBridgeContract.finishGate(ws))
+        val fixed = workspace(mutableMapOf("db-schema.json" to """{"version":1,"collections":{"notes":{"fields":{}}}}""",
+            "main.js" to "window.sepzok.store.search({model:'notes'})"))
+        assertNull(StudioHostBridgeContract.finishGate(fixed))
+    }
+
+    @Test
     fun consumeWithoutMetaIsBlocked() {
         val ws =
             workspace(
@@ -345,5 +382,72 @@ class StudioHostBridgeContractTest {
             )
         en.requestedCapabilitiesJson = ws.requestedCapabilitiesJson
         assertTrue(StudioHostBridgeContract.finishGate(en)!!.contains("may not be installed"))
+    }
+    @Test
+    fun starterRecordsAreLazyAndRespectPermissions() {
+        fun app(code: String) = workspace(mutableMapOf(
+            "shared/records.js" to ";(function installAppRecordsV1() {})()",
+            "main.js" to code,
+        ))
+        for (code in listOf("1+2", "// appRecords.list()", "'appRecords.add({})'", "`appRecords.remove(item)`")) {
+            val ws = app(code)
+            assertNull(StudioHostBridgeContract.finishGate(ws))
+            assertFalse(ws.hasFile("db-schema.json"))
+        }
+        for ((code, cap) in listOf("window.appRecords.list()" to "store_read", "appRecords.add({})" to "store_write")) {
+            val ws = app(code)
+            assertNull(StudioHostBridgeContract.finishGate(ws))
+            assertTrue(ws.hasFile("db-schema.json"))
+            assertTrue(ws.requestedCapabilitiesJson!!.contains(cap))
+        }
+        val interpolation = app("`count \${title}\${await appRecords.list()}`")
+        assertNull(StudioHostBridgeContract.finishGate(interpolation))
+        assertTrue(interpolation.hasFile("db-schema.json"))
+        val later = app("const rows = window.appRecords; rows.list()")
+        later.startedUsable = true
+        assertNull(StudioHostBridgeContract.finishGate(later))
+        assertTrue(later.hasFile("db-schema.json"))
+        val preview = StudioAgentHarness.withPreviewRecords("<script>rows.list()</script>", later)
+        assertTrue(preview.contains("StudioPreviewStore.install"))
+        assertTrue(preview.indexOf("installAppRecordsV1") < preview.indexOf("rows.list()"))
+        assertFalse(later.requestedCapabilitiesJson!!.contains("store_write"))
+        val cleared = app("appRecords.list()")
+        cleared.recordDeclaration = "cleared"
+        StudioHostBridgeContract.prepareStarterRecords(cleared)
+        assertFalse(cleared.hasFile("db-schema.json"))
+    }
+
+    @Test
+    fun unifiedStarterUsesOnlyRequestedOperations() {
+        fun app(code: String) = workspace(mutableMapOf(
+            "shared/records.js" to StudioAgentHarness.recordsV2,
+            "main.js" to code,
+        ))
+        fun methods(code: String) = StudioHostCapabilities.starterRecordMethods(mapOf(
+            "shared/records.js" to StudioAgentHarness.recordsV2, "main.js" to code))
+        assertTrue(methods("const c = records.cache; c.set('temp',1); records.files.pick()").isEmpty())
+        assertTrue("blob" in methods("records.add({'attachments':[input.files[0]]})"))
+        for (path in listOf("tests/ui.js", "./tests/ui.js", "/tests/ui.js")) {
+            val onlyTests = mapOf("shared/records.js" to StudioAgentHarness.recordsV2,
+                path to "records.add({}); sepzok.store.create({})")
+            assertTrue(StudioHostCapabilities.starterRecordMethods(onlyTests).isEmpty())
+            assertFalse(StudioHostCapabilities.detect(onlyTests).toString().contains("sepzok-store"))
+        }
+        val state = app("records.settings.set('mode', true)")
+        assertNull(StudioHostBridgeContract.finishGate(state))
+        assertTrue(state.file("db-schema.json")!!.contains("sz_files"))
+        assertTrue(state.requestedCapabilitiesJson!!.contains("store_write"))
+        assertFalse(state.requestedCapabilitiesJson!!.contains("store_read"))
+        val photos = app("const rows = records.table('photos'); rows.add({attachments:[photo]}); rows.list()")
+        assertNull(StudioHostBridgeContract.finishGate(photos))
+        for (cap in listOf("store_read", "store_write", "store_blob")) {
+            assertTrue(photos.requestedCapabilitiesJson!!.contains(cap))
+        }
+        assertTrue(StudioAgentHarness.withPreviewRecords("<body></body>", photos).contains("installAppRecordsV2"))
+        val blank = app("// records.add({})")
+        assertFalse(StudioVoxelIdentity.hasRealOverlay(workspace(mutableMapOf(
+            "shared/records.js" to StudioAgentHarness.recordsV2))))
+        StudioHostBridgeContract.prepareStarterRecords(blank)
+        assertFalse(blank.hasFile("db-schema.json"))
     }
 }

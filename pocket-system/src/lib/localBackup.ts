@@ -18,11 +18,7 @@ function bytesToB64(bytes: Uint8Array): string {
   return btoa(bin)
 }
 
-function downloadBlob(body: Uint8Array, name: string): void {
-  const copy = new Uint8Array(body.byteLength)
-  copy.set(body)
-  const mime = name.endsWith('.zip') ? 'application/zip' : 'application/gzip'
-  const blob = new Blob([copy], { type: mime })
+function downloadBlob(blob: Blob, name: string): void {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
@@ -78,24 +74,30 @@ export function canSavePublicFile(): boolean {
   )
 }
 
+type Produce = (write: (bytes: Uint8Array) => Promise<void>) => Promise<void>
+
 async function saveViaPublicRpc(
-  body: Uint8Array,
+  produce: Produce,
   name: string,
+  backup: boolean,
 ): Promise<SavedLocalBackup> {
   const mimeType = name.endsWith('.zip') ? 'application/zip' : 'application/gzip'
-  const began = callSavePublic('begin', { name, mimeType })
+  const began = callSavePublic('begin', { name, mimeType, ...(backup ? { backupZip: true } : {}) })
   const id = typeof began.id === 'string' ? began.id : ''
   if (!id) throw new Error('保存会话无效')
   try {
-    for (let offset = 0; offset < body.byteLength; offset += PUBLIC_FILE_CHUNK_BYTES) {
-      const chunk = body.subarray(offset, offset + PUBLIC_FILE_CHUNK_BYTES)
-      callSavePublic('append', { id, base64: bytesToB64(chunk) })
-      if (offset > 0 && offset % (PUBLIC_FILE_CHUNK_BYTES * 4) === 0) {
-        await new Promise<void>((resolve) => {
-          setTimeout(resolve, 0)
-        })
+    let sent = 0
+    await produce(async body => {
+      for (let offset = 0; offset < body.byteLength; offset += PUBLIC_FILE_CHUNK_BYTES) {
+        const chunk = body.subarray(offset, offset + PUBLIC_FILE_CHUNK_BYTES)
+        callSavePublic('append', { id, base64: bytesToB64(chunk) })
+        sent += chunk.length
+        if (sent >= PUBLIC_FILE_CHUNK_BYTES * 4) {
+          await new Promise<void>(resolve => setTimeout(resolve, 0))
+          sent = 0
+        }
       }
-    }
+    })
     const done = callSavePublic('finish', { id })
     const savedName =
       typeof done.name === 'string' && done.name.trim() ? done.name.trim() : name
@@ -115,10 +117,15 @@ export async function saveLocalBackupFile(
   body: Uint8Array,
   name: string,
 ): Promise<SavedLocalBackup> {
-  if (canSavePublicFile()) {
-    return saveViaPublicRpc(body, name)
-  }
-  downloadBlob(body, name)
+  return saveLocalStream(name, write => write(body), false)
+}
+
+export async function saveLocalStream(name: string, produce: Produce, backup = true): Promise<SavedLocalBackup> {
+  if (canSavePublicFile()) return saveViaPublicRpc(produce, name, backup)
+  const parts: Blob[] = []
+  await produce(async bytes => { parts.push(new Blob([new Uint8Array(bytes)])) })
+  const type = name.endsWith('.zip') ? 'application/zip' : 'application/gzip'
+  downloadBlob(new Blob(parts, { type }), name)
   return { name, where: 'browser' }
 }
 

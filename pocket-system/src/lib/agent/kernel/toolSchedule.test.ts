@@ -21,6 +21,7 @@ describe('toolSchedule fail-closed', () => {
     assert.equal(isConcurrencySafe('ensure_art_media', '{}'), false)
     assert.equal(isConcurrencySafe('sprite_build', '{}'), false)
     assert.equal(isConcurrencySafe('run_data_migration', '{}'), false)
+    assert.equal(isConcurrencySafe('run_db_migration', '{}'), false)
     assert.equal(isConcurrencySafe('restore_app_version', '{}'), false)
     assert.equal(isConcurrencySafe('commit_app_version', '{}'), false)
   })

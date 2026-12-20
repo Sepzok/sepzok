@@ -103,7 +103,7 @@
 | 预览门禁 | 改应用：`check_preview` 通过后再 `finish`；纯问答不必 check |
 | 堆栈行号 | `about:srcdoc:行号` **不是**工作区源文件行号 → `grep_file` 按函数名定位 |
 | 内联 JS | 宿主内联核心/小 `.js`；大包走云端 `<script src>`。二分须改/删对应文件，不能只删 HTML `<script src>` |
-| 存储 | `local-storage-prefix` + try/catch；短记录。图片、视频和其它文件用 `files-save`（`sepzok.files.save`）。data URL 文件写入会被拒绝 |
+| 存储 | `local-storage-prefix` + try/catch；仅限少量状态。多条记录用 sepzok-store。图片、视频和其它文件用 `files-save`（`sepzok.files.save`）。data URL 文件写入会被拒绝 |
 | 能力密钥 | `pocket.capability` / `pocket.ai` 禁硬编码业务 Key；缺失则 UI 明示，勿静默假成功 |
 | 图标 | `list_icons` / `search_icons` / `set_icon`；禁止 emoji 当应用图标 |
 | 跨应用 | 禁止实现「读其它应用源码」或「调用上级 Sepzok/Studio」的 API |

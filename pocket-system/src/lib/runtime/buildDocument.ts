@@ -62,6 +62,7 @@ export interface BuildRuntimeOptions {
   /** Inject sepzok.lan bridge (RunView and Studio preview; isAvailable probes the host). */
   lanBridge?: boolean
   /** Inject sepzok.capability bridge (use/edit surfaces; not skin stubs). */
+  storeBridge?: boolean
   capabilityBridge?: boolean
   /** Inject sepzok.harness bridge (RunView; archive sessions / rules). */
   harnessBridge?: boolean
@@ -186,6 +187,8 @@ export function buildRuntimeDocument(
     Boolean(options.cameraBridge),
     Boolean(options.filesBridge),
     Boolean(options.sessionBridge),
+    Boolean(options.storeBridge),
+    files['db-schema.json'],
   )
 
   if (options.surface === 'widget' && !html.includes('__sepzokWidgetSurfaceInjected')) {

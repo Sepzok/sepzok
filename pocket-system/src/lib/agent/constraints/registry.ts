@@ -48,7 +48,7 @@ export const BUILTIN_CONSTRAINTS: readonly ConstraintEntry[] = [
     category: 'storage',
     summary: 'localStorage 键前缀 + try/catch；依赖宿主桥',
     enforcement: 'example:local-storage-prefix',
-    body: '数据用 localStorage（宿主按 appId 桥到 IndexedDB）。键加应用前缀；读写 try/catch。local-storage-prefix 正文已在 system 后缀，勿再 read。',
+    body: '新建应用的私有数据用 shared/records.js 的 records（别名 appRecords，基于 sepzok.store）。列表用 records.list，状态用 records.state，文件用 records.files，自动准备 db-schema.json。localStorage 仅用于旧应用，不直接打开 IndexedDB。修改旧应用沿用原存储。键加应用前缀；读写 try/catch。local-storage-prefix 正文已在 system 后缀，勿再 read。',
   },
   {
     id: 'data-schema-migrate',
@@ -57,6 +57,14 @@ export const BUILTIN_CONSTRAINTS: readonly ConstraintEntry[] = [
     summary: '改存储结构先看记录再写 up/down',
     enforcement: 'example:data-schema-migrate',
     body: '换键名或结构前 list_app_storage / read_app_storage。写 data-schema.json 与 migrations/<n>.js（须 up 与 down），再 run_data_migration。缺 down 回退失败，不清空。流程 data-schema-migrate。',
+  },
+  {
+    id: 'sepzok-store',
+    layer: 'soft',
+    category: 'storage',
+    summary: '内置 appRecords 自动建表，迁移仅用于升级',
+    enforcement: 'example:sepzok-store',
+    body: '新应用统一使用 shared/records.js 提供的 records（别名 appRecords，基于 sepzok.store）。多集合用 records.table，自动准备 db-schema.json。直接调用按需生成私有能力声明，保留已有权限范围。仅升级既有结构才写 db-migrations/<n>.js（APP_DB_MIGRATIONS），run_db_migration 只试运行。修改或删除传原始 ifRevision。勿用 run_data_migration 改对象库。',
   },
   {
     id: 'skeleton-first',

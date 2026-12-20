@@ -174,6 +174,16 @@ describe('detectHostCapabilityUse', () => {
     assert.deepEqual(caps[0]?.capabilities, ['files_save'])
   })
 
+  it('detects sepzok.store', () => {
+    const caps = detectHostCapabilityUse({
+      'main.js': 'await sepzok.store.search({ collection: "notes" })',
+    })
+    assert.equal(caps[0]?.connectionId, 'sepzok-store')
+    assert.deepEqual(caps[0]?.capabilities, [
+      'store_read',
+    ])
+  })
+
   it('detects sepzok.activity', () => {
     const caps = detectHostCapabilityUse({
       'main.js': 'await sepzok.activity.getSteps({ range: "today" })',

@@ -129,6 +129,8 @@ export function pocketAppToOpenAppPack(app: PocketApp): OpenAppExportPack {
   if (app.role) annexBag.role = app.role
   if (app.presetId) annexBag.presetId = app.presetId
   if (app.ports) annexBag.ports = app.ports
+  if (app.recordContractVersion) annexBag.recordContractVersion = app.recordContractVersion
+  if (app.recordDeclaration) annexBag.recordDeclaration = app.recordDeclaration
   if (app.requestedCapabilities) {
     annexBag.requestedCapabilities = app.requestedCapabilities
   }

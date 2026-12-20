@@ -15,6 +15,7 @@ import {
   emptyVersionIndex,
   pushAppVersion,
   restoreAppVersion,
+  recordSettingsFor,
   sanitizeVersionId,
   snapshotAppVersion,
 } from '../../src/lib/appVersions.ts'
@@ -225,6 +226,7 @@ export async function commitVersionAtRoot(opts) {
   const storage = readStorage(opts.root, opts.appId)
   const label = String(opts.label || '').trim() || '检查点'
   const record = snapshotAppVersion({
+    recordSettings: recordSettingsFor({ ...ws.meta, files: ws.files }),
     files: ws.files,
     entry: ws.entry,
     storage,
@@ -258,6 +260,7 @@ export async function restoreVersionAtRoot(opts) {
   const store = fsAppVersionStore(opts.root, opts.appId)
   const now = opts.now ?? Date.now()
   const app = {
+    ...recordSettingsFor({ ...ws.meta, files: ws.files }),
     id: ws.id,
     name: ws.name,
     entry: ws.entry,
@@ -276,6 +279,10 @@ export async function restoreVersionAtRoot(opts) {
   }
   const restored = await restoreAppVersion(app, opts.versionId, {
     store,
+    readRecordHead: () => {
+      const path = join(opts.root, 'apps', opts.appId, 'db', 'meta.json')
+      return existsSync(path) ? readFileSync(path, 'utf8') : null
+    },
     snapshotStorage: async () => readStorage(opts.root, opts.appId),
     replaceStorage: async (_id, storage) => {
       writeStorage(opts.root, opts.appId, storage)
@@ -287,6 +294,8 @@ export async function restoreVersionAtRoot(opts) {
       const metaPath = join(opts.root, 'apps', opts.appId, 'meta.json')
       writeJsonAtomic(metaPath, {
         ...ws.meta,
+        ...recordSettingsFor(next),
+        recordContractVersion: next.recordContractVersion,
         entry: next.entry || ws.entry,
         packageVersion: next.packageVersion ?? ws.meta.packageVersion,
         updatedAt: now,

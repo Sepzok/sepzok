@@ -39,6 +39,7 @@ export const WORKSPACE_MUTATING_TOOLS = new Set([
   'sprite_edit',
   'install_generated_sprite',
   'run_data_migration',
+  'run_db_migration',
   'restore_app_version',
   'commit_app_version',
 ])

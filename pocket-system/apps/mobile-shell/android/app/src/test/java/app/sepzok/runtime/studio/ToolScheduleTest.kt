@@ -21,6 +21,7 @@ class ToolScheduleTest {
         assertFalse(ToolSchedule.isConcurrencySafe("ensure_art_media"))
         assertFalse(ToolSchedule.isConcurrencySafe("sprite_build"))
         assertFalse(ToolSchedule.isConcurrencySafe("run_data_migration"))
+        assertFalse(ToolSchedule.isConcurrencySafe("run_db_migration"))
         assertFalse(ToolSchedule.isConcurrencySafe("restore_app_version"))
         assertFalse(ToolSchedule.isConcurrencySafe("commit_app_version"))
     }

@@ -11,12 +11,13 @@ import { ensureLocalMineDevice } from '../../../src/lib/mineBridge.ts'
 import {
   executeSessionDataHttp,
   planSessionDataHttp,
-  probeSessionDataHealth,
+  probeSessionDataService,
   SESSION_DATA_SLOT,
   type SessionDataVerb,
 } from './sessionDataVerb.ts'
 
 export type SessionDataBinding = {
+  supportsRecordV1?:boolean
   kind: 'local' | 'peer'
   peerOrigin?: string
   sessionId?: string
@@ -75,9 +76,13 @@ function scheduleSessionDataProbe(delayMs: number): void {
 }
 
 async function refreshSessionDataHealth(): Promise<boolean> {
-  const ok = await probeSessionDataHealth()
-  healthCache = { at: Date.now(), ok }
-  return ok
+  return (await refreshSessionDataService()).ok
+}
+
+async function refreshSessionDataService() {
+  const service = await probeSessionDataService()
+  healthCache = { at: Date.now(), ok: service.ok }
+  return service
 }
 
 export async function isSessionDataLocalReady(): Promise<boolean> {
@@ -180,7 +185,7 @@ export async function openSessionDataBinding(opts: {
     throw Object.assign(new Error('调用方身份无效'), { code: 'bad_caller' })
   }
 
-  await refreshSessionDataHealth()
+  const local = await refreshSessionDataService()
   registerLocalHostSlotProbe(
     SESSION_DATA_SLOT as HostCapabilitySlot,
     () => healthCache?.ok === true,
@@ -232,6 +237,7 @@ export async function openSessionDataBinding(opts: {
       target.deviceName || ensureLocalMineDevice().name || '本机'
     return {
       kind: 'local',
+      supportsRecordV1: local.supportsRecordV1,
       spaceId: space.id,
       spaceName: space.name,
       deviceName: localName,
@@ -286,6 +292,7 @@ export async function openSessionDataBinding(opts: {
 
   return {
     kind: 'peer',
+    supportsRecordV1:opened.body.recordContractVersion===1,
     peerOrigin,
     sessionId,
     spaceId,
@@ -316,12 +323,12 @@ export async function runSessionDataVerb(
     method: verb,
     target: binding.peerOrigin!,
     body: {
+      ...args,
       sessionId: binding.sessionId,
       spaceId: binding.spaceId,
       callerId: binding.callerId,
       callerName: binding.callerName,
       allowWrite: binding.allowWrite,
-      ...args,
     },
   })
   return { ok: env.ok, status: env.status, body: env.body }

@@ -103,7 +103,30 @@ object StudioHostBridgeContract {
         }
     }
 
+    fun storeSchemaRepair(raw: String?, english: Boolean): String? {
+        if (raw.isNullOrBlank()) return null
+        val schema = try { JSONObject(raw) } catch (_: org.json.JSONException) { return null }
+        if (schema.isNull("models") || !schema.isNull("collections")) return null
+        return if (english) {
+            "Use db-schema.json with version:1 and collections.<name>.fields instead of models. Read read_platform_example sepzok-store. Replace indexedDB.open with window.sepzok.store.search({model}) (page.records) and window.sepzok.store.create({model,values}) for inserts."
+        } else {
+            "请把 db-schema.json 中的 models 改为 collections，每个集合写 fields，新库版本为 1。请用 read_platform_example 查看 sepzok-store，用 window.sepzok.store.search({model}) 读取 page.records，新增用 window.sepzok.store.create({model,values})，不要用 indexedDB.open。"
+        }
+    }
+
+
+
+    fun prepareStarterRecords(workspace: StudioWorkspace) {
+        if (workspace.workspaceTag != "app" ||
+            workspace.recordDeclaration == "cleared" || workspace.hasFile("db-schema.json")) return
+        if (StudioHostCapabilities.starterRecordMethods(workspace.allFiles()).isNotEmpty()) {
+            val modern = workspace.file("shared/records.js")?.startsWith(";(function installAppRecordsV2() {") == true
+            workspace.putFile("db-schema.json", if (modern) StudioAgentHarness.schemaV2 else StudioAgentHarness.starterSchema)
+        }
+    }
+
     fun finishGate(workspace: StudioWorkspace): String? {
+        prepareStarterRecords(workspace)
         val source = runtimeSource(workspace.allFiles())
         val declared = hasDeclaredQuickActions(workspace.quickActionsJson)
         val provideActions =
@@ -181,11 +204,49 @@ object StudioHostBridgeContract {
         return out
     }
 
-    private fun undeclaredHostCapabilityReason(workspace: StudioWorkspace, english: Boolean): String? {
+    internal fun scannedFiles(workspace: StudioWorkspace): Map<String, String> {
         val scanned = HashMap<String, String>()
         for ((path, body) in workspace.allFiles()) {
             scanned[path] = if (RUNTIME_FILE.containsMatchIn(path)) stripRuntimeComments(body) else body
         }
+        return scanned
+    }
+
+    private fun undeclaredHostCapabilityReason(workspace: StudioWorkspace, english: Boolean): String? {
+        val scanned = scannedFiles(workspace)
+        if (!workspace.startedUsable) {
+            val hint = storeSchemaRepair(scanned["db-schema.json"], english)
+            if (hint != null) {
+                fun usesStore(rows: JSONArray?): Boolean = rows != null &&
+                    (0 until rows.length()).any { rows.optJSONObject(it)?.optString("connectionId") == "sepzok-store" }
+                if (usesStore(StudioHostCapabilities.parseArray(workspace.requestedCapabilitiesJson)) ||
+                    usesStore(StudioHostCapabilities.detect(scanned))) return hint
+            }
+        }
+        if(scanned.containsKey("db-schema.json") && workspace.recordDeclaration!="cleared") {
+            val use=StudioHostCapabilities.detect(scanned)
+            val row=(0 until use.length()).map { use.getJSONObject(it) }.find { it.optString("connectionId")=="sepzok-store" }
+            if(row!=null) {
+                if(!workspace.startedUsable) workspace.recordContractVersion=1
+                if(workspace.requestedCapabilitiesJson==null || workspace.recordDeclaration=="managed") {
+                    val prior=StudioHostCapabilities.parseArray(workspace.requestedCapabilitiesJson) ?: JSONArray()
+                    val result=JSONArray()
+                    for(i in 0 until prior.length()) {
+                        val old=prior.getJSONObject(i)
+                        if(old.optString("connectionId")!="sepzok-store") result.put(old)
+                    }
+                    if ("export" in StudioHostCapabilities.starterRecordMethods(scanned) &&
+                        (0 until result.length()).none { result.optJSONObject(it)?.optString("connectionId") == "sepzok-files" }) {
+                        (0 until use.length()).map { use.getJSONObject(it) }
+                            .find { it.optString("connectionId") == "sepzok-files" }?.let { result.put(it) }
+                    }
+                    workspace.requestedCapabilitiesJson=result.put(row).toString()
+                    workspace.recordDeclaration="managed"
+                }
+            }
+        }
+        if(!workspace.startedUsable &&
+            workspace.requestedCapabilitiesJson?.contains("sepzok-session")==true) workspace.recordContractVersion=1
         val missing =
             StudioHostCapabilities.undeclared(
                 scanned,
@@ -211,6 +272,7 @@ object StudioHostBridgeContract {
         if (!args.has("requestedCapabilities")) return
         if (args.isNull("requestedCapabilities")) {
             // An empty list is the explicit "declare nothing" the app host reads.
+            workspace.recordDeclaration="cleared"
             workspace.requestedCapabilitiesJson = "[]"
             return
         }
@@ -253,6 +315,7 @@ object StudioHostBridgeContract {
             if (row.optBoolean("optional", false)) next.put("optional", true)
             out.put(next)
         }
+        workspace.recordDeclaration="explicit"
         workspace.requestedCapabilitiesJson = out.toString()
     }
 

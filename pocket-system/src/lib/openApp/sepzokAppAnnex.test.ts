@@ -34,6 +34,7 @@ describe('sepzokAppAnnex contract', () => {
       role: 'app',
       presetId: 'preset.demo',
       ports: [{ id: 'out', direction: 'output', payloadType: 'text' }],
+      recordContractVersion: 1, recordDeclaration: 'explicit',
       requestedCapabilities: [{ capabilities: ['text.complete'], connectionId: 'sepzok-llm' }],
       acceptKeyboard: true,
       homeWidget: { entry: 'widget.html', size: 's' },

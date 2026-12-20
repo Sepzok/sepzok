@@ -42,6 +42,9 @@ export function resolveRunnerBridgeIntent(opts: {
     filesBridge: Object.values(files).some(
       (body) => typeof body === 'string' && body.includes('sepzok.files'),
     ),
+    storeBridge: Object.values(files).some(
+      (body) => typeof body === 'string' && body.includes('sepzok.store'),
+    ),
     cameraBridge: Object.values(files).some(
       (body) => typeof body === 'string' && body.includes('sepzok.camera'),
     ),

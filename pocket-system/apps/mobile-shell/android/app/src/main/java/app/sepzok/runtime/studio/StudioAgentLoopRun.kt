@@ -44,6 +44,8 @@ internal object StudioAgentLoopRun {
         workspace.taskBrief = input.taskBrief
         workspace.createPlanJson = input.createPlanJson
         workspace.iconJson = input.iconJson
+        workspace.recordDeclaration = input.recordDeclaration
+        workspace.recordContractVersion = input.recordContractVersion
         workspace.requestedCapabilitiesJson = input.requestedCapabilitiesJson
         workspace.quickActionsJson = input.quickActionsJson
         workspace.packageKey = input.packageKey

@@ -41,7 +41,7 @@ const PLATFORM_EXAMPLE_INDEX_BODY = `常用 id：
 - mine-host-camera：我的设备相机（sepzok.camera.start；默认本机；采集端人手按快门）
 - phone-photo：用手机拍照（sepzok.camera.start；换到手机后由人手按快门；照片留在当前页）
 - phone-workspace：手机控制项目空间（文件留在节点目录；手机看同一份快照；节点只发素材待办）
-- session-data：会话数据（sepzok.session.open/search/read；须 sepzok-session + session_data；修改另加 session_data_write；勿填地址/空间 id/用户头）
+- session-data：会话数据（sepzok.session.open/search/read；须 sepzok-session + session_data；修改另加 session_data_write；勿填地址/空间 id/用户头） · model / ifRevision
 - openclaw-weixin-channel：在随造里跟电脑上的助手聊天；扫码优先 sepzok.media.scanQr（边对准边识别）；相册/拍照兜底 sepzok.media.pick；线上根走登录码或 sepzok.cloud.getApiBase，勿填地址；发图走本机气泡，通道仍发文字；配对后 sepzok.connections.publish kind=openclaw
 - connections-reuse：跨轻应用复用已配对连接（sepzok.connections publish/list/get）；宿主记下写入的应用，该应用 get 返回配对信息；其它应用读取前由宿主确认，拒绝则失败；list 只有公开字段；口信用 kind=openclaw 接着聊
 - weixin-desk-cloud：店招在已认领的 peer 上；sepzok.cloud.getApiBase 取线上根，勿填地址；官方开店回 shop_selfhost_only 时请用户登录线上服务；店主 fetch /v1/weixin-desk；客人打开云函数 HTML；分享走 sepzok.share.send；不代收付款
@@ -57,8 +57,9 @@ const PLATFORM_EXAMPLE_INDEX_BODY = `常用 id：
 - cloud-fn-rpc：声明式短 RPC（sepzok.cloud.fn.invoke）；只选已登录 backendId
 - cloud-fn-pair：服务/客户收件箱须自建 backend（heartbeat/enqueue/pull/putState）；打烊可暂存，满员/过频拒绝；宿主可提醒；勿填地址
 - cloud-fn-room：声明式房间（createRoom/joinRoom/send/poll）；轮询不走 WebSocket；勿填地址
-- local-storage-prefix：本地存储键前缀与失败提示（短记录；文件用 files-save，不要写入 data URL）
+- local-storage-prefix：本地存储键前缀与失败提示（少量状态；多条记录用 sepzok-store；文件用 files-save，不要写入 data URL）
 - data-schema-migrate：改存储结构时先看记录再写 data-schema.json 与 migrations；run_data_migration；缺 down 不清空
+- sepzok-store：对象库 db-schema.json + sepzok-store 能力（store_read/write/blob）；run_db_migration；附件走 putBlob · model / ifRevision
 - list-preview：管理列表 / 主屏宫格长按一行摘要（sepzok.listPreview.set；本机字段，勿写进 description / set_meta）
 - home-quick-actions：主屏宫格长按与管理列表快捷操作（set_meta quickActions；sepzok.quickAction.consume 一次取 { id, arguments? }）
 - app-as-capability：被 Studio 打开并带上内容时 consume arguments.text

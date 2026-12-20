@@ -5,7 +5,40 @@ import org.json.JSONObject
 import java.io.File
 
 internal object StudioExtraPlanTools {
-    fun updateCreatePlan(args: JSONObject, workspace: StudioWorkspace): StudioToolResult {
+    // Keep in sync with normalizeChecklistArgs. Never turn the meta card into tasks.
+    internal fun normalizeChecklistArgs(args: JSONObject): JSONObject {
+        val group = args.optJSONArray("groups")?.takeIf { it.length() == 1 }?.optJSONObject(0)
+        val tasks = group?.optJSONArray("items")
+        if (group != null && group.optString("kind") == "meta" &&
+            group.optString("id").matches(Regex("g[1-9][0-9]*")) &&
+            args.isNull("items") && tasks != null && tasks.length() >= 2) {
+            val plan = args.optJSONArray("plan")
+            if (!args.isNull("plan") && (plan == null || plan.length() != tasks.length())) return args
+            val ids = mutableSetOf<String>()
+            val labels = mutableSetOf<String>()
+            for (i in 0 until tasks.length()) {
+                val row = tasks.optJSONObject(i) ?: return args
+                val id = row.optString("id")
+                val label = (row.opt("label") as? String)?.trim() ?: return args
+                if (plan != null && plan.opt(i) != row.opt("label")) return args
+                if (!id.matches(Regex("i[1-9][0-9]*")) || label.isEmpty() ||
+                    !ids.add(id) || !labels.add(label)) return args
+            }
+            return JSONObject(args.toString()).apply {
+                remove("plan")
+                getJSONArray("groups").getJSONObject(0).put("kind", "region")
+            }
+        }
+        val items = args.optJSONArray("items")
+        if (args.optJSONArray("plan")?.length() == 0 && items != null && items.length() > 0 &&
+            (0 until items.length()).all { !(items.optJSONObject(it)?.opt("label") as? String).isNullOrBlank() }) {
+            return JSONObject(args.toString()).apply { remove("plan") }
+        }
+        return args
+    }
+
+    fun updateCreatePlan(input: JSONObject, workspace: StudioWorkspace): StudioToolResult {
+        val args = normalizeChecklistArgs(input)
         val prev =
             try {
                 workspace.createPlanJson?.let { JSONObject(it) }

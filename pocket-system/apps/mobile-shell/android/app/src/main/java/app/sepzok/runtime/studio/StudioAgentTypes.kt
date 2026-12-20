@@ -76,6 +76,8 @@ data class StudioLoopInput(
     val taskBrief: String? = null,
     val createPlanJson: String? = null,
     val iconJson: String? = null,
+    val recordDeclaration: String? = null,
+    val recordContractVersion: Int? = null,
     val requestedCapabilitiesJson: String? = null,
     val quickActionsJson: String? = null,
     val packageKey: String? = null,
@@ -170,6 +172,7 @@ class StudioWorkspace(
     var ideaDiscussActive: Boolean = false
     /** A write was held because the usable plan still waits for start (not an error). */
     var writeHeldForPlanStart: Boolean = false
+    val pendingEditionWrites = mutableSetOf<String>()
     var ideaDiscussAdopted: Boolean = false
     /** This run's user prompt is the host start-making text. */
     var hostMakeFromPrompt: Boolean = false
@@ -183,6 +186,8 @@ class StudioWorkspace(
     val turnDiffAfter: MutableMap<String, String?> = LinkedHashMap()
     var hostTokensJson: String? = null
     var navJson: String? = null
+    var recordDeclaration: String? = null
+    var recordContractVersion: Int? = null
     var requestedCapabilitiesJson: String? = null
     var quickActionsJson: String? = null
     var quickActionsTouched: Boolean = false

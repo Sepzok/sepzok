@@ -67,6 +67,10 @@ export class NativeVfs implements Vfs {
     nativeDataStoreRpc('rmrf', { path: assertSafeRelPath(dir) })
   }
 
+  async commitHead(from:string,to:string,expected:string|null):Promise<boolean> {
+    return nativeDataStoreRpc('commitHead',{from:assertSafeRelPath(from),to:assertSafeRelPath(to),expected}).body.committed===true
+  }
+
   async rename(from: string, to: string): Promise<void> {
     nativeDataStoreRpc('rename', {
       from: assertSafeRelPath(from),

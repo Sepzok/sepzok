@@ -528,6 +528,22 @@ describe('areRequestedCapabilitiesGranted', () => {
     )
   })
 
+  it('treats sepzok-store as host-local and never requires a grant', () => {
+    assert.equal(
+      areRequestedCapabilitiesGranted(
+        'demo',
+        [
+          {
+            connectionId: 'sepzok-store',
+            capabilities: ['store_read', 'store_write'],
+          },
+        ],
+        { connections: [], grants: [] },
+      ),
+      true,
+    )
+  })
+
   it('treats sepzok-activity as host-local and never requires a grant', () => {
     assert.equal(
       areRequestedCapabilitiesGranted(

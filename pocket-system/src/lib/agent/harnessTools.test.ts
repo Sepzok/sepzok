@@ -13,6 +13,7 @@ describe('harness agent tools registration', () => {
     assert.ok(names.includes('read_app_history'))
     assert.ok(names.includes('list_app_storage'))
     assert.ok(names.includes('run_data_migration'))
+    assert.ok(names.includes('run_db_migration'))
     assert.ok(names.includes('restore_app_version'))
     const list = AGENT_TOOLS.find((t) => t.function.name === 'list_direction_nodes')
     assert.match(String(list?.function.description ?? ''), /应用|游戏|六类/)

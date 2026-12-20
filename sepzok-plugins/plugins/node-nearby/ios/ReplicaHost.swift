@@ -2070,7 +2070,6 @@ public final class ReplicaHost: @unchecked Sendable {
       ]
     }
   }
-
   /// Owner-side session.data open: pick space here, consent, ensure — peer gets only chosen id/name.
   private func openSessionDataHostSession(
     session: MineHostCapabilityMesh.Session,
@@ -2162,6 +2161,7 @@ public final class ReplicaHost: @unchecked Sendable {
         "slot": "session.data",
         "spaceId": chosen.id,
         "spaceName": chosen.name,
+        "recordContractVersion": SessionDataHttp.probeHealth(requireRecordV1: true) ? 1 : 0,
         "ttlMs": MineHostCapabilityMesh.sessionTtlMs,
       ] as [String: Any],
     ]

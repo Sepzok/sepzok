@@ -7,6 +7,10 @@ export const CONSTRAINT_COPY_EN: Record<string, { summary: string; body?: string
     summary:
       'After writing files the loop needs preview; plan items must be done or skipped',
   },
+  'sepzok-store': {
+    summary: 'Use records for new apps, preserve custom schemas',
+    body: 'Use model for the collection and ifRevision from the original read for edits. Keep drafts on conflict. run_db_migration previews changes without writing live data.',
+  },
   'storage-bridge': {
     summary:
       'Sandbox always injects the localStorage bridge; never default allow-same-origin',
@@ -20,7 +24,7 @@ export const CONSTRAINT_COPY_EN: Record<string, { summary: string; body?: string
   },
   'local-storage-prefix': {
     summary: 'Prefix localStorage keys + try/catch; depends on the host bridge',
-    body: 'Store data in localStorage (host bridges by appId to IndexedDB). Prefix keys with the app id; wrap reads/writes in try/catch. The local-storage-prefix body is already on the system suffix; do not read it again.',
+    body: 'New apps use records (appRecords alias) from shared/records.js for private data including lists, state and files. The host supplies sepzok.store and db-schema.json. Preserve legacy localStorage. Never open IndexedDB directly. Preserve existing storage when editing. Prefix keys with the app id; wrap reads/writes in try/catch. The local-storage-prefix body is already on the system suffix; do not read it again.',
   },
   'data-schema-migrate': {
     summary: 'Inspect records, then write up/down before changing storage shape',
@@ -101,7 +105,7 @@ export const CONSTRAINT_COPY_EN: Record<string, { summary: string; body?: string
 
 export const GUIDE_TAILS_EN: { light: string; heavy: string } = {
   light:
-    'Requirements: build a single-page light app; keep the UI simple; ship a previewable skeleton before filling in logic; store data in localStorage (host-bridged, prefix keys, wrap in try/catch; first read_platform_example id=local-storage-prefix); do not build your own backend, online multiplayer, heavy 3D, or a full game engine; complex apps and heavy games are still fragile at this stage — keep it simple and playable/usable. Host chat, dictation, and speech are not a custom backend; only propose them when they clearly save the user work, and confirm with a list first.',
+    'Requirements: build a single-page light app; keep the UI simple; ship a previewable skeleton before filling in logic; New apps use records (appRecords alias) from shared/records.js for private data including lists, state and files. The host supplies sepzok.store and db-schema.json. Preserve legacy localStorage. Never open IndexedDB directly. Preserve existing storage when editing. Prefix keys and use try/catch; do not build your own backend, online multiplayer, heavy 3D, or a full game engine; complex apps and heavy games are still fragile at this stage — keep it simple and playable/usable. Host chat, dictation, and speech are not a custom backend; only propose them when they clearly save the user work, and confirm with a list first.',
   heavy:
     'Requirements: build a single-page local app; ship a previewable skeleton before filling in 3D/gameplay; you must use classic-script UMD Three.js (inline workspace lib/three.min.js; no CDN) for lite/teaching 3D scenes or a small playable loop; still no full game engine, npm, or ESM/import map; assets as data URLs / procedural geometry / embedded glTF JSON; no relative .glb paths; load failures must show an explicit error; store data in localStorage (host-bridged, prefix keys, wrap in try/catch); no custom backend, no online multiplayer. Must read_platform_example webgl-scene-lite, webgl-scene-full, or webgl-game-loop before writing code.',
 }

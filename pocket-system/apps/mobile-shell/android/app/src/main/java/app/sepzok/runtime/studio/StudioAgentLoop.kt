@@ -174,6 +174,8 @@ object StudioAgentLoop {
         val entry: String? = null,
         val name: String? = null,
         val icon: String? = null,
+        val recordDeclaration: String? = null,
+        val recordContractVersion: Int? = null,
         val requestedCapabilities: String? = null,
         val quickActions: String? = null,
         val emitQuickActions: Boolean = false,

@@ -19,8 +19,8 @@ export type BackupZipApp = {
 }
 
 export type BackupZipManifest = {
-  format: 'sepzok-backup-zip'
-  version: 1
+  format: 'sepzok-backup-zip' | 'sepzok-record-backup-zip'
+  version: 1 | 2
   apps: BackupZipApp[]
   host: { file: string; sha256: string; sizeBytes: number } | null
 }
@@ -43,15 +43,25 @@ const MERGE_KEYS = [
   'siblingWorks',
 ] as const
 
+const legacyEntries = new WeakSet<object>()
+export function isLegacyBackupEntry(entry:object){return legacyEntries.has(entry)}
+
 export function mergeBackupDocuments(docs: UserBackupDocument[]): UserBackupDocument {
   const merged: UserBackupDocument = {
     format: USER_BACKUP_FORMAT,
-    version: 3,
+    version: docs.some(doc=>doc.version===4)?4:3,
     exportedAt: new Date().toISOString(),
     apps: [],
   }
   for (const doc of docs) {
-    merged.apps.push(...(doc.apps || []))
+    for(const entry of doc.apps || []) {
+      if (merged.version===4 && doc.version<4 && entry.package?.app.files?.['db-schema.json']) {
+        // Keep old entries distinguishable in a mixed selection. No data is not an empty database.
+        const prior={...entry,recordData:entry.appDb?'included' as const:'excluded' as const}
+        legacyEntries.add(prior)
+        merged.apps.push(prior)
+      } else merged.apps.push(entry)
+    }
     for (const key of MERGE_KEYS) {
       const value = doc[key]
       if (value != null && merged[key] == null) {
@@ -64,11 +74,12 @@ export function mergeBackupDocuments(docs: UserBackupDocument[]): UserBackupDocu
 
 export async function buildBackupZip(input: {
   apps: { appId: string; name: string; gz: Uint8Array }[]
+  records?:boolean
   hostGz?: Uint8Array | null
 }): Promise<Uint8Array> {
   const manifest: BackupZipManifest = {
-    format: 'sepzok-backup-zip',
-    version: 1,
+    format: input.records ? 'sepzok-record-backup-zip' : 'sepzok-backup-zip',
+    version: input.records ? 2 : 1,
     apps: [],
     host: null,
   }
@@ -112,7 +123,7 @@ export function listBackupZip(bytes: Uint8Array): BackupZipManifest {
     throw Object.assign(new Error('backup_retired'), { code: 'backup_retired' })
   }
   const data = JSON.parse(new TextDecoder().decode(raw)) as BackupZipManifest
-  if (data?.format !== 'sepzok-backup-zip' || !Array.isArray(data.apps)) {
+  if (!((data?.format === 'sepzok-backup-zip' && data.version===1) || (data?.format === 'sepzok-record-backup-zip' && data.version===2)) || !Array.isArray(data.apps)) {
     throw Object.assign(new Error('backup_retired'), { code: 'backup_retired' })
   }
   return data

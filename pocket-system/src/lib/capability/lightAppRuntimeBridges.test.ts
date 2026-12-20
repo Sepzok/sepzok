@@ -432,6 +432,29 @@ describe('lightAppRuntimeBridges', () => {
     )
   })
 
+  it('opts storeBridge in only from declared sepzok-store capability', () => {
+    const byCap = resolveLightAppRuntimeBridgeFlags({
+      files: { 'main.js': '' },
+      requestedCapabilities: [
+        {
+          connectionId: 'sepzok-store',
+          capabilities: ['store_read', 'store_write'],
+        },
+      ],
+    })
+    const bySource = resolveLightAppRuntimeBridgeFlags({
+      files: { 'main.js': 'sepzok.store.search({ collection: "notes" })' },
+    })
+    assert.equal(byCap.storeBridge, true)
+    assert.equal(bySource.storeBridge, false)
+    assert.equal(
+      resolveLightAppRuntimeBridgeFlags({
+        files: { 'main.js': 'console.log(1)' },
+      }).storeBridge,
+      false,
+    )
+  })
+
   it('opts mediaBridge in from sepzok-media capability or source marker', () => {
     const byCap = resolveLightAppRuntimeBridgeFlags({
       files: { 'main.js': '' },

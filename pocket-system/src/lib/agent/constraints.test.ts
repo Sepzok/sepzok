@@ -49,7 +49,11 @@ describe('constraint pack schema', () => {
     assert.doesNotMatch(joined, /Studio 打开立体游戏后/)
     assert.doesNotMatch(joined, /Confirm Studio has \*\*3D games\*\* on/)
     assert.doesNotMatch(joined, /Needs 3D games on/)
-    assert.equal(pack.packVersion, '2026.11.14.2')
+    assert.equal(pack.packVersion, '2026.12.18.3')
+    const store = pack.examples.find((row) => row.id === 'sepzok-store')?.body ?? ''
+    assert.match(store, /model:\s*['"]tasks['"]/)
+    assert.match(store, /store_read/)
+    assert.doesNotMatch(store, /store\.create\(/)
     const finishGate = pack.constraints.find((row) => row.id === 'finish-requires-preview')
     assert.match(finishGate?.summary || '', /须完成或跳过/)
     const dense = pack.constraints.find((row) => row.id === 'mobile-dense-workbench')
@@ -421,4 +425,137 @@ describe('workflow source', () => {
     const pack = getBuiltinConstraintPack()
     assert.throws(() => readWorkflow(pack, 'nope'), /未知 workflow/)
   })
+})
+
+it('directs new record lists to the object store while preserving simple state', async () => {
+  const { withGuideConstraint } = await import('../createGuide/guideConstraints.ts')
+  const { AGENT_SYSTEM_PROMPT } = await import('./prompts/appAgent.ts')
+  const { AGENT_SYSTEM_PROMPT_EN } = await import('./prompts/appAgent.en.ts')
+  for (const text of [
+    withGuideConstraint('做个手记', { locale: 'zh-CN' }),
+    withGuideConstraint('Make a journal', { locale: 'en' }),
+    AGENT_SYSTEM_PROMPT, AGENT_SYSTEM_PROMPT_EN,
+    getBuiltinConstraintPack().constraints.find(row => row.id === 'local-storage-prefix')?.body ?? '',
+  ]) {
+    assert.match(text, /appRecords/)
+    assert.match(text, /db-schema\.json/)
+    assert.doesNotMatch(text, /先看 sepzok-store|Consult sepzok-store first/)
+    assert.match(text, /sepzok\.store/)
+    assert.match(text, /localStorage/)
+    assert.doesNotMatch(text, /数据用 localStorage|data uses localStorage|store data in localStorage/i)
+  }
+})
+
+it('runs the ready records API against the durable transaction layer without bridge aliases', async () => {
+  const { MemoryVfs } = await import('../durableStore/memoryVfs.ts')
+  const { DurableTree } = await import('../durableStore/tree.ts')
+  const { STARTER_RECORDS_JS, STARTER_RECORD_SCHEMA } = await import('../durableStore/starterRecords.ts')
+  const { AGENT_SYSTEM_PROMPT } = await import('./prompts/appAgent.ts')
+  const { AGENT_SYSTEM_PROMPT_EN } = await import('./prompts/appAgent.en.ts')
+  for (const prompt of [AGENT_SYSTEM_PROMPT, AGENT_SYSTEM_PROMPT_EN]) {
+    assert.match(prompt, /kind="region"/)
+    assert.match(prompt, /\.modal\[hidden\]/)
+    for (const method of ['list', 'prepareAdd', 'add', 'update', 'remove']) {
+      assert.ok(prompt.includes('records.' + method + '('))
+    }
+  }
+  let loseResponse = false
+  let failRefresh = false
+  let creates = 0
+  const files = { 'db-schema.json': STARTER_RECORD_SCHEMA }
+  const vfs = new MemoryVfs()
+  const offsets: unknown[] = []
+  const call = (method: 'create' | 'search' | 'unlink' | 'write') => async (p: Record<string, unknown>) => {
+    if (method === 'search') offsets.push(p.offset)
+    if (method === 'search' && failRefresh) throw new Error('refresh failed')
+    if (method === 'create') creates++
+    const result = await new DurableTree(vfs).runAppObjectStore(
+      'notes-test', files, method, p, { read: true, write: true, blob: false },
+    )
+    if (method === 'create' && loseResponse) throw new Error('response lost')
+    return result
+  }
+  const store = { search: call('search'), create: call('create'), unlink: call('unlink'), write: call('write') }
+  // Execute the versioned starter only, never generated code.
+  const open = () => new Function('window', STARTER_RECORDS_JS + '\nreturn window.appRecords')({ sepzok: { store } })
+  const app = open()
+  const values = { title: '0', amount: 12, createdAt: 0 }
+  const save = app.prepareAdd(values)
+  values.amount = 33
+  loseResponse = true
+  await assert.rejects(save(), /response lost/)
+  loseResponse = false
+  const original = await save()
+  assert.equal(original.amount, 12)
+  failRefresh = true
+  await assert.rejects(app.list(), /refresh failed/)
+  failRefresh = false
+  assert.equal((await save()).id, original.id)
+  assert.equal((await app.list()).length, 1)
+  assert.equal(creates, 2)
+  const another = await app.add({ title: '0', amount: 12, createdAt: 0 })
+  assert.notEqual(original.id, another.id)
+  for (let i = 2; i < 52; i++) await app.add({ title: String(i), createdAt: i })
+  offsets.length = 0
+  const rows = await open().list()
+  assert.deepEqual(offsets, [0, 50])
+  assert.equal(rows.length, 52)
+  assert.equal(rows[0].title, '51')
+  await app.remove(rows[0])
+  const stale = rows[1]
+  await app.update(stale, { title: 'changed' })
+  await assert.rejects(app.remove(stale), { code: 'record_conflict' })
+  const after = await open().list()
+  assert.equal(after.length, 51)
+  assert.equal(after[0].title, 'changed')
+  assert.equal(after[50].title, '0')
+})
+
+it('prepares only the starter operations used, without overriding user files or permissions', async () => {
+  const { createWorkspace } = await import('./tools/workspace.ts')
+  const { prepareRecords } = await import('./tools/execute/gateTools.ts')
+  const { buildEmptyApp } = await import('../durableStore/emptyApp.ts')
+  const { isEmptyStarterApp } = await import('../studio/emptyStarter.ts')
+  const { assembleAppHtml } = await import('../runtime/assembleWorkspace.mjs')
+  const { detectHostCapabilityUse } = await import('../hostCapabilityDeclaration.ts')
+  const starter = buildEmptyApp({ name: 'Test', hint: 'Test' })
+  assert.ok(isEmptyStarterApp(starter.files))
+  assert.doesNotMatch(starter.files['main.js'], /getElementById/)
+  assert.deepEqual(detectHostCapabilityUse(starter.files), [])
+  function prepare(code: string, extra = {}, meta = {}) {
+    const ws = createWorkspace(starter.files, { name: 'Test', description: '', entry: 'index.html', ...meta })
+    ws.files['main.js'] = code
+    Object.assign(ws.files, extra)
+    prepareRecords(ws)
+    return ws
+  }
+  for (const code of ['1+2', '// appRecords.list()', '`appRecords.remove(item)`', 'const x = "appRecords.remove(item)"']) {
+    assert.equal(prepare(code).files['db-schema.json'], undefined)
+  }
+  const { filesWithoutPrefabStarterOverlay } = await import('../studio/emptyStarter.ts')
+  assert.deepEqual(filesWithoutPrefabStarterOverlay(starter.files), {})
+  const edited = { ...starter.files, 'shared/records.js': 'custom()' }
+  assert.equal(filesWithoutPrefabStarterOverlay(edited)['shared/records.js'], 'custom()')
+  assert.deepEqual(prepare('`count ${title}${await appRecords.list()}`').meta.requestedCapabilities?.[0]?.capabilities, ['store_read'])
+  const { hashInteractWorkspace } = await import('./previewInteract.ts')
+  assert.notEqual(hashInteractWorkspace(starter.files, 'index.html', []),
+    hashInteractWorkspace(starter.files, 'index.html', [{ connectionId: 'sepzok-store', capabilities: ['store_write'] }]))
+  const later = prepare('1+2')
+  later.startedUsable = true
+  later.files['main.js'] = 'const rows = window.appRecords; rows.list()'
+  prepareRecords(later)
+  assert.ok(later.files['db-schema.json'])
+  assert.deepEqual(later.meta.requestedCapabilities?.[0]?.capabilities, ['store_read'])
+  const read = prepare('window.appRecords.list()')
+  assert.ok(read.files['db-schema.json'])
+  assert.deepEqual(read.meta.requestedCapabilities?.[0]?.capabilities, ['store_read'])
+  assert.deepEqual(prepare('appRecords.add({title})').meta.requestedCapabilities?.[0]?.capabilities, ['store_write'])
+  assert.equal(prepare('appRecords.list()', {}, { recordDeclaration: 'cleared' }).files['db-schema.json'], undefined)
+  assert.equal(prepare('appRecords.list()', { 'db-schema.json': 'custom' }).files['db-schema.json'], 'custom')
+  const user = prepare('appRecords.list()', { 'shared/records.js': 'window.sepzok.store.create({})' })
+  assert.equal(user.files['db-schema.json'], undefined)
+  assert.deepEqual(detectHostCapabilityUse(user.files)[0]?.capabilities, ['store_write'])
+  const html = assembleAppHtml({ ...read.files, 'index.html': '<!doctype html><script>window.appRecords.list()</script>' }, 'index.html')
+  assert.ok(html.indexOf('installAppRecordsV2') < html.indexOf('window.appRecords.list()'))
+  assert.equal(html.split('function installAppRecordsV2').length, 2)
 })

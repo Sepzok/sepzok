@@ -100,6 +100,27 @@ object StudioAppVersions {
         return if (lines.isEmpty()) "（空）" else lines.joinToString("\n")
     }
 
+    private val recordKeys = listOf("recordDeclaration", "recordContractVersion", "requestedCapabilities")
+
+    internal fun recordSettings(lookup: StudioHistoryLookup, workspace: StudioWorkspace? = null): JSONObject {
+        val meta = readMetaJson(lookup)
+        val result = JSONObject()
+        for (key in recordKeys) if (meta?.has(key) == true) result.put(key, meta.get(key))
+        workspace?.recordDeclaration?.let { result.put("recordDeclaration", it) }
+        workspace?.recordContractVersion?.let { result.put("recordContractVersion", it) }
+        workspace?.requestedCapabilitiesJson?.let { result.put("requestedCapabilities", JSONArray(it)) }
+        return result
+    }
+
+    private fun hasRecords(files: Map<String, String>, settings: JSONObject): Boolean {
+        if (files.containsKey(StudioAppDb.DB_SCHEMA_FILE) || settings.has("recordContractVersion") ||
+            settings.has("recordDeclaration")) return true
+        val caps = settings.optJSONArray("requestedCapabilities") ?: return false
+        return (0 until caps.length()).any {
+            caps.optJSONObject(it)?.optString("connectionId") in listOf("sepzok-store", "sepzok-session")
+        }
+    }
+
     fun commitVersion(lookup: StudioHistoryLookup, workspace: StudioWorkspace, labelRaw: String?): String {
         if (!shouldCapture(lookup.appId)) return "当前应用不能记下版本"
         val label = labelRaw?.trim().orEmpty().ifEmpty { "检查点" }
@@ -115,6 +136,8 @@ object StudioAppVersions {
                 createPlan = parseJsonObject(workspace.createPlanJson),
                 appSpec = parseJsonObject(workspace.appSpecJson),
             )
+        val settings = recordSettings(lookup, workspace)
+        if (hasRecords(files, settings)) record.put("recordSettings", settings)
         val meta = push(lookup, record)
         return "已记下 ${meta.optString("id")}"
     }
@@ -232,6 +255,9 @@ object StudioAppVersions {
                 createPlan = resolvedPlan,
                 appSpec = appSpec ?: readMetaObject(lookup, "appSpec"),
             )
+        val settings = recordSettings(lookup)
+        if (hasRecords(previous, settings))
+            record.put("recordSettings", settings)
         return push(lookup, record)
     }
 
@@ -292,6 +318,8 @@ object StudioAppVersions {
         for (key in arrayOf("homeWidget", "appSpec")) {
             meta.optJSONObject(key)?.let { bag.put(key, JSONObject(it.toString())) }
         }
+        if (meta.has("recordContractVersion")) bag.put("recordContractVersion", meta.get("recordContractVersion"))
+        if(meta.has("recordDeclaration")) bag.put("recordDeclaration",meta.getString("recordDeclaration"))
         for (key in arrayOf("ports", "requestedCapabilities", "messages")) {
             meta.optJSONArray(key)?.let { bag.put(key, JSONArray(it.toString())) }
         }
@@ -524,6 +552,8 @@ object StudioAppVersions {
                 .put("entry", entry.ifBlank { "index.html" })
                 .put("files", filesJson)
                 .put("appStorage", StudioOpenAppStorage.cloneBag(storage))
+        val current = recordSettings(lookup)
+        for (key in recordKeys) if (current.has(key)) point.put(key, current.get(key))
         File(root, "restore-point.json").writeText(point.toString())
         patchAppMeta(lookup, null, null, now)
     }
@@ -536,6 +566,7 @@ object StudioAppVersions {
         createPlan: JSONObject? = null,
         appSpec: JSONObject? = null,
         writeDocs: Boolean = false,
+        settings: JSONObject? = null,
     ) {
         val root = StudioAppDisk.appRootDir(lookup.filesDir, lookup.appId) ?: return
         val metaFile = File(root, "meta.json")
@@ -545,6 +576,11 @@ object StudioAppVersions {
             if (!entry.isNullOrBlank()) meta.put("entry", entry)
             if (!packageVersion.isNullOrBlank()) meta.put("packageVersion", packageVersion)
             if (restorePointAt != null) meta.put("restorePointAt", restorePointAt)
+            if (settings != null) {
+                for (key in recordKeys) {
+                    if (settings.has(key)) meta.put(key, settings.get(key)) else meta.remove(key)
+                }
+            }
             if (writeDocs) {
                 if (createPlan != null && createPlan.length() > 0) {
                     meta.put("createPlan", JSONObject(createPlan.toString()))
@@ -558,7 +594,8 @@ object StudioAppVersions {
                 }
             }
             metaFile.writeText(meta.toString())
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            if (settings != null) throw error
             /* keep prior meta */
         }
     }

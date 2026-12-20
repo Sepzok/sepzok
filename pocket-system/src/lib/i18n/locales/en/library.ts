@@ -108,6 +108,7 @@ export const libraryEn: Record<string, string> = {
 
   // ── Menus ─────────────────────────────────────────────────────────────
   'library.menu.nearby': 'Nearby transfer',
+  'library.menu.newNotesExample': 'Create a sample notebook',
   'library.menu.importFile': 'Import file',
   'library.menu.importClipboard': 'Import from clipboard',
 

@@ -1,3 +1,4 @@
+import { isAppTestAssetPath } from './runtime/assembleWorkspace.mjs'
 import type { AppFileMap, CapabilityRequest, PocketApp } from '../types'
 import { rewriteOfficialConnectionId } from './capability/officialConnectionIds.ts'
 
@@ -51,10 +52,10 @@ export const DETECTED_HOST_WEB: CapabilityRequest = {
 
 const CODE_FILE = /\.(js|mjs|cjs|html|htm)$/i
 
-function codeBlob(files: AppFileMap | undefined): string {
+function codeBlob(files: AppFileMap | undefined, skipTests = false): string {
   if (!files) return ''
   return Object.entries(files)
-    .filter(([name]) => CODE_FILE.test(name))
+    .filter(([name]) => CODE_FILE.test(name) && !(skipTests && isAppTestAssetPath(name)))
     .map(([, body]) => body)
     .join('\n')
 }
@@ -64,6 +65,45 @@ function codeBlob(files: AppFileMap | undefined): string {
  * the Agent finish gate and the one-time data upgrade read it. Runtime reads
  * the declared `requestedCapabilities` and never this.
  */
+function storageCode(blob: string): string {
+  return blob.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (token: string, offset: number) => {
+    if (/^['"]attachments['"]$/.test(token) && /^\s*:/.test(blob.slice(offset + token.length))) return ' attachments '
+    if (!token.startsWith('`')) return ' '
+    // Only interpolation expressions run. Skip escaped dollar signs and literal examples.
+    return Array.from(token.replace(/\\./g, ' ').matchAll(/\$\{([^}]*)\}/g), m =>
+      m[1]!.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
+    ).join(' ')
+  })
+}
+
+export function starterRecordMethods(files: AppFileMap | undefined): Set<string> {
+  const script = files?.['shared/records.js']
+  if (!script || !/^;\(function installAppRecordsV[12]\(\) \{/.test(script)) return new Set()
+  const modern = script.startsWith(';(function installAppRecordsV2() {')
+  const source = Object.fromEntries(Object.entries(files!).filter(([name]) => name !== 'shared/records.js'))
+  const code = storageCode(codeBlob(source, true))
+  const aliases = new Map([['appRecords', 'rows']])
+  if (modern) aliases.set('records', 'rows')
+  for (const match of code.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:window\.)?(appRecords|records)\b(?:\.(table|settings|drafts|state|files|cache)\b)?/g)) {
+    if (aliases.has(match[2]!)) aliases.set(match[1]!, match[3] || 'rows')
+  }
+  const methods = new Set<string>()
+  for (const match of code.matchAll(/(?:^|[^\w$.])(?:window\.)?([\w$]+)(?:\.(?:table\([^)]*\)|(settings|drafts|state|files)))?\.(\w+)\s*\(/g)) {
+    const root = aliases.get(match[1]!)
+    if (!root) continue
+    const group = match[2] || root
+    const op = match[3]!
+    if (group === 'cache') continue
+    if (group === 'files') {
+      if (op !== 'release' && op !== 'pick') methods.add('blob')
+      if (op === 'export') methods.add('export')
+    } else if (['list', 'page', 'get', 'count', 'sum'].includes(op)) methods.add('list')
+    else if (['add', 'prepareAdd', 'update', 'remove', 'set'].includes(op)) methods.add('write')
+  }
+  if (modern && methods.has('write') && /\battachments\b/.test(code)) methods.add('blob')
+  return methods
+}
+
 export function detectHostCapabilityUse(
   files: AppFileMap | undefined,
 ): CapabilityRequest[] {
@@ -163,13 +203,28 @@ export function detectHostCapabilityUse(
       description: '拍照、相册选图或实时扫码',
     })
   }
-  if (/\b(?:sepzok|pocket|zaoget|sepzap)\.files\b/.test(blob)) {
+  const starter = starterRecordMethods(files)
+  if (starter.has('export') || /\b(?:sepzok|pocket|zaoget|sepzap)\.files\b/.test(blob)) {
     out.push({
       connectionId: 'sepzok-files',
       capabilities: ['files_save'],
       description: '保存图片、视频或文件到这台设备',
     })
   }
+  const methods = new Set<string>()
+  const code = storageCode(codeBlob(files, true))
+  for (const match of code.matchAll(/(?:^|[^\w$.])(?:window\.)?(?:sepzok|pocket|zaoget|sepzap)\.store\.(search|read|create|write|unlink|putBlob|getBlob|deleteBlob)\s*\(/g)) {
+    methods.add(match[1]!)
+  }
+  if (starter.has('list')) methods.add('search')
+  if (starter.has('write')) methods.add('write')
+  if (starter.has('blob')) methods.add('getBlob')
+  const points = []
+  if (methods.has('read') || methods.has('search')) points.push('store_read')
+  if (['write','unlink','create'].some(m=>methods.has(m))) points.push('store_write')
+  if (['putBlob','getBlob','deleteBlob'].some(m=>methods.has(m))) points.push('store_blob')
+  if (points.length) out.push({connectionId:'sepzok-store',capabilities:points})
+
   if (/\b(?:sepzok|pocket|zaoget|sepzap)\.activity\b/.test(blob)) {
     out.push({
       connectionId: 'sepzok-activity',
@@ -318,7 +373,9 @@ export function declareDetectedHostCapabilityUse(
   files: AppFileMap | undefined,
   declared: CapabilityRequest[] | null | undefined,
 ): CapabilityRequest[] | undefined {
-  const missing = undeclaredHostCapabilityUse(files, declared)
+  const missing = undeclaredHostCapabilityUse(files, declared).filter(row =>
+    row.connectionId !== 'sepzok-store' || (declared === undefined && !!files?.['db-schema.json'])
+  )
   if (!missing.length) return declared ?? undefined
   const next = mergeCapabilityRequests(declared ?? undefined, [])
   for (const row of missing) {

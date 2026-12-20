@@ -32,7 +32,15 @@ export type AppVersionMeta = {
   packageVersion?: string
 }
 
+export function recordSettingsFor(app: RecordSettings & Pick<PocketApp,"files">):RecordSettings | undefined {
+  if (!app.files?.['db-schema.json'] && !app.recordContractVersion && !app.recordDeclaration &&
+    !app.requestedCapabilities?.some(r => ['sepzok-store', 'sepzok-session'].includes(r.connectionId))) return undefined
+  return {recordContractVersion:app.recordContractVersion,recordDeclaration:app.recordDeclaration,requestedCapabilities:app.requestedCapabilities}
+}
+
+type RecordSettings = Pick<PocketApp,'recordContractVersion'|'recordDeclaration'|'requestedCapabilities'>
 export type AppVersionRecord = AppVersionMeta & {
+  recordSettings?: RecordSettings
   files: AppFileMap
   appStorage?: StorageBag
   createPlan?: CreatePlan
@@ -135,6 +143,7 @@ export function pruneVersionIndex(
 }
 
 export function snapshotAppVersion(input: {
+  recordSettings?: RecordSettings
   files: AppFileMap
   entry: string
   storage?: StorageBag
@@ -161,6 +170,7 @@ export function snapshotAppVersion(input: {
     label: input.label?.trim() || undefined,
     dataSchema,
     filesHash,
+    ...(input.recordSettings ? {recordSettings:cloneJson(input.recordSettings)} : {}),
     hasStorageSnapshot: Boolean(input.includeStorage && input.storage),
     entry: input.entry || 'index.html',
     packageVersion: input.packageVersion,
@@ -255,6 +265,7 @@ export async function capturePreviousVersion(input: {
     input.storage,
   )
   const record = snapshotAppVersion({
+    recordSettings: recordSettingsFor(input.previous),
     files: input.previous.files || {},
     entry: input.previous.entry,
     storage: input.storage,
@@ -270,6 +281,7 @@ export async function capturePreviousVersion(input: {
 
 export type RestoreAppVersionIo = InPlaceUpdateIo & {
   store: AppVersionStore
+  readRecordHead?: () => string | null
   snapshotStorage: (appId: string) => Promise<StorageBag>
   replaceStorage: (appId: string, storage: StorageBag) => Promise<void>
   applyData: (
@@ -294,6 +306,12 @@ export async function restoreAppVersion(
   const record = await io.store.readRecord(safeId)
   if (!record?.files || !Object.keys(record.files).length) {
     throw new Error('restore_version_missing')
+  }
+  if (record.recordSettings?.recordContractVersion != null && record.recordSettings.recordContractVersion !== 1)
+    throw Error('请先更新应用')
+  if (app.files['db-schema.json'] || record.files['db-schema.json']) {
+    const { checkRecordHistory } = await import('./durableStore/recordHistory.ts')
+    await checkRecordHistory(app.id, app.files, record.files, io.readRecordHead)
   }
   const liveStorage = await io.snapshotStorage(app.id)
   await capturePreviousVersion({
@@ -322,6 +340,12 @@ export async function restoreAppVersion(
   const files = syncPlanDocumentsToFiles(restoredFiles, createPlan, appSpec)
   const written = {
     ...app,
+    // A snapshot predating v1 must continue to accept collection calls.
+    recordContractVersion: record.recordSettings?.recordContractVersion,
+    ...(record.recordSettings && {
+      recordDeclaration: record.recordSettings.recordDeclaration,
+      requestedCapabilities: record.recordSettings.requestedCapabilities,
+    }),
     files,
     entry: record.entry || app.entry,
     packageVersion: record.packageVersion ?? app.packageVersion,

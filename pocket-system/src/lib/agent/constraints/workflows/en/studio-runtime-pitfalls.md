@@ -103,7 +103,7 @@ These come from host-repo conventions and high-regression history, **and only co
 | Preview gate | App changes: `check_preview` must pass before `finish`; Q&A need not check |
 | Stack line numbers | `about:srcdoc:line` is **not** a workspace source line → `grep_file` by function name |
 | Inline JS | Host inlines core/small `.js`; large packs use cloud `<script src>`. Bisection must edit/delete the matching file — deleting only the HTML `<script src>` is not enough |
-| Storage | `local-storage-prefix` + try/catch; short records. Images, video, and other files use `files-save` (`sepzok.files.save`). A data URL file write is rejected |
+| Storage | `local-storage-prefix` + try/catch; small state only. Use sepzok-store for record lists. Images, video, and other files use `files-save` (`sepzok.files.save`). A data URL file write is rejected |
 | Capability keys | `pocket.capability` / `pocket.ai` — never hardcode business keys; missing → honest UI, never silent fake success |
 | Icons | `list_icons` / `search_icons` / `set_icon`; never emoji as the app icon |
 | Cross-app | Do not implement APIs that “read another app’s source” or “call parent Sepzok/Studio” |

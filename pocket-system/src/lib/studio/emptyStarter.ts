@@ -1,3 +1,4 @@
+import { RECORDS_V2_JS, STARTER_RECORDS_JS } from '../durableStore/starterRecords.ts'
 import type { AppFileMap, PocketApp } from '../../types'
 import { isVoxelWorldApp } from '../voxel/identity.ts'
 import { voxelWorldBuildGateMessage } from '../voxel/overlayContract.ts'
@@ -172,6 +173,10 @@ export function voxelEmptyIslandFinishGateMessage(
 /** Drop prefab starter overlay files once the workspace is a voxel world. */
 export function dropEmptyStarterOverlayFiles(files: AppFileMap): string[] {
   const dropped: string[] = []
+  if (files['shared/records.js'] === STARTER_RECORDS_JS || files['shared/records.js'] === RECORDS_V2_JS) {
+    delete files['shared/records.js']
+    dropped.push('shared/records.js')
+  }
   for (const path of ['index.html', 'styles.css', 'main.js'] as const) {
     const body = files[path]
     if (typeof body !== 'string') continue

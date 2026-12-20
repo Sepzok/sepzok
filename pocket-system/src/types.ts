@@ -203,6 +203,8 @@ export interface PocketApp {
   /** Typed input/output ports for scene composition */
   ports?: import('./lib/scene/types').PortDecl[]
   /** Declarative capability requests (no secrets); used for first-run grant UI */
+  recordContractVersion?: 1
+  recordDeclaration?: 'managed' | 'explicit' | 'cleared'
   requestedCapabilities?: CapabilityRequest[]
   /**
    * Opt-in system share receiver (Android SEND).
@@ -413,6 +415,8 @@ export interface AppRestorePoint {
   packageKey?: string
   description?: string
   ports?: import('./lib/scene/types').PortDecl[]
+  recordContractVersion?: 1
+  recordDeclaration?: 'managed' | 'explicit' | 'cleared'
   requestedCapabilities?: CapabilityRequest[]
   acceptShare?: AcceptShare
   acceptScan?: AcceptScan

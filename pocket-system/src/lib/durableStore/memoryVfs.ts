@@ -82,6 +82,16 @@ export class MemoryVfs implements Vfs {
     }
   }
 
+  async commitHead(from:string,to:string,expected:string|null):Promise<boolean> {
+    const prior=this.files.get(to)
+    if ((prior ? new TextDecoder().decode(prior) : null)!==expected)return false
+    const bytes=this.files.get(from)
+    if(!bytes)throw Error('missing staged head')
+    this.files.set(to,bytes)
+    this.files.delete(from)
+    return true
+  }
+
   async rename(from: string, to: string): Promise<void> {
     const src = assertSafeRelPath(from)
     const dest = assertSafeRelPath(to)

@@ -1,5 +1,8 @@
 import {
   existsSync,
+  openSync,
+  fsyncSync,
+  closeSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -128,6 +131,22 @@ export function createPocketDataStore(rootDir) {
       const path = abs(rel)
       if (existsSync(path)) rmSync(path, { recursive: true, force: true })
     },
+    commitHead(from,to,expected) {
+      const src=abs(from)
+      const dest=abs(to)
+      if(!dest.endsWith('/db/meta.json') || dirname(src)!==dirname(dest) || !src.endsWith('.tmp'))throw Error('invalid record commit')
+      // SQLite releases the process lock even when the writer is terminated.
+      const { DatabaseSync } = process.getBuiltinModule('node:sqlite')
+      const lock=new DatabaseSync(dest+'.commit.sqlite')
+      try {
+        lock.exec('PRAGMA busy_timeout=3000; BEGIN IMMEDIATE')
+        if((existsSync(dest)?readFileSync(dest,'utf8'):null)!==expected)return false
+        const fd=openSync(src,'r')
+        try { fsyncSync(fd) } finally { closeSync(fd) }
+        renameSync(src,dest)
+        return true
+      } finally { lock.close() }
+    },
     rename(from, to) {
       const src = abs(from)
       const dest = abs(to)
@@ -205,6 +224,8 @@ export function handlePocketDataRpc(store, body) {
     case 'rmrf':
       store.rmrf(path)
       return {}
+    case 'commitHead':
+      return {committed:store.commitHead(body.from,body.to,body.expected)}
     case 'rename':
       store.rename(String(body.from || ''), String(body.to || ''))
       return {}

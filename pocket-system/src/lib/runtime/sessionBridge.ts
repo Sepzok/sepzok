@@ -16,15 +16,30 @@ export function installSessionBridge(): string {
     if (data.type !== 'response') return;
     var entry = pending[data.id];
     if (!entry) return;
+    clearTimeout(entry.timer);
     delete pending[data.id];
-    if (data.error) entry.reject(new Error(data.error));
+    if (data.error) entry.reject(Object.assign(new Error(data.error),{code:data.code}));
     else entry.resolve(data.result);
+  });
+
+  window.addEventListener('pagehide', function () {
+    Object.keys(pending).forEach(function (key) {
+      clearTimeout(pending[key].timer);
+      pending[key].reject(new Error('已离开页面'));
+      delete pending[key];
+    });
   });
 
   function call(method, params) {
     return new Promise(function (resolve, reject) {
       var id = ++seq;
-      pending[id] = { resolve: resolve, reject: reject };
+      var timer = setTimeout(function () {
+        delete pending[id];
+        var err = new Error('操作超时，请刷新后核对结果');
+        err.code = 'result_unknown';
+        reject(err);
+      }, method === 'open' ? 90000 : 30000);
+      pending[id] = { resolve: resolve, reject: reject, timer: timer };
       try {
         parent.postMessage({
           source: 'sepzok-session',
@@ -34,6 +49,7 @@ export function installSessionBridge(): string {
           params: params || {}
         }, '*');
       } catch (err) {
+        clearTimeout(timer);
         delete pending[id];
         reject(err);
       }

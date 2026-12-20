@@ -407,6 +407,8 @@ export function subscribeStudioAgentNative(runId: string, afterSeq = 0): {
   name?: string
   description?: string
   icon?: AppIcon | null
+  recordDeclaration?: 'managed'|'explicit'|'cleared'
+  recordContractVersion?:1
   requestedCapabilities?: CapabilityRequest[] | null
   appSpec?: AppSpec
   phase?: StudioAgentNativePhase
@@ -438,6 +440,8 @@ export function subscribeStudioAgentNative(runId: string, afterSeq = 0): {
     liveAsk: parseNativeAsk(env.body.liveAsk),
     pendingAsk: parseNativeAsk(env.body.pendingAsk),
     icon: parseNativeAppIcon(env.body.icon),
+    recordDeclaration: env.body.recordDeclaration==='managed' || env.body.recordDeclaration==='explicit' || env.body.recordDeclaration==='cleared' ? env.body.recordDeclaration:undefined,
+    recordContractVersion:env.body.recordContractVersion===1?1:undefined,
     requestedCapabilities: parseNativeRequestedCapabilities(
       env.body.requestedCapabilities,
     ),
@@ -1041,7 +1045,9 @@ function resultFromSnap(
     name?: string
     description?: string
     icon?: AppIcon | null
-    requestedCapabilities?: CapabilityRequest[] | null
+    recordDeclaration?: 'managed'|'explicit'|'cleared'
+  recordContractVersion?:1
+  requestedCapabilities?: CapabilityRequest[] | null
     appSpec?: AppSpec
     endReason?: AgentRunResult['endReason']
     assistantSummary?: string
@@ -1088,6 +1094,9 @@ function resultFromSnap(
   const createPlan = latestCreatePlanFromEvents(snap.events)
   const quickActions = latestQuickActionsFromEvents(snap.events)
   const packageMeta = latestPackageMetaFromEvents(snap.events)
+  const restored = snap.events?.some(
+    ev => ev.type === 'tool_end' && ev.toolName === 'restore_app_version' && !ev.isError,
+  )
   const workspace = {
     files,
     meta: {
@@ -1095,8 +1104,10 @@ function resultFromSnap(
       description: snap.description || '',
       entry: snap.entry || 'index.html',
       ...(snap.icon !== undefined ? { icon: snap.icon } : {}),
-      ...(snap.requestedCapabilities !== undefined
-        ? { requestedCapabilities: snap.requestedCapabilities }
+      ...(restored || snap.recordDeclaration ? {recordDeclaration:snap.recordDeclaration}:{}),
+      ...(restored || snap.recordContractVersion ? {recordContractVersion:snap.recordContractVersion}:{}),
+      ...(restored || snap.requestedCapabilities !== undefined
+        ? { requestedCapabilities: snap.requestedCapabilities ?? null }
         : {}),
       ...(snap.appSpec !== undefined ? { appSpec: snap.appSpec } : {}),
       ...(createPlan !== undefined ? { createPlan } : {}),

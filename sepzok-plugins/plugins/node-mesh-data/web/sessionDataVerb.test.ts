@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   planSessionDataHttp,
+  probeSessionDataService,
   sessionDataHeaderName,
   SESSION_GROUP_READ,
   SESSION_GROUP_WRITE,
@@ -146,4 +147,12 @@ describe('sessionDataVerb', () => {
     assert.equal(search.headers['x-user-name'], 'app_demo')
     assert.equal(search.headers['x-user-id'], 'app_demo')
   })
+})
+
+it('keeps old services available without declaring conditional writes', async () => {
+  for (const recordContractVersion of [undefined, 1, 2]) {
+    const service = await probeSessionDataService(async () =>
+      Response.json({ ok: true, apiVersion: '0.2', recordContractVersion }))
+    assert.deepEqual(service, { ok: true, supportsRecordV1: recordContractVersion === 1 })
+  }
 })

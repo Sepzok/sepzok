@@ -145,7 +145,16 @@ internal class StudioAgentCoreOps(private val core: StudioAgentCore) {
             state.iconJson = ev.icon
             metaChanged = true
         }
-        if (ev.requestedCapabilities != null && ev.requestedCapabilities != state.requestedCapabilitiesJson) {
+        val restored = ev.type == "tool_end" && ev.toolName == "restore_app_version" && ev.isError != true
+        if ((restored || ev.recordDeclaration != null) && ev.recordDeclaration != state.recordDeclaration) {
+            state.recordDeclaration = ev.recordDeclaration
+            metaChanged = true
+        }
+        if ((restored || ev.recordContractVersion != null) && ev.recordContractVersion != state.recordContractVersion) {
+            state.recordContractVersion = ev.recordContractVersion
+            metaChanged = true
+        }
+        if ((restored || ev.requestedCapabilities != null) && ev.requestedCapabilities != state.requestedCapabilitiesJson) {
             state.requestedCapabilitiesJson = ev.requestedCapabilities
             metaChanged = true
         }
@@ -219,6 +228,8 @@ internal class StudioAgentCoreOps(private val core: StudioAgentCore) {
                 .put("packId", state.packId)
         core.putIconField(meta, state.iconJson, state.iconTouched)
         // Declared only; the host never infers capabilities from code.
+        state.recordDeclaration?.let { meta.put("recordDeclaration",it) }
+        state.recordContractVersion?.let { meta.put("recordContractVersion",it) }
         StudioHostCapabilities.parseArray(state.requestedCapabilitiesJson)?.let {
             meta.put("requestedCapabilities", it)
         }

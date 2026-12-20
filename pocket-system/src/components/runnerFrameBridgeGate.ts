@@ -61,6 +61,7 @@ const BRIDGE_GRANTS: ReadonlyArray<{
   { source: 'sepzok-detect', key: 'detectBridge', channel: 'sepzok-detect' },
   { source: 'sepzok-media', key: 'mediaBridge', channel: 'sepzok-media' },
   { source: 'sepzok-files', key: 'filesBridge', channel: 'sepzok-files' },
+  { source: 'sepzok-store', key: 'storeBridge', channel: 'sepzok-store' },
   { source: 'sepzap-ports', key: 'portsBridge', channel: 'sepzap-ports' },
   { source: 'sepzap-lan', key: 'lanBridge', channel: 'sepzap-lan' },
   { source: 'sepzap-capability', key: 'capabilityBridge', channel: 'sepzap-capability' },

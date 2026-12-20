@@ -1088,6 +1088,100 @@ describe('userBackup', () => {
     setLocaleForTests('zh-CN')
   })
 
+  it('round-trips object store collections and blobs in backup', async () => {
+    mockLocalStorage()
+    const { MemoryVfs } = await import('../durableStore/memoryVfs.ts')
+    const { DB_SCHEMA_FILE } = await import('../runtime/storeContract.ts')
+    const { requireDbSchema } = await import('../durableStore/appObjectStore.ts')
+    const vfs = new MemoryVfs()
+    installDurableTestVfs(vfs)
+    resetDurableRuntime()
+    const tree = await bootMemoryTreeForTests()
+  const tinyPng =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+    const dbSchema = JSON.stringify({
+      version: 1,
+      collections: {
+        notes: {
+          fields: {
+            title: { type: 'string', required: true },
+            cover: { type: 'blobRef' },
+          },
+        },
+      },
+    })
+    try {
+      const app = {
+        id: 'store-backup-app',
+        name: 'Store backup',
+        description: '',
+        files: {
+          'index.html': '<!doctype html><title>x</title>',
+          [DB_SCHEMA_FILE]: dbSchema,
+        },
+        entry: 'index.html',
+        messages: [],
+        createdAt: 1,
+        updatedAt: 2,
+        role: 'app' as const,
+      }
+      await tree.putApp(app)
+      const caps = { read: true, write: true, blob: true }
+      const put = (await tree.runAppObjectStore(app.id, app.files, 'putBlob', {
+        mime: 'image/png',
+        dataUrl: tinyPng,
+      }, caps)) as { blobId: string }
+      await tree.runAppObjectStore(app.id, app.files, 'create', {
+        collection: 'notes',
+        values: { title: '{ "a": 1 }', cover: put.blobId },
+      }, caps)
+
+      const doc = await buildUserBackup([app], {
+        includeWorks: false,
+        includeHostSettings: false,
+      })
+      assert.ok(doc.apps[0]?.appDb)
+      assert.equal(doc.apps[0]!.appDb!.collections.notes?.length, 1)
+      assert.ok(doc.apps[0]!.appDb!.blobs?.[put.blobId])
+
+      const packed=await gzipUserBackup(doc)
+      const parsed=parseUserBackup(await gunzipToText(packed.body))
+      await tree.vfs.rmrf('apps/'+app.id+'/db')
+
+
+      await restoreUserBackup(parsed, {
+        async installOrUpdateFromPackage() {
+          return { app: (await tree.getApp(app.id)) ?? app, updated: true }
+        },
+        async clearAppStorage() {},
+        async applyAppStorageMutation() {},
+      })
+
+      requireDbSchema(app.files)
+      const listed = (await tree.runAppObjectStore(
+        app.id,
+        app.files,
+        'search',
+        { collection: 'notes' },
+        caps,
+      )) as { total: number; records: { cover?: string }[] }
+      assert.equal(listed.total, 1)
+      assert.equal(listed.records[0]?.cover, put.blobId)
+      assert.equal((listed.records[0] as {title?:string}).title,'{ "a": 1 }')
+      const got = (await tree.runAppObjectStore(
+        app.id,
+        app.files,
+        'getBlob',
+        { id: put.blobId },
+        caps,
+      )) as { dataUrl: string }
+      assert.match(got.dataUrl, /^data:image\/png;base64,/)
+    } finally {
+      installDurableTestVfs(null)
+      resetDurableRuntime()
+    }
+  })
+
   it('does not let host secret reads abort an export', () => {
     const src = readFileSync(new URL('./userBackup.ts', import.meta.url), 'utf8')
     assert.match(src, /function readHostSecretForBackup/)

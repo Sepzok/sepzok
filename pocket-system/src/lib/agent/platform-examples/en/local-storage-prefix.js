@@ -1,46 +1,18 @@
-/**
- * Sepzok platform example: localStorage key prefix + empty/error states
- * Source of truth for Agent tool read_platform_example id=local-storage-prefix
- * Preview/run sandbox has no allow-same-origin; host always injects a working
- * localStorage bridge (memory + IndexedDB per appId). Prefix keys; try/catch for quota.
- * Short records only. Images, video, and other files use sepzok.files.save
- * (read_platform_example id=files-save). A data URL file is rejected.
- */
-const PREFIX = 'my-app-' // use a stable app-specific prefix
-
-const KEYS = {
-  notes: PREFIX + 'notes',
-  todos: PREFIX + 'todos',
+// Sandbox: no allow-same-origin. Do not reach into parent or top.
+// New apps: shared/records.js. Use the prefixed localStorage bridge only
+// when editing a legacy app; wrap those reads and writes in try/catch.
+// Private files belong in records.files or attachments. Export only on user action.
+async function loadTheme() {
+  return records.settings.get('theme', 'system')
 }
-
-function loadJSON(key, fallback) {
+async function saveTheme(theme) {
   try {
-    const raw = localStorage.getItem(key)
-    if (raw == null) return fallback
-    return JSON.parse(raw)
-  } catch {
-    // quota / private mode / bad JSON
-    return fallback
-  }
-}
-
-function saveJSON(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
+    await records.settings.set('theme', theme)
     return true
-  } catch {
-    // quota / private mode
+  } catch (error) {
+    const message = document.querySelector('#error')
+    if (message) message.textContent = 'Could not save. Try again.'
+    else throw error
     return false
-  }
-}
-
-function getNotes() {
-  return loadJSON(KEYS.notes, '')
-}
-
-function setNotes(text) {
-  if (!saveJSON(KEYS.notes, text)) {
-    const el = document.querySelector('#error')
-    if (el) el.textContent = 'Local save failed (storage full or private mode)'
   }
 }

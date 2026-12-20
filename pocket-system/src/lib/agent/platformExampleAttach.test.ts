@@ -342,3 +342,21 @@ describe('attach wiring', () => {
     ])
   })
 })
+
+it('keeps kernel preferences separate from the record example in both languages', async () => {
+  for (const locale of ['zh-CN', 'en'] as const) {
+    setLocaleForTests(locale)
+    const { systemPrompt, userPrompt } = await attachPlatformExamplePrompts({
+      systemPrompt: locale === 'en' ? AGENT_SYSTEM_PROMPT_EN : AGENT_SYSTEM_PROMPT,
+      userPrompt: '100 × 0.8',
+      meta: meta(),
+      locale,
+    })
+    assert.equal(userPrompt, '100 × 0.8')
+    assert.match(systemPrompt, /records\.settings\.set/)
+    assert.doesNotMatch(systemPrompt, /localStorage\.setItem\(themeKey, theme\)/)
+    assert.doesNotMatch(systemPrompt, /KEYS\.notes|KEYS\.todos|getNotes\(\)|setNotes\(text\)/)
+    assert.match(systemPrompt, /records\.list\(\)/)
+    assert.doesNotMatch(systemPrompt, /limit:\s*0\b/)
+  }
+})

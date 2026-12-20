@@ -9,6 +9,39 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StudioAppVersionsTest {
+    @Test
+    fun recordHistoryRejectsDowngradeBeforeChangingFilesAndKeepsExplicitEmpty() {
+        val root = filesDir()
+        val lookup = StudioHistoryLookup(root, "history")
+        val ws = workspace()
+        ws.files[StudioAppDb.DB_SCHEMA_FILE] = """{"version":1,"description":"memo","collections":{"notes":{"fields":{"title":{"type":"string","label":"title"},"extra":{"type":"json","default":[1.0,{"tags":[]}]}}}}}"""
+        ws.recordContractVersion = 1
+        ws.recordDeclaration = "cleared"
+        ws.requestedCapabilitiesJson = "[]"
+        seedApp(root, lookup.appId, ws.files, JSONObject())
+        val dir = StudioAppDisk.appRootDir(root, lookup.appId)!!
+        File(dir, "meta.json").writeText("""{"id":"history","name":"old"}""")
+        StudioAppVersions.commitVersion(lookup, ws, "test")
+        val id = StudioOpenAppStorage.readIndex(lookup).getJSONArray("versions").getJSONObject(0).getString("id")
+        val head = File(dir, "db/meta.json")
+        head.parentFile!!.mkdirs()
+        head.writeText("""{"schemaVersion":2}""")
+        StudioAppDisk.writeFile(root, lookup.appId, "index.html", "new")
+        assertTrue(runCatching { StudioAppVersions.restoreVersion(lookup, ws, id) }.exceptionOrNull()?.message?.contains("无法读取现有记录") == true)
+        assertEquals("new", StudioAppDisk.readAllAppFiles(root, lookup.appId)["index.html"])
+        head.writeText("""{"schemaVersion":1,"schema":{"version":1,"collections":{"notes":{"fields":{"title":{"type":"string"},"extra":{"type":"json","default":[1,{"tags":[]}]}}}}}}""")
+        ws.recordDeclaration = "managed"
+        StudioAppVersions.restoreVersion(lookup, ws, id)
+        assertEquals("cleared", ws.recordDeclaration)
+        assertEquals(0, StudioAppVersions.readMetaJson(lookup)!!.getJSONArray("requestedCapabilities").length())
+        val legacy = StudioOpenAppStorage.readRecord(lookup, id)!!
+        legacy.remove("recordSettings")
+        StudioOpenAppStorage.writeRecord(lookup, legacy)
+        StudioAppVersions.restoreVersion(lookup, ws, id)
+        assertEquals(null, ws.recordContractVersion)
+        assertFalse(StudioAppVersions.readMetaJson(lookup)!!.has("recordContractVersion"))
+    }
+
     private fun filesDir(): File = createTempDirectory("studio-app-versions").toFile()
 
     private fun writeWorkspaceMeta(root: File, applied: String) {

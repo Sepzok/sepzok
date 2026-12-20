@@ -18,6 +18,12 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 
 打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。按 Ctrl+C 停止。请勿直接双击网页端的 index.html。
 
+**试用对象库无需模型密钥。** 选择「去发现」→「新建随手记示例」，写一条便笺，附上一个小文本文件，保存后刷新页面，再打开「随手记」。每次新建的随手记都有独立数据。下载版把数据保存在当前浏览器的 IndexedDB 中，重新访问时请沿用原来的网址和端口。
+
+[用 records.js 开发轻应用](pocket-system/docs/records.zh-CN.md) · [示例源码](pocket-system/examples/notes.sepzok.json)
+
+**用模型创作**
+
 从底栏菜单进入设置，填入允许浏览器访问的 OpenAI 兼容接口、支持工具调用的模型和你自己的密钥。回到首页，试试输入“做一个购物清单，能勾选并计算总价”。模型服务商会收到请求内容和相关应用上下文，可能产生费用。请勿在源码、前端构建变量、截图或反馈中包含密钥。
 
 ## 开发和贡献
@@ -29,6 +35,8 @@ git clone https://github.com/Sepzok/sepzok.git
 cd sepzok/pocket-system
 npm ci
 SEPZOK_PLUGIN_LOCK_VERIFY=1 npm run plugin:check
+npm run test:records
+npm run build:oss-x
 npm run dev:oss-x
 ```
 

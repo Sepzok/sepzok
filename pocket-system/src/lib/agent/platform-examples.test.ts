@@ -303,6 +303,7 @@ describe('platform-examples catalog', () => {
       'story-local-shape',
       'local-storage-prefix',
       'data-schema-migrate',
+      'sepzok-store',
       'list-preview',
       'home-quick-actions',
       'app-as-capability',

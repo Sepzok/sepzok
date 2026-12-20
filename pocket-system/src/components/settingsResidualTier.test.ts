@@ -103,13 +103,11 @@ describe('residual settings explanation tiers', () => {
     )
   })
 
-  it('keeps catalog size, model-slot, and network consequences off field-hint', () => {
+  it('streams catalog exports and keeps settings consequences off field-hint', () => {
     assert.doesNotMatch(backup, /field-hint|settings-page-intro|<SettingsHint/)
-    assert.match(backup, /settings-section-preview">\{estimateLabel\}/)
-    assert.match(
-      read('src/components/LocalDataSettingsPanel.tsx'),
-      /settings\.localData\.catalogEstimate/,
-    )
+    const exportPanel = read('src/components/LocalDataSettingsPanel.tsx')
+    assert.match(exportPanel, /saveBinaryBackup\(/)
+    assert.doesNotMatch(exportPanel, /JSON\.stringify\((filtered|exportDoc)\)/)
     assert.doesNotMatch(slots, /field-hint|settings-page-intro|<SettingsHint|\bhint=/)
     assert.match(slots, /footer=\{t\('settings\.modelSlots\.hint'\)\}/)
     assert.match(slots, /settings\.modelSlots\.desktopOnly/)

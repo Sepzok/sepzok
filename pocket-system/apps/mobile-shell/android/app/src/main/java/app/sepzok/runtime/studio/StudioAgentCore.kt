@@ -189,6 +189,8 @@ class StudioAgentCore(
                     },
                 createPlanJson = meta.optJSONObject("createPlan")?.toString(),
                 iconJson = meta.optJSONObject("icon")?.toString(),
+                recordDeclaration = meta.optString("recordDeclaration").takeIf { it.isNotBlank() },
+                recordContractVersion = meta.optInt("recordContractVersion").takeIf { it==1 },
                 requestedCapabilitiesJson = meta.optJSONArray("requestedCapabilities")?.toString(),
                 quickActionsJson = meta.optJSONArray("quickActions")?.toString(),
                 packageKey =
@@ -324,6 +326,8 @@ class StudioAgentCore(
                 .put("description", state.description)
                 .put("packId", state.packId)
         putIconField(body, state.iconJson, state.iconTouched)
+        state.recordDeclaration?.let { body.put("recordDeclaration",it) }
+        state.recordContractVersion?.let { body.put("recordContractVersion",it) }
         StudioHostCapabilities.parseArray(state.requestedCapabilitiesJson)?.let {
             body.put("requestedCapabilities", it)
         }
@@ -458,6 +462,8 @@ class StudioAgentCore(
                             name = state.name,
                             description = state.description,
                             iconJson = state.iconJson,
+                            recordDeclaration = state.recordDeclaration,
+                            recordContractVersion = state.recordContractVersion,
                             requestedCapabilitiesJson = state.requestedCapabilitiesJson,
                             quickActionsJson = state.quickActionsJson,
                             packageKey = state.packageKey,

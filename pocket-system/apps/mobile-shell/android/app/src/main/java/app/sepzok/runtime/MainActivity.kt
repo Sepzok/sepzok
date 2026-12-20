@@ -749,7 +749,7 @@ class MainActivity : AppCompatActivity() {
                 noteTopFrameUrl(url)
                 if (view != null) {
                     dispatchPageScript(
-                        "document.documentElement.classList.add('android-shell')",
+                        "document.documentElement?.classList.add('android-shell')",
                         view,
                     )
                 }
@@ -1025,14 +1025,19 @@ class MainActivity : AppCompatActivity() {
         """
         (function applyInsets(){
           try { if (window.top !== window) return; } catch (e) { return; }
+          // Document-start can precede <html>. A newer inset dispatch supersedes this one.
+          var pending = window.__sepzokPendingInsets;
+          if (pending) {
+            pending.disconnect();
+            delete window.__sepzokPendingInsets;
+          }
           var r = document.documentElement;
-          // DOCUMENT_START_SCRIPT can run before the parser inserts <html>.
           if (!r) {
-            var observer = new MutationObserver(function(){
-              if (!document.documentElement) return;
-              observer.disconnect();
+            var observer = new MutationObserver(function() {
+              if (!document.documentElement || window.__sepzokPendingInsets !== observer) return;
               applyInsets();
             });
+            window.__sepzokPendingInsets = observer;
             observer.observe(document, { childList: true });
             return;
           }

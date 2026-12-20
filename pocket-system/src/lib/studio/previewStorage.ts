@@ -1,16 +1,11 @@
 import { cancelAllAlertsForApp } from '../alerts.ts'
 import { clearAppStorage } from '../db.ts'
+import { durableTreeIfReady } from '../durableStore/runtime.ts'
 import { releaseLightAppKeepAlive } from '../keepAlive/lightAppKeepAlive.ts'
 import { cancelAllRemindersForApp } from '../reminders.ts'
+import { isPreviewStorageAppId, PREVIEW_STORAGE_SUFFIX } from './previewStorageId.ts'
 
-export const PREVIEW_STORAGE_SUFFIX = '::preview'
-
-export function isPreviewStorageAppId(id: string): boolean {
-  return (
-    id.endsWith(PREVIEW_STORAGE_SUFFIX) &&
-    id.length > PREVIEW_STORAGE_SUFFIX.length
-  )
-}
+export { isPreviewStorageAppId, PREVIEW_STORAGE_SUFFIX }
 
 /** Stable namespace for one app's Studio preview session. Not a real app id. */
 export function previewStorageAppId(appId: string): string {
@@ -31,7 +26,15 @@ async function ignoreDestroyError(task: Promise<unknown>): Promise<void> {
 /** Wipe trial storage and preview-scoped schedules. Never touch the real app id. */
 export async function destroyPreviewStorage(appId: string): Promise<void> {
   const previewId = previewStorageAppId(appId)
-  if (!previewId) return
+  if (!isPreviewStorageAppId(previewId)) return
+  try {
+    const tree = await durableTreeIfReady()
+    if (tree && await tree.clearPreviewObjectStore(previewId) === 'protected') return
+  } catch {
+    /* Leave must still navigate. Do not wipe an unverified namespace. */
+    console.warn('Studio preview storage could not be verified')
+    return
+  }
   await ignoreDestroyError(clearAppStorage(previewId))
   await ignoreDestroyError(import('../runtime/privateDocument.ts').then(({ privateDocument }) =>
     privateDocument(previewId.slice(0, -PREVIEW_STORAGE_SUFFIX.length), true, 'removePrivate'),

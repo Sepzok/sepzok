@@ -12,6 +12,8 @@ export const SEPZOK_APP_ANNEX_PRODUCT_KEYS = [
   'role',
   'presetId',
   'ports',
+  'recordContractVersion',
+  'recordDeclaration',
   'requestedCapabilities',
   'acceptKeyboard',
   'homeWidget',

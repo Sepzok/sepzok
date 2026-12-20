@@ -1,3 +1,4 @@
+import { installStoreBridge } from './storeBridge.ts'
 import { PERSONAL_WEB } from '../personalWeb.ts'
 import { rewriteLightAppStorageMap } from '../officialAppIds.ts'
 import { buildSandboxStorageBridgeIife } from '../runtimeStorageBridge.ts'
@@ -118,6 +119,8 @@ export function injectBridge(
   cameraBridge = false,
   filesBridge = false,
   sessionBridge = false,
+  storeBridge = false,
+  storeSchema?: string,
 ): string {
   let out = ensureMobileViewportMeta(html)
   if (!out.includes('__sepzokUnloadGuardInjected')) {
@@ -215,6 +218,9 @@ export function injectBridge(
   }
   if (lanBridge && !out.includes('__sepzokLanInjected')) {
     out = injectHead(out, LAN_BRIDGE)
+  }
+  if (storeBridge && !out.includes('__sepzokStoreInjected')) {
+    out = injectHead(out, installStoreBridge(html, storeSchema))
   }
   if (capabilityBridge && !out.includes('__sepzokCapabilityInjected')) {
     out = injectHead(out, CAPABILITY_BRIDGE)

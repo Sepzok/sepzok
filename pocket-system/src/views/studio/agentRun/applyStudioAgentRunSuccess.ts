@@ -1,4 +1,5 @@
 import { publishCompletedRun } from '../../../lib/studio/completedRunFiles.ts'
+import { settingsAtSave } from '../../../lib/recordSettings.ts'
 import { resolveContinueUserPrompt } from '../../../lib/agent/continueResume'
 import { mergeDiskAndLiveWorkingSet, resolveRunFiles } from '../../../lib/agent/dirtyWorkspace.ts'
 import { reloadAppFiles } from '../../../lib/db.ts'
@@ -312,12 +313,7 @@ export async function applyStudioAgentRunSuccess(): Promise<void> {
           : result.workspace.meta.homeWidget !== undefined
             ? result.workspace.meta.homeWidget
             : current.homeWidget,
-      requestedCapabilities:
-        result.workspace.meta.requestedCapabilities === null
-          ? undefined
-          : result.workspace.meta.requestedCapabilities !== undefined
-            ? result.workspace.meta.requestedCapabilities
-            : current.requestedCapabilities,
+      ...settingsAtSave(current, result.workspace.meta),
       preferredOrientation:
         result.workspace.meta.preferredOrientation === null ||
         result.workspace.meta.preferredOrientation === 'any'

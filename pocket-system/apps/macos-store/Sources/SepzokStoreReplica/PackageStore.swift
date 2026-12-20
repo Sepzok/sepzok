@@ -9,6 +9,7 @@ public struct InstalledApp: Equatable, Sendable, Identifiable {
   public var files: [String: String]
   /// Catalog-style icon (kind/id/color/background) when known.
   public var icon: [String: String]?
+  public var recordMetadata: String? = nil
   public var updatedAt: String
   public var deletedAt: String?
 
@@ -63,6 +64,13 @@ public final class PackageStore: @unchecked Sendable {
     let icon =
       Self.parseCatalogIcon(pack["icon"])
       ?? Self.parseCatalogIcon(Self.sepzokAnnex(pack)?["iconCatalog"])
+    var recordMetadata: String?
+    if let annex = Self.sepzokAnnex(pack) {
+      let selected = annex.filter { ["recordContractVersion","recordDeclaration","requestedCapabilities"].contains($0.key) }
+      if !selected.isEmpty {
+        recordMetadata = String(data: try JSONSerialization.data(withJSONObject: selected), encoding: .utf8)
+      }
+    }
     let ts = ISO8601DateFormatter().string(from: Date())
     lock.lock()
     defer { lock.unlock() }
@@ -72,6 +80,7 @@ public final class PackageStore: @unchecked Sendable {
       row.files = files
       row.entry = entry
       if icon != nil { row.icon = icon }
+      row.recordMetadata = recordMetadata
       row.updatedAt = ts
       row.deletedAt = nil
       apps[existingId] = row
@@ -87,6 +96,7 @@ public final class PackageStore: @unchecked Sendable {
       entry: entry,
       files: files,
       icon: icon,
+      recordMetadata: recordMetadata,
       updatedAt: ts,
       deletedAt: nil
     )
@@ -170,11 +180,17 @@ public final class PackageStore: @unchecked Sendable {
       "package_version": app.packageVersion,
       "files": filesObj,
     ]
+    var bag: [String: Any] = [:]
+    if let saved = app.recordMetadata {
+      guard let fields = try? JSONSerialization.jsonObject(with: Data(saved.utf8)) as? [String: Any] else { return nil }
+      bag = fields
+    }
     if let icon = app.icon {
       // Top-level for catalog wire; annex.iconCatalog for OAP install parse.
       obj["icon"] = icon
-      obj["annex"] = ["sepzok.app": ["iconCatalog": icon]]
+      bag["iconCatalog"] = icon
     }
+    if !bag.isEmpty { obj["annex"] = ["sepzok.app": bag] }
     if includeLinkedStorage {
       let rows = StorageRecords.filterLinked(Array(storage.values)).filter {
         $0.packageKey == packageKey
@@ -227,6 +243,7 @@ public final class PackageStore: @unchecked Sendable {
           entry: string(o["entry"]).nilIfEmpty ?? "index.html",
           files: o["files"] as? [String: String] ?? [:],
           icon: Self.parseCatalogIcon(o["icon"]),
+          recordMetadata: o["recordMetadata"] as? String,
           updatedAt: string(o["updated_at"]),
           deletedAt: o["deleted_at"] is NSNull ? nil : string(o["deleted_at"]).nilIfEmpty
         )
@@ -264,6 +281,7 @@ public final class PackageStore: @unchecked Sendable {
         "deleted_at": a.deletedAt as Any? ?? NSNull(),
       ]
       if let icon = a.icon { row["icon"] = icon }
+      if let value = a.recordMetadata { row["recordMetadata"] = value }
       return row
     }
     let storageArr: [[String: Any]] = storage.values.map { r in

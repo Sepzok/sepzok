@@ -23,12 +23,14 @@
     return
   }
   try {
-    const opened = await s.open({})
+    // Call only from the shared view. For write/unlink keep the original
+    // ifRevision from read().revision or search().revisions[i].
+    const opened = await window.sepzok.session.open({ write: false })
     if (!opened || opened.ok === false) {
       document.body.textContent = '打开会话数据失败'
       return
     }
-    const rows = await s.search({ model: 'note.note', limit: 5 })
+    const rows = await window.sepzok.session.search({ model: 'note.note', limit: 5 })
     const total = rows && typeof rows.total === 'number' ? rows.total : 0
     document.body.textContent =
       '空间「' +

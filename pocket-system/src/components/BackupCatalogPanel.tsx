@@ -16,7 +16,6 @@ const CATEGORY_ORDER: BackupCatalogCategory[] = [
 interface Props {
   items: BackupCatalogItem[]
   selected: ReadonlySet<string>
-  estimateLabel?: string
   disabled?: boolean
   onToggle: (id: string, checked: boolean) => void
 }
@@ -24,16 +23,12 @@ interface Props {
 export function BackupCatalogPanel({
   items,
   selected,
-  estimateLabel,
   disabled,
   onToggle,
 }: Props) {
   const t = useT()
   return (
     <div className="settings-stack">
-      {estimateLabel ? (
-        <p className="settings-section-preview">{estimateLabel}</p>
-      ) : null}
       {CATEGORY_ORDER.map((category) => {
         const rows = items.filter((item) => item.category === category)
         if (!rows.length) return null

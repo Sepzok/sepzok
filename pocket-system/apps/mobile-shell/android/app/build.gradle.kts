@@ -407,7 +407,21 @@ tasks.register<Copy>("syncCreateReplayLab") {
 
 val studioCatalogOut = layout.buildDirectory.dir("generated/studioCatalog")
 // Sync drops packaged examples that are no longer in the source tree.
+val previewStoreOut = layout.buildDirectory.dir("generated/studioPreviewStore")
+val buildStudioPreviewStore = tasks.register<Exec>("buildStudioPreviewStore") {
+    workingDir(pocketRepoRoot.asFile)
+    inputs.file(pocketRepoRoot.file("scripts/build-studio-preview-store.mjs"))
+    inputs.file(pocketRepoRoot.file("src/lib/agent/nativePreviewStore.ts"))
+    inputs.dir(pocketRepoRoot.dir("src/lib/durableStore"))
+    inputs.dir(pocketRepoRoot.dir("src/lib/runtime"))
+    outputs.dir(previewStoreOut)
+    commandLine("node", "--experimental-strip-types", "scripts/build-studio-preview-store.mjs",
+        previewStoreOut.get().asFile.absolutePath)
+}
+
 tasks.register<Sync>("syncStudioCatalog") {
+    dependsOn(buildStudioPreviewStore)
+    from(previewStoreOut) { into("studio-agent-harness") }
     group = "pocket"
     description = "Sync platform-example snippets for the native Studio loop"
     from(pocketRepoRoot.dir("src/lib/agent/platform-examples")) {

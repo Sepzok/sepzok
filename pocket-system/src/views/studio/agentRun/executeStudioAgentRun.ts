@@ -494,6 +494,8 @@ export async function executeStudioAgentRun(
           binding: withUser.binding,
           ports: withUser.ports,
           homeWidget: withUser.homeWidget,
+          recordContractVersion: withUser.recordContractVersion,
+          recordDeclaration: withUser.recordDeclaration,
           requestedCapabilities: withUser.requestedCapabilities,
           preferredOrientation: withUser.preferredOrientation,
           category: withUser.category,

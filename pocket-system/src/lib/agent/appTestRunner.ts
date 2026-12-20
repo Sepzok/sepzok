@@ -1,5 +1,6 @@
 import { PERSONAL_WEB, PERSONAL_SANDBOX, PERSONAL_PERMISSIONS } from '../personalWeb.ts'
-import type { AppFileMap } from '../../types.ts'
+import { previewStore } from './previewStore.ts'
+import type { AppFileMap, PocketApp } from '../../types.ts'
 import { getCloudApiBase } from '../cloud/index.ts'
 import {
   runtimeInvokeCapability,
@@ -34,6 +35,8 @@ export type CapabilityTestMode = 'stub' | 'live'
 
 export interface AppTestOptions {
   files: AppFileMap
+  recordContractVersion?: PocketApp['recordContractVersion']
+  requestedCapabilities?: PocketApp['requestedCapabilities']
   entry: string
   suite?: AppTestSuite
   waitMs?: number
@@ -320,13 +323,14 @@ function clipScreenshots(shots: AppTestScreenshot[]): AppTestScreenshot[] {
   return out
 }
 
-function buildUiSrcdoc(files: AppFileMap, entry: string): string {
+function buildUiSrcdoc(files: AppFileMap, entry: string, storeBridge: boolean): string {
   const uiPaths = listUiTestPaths(files)
   const appendScripts = uiPaths.map((p) => files[p] || '')
   return buildRuntimeDocument(files, entry, {
     storageSnapshot: {},
     capabilityBridge: true,
     cloudApiBase: getCloudApiBase(),
+    storeBridge,
     testHarness: true,
     appendScripts,
   }).srcdoc
@@ -352,6 +356,7 @@ function buildUnitSrcdoc(files: AppFileMap): string {
 }
 
 async function runIframeSuite(options: {
+  store?: ReturnType<typeof previewStore>
   srcdoc: string
   waitMs: number
   suiteLabel: AppTestSuite
@@ -641,6 +646,7 @@ async function runIframeSuite(options: {
 
     const onMessage = (event: MessageEvent) => {
       if (iframe.contentWindow && event.source !== iframe.contentWindow) return
+      options.store?.(iframe.contentWindow, event)
 
       if (!PERSONAL_WEB && isCapabilityBridgeRequest(event.data)) {
         handleCapability(event, event.data)
@@ -810,9 +816,10 @@ export async function runAppTests(
   }
 
   if (wantUi && uiPaths.length) {
+    const store = previewStore(options.files, options.requestedCapabilities, options.recordContractVersion)
     let srcdoc: string
     try {
-      srcdoc = buildUiSrcdoc(options.files, options.entry || 'index.html')
+      srcdoc = buildUiSrcdoc(options.files, options.entry || 'index.html', Boolean(store))
     } catch (err) {
       const bootError = err instanceof Error ? err.message : String(err)
       return {
@@ -830,6 +837,7 @@ export async function runAppTests(
       srcdoc,
       waitMs,
       suiteLabel: 'ui',
+      store,
       capabilityMode,
       appId: options.appId,
       fixtures: fixturesParsed,

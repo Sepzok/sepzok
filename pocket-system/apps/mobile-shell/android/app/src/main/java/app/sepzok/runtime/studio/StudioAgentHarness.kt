@@ -9,6 +9,48 @@ object StudioAgentHarness {
     const val INTERACT_PATH = "__sepzok-agent-interact.js"
     const val TEST_PATH = "__sepzok-agent-test.js"
 
+    val recordsV2 by lazy { load("records-v2.js") }
+    val schemaV2 by lazy { load("records-v2-schema.json") }
+    val starterRecords by lazy { load("records.js") }
+    val starterSchema by lazy { load("records-schema.json") }
+    private val storeScript by lazy { load("preview-store.js") }
+
+    fun withPreviewRecords(html: String, workspace: StudioWorkspace): String {
+        val helper = workspace.file("shared/records.js")?.takeIf {
+            it.startsWith(";(function installAppRecordsV2() {") || it.startsWith(";(function installAppRecordsV1() {")
+        }
+        val schema = workspace.file("db-schema.json")
+        val script = StringBuilder()
+        if (!schema.isNullOrEmpty() && workspace.recordDeclaration != "cleared") {
+            val detected by lazy { StudioHostCapabilities.detect(StudioHostBridgeContract.scannedFiles(workspace)) }
+            val rows = if (workspace.requestedCapabilitiesJson == null || workspace.recordDeclaration == "managed")
+                detected
+            else StudioHostCapabilities.parseArray(workspace.requestedCapabilitiesJson)
+            val caps = mutableSetOf<String>()
+            for (i in 0 until (rows?.length() ?: 0)) {
+                val row = rows?.optJSONObject(i) ?: continue
+                if (row.optString("connectionId") != "sepzok-store") continue
+                val list = row.optJSONArray("capabilities") ?: continue
+                for (j in 0 until list.length()) caps.add(list.optString(j))
+            }
+            if (caps.any { it == "store_read" || it == "store_write" || it == "store_blob" }) {
+                // On first creation finishGate sets v1 after preview, using this same detection.
+                val version = workspace.recordContractVersion ?: if (!workspace.startedUsable &&
+                    (0 until detected.length()).any { detected.optJSONObject(it)?.optString("connectionId") == "sepzok-store" }
+                ) 1 else null
+                val flags = org.json.JSONObject().put("read", "store_read" in caps)
+                    .put("write", "store_write" in caps).put("blob", "store_blob" in caps)
+                script.append(embedScript(storeScript + "\n;StudioPreviewStore.install(" +
+                    org.json.JSONObject.quote(schema) + "," + flags + "," + (version?.toString() ?: "undefined") + ")"))
+            }
+        }
+        if (helper != null) script.append(embedScript(helper))
+        if (script.isEmpty()) return html
+        val at = Regex("""<script\b|</head\s*>|<body\b""", RegexOption.IGNORE_CASE).find(html)?.range?.first
+            ?: html.length
+        return html.substring(0, at) + script + html.substring(at)
+    }
+
     fun helpers(): String = load("helpers.js")
 
     fun interact(): String = load("interact.js")

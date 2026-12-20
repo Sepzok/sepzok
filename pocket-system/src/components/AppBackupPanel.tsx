@@ -318,7 +318,8 @@ export function AppBackupPanel({
                         : {}),
                     }
                     const packed = await gzipUserBackup(doc, {
-                      maxBytes: null,
+                      maxBytes: 64 * 1024 * 1024,
+                      maxExpandedBytes: 64 * 1024 * 1024,
                       onProgress: report,
                     })
                     setUploadPhase('uploading')
@@ -351,7 +352,8 @@ export function AppBackupPanel({
                       onProgress: report,
                     })
                     const packed = await gzipUserBackup(hostDoc, {
-                      maxBytes: null,
+                      maxBytes: 64 * 1024 * 1024,
+                      maxExpandedBytes: 64 * 1024 * 1024,
                       onProgress: report,
                     })
                     const saved = await cloudUploadBackupObject({

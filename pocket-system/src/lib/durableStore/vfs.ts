@@ -1,6 +1,10 @@
 import { assertSafeRelPath, joinRel, parentRel } from './paths.ts'
 
 export interface Vfs {
+  /** Transaction-only. Keep immutable encoded backup parts until read or commit. */
+  writeBackupPart?(path: string, base64: string): void
+  writeSlice?(path: string, slice: Blob, hash: string): void
+  commitHead?(from:string,to:string,expected:string|null):Promise<boolean>
   readBytes(path: string): Promise<Uint8Array | null>
   writeBytes(path: string, bytes: Uint8Array): Promise<void>
   delete(path: string): Promise<void>

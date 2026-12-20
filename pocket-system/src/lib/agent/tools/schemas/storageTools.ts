@@ -50,6 +50,24 @@ export const STORAGE_TOOLS = [
   {
     type: 'function' as const,
     function: {
+      name: 'run_db_migration',
+      description:
+        '按工作区 db-schema.json 与 db-migrations/<n>.js 试运行对象库升级，不改正式数据。省略 to 时使用当前清单版本。勿用 run_data_migration 改对象库。',
+      parameters: {
+        type: 'object',
+        properties: {
+          to: {
+            type: 'integer',
+            description: '目标对象库格式正整数。省略则用工作区 db-schema.json',
+          },
+        },
+        additionalProperties: false,
+      },
+    },
+  },
+  {
+    type: 'function' as const,
+    function: {
       name: 'list_app_versions',
       description:
         '列出当前轻应用本机记下的以前版本（不含文件正文）。还原用 restore_app_version。',

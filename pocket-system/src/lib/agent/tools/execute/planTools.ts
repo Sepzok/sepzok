@@ -1,3 +1,4 @@
+import { normalizeChecklistArgs, type CreatePlanToolArgs } from '../../../studio/createPlanPatchParse.ts'
 import type {
   ToolCall,
   ToolResult,
@@ -41,21 +42,7 @@ export function execUpdateCreatePlan(
   call: ToolCall,
 ): ToolResult {
   const name = call.name
-  const args = parseArgs<{
-    goal?: unknown
-    items?: unknown
-    groups?: unknown
-    outOfScope?: unknown
-    replace?: unknown
-    plan?: unknown
-    text?: unknown
-    name?: unknown
-    description?: unknown
-    icon?: unknown
-    preview?: unknown
-    previewStatus?: unknown
-    iconStatus?: unknown
-  }>(call.arguments)
+  const args = normalizeChecklistArgs(parseArgs<CreatePlanToolArgs>(call.arguments))
   const current = workspace.meta.createPlan
   const hadUsablePlan = hasUsableCreatePlan(current)
   const locale = workspace.locale === 'en' ? 'en' : 'zh-CN'

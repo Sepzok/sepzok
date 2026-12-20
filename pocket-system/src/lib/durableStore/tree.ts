@@ -6,6 +6,7 @@ import type {
 } from '../appVersions.ts'
 import { emptyVersionIndex, sanitizeVersionId } from '../appVersions.ts'
 import { shouldPreserveDiskFiles } from '../studio/emptyStarter.ts'
+import { isPreviewStorageAppId } from '../studio/previewStorageId.ts'
 import { hasUsableCreatePlan } from '../studio/createPlan.ts'
 import {
   hydrateCreatePlanFromFiles,
@@ -97,6 +98,8 @@ export class DurableTree {
   private appCache = new Map<string, PocketApp>()
   /** One storage.json read-modify-write at a time per app. */
   private storageChain = new Map<string, Promise<void>>()
+  /** One object-store (db/) mutation chain per app. */
+  private dbChain = new Map<string, Promise<void>>()
   /**
    * One putApp body at a time per app. Overlapping meta writes used to read
    * the starter tree, then delete app files a peer write had just landed.
@@ -714,8 +717,12 @@ export class DurableTree {
     return files
   }
 
-  async deleteApp(id: string): Promise<void> {
-    await this.vfs.rmrf(joinRel('apps', id)).catch(() => {})
+  async deleteApp(id: string, options?: { rollbackRestore: boolean }): Promise<void> {
+    await this.enqueueAppDb(id,async()=>{
+      const journal=joinRel('record-restores',id)
+      if (!options?.rollbackRestore && await this.vfs.exists(journal)) await this.vfs.rmrf(journal)
+      await this.vfs.rmrf(joinRel('apps',id))
+    })
     const idx = await this.loadIndex()
     idx.apps = idx.apps.filter((a) => a.id !== id)
     await this.saveIndex()
@@ -778,6 +785,123 @@ export class DurableTree {
       ),
     )
     return run
+  }
+
+  private enqueueAppDb<T>(appId: string, job: () => Promise<T>): Promise<T> {
+    const prev = this.dbChain.get(appId) ?? Promise.resolve()
+    const run = prev.then(job, job)
+    this.dbChain.set(
+      appId,
+      run.then(
+        () => undefined,
+        () => undefined,
+      ),
+    )
+    return run
+  }
+
+  /** Only the Studio leave path may reset records. A storage.clear() must not. */
+  async clearPreviewObjectStore(previewId: string): Promise<'protected' | 'failed' | 'cleared'> {
+    if (!isPreviewStorageAppId(previewId)) return 'protected'
+    return this.enqueueAppDb(previewId, async () => {
+      if (await this.hasAppMeta(previewId)) return 'protected'
+      let failed = false
+      for (const dir of ['db', 'blobs']) {
+        try {
+          await this.vfs.rmrf(joinRel('apps', previewId, dir))
+        } catch {
+          failed = true
+          console.warn('Studio preview cleanup failed for ' + dir)
+        }
+      }
+      return failed ? 'failed' : 'cleared'
+    })
+  }
+
+  /**
+   * Run one sepzok.store method against apps/{appId}/db/.
+   * Schema comes from the app workspace files (db-schema.json), not from bag storage.
+   */
+  async runAppObjectStore(
+    appId: string,
+    files: Record<string, string>,
+    method: import('../runtime/storeContract.ts').StoreMethod,
+    params: Record<string, unknown> | undefined,
+    caps: import('./appObjectStore.ts').StoreCaps,
+  ): Promise<unknown> {
+    // Reserve queue order before loading modules so leave cannot overtake a write.
+    return this.enqueueAppDb(appId, async () => {
+      const { requireDbSchema } = await import('./appObjectStore.ts')
+      const { executeStore } = await import('./recordsV2.ts')
+      return executeStore(this.vfs, appId, requireDbSchema(files), method, params, caps)
+    })
+  }
+
+  async migrateAppDb(
+    appId: string,
+    files: Record<string, string>,
+    preview=false,
+  ): Promise<{ changed: boolean; from: number; to: number }> {
+    return this.enqueueAppDb(appId, async () => {
+      const { listDbMigrationPaths, migrationNumberFromDbPath } = await import('../appDbMigrate.ts')
+      const scripts = listDbMigrationPaths(files).map(p => migrationNumberFromDbPath(p)!)
+      const { migrateAppDbOnVfs } = await import('../appDbHost.ts')
+      const { recordTransaction } = await import('./recordTransaction.ts')
+      const { requireDbSchema } = await import('./appObjectStore.ts')
+      return recordTransaction(
+        this.vfs, appId, requireDbSchema(files),
+        (view, compatible) => migrateAppDbOnVfs(view, appId, files, compatible),
+        'migrate', undefined, { preview, scripts },
+      )
+    })
+  }
+
+  async runAppDbMigrationTo(
+    appId: string,
+    files: Record<string, string>,
+    target: number,
+  ): Promise<{ changed: boolean; from: number; to: number }> {
+    const {requireDbSchema}=await import('./appObjectStore.ts')
+    if(target!==requireDbSchema(files).version) throw Error('请先选择与目标版本匹配的应用文件')
+    return this.migrateAppDb(appId,files,true)
+  }
+
+  async exportAppDbBackup(
+    appId: string,
+    files: Record<string, string>,
+    emit?: import('./appDbTree.ts').AttachmentWriter,
+  ): Promise<import('./appDbTree.ts').AppDbBackupPayload | null> {
+    const { exportAppDbForBackup } = await import('./appDbTree.ts')
+    const { recordTransaction } = await import('./recordTransaction.ts')
+    const { requireDbSchema } = await import('./appObjectStore.ts')
+    let started = false
+    const write: typeof emit = emit && (async (id, bytes) => {
+      started = true
+      await emit(id, bytes)
+    })
+    return this.enqueueAppDb(appId, () =>
+      recordTransaction(this.vfs, appId, requireDbSchema(files), view =>
+        exportAppDbForBackup(view, appId, files, write), 'backup', undefined, { hasOutput: () => started }),
+    )
+  }
+
+  async importAppDbBackup(
+    appId: string,
+    payload: import('./appDbTree.ts').AppDbBackupPayload,
+    journal?:{expected:string|null,restoreId:string},
+  ): Promise<void> {
+    const { importAppDbFromBackup, prepareRestoreSnapshot, verifyRestoredSnapshot } = await import('./appDbTree.ts')
+    const { recordTransaction } = await import('./recordTransaction.ts')
+    const { requireDbSchema } = await import('./appObjectStore.ts')
+    const app = await this.getApp(appId)
+    const schema=requireDbSchema(app?.files ?? {})
+    const snapshot = await prepareRestoreSnapshot(app!.files, payload, false)
+    return this.enqueueAppDb(appId, () =>
+      recordTransaction(this.vfs,appId,schema,async view => {
+        await importAppDbFromBackup(view, appId, snapshot)
+        await verifyRestoredSnapshot(view, appId, app!.files, snapshot)
+      },'restore',undefined,journal),
+    )
   }
 
   async getPlayPackage(appId: string): Promise<ArrayBuffer | undefined> {
@@ -1192,6 +1316,7 @@ export class DurableTree {
   }
 
   async clearAllWorks(): Promise<void> {
+    if(await this.vfs.exists('record-restores'))await this.vfs.rmrf('record-restores')
     await this.vfs.rmrf('apps').catch(() => {})
     await this.vfs.rmrf('scenes').catch(() => {})
     await this.vfs.rmrf('skins').catch(() => {})

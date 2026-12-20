@@ -11,6 +11,42 @@ import org.json.JSONObject
 object StudioHostCapabilities {
     private val CODE_FILE = Regex("""\.(js|mjs|cjs|html|htm)$""", RegexOption.IGNORE_CASE)
 
+    fun starterRecordMethods(files: Map<String, String>): Set<String> {
+        val script = files["shared/records.js"] ?: return emptySet()
+        val modern = script.startsWith(";(function installAppRecordsV2() {")
+        if (!modern && !script.startsWith(";(function installAppRecordsV1() {")) return emptySet()
+        val raw = files.filterKeys { it != "shared/records.js" && !StudioAppTests.isTestAsset(it) && CODE_FILE.containsMatchIn(it) }.values.joinToString("\n")
+        val code = raw.replace(Regex("""<!--[\s\S]*?-->|/\*[\s\S]*?\*/|//[^\n]*|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""")) { token ->
+                if (token.value in setOf("'attachments'", "\"attachments\"") &&
+                    raw.substring(token.range.last + 1).trimStart().startsWith(":")) " attachments "
+                else if (!token.value.startsWith("`")) " " else
+                    Regex("""\$\{([^}]*)\}""").findAll(token.value.replace(Regex("""\\."""), " ")).joinToString(" ") {
+                        it.groupValues[1].replace(Regex(""""(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'"""), " ")
+                    }
+            }
+        val aliases = mutableMapOf("appRecords" to "rows")
+        if (modern) aliases["records"] = "rows"
+        Regex("""\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:window\.)?(appRecords|records)\b(?:\.(table|settings|drafts|state|files|cache)\b)?""")
+            .findAll(code).forEach {
+                val (_, name, root, group) = it.groupValues
+                if (root in aliases) aliases[name] = group.ifEmpty { "rows" }
+            }
+        val methods = mutableSetOf<String>()
+        Regex("""(?:^|[^\w$.])(?:window\.)?([\w$]+)(?:\.(?:table\([^)]*\)|(settings|drafts|state|files)))?\.(\w+)\s*\(""")
+            .findAll(code).forEach {
+                val (_, name, group, op) = it.groupValues
+                val root = aliases[name] ?: return@forEach
+                if (root == "cache") return@forEach
+                if (group.ifEmpty { root } == "files") {
+                    if (op != "release" && op != "pick") methods.add("blob")
+                    if (op == "export") methods.add("export")
+                } else if (op in setOf("list", "page", "get", "count", "sum")) methods.add("list")
+                else if (op in setOf("add", "prepareAdd", "update", "remove", "set")) methods.add("write")
+            }
+        if (modern && "write" in methods && Regex("""\battachments\b""").containsMatchIn(code)) methods.add("blob")
+        return methods
+    }
+
     fun detect(files: Map<String, String>): JSONArray {
         val blob =
             files
@@ -93,7 +129,7 @@ object StudioHostCapabilities {
         if (Regex("""\b(?:sepzok|pocket|zaoget|sepzap)\.media\b""").containsMatchIn(blob)) {
             add("sepzok-media", listOf("media_pick"), "拍照、相册选图或实时扫码")
         }
-        if (Regex("""\b(?:sepzok|pocket|zaoget|sepzap)\.files\b""").containsMatchIn(blob)) {
+        if ("export" in starterRecordMethods(files) || Regex("""\b(?:sepzok|pocket|zaoget|sepzap)\.files\b""").containsMatchIn(blob)) {
             add("sepzok-files", listOf("files_save"), "保存图片、视频或文件到这台设备")
         }
         if (Regex("""\b(?:sepzok|pocket|zaoget|sepzap)\.activity\b""").containsMatchIn(blob)) {
@@ -132,6 +168,15 @@ object StudioHostCapabilities {
             }
             add("sepzok-web", webCaps, "联网搜索与时效新闻")
         }
+        val appCode = files.filterKeys { !StudioAppTests.isTestAsset(it) && CODE_FILE.containsMatchIn(it) }.values.joinToString("\n")
+        val methods = Regex("""\b(?:sepzok|pocket|zaoget|sepzap)\.store\.(\w+)\s*\(""")
+            .findAll(appCode).map { it.groupValues[1] }.toSet()
+        val starter = starterRecordMethods(files)
+        val caps = mutableListOf<String>()
+        if("list" in starter || methods.any { it in setOf("read","search") }) caps.add("store_read")
+        if("write" in starter || methods.any { it in setOf("create","write","unlink") }) caps.add("store_write")
+        if("blob" in starter || methods.any { it in setOf("putBlob","getBlob","deleteBlob") }) caps.add("store_blob")
+        if(caps.isNotEmpty()) add("sepzok-store",caps,"应用记录")
         return out
     }
 

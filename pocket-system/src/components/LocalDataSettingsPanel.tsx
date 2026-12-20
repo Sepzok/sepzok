@@ -11,10 +11,7 @@ import { useT } from '../lib/i18n/react'
 import { formatUnknownError } from '../lib/cloud/index.ts'
 import {
   buildUserBackup,
-  formatBackupSize,
   formatUserBackupProgress,
-  gunzipToText,
-  gzipUserBackup,
   parseUserBackup,
   restoreUserBackup,
   type UserBackupDocument,
@@ -26,15 +23,9 @@ import {
   filterBackupDoc,
   type BackupCatalogItem,
 } from '../lib/cloud/backupCatalog.ts'
-import {
-  buildBackupZip,
-  listBackupZip,
-  mergeBackupDocuments,
-  readBackupZipEntry,
-  type BackupZipManifest,
-} from '../lib/cloud/backupBundle.ts'
+import { openBinaryBackup, saveBinaryBackup } from '../lib/cloud/binaryBundle.ts'
 import { isIosShell } from '../lib/a2hs.ts'
-import { backupFileName, saveLocalBackupFile } from '../lib/localBackup.ts'
+import { backupFileName } from '../lib/localBackup.ts'
 import {
   applyAppStorageMutation,
   clearAppStorage,
@@ -60,7 +51,7 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
   const [clearOpen, setClearOpen] = useState(false)
   const [importBundle, setImportBundle] = useState<
     | null
-    | { bytes: Uint8Array; manifest: BackupZipManifest }
+    | Awaited<ReturnType<typeof openBinaryBackup>>
   >(null)
   const [exportDoc, setExportDoc] = useState<UserBackupDocument | null>(null)
   const [exportSelected, setExportSelected] = useState<Set<string>>(new Set())
@@ -97,7 +88,7 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
       id: app.file,
       category: 'apps',
       title: app.name,
-      bytes: app.sizeBytes,
+      bytes: app.sizeBytes + (app.attachmentBytes ?? 0),
     }))
     if (importBundle.manifest.host) {
       items.push({
@@ -109,75 +100,9 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
     }
     return items
   }, [importBundle, t])
-  const exportEstimate = useMemo(() => {
-    if (!exportDoc) return ''
-    const filtered = filterBackupDoc(exportDoc, exportSelected)
-    const bytes = new TextEncoder().encode(JSON.stringify(filtered)).length
-    return t('settings.localData.catalogEstimate', { size: formatBackupSize(bytes) })
-  }, [exportDoc, exportSelected, t])
 
-  const saveExport = async (doc: UserBackupDocument) => {
-    const apps: { appId: string; name: string; gz: Uint8Array }[] = []
-    for (const entry of doc.apps) {
-      const appId =
-        entry.localAppId || entry.package.app.id || entry.package.app.name || `app-${apps.length}`
-      const playPackages = (doc.playPackages || []).filter((row) => row.appId === appId)
-      const voxelPackages = (doc.voxelPackages || []).filter((row) => row.appId === appId)
-      const one: UserBackupDocument = {
-        format: doc.format,
-        version: doc.version,
-        exportedAt: doc.exportedAt,
-        deviceHint: doc.deviceHint,
-        apps: [entry],
-        ...(playPackages.length ? { playPackages } : {}),
-        ...(voxelPackages.length ? { voxelPackages } : {}),
-      }
-      const packed = await gzipUserBackup(one, {
-        maxBytes: null,
-        onProgress: report,
-      })
-      apps.push({
-        appId,
-        name: entry.package.app.name || appId,
-        gz: packed.body,
-      })
-    }
-    let hostGz: Uint8Array | null = null
-    const placed = new Set(apps.map((app) => app.appId))
-    const hostDoc: UserBackupDocument = {
-      ...doc,
-      apps: [],
-      playPackages: (doc.playPackages || []).filter((row) => !placed.has(row.appId)),
-      voxelPackages: (doc.voxelPackages || []).filter((row) => !placed.has(row.appId)),
-    }
-    if (!hostDoc.playPackages?.length) delete hostDoc.playPackages
-    if (!hostDoc.voxelPackages?.length) delete hostDoc.voxelPackages
-    const hasHost = [
-      hostDoc.scenes,
-      hostDoc.skins,
-      hostDoc.playPackages,
-      hostDoc.voxelPackages,
-      hostDoc.harnessSessions,
-      hostDoc.harnessRules,
-      hostDoc.grants,
-      hostDoc.library,
-      hostDoc.hostSettings,
-      hostDoc.hostChrome,
-      hostDoc.reminders,
-      hostDoc.alerts,
-      hostDoc.journal,
-      hostDoc.gateway,
-      hostDoc.siblingWorks,
-    ].some((value) => value != null)
-    if (hasHost) {
-      const hostPacked = await gzipUserBackup(hostDoc, {
-        maxBytes: null,
-        onProgress: report,
-      })
-      hostGz = hostPacked.body
-    }
-    const zip = await buildBackupZip({ apps, hostGz })
-    const saved = await saveLocalBackupFile(zip, backupFileName())
+  const saveExport = async (build: Parameters<typeof saveBinaryBackup>[1]) => {
+    const saved = await saveBinaryBackup(backupFileName(), build, report)
     setStatus('')
     onMessage?.(
       saved.where === 'downloads'
@@ -248,10 +173,13 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
               setLocalError('')
               try {
                 const apps = await listApps()
-                const doc = await buildUserBackup(apps, {
+                const doc = await buildUserBackup([], {
                   includeHostSettings,
                   onProgress: report,
                 })
+                doc.apps = apps.map(app=>({
+                  localAppId:app.id,package:{app:{id:app.id,name:app.name}},
+                })) as UserBackupDocument['apps']
                 const items = catalogFromBackupDoc(doc)
                 setExportDoc(doc)
                 setExportSelected(defaultBackupSelection(items))
@@ -284,10 +212,10 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
               setBusy(true)
               setLocalError('')
               try {
-                const bytes = new Uint8Array(await file.arrayBuffer())
-                const manifest = listBackupZip(bytes)
+                const bundle = await openBinaryBackup(file)
+                const { manifest } = bundle
                 setStatus('')
-                setImportBundle({ bytes, manifest })
+                setImportBundle(bundle)
                 const ids = manifest.apps.map((app) => app.file)
                 if (manifest.host) ids.push(manifest.host.file)
                 setImportSelected(defaultBackupSelection(
@@ -329,14 +257,20 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
           busy={busy}
           lockCancelWhileBusy
           onConfirm={() => {
-            const doc = exportDoc
             const selected = exportSelected
             void (async () => {
               workLockRef.current = true
               setBusy(true)
               setLocalError('')
               try {
-                await saveExport(filterBackupDoc(doc, selected) as UserBackupDocument)
+                const chosen=(await listApps()).filter(app=>selected.has('app:'+app.id))
+                // Package bytes travel with their selected app.
+                const selection=new Set(selected)
+                for(const app of chosen)selection.add('play:'+app.id)
+                await saveExport(async writeAttachment => {
+                  const data = await buildUserBackup(chosen, { includeHostSettings, onProgress: report, writeAttachment })
+                  return filterBackupDoc(data, selection) as UserBackupDocument
+                })
                 setExportDoc(null)
               } catch (err) {
                 fail(err)
@@ -354,7 +288,6 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
           <BackupCatalogPanel
             items={exportItems}
             selected={exportSelected}
-            estimateLabel={exportEstimate}
             disabled={busy}
             onToggle={(id, checked) => {
               setExportSelected((prev) => {
@@ -385,17 +318,7 @@ export function LocalDataSettingsPanel({ onMessage, onError }: Props) {
               setBusy(true)
               setLocalError('')
               try {
-                const docs = []
-                for (const app of bundle.manifest.apps) {
-                  if (!selected.has(app.file)) continue
-                  const gz = readBackupZipEntry(bundle.bytes, app.file)
-                  docs.push(parseUserBackup(await gunzipToText(gz)))
-                }
-                if (bundle.manifest.host && selected.has(bundle.manifest.host.file)) {
-                  const gz = readBackupZipEntry(bundle.bytes, bundle.manifest.host.file)
-                  docs.push(parseUserBackup(await gunzipToText(gz)))
-                }
-                await runRestore(mergeBackupDocuments(docs))
+                await runRestore(await bundle.select(selected))
                 setImportBundle(null)
                 setStatus('')
               } catch (err) {

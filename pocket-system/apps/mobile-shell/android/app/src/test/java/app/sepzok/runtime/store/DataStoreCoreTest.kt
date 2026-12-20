@@ -15,6 +15,21 @@ class DataStoreCoreTest {
     }
 
     @Test
+    fun staleHeadCannotReplaceCommittedData() {
+        val (store,root)=core()
+        val dir=File(root,"apps/x/db").apply { mkdirs() }
+        fun commit(value:String):Boolean {
+            File(dir,"$value.tmp").writeText(value)
+            val body=org.json.JSONObject().put("from","apps/x/db/$value.tmp")
+                .put("to","apps/x/db/meta.json").put("expected",org.json.JSONObject.NULL)
+            return org.json.JSONObject(store.rpc("commitHead",body.toString())).getJSONObject("body").getBoolean("committed")
+        }
+        assertTrue(commit("first"))
+        assertFalse(commit("second"))
+        assertEquals("first",File(dir,"meta.json").readText())
+    }
+
+    @Test
     fun rejectsPathTraversal() {
         val (store, _) = core()
         try {

@@ -45,7 +45,11 @@ export function utf8Length(text: string): number {
 }
 
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytesToArrayBuffer(bytes))
+  // WebCrypto snapshots the input. Preserve subarray bounds without another full copy.
+  const input = bytes.buffer instanceof ArrayBuffer
+    ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    : bytesToArrayBuffer(bytes)
+  const digest = await crypto.subtle.digest('SHA-256', input)
   const view = new Uint8Array(digest)
   let hex = ''
   for (let i = 0; i < view.length; i++) {

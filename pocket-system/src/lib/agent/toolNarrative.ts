@@ -140,6 +140,8 @@ function toolActionLabel(toolName: string | undefined): string {
       return '读取应用记录'
     case 'run_data_migration':
       return '升级应用记录'
+    case 'run_db_migration':
+      return '升级对象库'
     case 'list_app_versions':
       return '查看以前的版本'
     case 'restore_app_version':
@@ -330,6 +332,8 @@ export function toolStartNarrative(
       return '正在读取应用记录…'
     case 'run_data_migration':
       return '正在升级应用记录…'
+    case 'run_db_migration':
+      return '正在升级对象库…'
     case 'list_app_versions':
       return '正在查看以前的版本…'
     case 'restore_app_version':
@@ -485,6 +489,8 @@ export function toolEndNarrative(
       return '已读取应用记录'
     case 'run_data_migration':
       return '已处理应用记录'
+    case 'run_db_migration':
+      return '已处理对象库'
     case 'list_app_versions':
       return '已列出以前的版本'
     case 'restore_app_version':

@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 /// Application Support/sepzok-data. Paths are relative; traversal is rejected.
 final class DataStoreCore {
@@ -55,6 +56,22 @@ final class DataStoreCore {
                 let url = try resolve(try reqString(body, "path"))
                 try? fm.removeItem(at: url)
                 return ShellRpc.ok()
+            case "commitHead":
+                let from = try resolve(try reqString(body, "from"))
+                let to = try resolve(try reqString(body, "to"))
+                let dir = to.deletingLastPathComponent()
+                guard to.lastPathComponent == "meta.json", dir.lastPathComponent == "db",
+                      from.deletingLastPathComponent() == dir, from.pathExtension == "tmp"
+                else { return ShellRpc.err(400, "记录路径无效") }
+                let fd = open(dir.appendingPathComponent(".commit.lock").path, O_RDWR | O_CREAT, 0o600)
+                guard fd >= 0 else { return ShellRpc.err(500, "暂时无法保存") }
+                defer { close(fd) }
+                guard flock(fd, LOCK_EX) == 0 else { return ShellRpc.err(500, "暂时无法保存") }
+                defer { flock(fd, LOCK_UN) }
+                let old = fm.fileExists(atPath: to.path) ? try String(contentsOf: to, encoding: .utf8) : nil
+                guard old == (body["expected"] as? String) else { return ShellRpc.ok(["committed": false]) }
+                guard Darwin.rename(from.path, to.path) == 0 else { return ShellRpc.err(500, "无法保存记录") }
+                return ShellRpc.ok(["committed": true])
             case "rename":
                 let from = try resolve(try reqString(body, "from"))
                 let to = try resolve(try reqString(body, "to"))
@@ -82,8 +99,11 @@ final class DataStoreCore {
 
     func resolve(_ rel: String) throws -> URL {
         let n = try Self.normalizeRel(rel)
-        let dest = root.appendingPathComponent(n).standardizedFileURL
-        let rootPath = root.standardizedFileURL.path
+        // Foundation can shorten /private/tmp only for existing paths.
+        // Resolve the existing base first so a new file uses the same prefix.
+        let base = root.standardizedFileURL
+        let dest = base.appendingPathComponent(n).standardizedFileURL
+        let rootPath = base.path
         let destPath = dest.path
         if destPath != rootPath && !destPath.hasPrefix(rootPath + "/") {
             throw StoreError(400, "invalid durable path")

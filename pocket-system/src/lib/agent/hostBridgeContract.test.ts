@@ -5,6 +5,25 @@ import {
   hostBridgeFinishBlockReason,
 } from './hostBridgeContract.ts'
 
+it('guides new store apps away from an IndexedDB manifest without gating existing apps', () => {
+  const files = {
+    'main.js': '// sepzok.store\nindexedDB.open("notes")',
+    'db-schema.json': '{"version":1,"models":{"notes":{}}}',
+  }
+  const declared = [{ connectionId: 'sepzok-store', capabilities: ['store_read'] }]
+  const opts = { files, requestedCapabilities: declared }
+  for (const startedUsable of [true, undefined]) {
+    assert.equal(hostBridgeFinishBlockReason({ ...opts, startedUsable }), null)
+  }
+  assert.equal(hostBridgeFinishBlockReason({ files, startedUsable: false }), null)
+  const reason = hostBridgeFinishBlockReason({ ...opts, startedUsable: false })
+  assert.match(reason ?? '', /collections.*sepzok.store.search.*sepzok.store.create.*indexedDB/)
+  files['main.js'] = 'window.sepzok.store.search({model:"notes"})'
+  assert.match(hostBridgeFinishBlockReason({ files, startedUsable: false }) ?? '', /collections/)
+  files['db-schema.json'] = '{"version":1,"collections":{"notes":{"fields":{}}}}'
+  assert.equal(hostBridgeFinishBlockReason({ ...opts, startedUsable: false }), null)
+})
+
 const consumeJs = `
 function hasQuickAction() {
   return sepzok.quickAction && typeof sepzok.quickAction.consume === 'function'

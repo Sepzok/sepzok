@@ -8,6 +8,7 @@ import {
 import {
   capturePreviousVersion,
   restoreAppVersion,
+  recordSettingsFor,
   snapshotAppVersion,
   pushAppVersion,
   type AppVersionMeta,
@@ -77,6 +78,7 @@ export async function commitLabeledAppVersion(input: {
   if (!store) return null
   const storage = input.storage ?? (await getAppStorageSnapshot(input.app.id))
   const record = snapshotAppVersion({
+    recordSettings: recordSettingsFor(input.app),
     files: input.app.files || {},
     entry: input.app.entry,
     storage,

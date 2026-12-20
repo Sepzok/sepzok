@@ -797,6 +797,7 @@ export default defineConfig(async ({ command, mode }) => {
       },
     },
     define: {
+      __COMMUNITY_STATIC_WEB__: command === 'build' && channelSurface.config.channelId === 'web-oss-x',
       __POCKET_CLOUD_BUILD__: JSON.stringify(isCommercial),
       __PREFER_OFFICIAL_CLOUD__: JSON.stringify(preferOfficialCloud),
       'import.meta.env.VITE_PREFER_OFFICIAL_CLOUD': JSON.stringify(

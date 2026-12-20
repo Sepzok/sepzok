@@ -192,6 +192,9 @@ export function createWorkspace(
 
 export function markMutated(workspace: WorkspaceState, path?: string): void {
   if (path && isPlanDocPath(path)) return
+  if (path && workspace.pendingEditionWrites?.size) {
+    workspace.pendingEditionWrites.delete(path.trim().replace(/^\.\//, '').replace(/^\/+/, ''))
+  }
   workspace.mutatedThisRun = true
   const plan = workspace.meta.createPlan
   if (

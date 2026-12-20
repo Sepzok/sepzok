@@ -9,7 +9,7 @@
  */
 
 import { isLightAppConnectionId } from '../capability/lightAppInvoke.ts'
-import { undeclaredHostCapabilityUse } from '../hostCapabilityDeclaration.ts'
+import { detectHostCapabilityUse, undeclaredHostCapabilityUse } from '../hostCapabilityDeclaration.ts'
 import { parseIdeaAppActionKey } from '../createGuide/ideaAppActions.ts'
 
 const RUNTIME_FILE = /\.(?:js|mjs|cjs|html?)$/i
@@ -190,7 +190,23 @@ function undeclaredHostCapabilityBlockReason(
     : `应用代码调用了宿主能力，但 set_meta 的 requestedCapabilities 没有声明：${list}。宿主只按声明授权与注入，不会从代码里推断。请 set_meta({ requestedCapabilities: [...] }) 传完整列表（会整体替换旧列表），把这些补进去：打开应用就要用的不写 optional；只在用户点开某个开关或功能后才用的写 optional: true（首次真正调用时才询问授权）。`
 }
 
+/** A common generation mistake: an IndexedDB manifest with models instead of collections. */
+export function storeSchemaRepair(raw: string | undefined, locale?: string): string | null {
+  if (!raw) return null
+  let schema
+  try {
+    schema = JSON.parse(raw)
+  } catch {
+    return null // Invalid JSON has its own diagnostics.
+  }
+  if (!schema?.models || schema.collections != null) return null
+  return locale === 'en'
+    ? 'Use db-schema.json with version:1 and collections.<name>.fields instead of models. Read read_platform_example sepzok-store. Replace indexedDB.open with window.sepzok.store.search({model}) (page.records) and window.sepzok.store.create({model,values}) for inserts.'
+    : '请把 db-schema.json 中的 models 改为 collections，每个集合写 fields，新库版本为 1。请用 read_platform_example 查看 sepzok-store，用 window.sepzok.store.search({model}) 读取 page.records，新增用 window.sepzok.store.create({model,values})，不要用 indexedDB.open。'
+}
+
 export function hostBridgeFinishBlockReason(opts: {
+  startedUsable?: boolean
   files: Record<string, string>
   quickActions?: HostBridgeQuickAction[] | null
   provideActions?: boolean
@@ -211,6 +227,13 @@ export function hostBridgeFinishBlockReason(opts: {
     return english
       ? 'Oneshot sepzok.ai.chat / sepzok.reply.chat returns a chat-completions envelope, not {text}. Read choices[0].message.content. read_platform_example ai-chat-oneshot (or reply-chat-oneshot).'
       : '一次性 sepzok.ai.chat / sepzok.reply.chat 返回的是对话补全信封，不是 {text}。请从 choices[0].message.content 取正文。先 read_platform_example ai-chat-oneshot（或 reply-chat-oneshot）。'
+  }
+  if (opts.startedUsable === false) {
+    const repair = storeSchemaRepair(opts.files['db-schema.json'], opts.locale)
+    if (repair && (opts.requestedCapabilities?.some(row => row.connectionId === 'sepzok-store') ||
+        detectHostCapabilityUse(opts.files).some(row => row.connectionId === 'sepzok-store'))) {
+      return repair
+    }
   }
   const undeclared = undeclaredHostCapabilityBlockReason(
     opts.files,

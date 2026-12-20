@@ -152,6 +152,9 @@ export function execSetMeta(workspace: WorkspaceState, call: ToolCall): ToolResu
       workspace.files,
     )
   }
+  if (args.requestedCapabilities !== undefined && (workspace.files['db-schema.json'] || workspace.meta.recordDeclaration)) {
+    workspace.meta.recordDeclaration = args.requestedCapabilities === null ? 'cleared' : 'explicit'
+  }
   if (args.requestedCapabilities === null) {
     workspace.meta.requestedCapabilities = null
   } else if (args.requestedCapabilities !== undefined) {

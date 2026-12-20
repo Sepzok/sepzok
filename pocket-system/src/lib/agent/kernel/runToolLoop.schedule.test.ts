@@ -857,6 +857,50 @@ describe('runToolLoop same-error repeat', () => {
     assert.match(String(result.workspace.files['plans/1.md'] || ''), /一个大圆圈/)
   })
 
+  it('waits for confirmation after reading records.js, then accepts a first page without the stub id', async () => {
+    const { buildEmptyApp } = await import('../../durableStore/emptyApp.ts')
+    const { markCreatePlanConfirmed } = await import('../../studio/createPlan.ts')
+    const { createWorkspace } = await import('../tools/workspace.ts')
+    const { execWriteFile } = await import('../tools/execute/fileTools.ts')
+    const { files } = buildEmptyApp({ name: '手记', hint: '添加手记' })
+    const { result, scripted } = await runAbsorbLoop({
+      tools: ['read_file', 'update_create_plan', 'write_file', 'finish'],
+      files,
+      skipEndCheck: false,
+      runEndCheck: true,
+      turns: [
+        { tool_calls: [{
+          id: 'read', name: 'read_file', arguments: JSON.stringify({ path: 'shared/records.js' }),
+        }] },
+        { tool_calls: [{
+          id: 'plan', name: 'update_create_plan',
+          arguments: JSON.stringify({
+            name: '手记', icon: { id: 'heart' },
+            plan: ['填写标题和内容', '保存多条笔记', '重新打开后最新的排在前面'],
+          }),
+        }] },
+      ],
+    })
+    const { meta, files: planned, finished } = result.workspace
+    assert.equal(scripted.chats.length, 2)
+    assert.equal(result.endReason, 'finished')
+    assert.equal(finished, false)
+    assert.ok(meta.createPlan?.items.length)
+    assert.ok(planned['shared/records.js'])
+    assert.equal(planned['index.html'], files['index.html'])
+    assert.equal(planned['db-schema.json'], undefined)
+    const ws = createWorkspace(planned, {
+      ...meta,
+      createPlan: markCreatePlanConfirmed(meta.createPlan),
+    })
+    const contents = '<!doctype html><html><body><main id="notes"></main></body></html>'
+    const write = execWriteFile(ws, {
+      id: 'html', name: 'write_file', arguments: JSON.stringify({ path: 'index.html', contents }),
+    })
+    assert.ok(!write.isError, write.content)
+    assert.match(ws.files['index.html']!, /id="notes"/)
+  })
+
   it('continues after read_file when an unconfirmed plan already exists', async () => {
     const { EMPTY_STARTER_ATTR } = await import('../../studio/emptyStarter.ts')
     const { applyCreatePlanUpdate } = await import('../../studio/createPlan.ts')

@@ -307,9 +307,13 @@ export function openAppPackToPocketPackage(pack: OpenAppPack): PocketPackage {
   if (presetId) app.presetId = presetId
   if (Array.isArray(annex.ports)) app.ports = annex.ports as PocketPackage['app']['ports']
   // Imported packages are not Agent-authored: detected uses are declared once, here.
-  const requested = declareDetectedHostCapabilityUse(
+  if (annex.recordContractVersion !== undefined && annex.recordContractVersion !== 1) throw Error('此应用需要更新版本的随造')
+  if (annex.recordContractVersion === 1) app.recordContractVersion = 1
+  if (annex.recordDeclaration === 'managed' || annex.recordDeclaration === 'explicit' || annex.recordDeclaration === 'cleared')
+    app.recordDeclaration = annex.recordDeclaration
+  const requested = app.recordDeclaration === 'cleared' ? [] : declareDetectedHostCapabilityUse(
     app.files,
-    asRequestedCapabilities(annex.requestedCapabilities),
+    asRequestedCapabilities(annex.requestedCapabilities) ?? (annex.requestedCapabilities !== undefined || app.recordDeclaration ? [] : undefined),
   )
   if (requested) app.requestedCapabilities = requested
   if (annex.acceptKeyboard === true) app.acceptKeyboard = true

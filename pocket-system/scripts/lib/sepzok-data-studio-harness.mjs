@@ -33,6 +33,7 @@ export const OFFICIAL_APP_TOOL_NAMES = [
   'list_app_storage',
   'read_app_storage',
   'run_data_migration',
+  'run_db_migration',
   'list_app_versions',
   'restore_app_version',
   'commit_app_version',

@@ -179,6 +179,8 @@ public enum WorkspaceAppCatalog {
     for key in ["homeWidget", "appSpec"] {
       if let obj = meta[key] as? [String: Any] { bag[key] = obj }
     }
+    if let version = meta["recordContractVersion"] { bag["recordContractVersion"] = version }
+    if let source = meta["recordDeclaration"] as? String { bag["recordDeclaration"] = source }
     for key in ["ports", "requestedCapabilities", "messages"] {
       if let arr = meta[key] as? [Any] { bag[key] = arr }
     }

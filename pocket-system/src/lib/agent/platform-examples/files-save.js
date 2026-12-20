@@ -1,6 +1,8 @@
 /**
  * Sepzok platform example: sepzok.files.save
  * Source of truth for Agent tool read_platform_example id=files-save
+ * For a File or Blob use await sepzok.files.save({ name, blob }) to send chunks.
+ * For a private records file use await records.files.export(file).
  * Runtime bridge: src/lib/runtime/filesBridge.ts
  * Injected when requestedCapabilities includes sepzok-files (or source uses
  * sepzok.files). RunView and Studio preview both inject.

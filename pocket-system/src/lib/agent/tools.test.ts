@@ -3976,6 +3976,21 @@ describe('finish preview gate', () => {
     assert.equal(ws.writeHeldForPlanStart, true)
     assert.equal(ws.meta.createPlan?.edition, 2)
     assert.equal(ws.meta.createPlan?.editionRewritePending, true)
+    for (const path of ['./tests/ui.js', '/tests/ui.js', './ok.js', '/style.css', '../bad', '']) {
+      const deferred = await executeTool(ws, {
+        id: 'hold-' + path, name: 'write_file',
+        arguments: JSON.stringify({ path, contents: 'body {}' }),
+      })
+      if (!path || path === '../bad') assert.equal(deferred.isError, true)
+    }
+    for (const name of ['delete_file', 'edit_file']) {
+      const missing = await executeTool(ws, {
+        id: 'missing', name, arguments: JSON.stringify({ path: 'typo.js' }),
+      })
+      assert.equal(missing.isError, true)
+      assert.match(missing.content, /typo.js/)
+    }
+    assert.deepEqual([...ws.pendingEditionWrites!], ['ok.js', 'style.css'])
     assert.equal(ws.meta.createPlan?.items.length, 2)
     assert.ok(!('ok.js' in ws.files))
     assert.match(ws.files['plans/1.md'] || '', /加一笔/)
@@ -4010,6 +4025,18 @@ describe('finish preview gate', () => {
     })
     assert.equal(rewritten.isError, undefined, rewritten.content)
     assert.equal(ws.meta.createPlan?.editionRewritePending, undefined)
+    const testUpdate = await executeTool(ws, {
+      id: 'new-test', name: 'write_file',
+      arguments: JSON.stringify({ path: 'tests/ui.js', contents: 'pocketTest.run(async () => { pocketTest.click("#save") })' }),
+    })
+    assert.ok(!testUpdate.isError, testUpdate.content)
+    const premature = await executeTool(ws, {
+      id: 'premature', name: 'finish', arguments: '{"summary":"Done"}',
+    })
+    assert.equal(premature.isError, true)
+    assert.match(premature.content, /未执行|deferred/)
+    assert.equal(ws.finished, false)
+    assert.equal(finishGatesAllow(ws), false)
     const wrote = await executeTool(ws, {
       id: 'w3',
       name: 'write_file',
@@ -4020,6 +4047,14 @@ describe('finish preview gate', () => {
     })
     assert.equal(wrote.isError, undefined, wrote.content)
     assert.equal(ws.files['ok.js'], 'const n = 1;\n')
+    assert.deepEqual([...ws.pendingEditionWrites!], ['style.css'])
+    assert.equal(finishGatesAllow(ws), false)
+    const css = await executeTool(ws, {
+      id: 'style', name: 'write_file',
+      arguments: JSON.stringify({ path: './style.css', contents: 'body {}' }),
+    })
+    assert.ok(!css.isError, css.content)
+    assert.equal(ws.pendingEditionWrites?.size, 0)
   })
 
   it('fails check_preview when light-app invoke is declared but missing in JS', async () => {

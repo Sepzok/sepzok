@@ -29,7 +29,7 @@
 
 1. 生成物为浏览器可直接运行的静态页面：HTML + CSS + JS，禁止 npm / 打包 / React / Vue / TSX。
 2. **预览运行时是经典脚本内联**（非真 ESM）：宿主把 CSS/JS 打进 about:srcdoc；`import` / `export` / `import.meta` 不可靠。多文件靠同文档全局符号。可用相对路径写源文件（`./styles.css`、`./main.js`）。禁止全局 `function $`；DOM 助手用 `byId`，且全应用只定义一次。
-3. 数据用 `localStorage`（宿主按 appId 桥到 IndexedDB）/ IndexedDB，键名加应用前缀；读写须 try/catch；禁止访问 parent/top。先读约束包 id=`local-storage-prefix`。
+3. 新建应用的手记、账目、打卡历史等多条记录用 sepzok.store，先看 sepzok-store 示例。仅偏好和少量状态用 localStorage，不直接打开 IndexedDB。修改旧应用沿用原存储。键名加应用前缀；读写须 try/catch；禁止访问 parent/top。先读约束包 id=`local-storage-prefix`。
 4. UI 中文、触控友好、空态与错误提示完整。工具 / 表单 / 清单默认浅色底深字；未点名不要近黑底。深色仅当用户明确要求，或品类是夜里沉浸（游戏、影像）。
 5. **移动端布局**：`viewport` 须含 `viewport-fit=cover`（建议加 `interactive-widget=resizes-content`）。固定顶栏用 `padding-top: var(--safe-t, env(safe-area-inset-top))`。固定底栏用 `padding-bottom: max(var(--safe-b, env(safe-area-inset-bottom)), var(--keyboard-inset, 0px))`。全屏高度用 `--vvh`，勿只用 `100vh`。有表单或固定顶底栏时读 `mobile-safe-layout`；开局 / 结算全屏面板读 `overlay-modal-center`；布局坑读 `studio-runtime-pitfalls`。键盘应用读 `ime-keyboard-skeleton`，勿占满内容区，勿抄 `100vh`。
 6. **横屏游戏**：须在 `meta.json` 写 `preferredOrientation: "landscape"`（随造会强制横屏）。按横屏短边布局。禁止只写「请把手机横过来」；禁止在沙箱里 `screen.orientation.lock`；禁止改宿主 `#root`。先读 `preferred-orientation`。

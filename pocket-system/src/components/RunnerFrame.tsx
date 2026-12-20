@@ -412,6 +412,22 @@ export function RunnerFrame({
             injectedStorage = migrated.storage
           }
         }
+        if (persistAppId && filesRef.current['db-schema.json'] &&
+          lightAppBridgeSource?.requestedCapabilities?.some(r=>r.connectionId==='sepzok-store')) {
+          const { migrateLiveAppDb } = await import('../lib/appDbHost.ts')
+          if (cancelled) return
+          const dbMigrated = await migrateLiveAppDb(
+            persistAppId,
+            filesRef.current,
+            () => cancelled,
+          )
+          if (cancelled) return
+          if (dbMigrated.error) {
+            bridgeFail('app_runtime', new Error(dbMigrated.error), [
+              'db-migrate',
+            ])
+          }
+        }
         if (cancelled) return
         markHostPagePerf('srcdoc_storage', {
           appId,

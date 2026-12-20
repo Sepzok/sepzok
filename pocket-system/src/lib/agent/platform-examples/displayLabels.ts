@@ -82,6 +82,7 @@ export const PLATFORM_EXAMPLE_DISPLAY_LABELS: Record<
   'clipboard-write': { 'zh-CN': '复制到剪贴板', en: 'Copy to clipboard' },
   'clipboard-read': { 'zh-CN': '读取剪贴板', en: 'Read clipboard' },
   'media-pick': { 'zh-CN': '拍照与相册选择', en: 'Camera and photo picker' },
+  'sepzok-store': { 'zh-CN': '保存和查找应用记录', en: 'Save and find app records' },
   'files-save': { 'zh-CN': '保存文件到本机', en: 'Save files to device' },
   'status-bar-theme': { 'zh-CN': '状态栏配色', en: 'Status bar appearance' },
   'app-theme-switch': { 'zh-CN': '浅色与深色切换', en: 'Light and dark theme' },

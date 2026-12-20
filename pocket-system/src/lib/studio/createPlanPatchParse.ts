@@ -27,6 +27,38 @@ export type CreatePlanToolArgs = {
   invokeActions?: unknown
 }
 
+/** Normalize model envelopes before validating or persisting a checklist.
+ * Only numbered task groups can be confused with the synthesized meta card. */
+export function normalizeChecklistArgs(args: CreatePlanToolArgs): CreatePlanToolArgs {
+  const groups = Array.isArray(args.groups) ? args.groups : []
+  const group = groups.length === 1 ? groups[0] : null
+  let next = args
+  if (group?.kind === 'meta' && typeof group.id === 'string' && /^g[1-9]\d*$/.test(group.id) &&
+      args.items == null && Array.isArray(group.items) && group.items.length >= 2 &&
+      (args.plan == null || (Array.isArray(args.plan) && args.plan.length === group.items.length &&
+        args.plan.every((label, i) => typeof label === 'string' && label === group.items[i]?.label)))) {
+    const ids = new Set<string>()
+    const labels = new Set<string>()
+    const valid = group.items.every((row: { id?: unknown; label?: unknown }) => {
+      if (typeof row?.id !== 'string' || !/^i[1-9]\d*$/.test(row.id) ||
+          typeof row.label !== 'string' || !row.label.trim()) return false
+      ids.add(row.id)
+      labels.add(row.label.trim())
+      return true
+    })
+    if (valid && ids.size === group.items.length && labels.size === group.items.length) {
+      next = { ...args, groups: [{ ...group, kind: 'region' }] }
+      delete next.plan
+    }
+  }
+  if (Array.isArray(args.plan) && !args.plan.length && Array.isArray(args.items) &&
+      args.items.length && args.items.every(row => typeof row?.label === 'string' && row.label.trim())) {
+    next = { ...next }
+    delete next.plan
+  }
+  return next
+}
+
 /** True when the tool call writes/replaces labels. Id-only ticks skip the quality gate. */
 export function createPlanArgsReplaceStructure(args: CreatePlanToolArgs): boolean {
   if (args.replace === true) return true

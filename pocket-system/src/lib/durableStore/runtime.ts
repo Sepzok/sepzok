@@ -30,6 +30,8 @@ import {
 } from '../workspace/migrate.ts'
 import { transferToDesired } from '../workspace/transfer.ts'
 
+declare const __COMMUNITY_STATIC_WEB__: boolean
+
 export type DurableKind = 'idb' | 'tree'
 
 export type DurableRuntime = {
@@ -38,6 +40,9 @@ export type DurableRuntime = {
   appsReady: boolean
   extrasReady: boolean
 }
+
+const transientTrees = new WeakSet<DurableTree>()
+export function isTransientTree(tree:DurableTree) { return transientTrees.has(tree) }
 
 let testVfs: Vfs | null = null
 let runtimePromise: Promise<DurableRuntime> | null = null
@@ -57,6 +62,10 @@ export async function pickDurableVfs(): Promise<{
 }> {
   if (testVfs) return { vfs: testVfs, backend: 'test' }
   if (hasNativeDataStore()) return { vfs: new NativeVfs(), backend: 'native' }
+  if (typeof __COMMUNITY_STATIC_WEB__ !== 'undefined' && __COMMUNITY_STATIC_WEB__) {
+    const { openIndexedDbVfs } = await import('./indexedDbVfs.ts')
+    return { vfs: await openIndexedDbVfs(), backend: 'indexeddb' }
+  }
   const hasLocalData = await probeLocalDataStore()
   const backend = chooseDurableBackend({
     hasNative: false,
@@ -152,8 +161,14 @@ export async function wrapWorkspaceVfsForTests(root: Vfs): Promise<Vfs> {
 async function bootRuntime(): Promise<DurableRuntime> {
   const { vfs: root, backend } = await pickDurableVfs()
   const vfs = await wrapWorkspaceVfs(root, backend)
+  if (backend!=='memory' && await vfs.exists('record-restores')) {
+    const {recoverRecordRestores}=await import('./recordRestore.ts')
+    await recoverRecordRestores(new DurableTree(vfs))
+  }
   if (backend === 'test' || !shouldMigrateFromIdb(backend)) {
-    return bootWithoutIdb(vfs)
+    const runtime=await bootWithoutIdb(vfs)
+    if(backend==='memory' && runtime.tree)transientTrees.add(runtime.tree)
+    return runtime
   }
   const apps = await migrateAppsToTree(vfs, createIdbAppsSource())
   if (!apps.ok) {

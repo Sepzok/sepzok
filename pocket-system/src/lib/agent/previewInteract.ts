@@ -1,4 +1,6 @@
 import { PERSONAL_WEB, PERSONAL_SANDBOX, PERSONAL_PERMISSIONS } from '../personalWeb.ts'
+import { previewStore } from './previewStore.ts'
+import type { PocketApp } from '../../types.ts'
 import type { AppFileMap } from '../../types.ts'
 import { getCloudApiBase } from '../cloud/index.ts'
 import {
@@ -49,6 +51,8 @@ export type PreviewInteractResult = {
 }
 
 export type PreviewInteractRunOptions = {
+  recordContractVersion?: PocketApp['recordContractVersion']
+  requestedCapabilities?: PocketApp['requestedCapabilities']
   files: AppFileMap
   entry: string
   request: PreviewInteractRequest
@@ -113,11 +117,13 @@ export function staleRefAfterRebuild(
 export function hashInteractWorkspace(
   files: AppFileMap,
   entry: string,
+  permissions?: PocketApp["requestedCapabilities"],
+  recordContractVersion?: PocketApp['recordContractVersion'],
 ): string {
   const keys = Object.keys(files)
     .filter((p) => !isAppTestAssetPath(p))
     .sort()
-  return `entry:${entry}\n` + keys.map((k) => `${k}\n${files[k] ?? ''}`).join('\n\0')
+  return `version:${recordContractVersion}\npermissions:${JSON.stringify(permissions)}\nentry:${entry}\n` + keys.map((k) => `${k}\n${files[k] ?? ''}`).join('\n\0')
 }
 
 export function disposePreviewInteract(): void {
@@ -271,13 +277,17 @@ async function openSession(
   owner: SessionOwner,
   files: AppFileMap,
   entry: string,
+  requestedCapabilities: PocketApp['requestedCapabilities'],
+  recordContractVersion?: PocketApp['recordContractVersion'],
 ): Promise<LiveSession> {
+  const store = previewStore(files, requestedCapabilities, recordContractVersion)
   const fixturesParsed = parseCapabilityFixtures(files)
   if (!Array.isArray(fixturesParsed)) {
     throw new Error(fixturesParsed.error)
   }
   const srcdoc = buildRuntimeDocument(files, entry, {
     storageSnapshot: {},
+    storeBridge: Boolean(store),
     capabilityBridge: true,
     cloudApiBase: getCloudApiBase(),
     interactHarness: true,
@@ -292,13 +302,14 @@ async function openSession(
   >()
   const session: LiveSession = {
     owner,
-    fileHash: hashInteractWorkspace(files, entry),
+    fileHash: hashInteractWorkspace(files, entry, requestedCapabilities, recordContractVersion),
     iframe,
     fixtures: fixturesParsed,
     seq: 0,
     pending,
     onMessage: (event: MessageEvent) => {
       if (iframe.contentWindow && event.source !== iframe.contentWindow) return
+      store?.(iframe.contentWindow, event)
       if (!PERSONAL_WEB && isCapabilityBridgeRequest(event.data)) {
         handleStubCapability(event, event.data, session.fixtures)
         return
@@ -396,14 +407,14 @@ export async function runPreviewInteract(
     return { ok: false, unsupported: true, error: '现在没法查看预览' }
   }
 
-  const nextHash = hashInteractWorkspace(options.files, options.entry)
+  const nextHash = hashInteractWorkspace(options.files, options.entry, options.requestedCapabilities, options.recordContractVersion)
   let rebuilt = false
-  // File hash only — ToolHost createWorkspace() is a new object every call, so
+  // Files, permissions and record contract only — ToolHost createWorkspace() is a new object every call, so
   // owner identity would rebuild the iframe and expire every ref.
   if (!shouldReuseInteractSession(active?.fileHash, nextHash)) {
     disposePreviewInteract()
     try {
-      active = await openSession(owner, options.files, options.entry)
+      active = await openSession(owner, options.files, options.entry, options.requestedCapabilities, options.recordContractVersion)
       rebuilt = true
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)

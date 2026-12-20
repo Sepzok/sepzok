@@ -103,7 +103,10 @@ export function mergePackageOntoApp(
         ? pkg.app.packageVersion.trim()
         : existing.packageVersion,
     ports: normalizePorts(pkg.app.ports) ?? existing.ports,
+    recordContractVersion:fromPkg.recordContractVersion,
+    recordDeclaration:fromPkg.recordDeclaration,
     requestedCapabilities: (() => {
+      if(fromPkg.recordDeclaration==='cleared') return []
       const declared =
         pkg.app.requestedCapabilities ?? existing.requestedCapabilities
       return declareDetectedHostCapabilityUse(pkg.app.files, declared)

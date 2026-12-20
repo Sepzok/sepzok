@@ -1,3 +1,5 @@
+import { RECORDS_V2_SCHEMA, STARTER_RECORD_SCHEMA } from '../../../durableStore/starterRecords.ts'
+import { detectHostCapabilityUse, starterRecordMethods } from '../../../hostCapabilityDeclaration.ts'
 import {
   formatPreviewCheckContent,
   runPreviewCheck,
@@ -130,11 +132,39 @@ export function normalizeAskUserOptions(raw: unknown): string[] | undefined {
   return parts.length >= 2 ? parts.slice(0, 6) : undefined
 }
 
+export function prepareRecords({meta,files,startedUsable}:WorkspaceState) {
+  if (!startedUsable && meta.requestedCapabilities?.some(r=>r.connectionId==='sepzok-session')) meta.recordContractVersion=1
+  const declared = meta.requestedCapabilities
+  if (declared === null || meta.recordDeclaration === 'cleared') return
+  if (meta.studioMode === 'app' &&
+      !Object.prototype.hasOwnProperty.call(files, 'db-schema.json') &&
+      starterRecordMethods(files).size) {
+    files['db-schema.json'] = files['shared/records.js']?.startsWith(';(function installAppRecordsV2() {')
+      ? RECORDS_V2_SCHEMA : STARTER_RECORD_SCHEMA
+  }
+  if (!files['db-schema.json']) return
+  const detected = detectHostCapabilityUse(files)
+  const use = detected.find(r=>r.connectionId==='sepzok-store')
+  if (!use) return
+  if (!startedUsable) meta.recordContractVersion = 1
+  if (declared !== undefined && meta.recordDeclaration !== 'managed') {
+    meta.recordDeclaration = 'explicit'
+    return
+  }
+  meta.recordDeclaration = 'managed'
+  const next = [...(declared ?? []).filter(r=>r.connectionId!=='sepzok-store'),use]
+  const save = detected.find(r => r.connectionId === 'sepzok-files')
+  if (save && starterRecordMethods(files).has('export') && !next.some(r => r.connectionId === save.connectionId))
+    next.push(save)
+  meta.requestedCapabilities = next
+}
+
 export async function execCheckPreview(
   workspace: WorkspaceState,
   call: ToolCall,
 ): Promise<ToolResult> {
   const name = call.name
+  prepareRecords(workspace)
   const maxCheck = workspace.maxCheckPreviewPerRun
   if (maxCheck != null && workspace.checkPreviewCount >= maxCheck) {
     workspace.lastPreviewCheckOk = false
@@ -176,6 +206,7 @@ export async function execCheckPreview(
   })
   const result = voxelPreview
     ? await runVoxelPreviewCheck({
+        recordContractVersion: workspace.meta.recordContractVersion,
         files: workspace.files,
         entry: workspace.meta.entry || 'index.html',
         appId: workspace.currentAppId,
@@ -184,6 +215,8 @@ export async function execCheckPreview(
         waitMs: args.waitMs,
       })
     : await runPreviewCheck({
+        recordContractVersion: workspace.meta.recordContractVersion,
+        requestedCapabilities: workspace.meta.requestedCapabilities ?? undefined,
         files: workspace.files,
         entry: workspace.meta.entry || 'index.html',
         waitMs: args.waitMs,
@@ -201,6 +234,7 @@ export async function execCheckPreview(
   )
   if (result.ok && !result.unsupported) {
     const hostBridge = hostBridgeFinishBlockReason({
+      startedUsable: workspace.startedUsable,
       files: workspace.files,
       quickActions: workspace.meta.quickActions,
       provideActions: workspace.meta.createPlan?.provideActions === true,
@@ -278,7 +312,10 @@ export async function execRunTests(
       }
     }
   }
+  if (wantUi && listUiTestPaths(workspace.files).length) prepareRecords(workspace)
   const result = await runAppTests({
+    recordContractVersion: workspace.meta.recordContractVersion,
+    requestedCapabilities: workspace.meta.recordDeclaration === 'cleared' ? undefined : workspace.meta.requestedCapabilities ?? undefined,
     files: workspace.files,
     entry: workspace.meta.entry || 'index.html',
     suite,
@@ -534,8 +571,15 @@ function tickCreatePlanPreviewIfReady(workspace: WorkspaceState): void {
 
 /** Why finish would reject now. null ⇒ execFinish would accept (skin/scene persist still run). */
 export function finishBlockReason(workspace: WorkspaceState): string | null {
+  prepareRecords(workspace)
   if (workspace.awaitingUser) {
     return receiptFinishIgnoredForAsk(workspace.locale)
+  }
+  if (workspace.pendingEditionWrites?.size) {
+    const files = [...workspace.pendingEditionWrites].join(', ')
+    return workspace.locale === 'en'
+      ? `Complete the plan, retry the deferred changes to ${files}, then check the preview.`
+      : `${files} 的修改未执行。请补全计划，重新修改这些文件，再检查预览。`
   }
   const waitConfirm = unconfirmedEmptyStarterFinishMessage(
     workspace.files,
@@ -558,6 +602,7 @@ export function finishBlockReason(workspace: WorkspaceState): string | null {
   )
   if (voxelFinish) return voxelFinish
   const hostBridge = hostBridgeFinishBlockReason({
+    startedUsable: workspace.startedUsable,
     files: workspace.files,
     quickActions: workspace.meta.quickActions,
     provideActions: workspace.meta.createPlan?.provideActions === true,

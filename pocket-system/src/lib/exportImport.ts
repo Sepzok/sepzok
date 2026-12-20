@@ -71,6 +71,8 @@ export function toPackage(app: PocketApp): PocketPackage {
       packageKey: identity.packageKey,
       packageVersion: identity.packageVersion,
       ports: app.ports,
+      recordContractVersion: app.recordContractVersion,
+      recordDeclaration: app.recordDeclaration,
       requestedCapabilities: app.requestedCapabilities,
       acceptShare: app.acceptShare,
       acceptScan: app.acceptScan,
@@ -149,9 +151,11 @@ export function packageToApp(
         : undefined,
     ports: normalizePorts(pkg.app.ports),
     // Imported packages are not Agent-authored: detected uses are declared once, here.
-    requestedCapabilities: declareDetectedHostCapabilityUse(
+    recordContractVersion: pkg.app.recordContractVersion,
+    recordDeclaration: pkg.app.recordDeclaration,
+    requestedCapabilities: pkg.app.recordDeclaration === 'cleared' ? [] : declareDetectedHostCapabilityUse(
       pkg.app.files,
-      rewriteLegacyRequestedCapabilities(pkg.app.requestedCapabilities, legacyTable),
+      rewriteLegacyRequestedCapabilities(pkg.app.requestedCapabilities, legacyTable) ?? (pkg.app.requestedCapabilities ? [] : undefined),
     ),
     acceptShare: normalizeAcceptShare(pkg.app.acceptShare),
     acceptScan: normalizeAcceptScan(pkg.app.acceptScan),

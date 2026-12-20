@@ -1,3 +1,4 @@
+import { RECORDS_V2_JS } from './starterRecords.ts'
 import type { PocketApp } from '../../types.ts'
 import {
   DEFAULT_PACKAGE_VERSION,
@@ -55,7 +56,9 @@ export function buildEmptyApp(opts: {
 </body>
 </html>`,
       'styles.css': EMPTY_STARTER_CSS,
-      'main.js': `const el = document.getElementById('app');\nconsole.log('Sepzok app ready', el);`,
+      'shared/records.js': RECORDS_V2_JS,
+      'main.js': `// await records.add({title}); await records.list(); await records.state.get(key, defaultValue)
+console.log('Sepzok app ready');`,
     },
     entry: 'index.html',
     messages: [],

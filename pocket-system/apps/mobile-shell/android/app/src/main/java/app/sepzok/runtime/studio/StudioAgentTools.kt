@@ -48,6 +48,7 @@ object StudioAgentTools {
             "list_app_storage",
             "read_app_storage",
             "run_data_migration",
+            "run_db_migration",
             "list_app_versions",
             "restore_app_version",
             "commit_app_version",
@@ -261,6 +262,7 @@ object StudioAgentTools {
             "set_icon",
             "update_task_brief",
             "run_data_migration",
+            "run_db_migration",
             "restore_app_version",
             "commit_app_version",
         )
@@ -513,7 +515,7 @@ object StudioAgentTools {
     ): StudioToolResult {
         val name = canonicalName(rawName)
         val pathHint =
-            if (name == "write_file" || name == "edit_file") {
+            if (name == "write_file" || name == "edit_file" || name == "delete_file") {
                 try {
                     workspacePathFromArgs(parseFileToolArgs(arguments))
                 } catch (_: Exception) {
@@ -530,7 +532,16 @@ object StudioAgentTools {
             return StudioToolResult(StudioIdeaDiscuss.blockMessage(workspace.locale), isError = true)
         }
         if (StudioCreatePlan.shouldHoldAppFileWrite(name, pathHint.ifBlank { null }, workspace)) {
+            val path = try {
+                cleanPath(pathHint)
+            } catch (e: IllegalArgumentException) {
+                return StudioToolResult(e.message ?: "Invalid path", isError = true)
+            }
+            if (name != "write_file" && workspace.projectRootPath.isNullOrBlank() && !workspace.hasFile(path)) {
+                return StudioToolResult(StudioToolCopy.fileMissing(workspace.locale, path), isError = true)
+            }
             StudioCreatePlan.openEditionBeforeAppWrite(workspace)
+            if (!path.startsWith("tests/")) workspace.pendingEditionWrites.add(path)
             workspace.writeHeldForPlanStart = true
             return StudioToolResult(StudioCreatePlan.editionRewriteHeldMessage(workspace.locale))
         }

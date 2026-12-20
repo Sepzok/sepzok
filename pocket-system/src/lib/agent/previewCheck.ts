@@ -1,4 +1,6 @@
 import { PERSONAL_WEB, PERSONAL_SANDBOX, PERSONAL_PERMISSIONS } from '../personalWeb.ts'
+import { previewStore } from './previewStore.ts'
+import type { PocketApp } from '../../types.ts'
 import type { AppFileMap, RuntimeErrorPayload } from '../../types.ts'
 import { getCloudApiBase } from '../cloud/index.ts'
 import { tZh } from '../i18n/runtime.ts'
@@ -25,6 +27,8 @@ export const MAX_CHECK_PREVIEW_PER_RUN = 3
 const EARLY_EXIT_DEBOUNCE_MS = 80
 
 export interface PreviewCheckOptions {
+  recordContractVersion?: PocketApp['recordContractVersion']
+  requestedCapabilities?: PocketApp['requestedCapabilities']
   files: AppFileMap
   entry: string
   waitMs?: number
@@ -157,10 +161,12 @@ export async function runPreviewCheck(
     return mergeUnresolvedRefs(await injectedRunner(opts), unresolved)
   }
 
+  const store = previewStore(options.files, options.requestedCapabilities, options.recordContractVersion)
   let srcdoc: string
   try {
     srcdoc = buildRuntimeDocument(options.files, options.entry, {
       storageSnapshot: {},
+      storeBridge: Boolean(store),
       cloudApiBase: getCloudApiBase(),
       observeConsole: true,
       ...options.documentOptions,
@@ -236,6 +242,7 @@ export async function runPreviewCheck(
     const onMessage = (event: MessageEvent) => {
       options.onParentMessage?.(event)
       if (iframe.contentWindow && event.source !== iframe.contentWindow) return
+      store?.(iframe.contentWindow, event)
       if (!isRuntimeMessage(event.data)) return
       collected.push(event.data.payload)
       if (event.data.payload.type !== 'console') {

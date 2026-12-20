@@ -141,6 +141,12 @@ object StudioExtraTools {
                     if (args.has("to") && !args.isNull("to")) args.optInt("to") else null
                 StudioToolResult(StudioAppVersions.runMigration(lookup, workspace, to))
             }
+            "run_db_migration" -> {
+                val lookup = StudioAppVersions.requireAppId(historyLookup)
+                val to =
+                    if (args.has("to") && !args.isNull("to")) args.optInt("to") else null
+                StudioToolResult(StudioAppDb.runMigration(lookup, workspace, to))
+            }
             "list_app_versions" -> {
                 val lookup = StudioAppVersions.requireAppId(historyLookup)
                 StudioToolResult(StudioAppVersions.listVersions(lookup))

@@ -1,3 +1,4 @@
+import { prepareRecords } from './gateTools.ts'
 import {
   formatInteractContent,
   MAX_INTERACT_PREVIEW_PER_RUN,
@@ -64,7 +65,10 @@ export async function execInteractPreview(
     text: args.text,
     timeoutMs: args.timeoutMs,
   }
+  prepareRecords(workspace)
   const result = await runPreviewInteract(workspace, {
+    recordContractVersion: workspace.meta.recordContractVersion,
+    requestedCapabilities: workspace.meta.requestedCapabilities ?? undefined,
     files: workspace.files,
     entry: workspace.meta.entry || 'index.html',
     request,

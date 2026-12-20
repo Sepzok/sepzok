@@ -18,6 +18,12 @@ fun StudioAppVersions.restoreVersion(
     if (files.isEmpty()) throw IllegalStateException("找不到这个版本")
     val live = readStorage(lookup)
     val previous = StudioAppDisk.readAllAppFiles(lookup.filesDir, lookup.appId)
+    if (previous.containsKey(StudioAppDb.DB_SCHEMA_FILE) || files.containsKey(StudioAppDb.DB_SCHEMA_FILE))
+        checkRecordHistory(lookup, files)
+    val settings = record.optJSONObject("recordSettings") ?: recordSettings(lookup).apply {
+        remove("recordContractVersion")
+    }.takeIf { workspace.recordContractVersion != null || readMetaJson(lookup)?.has("recordContractVersion") == true }
+    require(settings == null || !settings.has("recordContractVersion") || settings.optInt("recordContractVersion") == 1) { "请先更新应用" }
     if (previous.isNotEmpty()) {
         capturePrevious(
             lookup,
@@ -59,7 +65,13 @@ fun StudioAppVersions.restoreVersion(
         createPlan = createPlan,
         appSpec = appSpec,
         writeDocs = true,
+        settings = settings,
     )
+    if (settings != null) {
+        workspace.recordDeclaration = settings.optString("recordDeclaration").takeIf { it.isNotEmpty() }
+        workspace.recordContractVersion = settings.optInt("recordContractVersion").takeIf { it == 1 }
+        workspace.requestedCapabilitiesJson = settings.optJSONArray("requestedCapabilities")?.toString()
+    }
     workspace.replaceAllFiles(restoredFiles)
     if (entry.isNotEmpty()) workspace.entry = entry
     workspace.createPlanJson = createPlan?.toString()

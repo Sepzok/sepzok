@@ -222,6 +222,23 @@ describe('computeLightAppBlockingReason', () => {
     assert.notEqual(reason?.kind, 'missing_grant')
   })
 
+  it('does not require a gateway grant for sepzok-store only', () => {
+    registerOfficialHostPlugins()
+    reconcileHostPlugins(input())
+    const app = {
+      id: 'app-store',
+      requestedCapabilities: [
+        {
+          connectionId: 'sepzok-store',
+          capabilities: ['store_read', 'store_write'],
+        },
+      ],
+    }
+    const desired = computeDesiredHostPlugins(input())
+    const reason = computeLightAppBlockingReason(app, input(), desired, null)
+    assert.notEqual(reason?.kind, 'missing_grant')
+  })
+
   it('does not require a gateway grant for sepzok-media only', () => {
     registerOfficialHostPlugins()
     reconcileHostPlugins(input())

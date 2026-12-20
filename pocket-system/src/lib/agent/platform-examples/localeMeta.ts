@@ -160,6 +160,11 @@ export const PLATFORM_EXAMPLE_LOCALE_EN: Record<string, { title: string; descrip
     description:
       'Inspect storage, then write data-schema.json with up/down; run_data_migration; missing down does not wipe',
   },
+  'sepzok-store': {
+    title: 'Object store sepzok.store',
+    description:
+      'Read-only tasks with db-schema.json, store_read and ifRevision',
+  },
   'list-preview': {
     title: 'App-list one-line summary sepzok.listPreview',
     description: 'set/clear local subtitle; do not write into description / set_meta',

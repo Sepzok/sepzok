@@ -242,3 +242,18 @@ describe('sepzok-data host', () => {
     assert.equal(body.metas[0].ports[0].id, 'inbox')
   })
 })
+
+it('commits once across independent host instances and leaves the winner intact',()=>{
+  const root=tmp()
+  const dir='apps/example/db/'
+  mkdirSync(join(root,dir),{recursive:true})
+  const head=dir+'meta.json'
+  const a=createPocketDataStore(root)
+  const b=createPocketDataStore(root)
+  writeFileSync(join(root,dir,'a.tmp'),'first')
+  writeFileSync(join(root,dir,'b.tmp'),'stale')
+  assert.equal(a.commitHead(dir+'a.tmp',head,null),true)
+  assert.equal(b.commitHead(dir+'b.tmp',head,null),false)
+  assert.equal(readFileSync(join(root,head),'utf8'),'first')
+  assert.equal(b.commitHead(dir+'b.tmp',head,'first'),true)
+})
