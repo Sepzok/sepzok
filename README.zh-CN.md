@@ -6,6 +6,8 @@
 
 [看短片 · 22 秒](https://sepzok.com/projects.html?lang=zh#tap-band) · [亲手试试这支乐队](https://sepzok.com/promo/tap-band/play.html?lang=zh)
 
+**[两卷缎带，剪得出这五段吗？](https://sepzok.com/community/start.html)** 做挂饰要三段 165 厘米、两段 50 厘米的缎带，不能拼接，先不计损耗。把每卷长度从 330 厘米改成 329 厘米，看看哪一段放不下。试玩无需密钥。再用随造做个自己的裁剪工具，拿同一张清单验一验。
+
 ## 不编译，直接试用
 
 1. 在[下载页](https://github.com/Sepzok/sepzok/releases/latest)选择 `sepzok-web.zip`，解压到本地。

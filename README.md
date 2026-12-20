@@ -10,6 +10,8 @@ Build small web apps in plain language and run them in a sandbox. Sepzok combine
 
 [Watch Tap Band · 22 seconds](https://en.sepzok.com/projects.html?lang=en#tap-band) · [Play the four instruments](https://en.sepzok.com/promo/tap-band/play.html?lang=en)
 
+**[Can you cut five pieces from two rolls?](https://en.sepzok.com/community/start-en)** A hanging decoration needs three 165 cm ribbons and two 50 cm ribbons. No joins, no cutting loss. Change the roll length from 330 to 329 cm and see which piece no longer fits. Try it without an API key, then use the same test on a planner you build in Sepzok.
+
 ## Try it without building
 
 Download **sepzok-web.zip** from [Releases](https://github.com/Sepzok/sepzok/releases/latest). Unzip it and run this command inside the extracted folder with Python 3:
