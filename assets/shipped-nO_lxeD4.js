@@ -1,0 +1,1 @@
+import{S as e}from"./runtime-D25At1yi.js";var t=`当前安装包未包含联网搜索`;function n(){return e(`web.search`)}export{n,t};

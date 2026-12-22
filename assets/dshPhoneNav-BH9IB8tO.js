@@ -1,0 +1,1 @@
+function e(e){if(!e||typeof e!=`object`)return!1;let t=e;return t.source!==`sepzok-dsh-phone-nav`||t.type!==`phone-nav`?!1:t.action===`back`||t.action===`home`||t.action===`recent`||t.action===`reload`}export{e as t};

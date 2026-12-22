@@ -1,0 +1,1 @@
+import{n as e,t}from"./hostStorage-B4VB8ZDi.js";var n=[`cloud.sessionToken`,`cloud.refreshToken`];function r(e){return n.map(t=>`${e}${t}`)}var i=`${t}cloud.sessionToken`,a=`${t}cloud.refreshToken`,o=`${e}cloud.sessionToken`,s=`${e}cloud.refreshToken`,c=[`sepzap.`,`zaoget.`,`pocket.`],l=[...r(t),...r(e),...c.flatMap(e=>r(e))];export{o as a,i,s as n,l as r,a as t};

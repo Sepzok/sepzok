@@ -1,0 +1,1 @@
+var e=`sepzok.oauth.age16`;function t(e,t){return`web-redirect`}function n(e){return[]}export{t as n,n as r,e as t};

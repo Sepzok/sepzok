@@ -1,0 +1,1 @@
+import{t as e}from"./react-DiG9puNi.js";var t=e();function n(e,n){(0,t.useEffect)(()=>{let t=!1,r=()=>{t||document.hidden||(t=!0,e().finally(()=>{t=!1}))};r();let i=window.setInterval(r,n);return document.addEventListener(`visibilitychange`,r),()=>{window.clearInterval(i),document.removeEventListener(`visibilitychange`,r)}},[e,n])}export{n as t};

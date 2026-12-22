@@ -1,0 +1,1 @@
+function e(e,t,n){if(e.length!==0){if(t.length!==1)throw Error(n);return t[0]}}function t(e,t,n){if(e.length!==0){if(t.length===0)throw Error(n);return t[0]}}export{e as n,t};

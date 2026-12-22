@@ -1,0 +1,1 @@
+import{Pt as e}from"./aiProviders-Dg2KHRqU.js";import{s as t}from"./slots-BQnsjUmY.js";import"./hostPlugins-DTj_AoxR.js";function n(){return e(t.uiAgentCompanion)}export{n as t};

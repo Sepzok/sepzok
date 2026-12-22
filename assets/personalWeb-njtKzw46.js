@@ -1,0 +1,1 @@
+function e(e){return!0}var t=`allow-scripts allow-modals`,n=`camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; accelerometer 'none'; gyroscope 'none'; magnetometer 'none'; web-share 'none'`;export{t as n,e as r,n as t};

@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}function n(t){return new Promise(n=>{e?e({...t,resolve:n}):n(`cancel`)})}function r(e){return n({...e,secondaryLabel:void 0}).then(e=>e===`confirm`)}function i(e){return r({...e,alert:!0}).then(()=>void 0)}export{r as i,i as n,n as r,t};

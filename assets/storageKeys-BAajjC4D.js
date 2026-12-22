@@ -1,0 +1,1 @@
+var e=`sepzok.lastSession.v2`,t=`sepzok.layout.v1`,n=`sepzok.appCategories.v1`,r=`sepzok.recentAppIds.v1`,i=`sepzok.skin.v1`,a=`sepzok.speech.io.v1`,o=`sepzok.cloud.lastPhone`;export{r as a,t as i,o as n,i as o,e as r,a as s,n as t};

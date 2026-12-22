@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Sepzok">
+  <g transform="translate(0 -8.5)">
+    <polygon points="60,20 25,70 55,65" fill="#3b82f6"/>
+    <polygon points="25,70 55,65 60,100" fill="#1e40af"/>
+    <polygon points="60,100 36.9,80.2 0,115" fill="#3574e0"/>
+    <polygon points="60,20 95,70 65,65" fill="#93c5fd"/>
+    <polygon points="95,70 65,65 60,100" fill="#60a5fa"/>
+    <polygon points="60,100 83.1,80.2 120,115" fill="#5b9af8"/>
+  </g>
+</svg>

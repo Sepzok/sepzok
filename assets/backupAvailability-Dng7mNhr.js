@@ -1,0 +1,1 @@
+function e(e,t,n=!1){return n?e===`global`&&t:e===`cn`&&!t}var t=e(`global`,!1,!1);export{t};

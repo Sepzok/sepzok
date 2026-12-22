@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Personal Information List</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;line-height:1.55;margin:16px;color:#111;max-width:42rem}
+h1{font-size:1.25rem} h2{font-size:1.05rem;margin-top:1.4em}
+.meta{color:#666;font-size:.85rem} table{border-collapse:collapse;width:100%;font-size:.9rem;margin:0.5em 0 1em}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+a{color:#1a5fb4}
+</style>
+</head>
+<body>
+<p class="meta">Version 2026-10-23 · Overseas Sepzok service.</p>
+<h1>Personal Information List</h1>
+<p>This list describes personal information processed by the official overseas Sepzok service. Open-source editions without an official account are not listed here unless you sign in. See the <a href="/legal/en/privacy-policy.html">Privacy Policy</a> for rights and retention.</p>
+
+<h2>By feature</h2>
+<table>
+<thead><tr><th>Feature</th><th>Data</th><th>Purpose</th><th>Required or optional</th><th>Sensitive?</th><th>Retention</th><th>When collected</th></tr></thead>
+<tbody>
+<tr><td>Email verification</td><td>Email address and one-time code</td><td>Verify your email</td><td>Required for email verification</td><td>Code is sensitive</td><td>The code expires and cannot be reused after successful verification</td><td>When you register or sign in by email</td></tr>
+<tr><td>Account registration</td><td>Email, password credential</td><td>Create and secure the account</td><td>Required for official account</td><td>Credential is sensitive</td><td>Until account deletion</td><td>When you register</td></tr>
+<tr><td>Google or Apple sign-in</td><td>Email and name from the provider</td><td>Sign-in</td><td>Optional</td><td>Name is personal data</td><td>Until account deletion</td><td>When you choose that sign-in</td></tr>
+<tr><td>Age confirmation</td><td>Confirmation that you are 16 or older</td><td>Eligibility</td><td>Required for a new official account</td><td>Inference of age band</td><td>Until account deletion</td><td>When you create an account</td></tr>
+<tr><td>Profile</td><td>Display name</td><td>Show in the product</td><td>Optional</td><td>No</td><td>Until you clear it or delete the account</td><td>When you set a name</td></tr>
+<tr><td>Browser availability</td><td>Connection IP, approximate region</td><td>Check service availability</td><td>Automatic</td><td>No precise location</td><td>In memory for the check</td><td>International home page and browser requests</td></tr>
+<tr><td>Browser workspace</td><td>Account ID, session and workspace key</td><td>Open your private files</td><td>Required for browser creation</td><td>Key and session are confidential</td><td>Key until account deletion, local files until removed</td><td>At sign-in and use</td></tr>
+<tr><td>Private browser backup</td><td>Selected app files, data and included history</td><td>Restore your apps</td><td>Optional</td><td>Depends on content</td><td>Snapshots for 30 days, latest copies until replaced or deleted</td><td>When you request backup</td></tr>
+<tr><td>Official AI</td><td>Prompts, files you attach, model reply, usage counters (credits)</td><td>Generate replies; apply daily credits</td><td>Required only for each request</td><td>Prompt content may be sensitive</td><td>Processed for the reply; counters until account deletion</td><td>Each time you use official AI</td></tr>
+<tr><td>Official web search</td><td>Search queries</td><td>Return search results</td><td>Optional</td><td>May reveal interests</td><td>Processed for the search</td><td>When you use web search in supported editions</td></tr>
+<tr><td>Billing (Paddle web checkout)</td><td>Billing email and subscription status on our side; transaction references from Paddle</td><td>Deliver paid plan or credit packs</td><td>Required to pay on the web</td><td>No card number on our servers</td><td>While account exists</td><td>When you purchase on pay.sepzok.com</td></tr>
+<tr><td>Billing (editions with Google Play purchases)</td><td>Purchase tokens and plan status from Google</td><td>Deliver in-app purchases</td><td>Required for Play purchases</td><td>No</td><td>While account exists</td><td>When you buy through Google Play editions</td></tr>
+<tr><td>Billing (App Store)</td><td>Account-linked identifier, signed Apple transaction details, product and transaction IDs, purchase and expiry dates, revocation and plan status</td><td>Verify purchases, restore active subscriptions and avoid duplicate credits</td><td>Required for App Store purchases</td><td>No</td><td>While account exists</td><td>When you buy through iOS editions</td></tr>
+<tr><td>Share Diagnostics</td><td>Redacted crashes, errors, usage, and model info; conversation text only if you also turn on Share Session Content</td><td>Fix issues and improve the product</td><td>Optional</td><td>Conversation text may be sensitive</td><td>Until you delete or ~90 days</td><td>When you turn on Share Diagnostics, or when you send feedback. Auto-send is crashes and errors only</td></tr>
+<tr><td>Do Not Sell or Share / GPC</td><td>Opt-out flag and source</td><td>Honour privacy choice</td><td>Optional</td><td>Preference data</td><td>Until account deletion</td><td>When you opt out or send GPC while signed in</td></tr>
+<tr><td>Website visit (overseas pages)</td><td>Path, language, referrer host, region code, short visit hash</td><td>Operate the public site</td><td>Automatic</td><td>No</td><td>90 days</td><td>When you open listed public pages</td></tr>
+<tr><td>Push notifications (editions with push enabled)</td><td>FCM device token</td><td>Deliver notifications</td><td>Optional</td><td>No</td><td>Until disabled or account deletion</td><td>When you allow notifications on supported editions</td></tr>
+<tr><td>Personal Android download</td><td>Account and app identifiers, app files, icon, version and encrypted signing key</td><td>Build and sign your APK and updates</td><td>Optional</td><td>Files can contain private data</td><td>Signing information stays with the synced app until cloud copy or account deletion. Encrypted build cache for up to two minutes. Request counters for up to one hour.</td><td>When you choose Create APK</td></tr>
+<tr><td>Web email security check</td><td>IP address, browser and connection signals, site identifier, verification result</td><td>Prevent automated requests</td><td>Required for web email codes</td><td>No password or draft</td><td>Single-use challenge token, valid for up to five minutes. Cloudflare processes signals under its privacy notice.</td><td>When requesting a code</td></tr>
+<tr><td>Voice input (browser and Home Screen)</td><td>Up to 30 seconds of microphone audio and the transcript</td><td>Speech to text through Alibaba Cloud Model Studio</td><td>Optional</td><td>Audio and text may be sensitive</td><td>Sepzok does not save the recording. Model Studio normally retains inference data for up to 30 days, with possible security or legal extensions. Approved text may be saved in your draft or app.</td><td>When you tap Transcribe</td></tr>
+<tr><td>Voice input (Android)</td><td>Microphone audio for dictation</td><td>Speech to text</td><td>Optional</td><td>Audio is sensitive</td><td>Processed in session; not kept as standing server archive</td><td>When you use dictation on editions that include speech capture</td></tr>
+<tr><td>Camera</td><td>Photo or scan you capture</td><td>Scan codes or attach images in the app</td><td>Optional</td><td>Image may identify people or places</td><td>Used for the action you take; not uploaded unless you send it in feedback or AI</td><td>When you use camera features</td></tr>
+<tr><td>Motion in light apps</td><td>Live accelerometer, gyroscope, and orientation readings</td><td>Shake and motion controls in a light app</td><td>Optional</td><td>No</td><td>Not stored; processed in memory on the device and not uploaded</td><td>When a light app you open uses shake or motion controls; stops when you leave it, at up to 60 readings per second</td></tr>
+</tbody>
+</table>
+
+<h2>Device permissions (Google Play international store edition)</h2>
+<p>The free Google Play edition does not offer in-app purchases or use Firebase Cloud Messaging. Build progress notifications are generated on your device.</p>
+<p>Permissions below apply to the Google Play international edition. Other overseas editions may differ (for example sideload builds may allow in-app updates). iOS editions use system permission dialogs for notifications and do not ship the Android speech-capture plugin in the current store listing.</p>
+<table>
+<thead><tr><th>Permission</th><th>When we ask</th><th>Used for</th><th>If you decline</th></tr></thead>
+<tbody>
+<tr><td>Internet, network, and Wi‑Fi state</td><td>Install time (no prompt)</td><td>Connect to the official service and load content</td><td>The app cannot use online features</td></tr>
+<tr><td>Notifications (POST_NOTIFICATIONS)</td><td>When the app needs to show notifications (Android 13+)</td><td>Task progress, reminders, and push where enabled</td><td>No notification permission; foreground work may still run with reduced visibility</td></tr>
+<tr><td>Camera</td><td>When you open scan or in-app camera features</td><td>QR scan and captures you initiate</td><td>Those features stay unavailable; other features work</td></tr>
+<tr><td>Microphone and modify audio settings (RECORD_AUDIO)</td><td>When you start dictation or speech input</td><td>Convert speech to text (speech-capture plugin)</td><td>Voice input is unavailable; typing still works</td></tr>
+<tr><td>Foreground service and wake lock</td><td>Install time</td><td>Keep long-running creation tasks alive with a visible notification</td><td>Long tasks may stop when the app is in the background</td></tr>
+<tr><td>Detect screen capture (Android 14+)</td><td>Install time</td><td>Offer screenshot-based feedback when the system reports a capture</td><td>Screenshot shortcut for feedback may not appear</td></tr>
+</tbody>
+</table>
+<p>Photo library access on iOS uses the system picker where saving images is offered; we do not request broad photo-library read access on the current iOS international store edition.</p>
+
+<h2>What we do not collect</h2>
+<table>
+<thead><tr><th>Not collected</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Payment card numbers</td><td>Paddle, Google Play, and the App Store process payment; we receive billing records, not card numbers</td></tr>
+<tr><td>Contacts or address book</td><td>Not requested by the international store package</td></tr>
+<tr><td>Precise GPS location</td><td>Location capability is off in international channels; we do not request location permissions</td></tr>
+<!-- sepzok-legal-slot:personal-info-ads-row:begin -->
+<tr><td>Advertising identifiers for cross-app tracking</td><td>Not requested in the international store package</td></tr>
+<!-- sepzok-legal-slot:personal-info-ads-row:end -->
+<tr><td>Light-app contents by default</td><td>Stays on your device unless you send content to official AI, feedback, or another feature you choose</td></tr>
+</tbody>
+</table>
+
+<p>Light apps that stay on this device are not part of this list. Same-network cast to a screen you choose does not go through the official overseas hosts. <a href="/legal/en/privacy-policy.html">Privacy Policy</a> · <a href="/legal/en/third-party-sharing.html">Third-Party Sharing List</a> · <a href="/privacy-rights.en.html">Privacy rights</a></p>
+</body>
+</html>

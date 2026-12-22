@@ -1,0 +1,56 @@
+{
+  "format": "sepzok-skin",
+  "version": 1,
+  "exportedAt": "2026-08-03T10:51:47.933Z",
+  "skin": {
+    "id": "user_reference_skin",
+    "label": "参考主题",
+    "description": "清爽青绿工具台皮肤：浅色薄荷底、青绿强调色，与「今日随造」明显区分。含完整宿主色板与配对首页（设置/应用库/新建/编辑首页/安装工作台）。",
+    "colorScheme": "light",
+    "themeColor": "#eef8f4",
+    "hostTokens": {
+      "--color-bg": "#eef8f4",
+      "--color-bg-elevated": "#f8fdfa",
+      "--color-bg-panel": "#f8fdfa",
+      "--color-bg-wash": "#dcefe8",
+      "--color-border": "#cfe6dd",
+      "--color-border-strong": "#a9cfc2",
+      "--color-text": "#123b33",
+      "--color-text-muted": "#4f7a70",
+      "--color-accent": "#0f9d8f",
+      "--color-accent-dim": "#0b8a7d",
+      "--color-accent-soft": "#d9f2ec",
+      "--color-accent-glow": "rgba(15, 157, 143, 0.18)",
+      "--color-hover": "#e2f2ec",
+      "--color-chrome": "rgba(238, 248, 244, 0.92)",
+      "--color-btn-fg": "#ffffff",
+      "--color-btn-primary-hover": "#0b8a7d",
+      "--color-warn": "#9a6b12",
+      "--color-warn-border": "#d4b56a",
+      "--color-danger": "#c23b3b",
+      "--color-danger-border": "#d48a8a",
+      "--color-info": "#1f6f9f",
+      "--color-info-border": "#9bb4c4",
+      "--color-on-danger": "#ffffff",
+      "--color-scrim": "rgba(18, 59, 51, 0.4)",
+      "--color-panel-foot-shadow": "0 -10px 28px rgba(18, 59, 51, 0.08)",
+      "--font-display": "'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif",
+      "--font-body": "'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif",
+      "--radius": "16px",
+      "--shadow": "0 12px 40px rgba(18, 59, 51, 0.12)",
+      "--color-nav-bg": "rgba(238, 248, 244, 0.92)",
+      "--color-nav-active": "#0f9d8f"
+    },
+    "home": {
+      "name": "参考主题",
+      "description": "清爽青绿工具台皮肤：浅色薄荷底、青绿强调色，与「今日随造」明显区分。含完整宿主色板与配对首页（设置/应用库/新建/编辑首页/安装工作台）。",
+      "entry": "index.html",
+      "files": {
+        "index.html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content\" />\n  <title>参考主题</title>\n  <link rel=\"stylesheet\" href=\"./styles.css\" />\n</head>\n<body data-pocket-home=\"1\">\n  <main class=\"wrap\">\n    <header class=\"hero\">\n      <div class=\"hero-badge\">青绿工具台</div>\n      <h1>参考主题</h1>\n      <p class=\"sub\">清爽薄荷底 · 青绿强调 · 与「今日随造」明显区分</p>\n    </header>\n\n    <section class=\"card\">\n      <h2 class=\"card-title\">快捷入口</h2>\n      <nav class=\"actions\">\n        <button type=\"button\" class=\"btn primary\" id=\"btn-settings\">打开设置</button>\n        <button type=\"button\" class=\"btn\" id=\"btn-library\">打开应用库</button>\n        <button type=\"button\" class=\"btn\" id=\"btn-new\">新建轻应用</button>\n        <button type=\"button\" class=\"btn\" id=\"btn-edit-home\">编辑当前首页</button>\n      </nav>\n    </section>\n\n    <section class=\"card\">\n      <h2 class=\"card-title\">已装应用</h2>\n      <div id=\"app-list\" class=\"app-list\"></div>\n      <button type=\"button\" class=\"btn primary block\" id=\"btn-install-wb\">安装今日工作台</button>\n    </section>\n\n    <div id=\"toast\" class=\"toast\" hidden></div>\n  </main>\n  <script src=\"./main.js\"></script>\n</body>\n</html>\n",
+        "styles.css": ":root {\n  --vvh: 100dvh;\n  --vv-offset-top: 0px;\n  --bg: #eef8f4;\n  --bg-card: #f8fdfa;\n  --bg-wash: #dcefe8;\n  --border: #cfe6dd;\n  --border-strong: #a9cfc2;\n  --text: #123b33;\n  --text-muted: #4f7a70;\n  --accent: #0f9d8f;\n  --accent-dim: #0b8a7d;\n  --accent-soft: #d9f2ec;\n  --radius: 16px;\n  --shadow: 0 12px 40px rgba(18, 59, 51, 0.12);\n}\n\n* { box-sizing: border-box; }\n\nhtml, body {\n  margin: 0;\n  padding: 0;\n  background: var(--bg);\n  color: var(--text);\n  font-family: 'Plus Jakarta Sans', 'Avenir Next', 'PingFang SC', system-ui, sans-serif;\n  -webkit-font-smoothing: antialiased;\n}\n\n.wrap {\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 24px 18px;\n  /* 为右下角 SkinFab 留位 */\n  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));\n}\n\n/* Hero */\n.hero { margin-bottom: 20px; }\n.hero-badge {\n  display: inline-block;\n  padding: 4px 12px;\n  border-radius: 999px;\n  background: var(--accent-soft);\n  color: var(--accent-dim);\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 0.5px;\n  margin-bottom: 10px;\n}\n.hero h1 {\n  margin: 0 0 6px;\n  font-size: 26px;\n  font-weight: 800;\n  color: var(--text);\n}\n.hero .sub {\n  margin: 0;\n  font-size: 14px;\n  color: var(--text-muted);\n}\n\n/* Cards */\n.card {\n  background: var(--bg-card);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n  box-shadow: var(--shadow);\n  padding: 18px;\n  margin-bottom: 18px;\n}\n.card-title {\n  margin: 0 0 14px;\n  font-size: 15px;\n  font-weight: 700;\n  color: var(--text);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.card-title::before {\n  content: '';\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--accent);\n}\n\n/* Buttons */\n.actions {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: 1fr 1fr;\n}\n.btn {\n  appearance: none;\n  border: 1px solid var(--border-strong);\n  background: var(--bg-card);\n  color: var(--text);\n  border-radius: 12px;\n  padding: 13px 14px;\n  font-size: 15px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s ease, transform 0.05s ease;\n  min-height: 48px;\n}\n.btn:active { transform: scale(0.98); }\n.btn:hover { background: var(--bg-wash); }\n.btn.primary {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: #fff;\n}\n.btn.primary:hover { background: var(--accent-dim); }\n.btn.block { width: 100%; margin-top: 14px; }\n\n/* App list */\n.app-list {\n  display: grid;\n  gap: 10px;\n}\n.app-list:empty::after {\n  content: '暂无应用，可点下方安装「今日工作台」';\n  color: var(--text-muted);\n  font-size: 14px;\n  padding: 8px 0;\n}\n.app-item {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  text-align: left;\n  border: 1px solid var(--border);\n  background: var(--bg-card);\n  border-radius: 12px;\n  padding: 12px 14px;\n  font-size: 15px;\n  font-weight: 600;\n  color: var(--text);\n  cursor: pointer;\n  transition: background 0.15s ease;\n}\n.app-item:hover { background: var(--bg-wash); }\n.app-item .dot {\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: var(--accent);\n  flex: none;\n}\n\n/* Toast */\n.toast {\n  position: fixed;\n  left: 50%;\n  bottom: calc(84px + env(safe-area-inset-bottom, 0px));\n  transform: translateX(-50%);\n  max-width: 86vw;\n  background: var(--text);\n  color: #fff;\n  padding: 10px 16px;\n  border-radius: 10px;\n  font-size: 14px;\n  box-shadow: var(--shadow);\n  z-index: 20;\n}\n",
+        "main.js": "/** Shared host bridge client for home light-apps (inlined into each home main.js). */\nfunction createPocketHostClient() {\n  const pending = Object.create(null)\n  let seq = 0\n\n  window.addEventListener('message', (event) => {\n    const data = event.data\n    if (!data || data.source !== 'pocket-host') return\n    if (data.type === 'response') {\n      const entry = pending[data.id]\n      if (!entry) return\n      delete pending[data.id]\n      if (data.error) entry.reject(new Error(data.error))\n      else entry.resolve(data.result)\n      return\n    }\n    if (data.type === 'event' && data.event === 'appsChanged') {\n      window.dispatchEvent(\n        new CustomEvent('pocket-apps-changed', { detail: data.payload }),\n      )\n    }\n  })\n\n  function call(method, params) {\n    return new Promise((resolve, reject) => {\n      const id = ++seq\n      pending[id] = { resolve, reject }\n      try {\n        parent.postMessage(\n          { source: 'pocket-host', type: 'request', id, method, params: params || {} },\n          '*',\n        )\n      } catch (err) {\n        delete pending[id]\n        reject(err)\n      }\n    })\n  }\n\n  return {\n    listApps: () => call('listApps'),\n    openApp: (id) => call('openApp', { id }),\n    installPreset: (presetId) => call('installPreset', { presetId }),\n    openSettings: () => call('openSettings'),\n    openStudio: (target) => call('openStudio', { target: target || 'home' }),\n    openLibrary: () => call('openLibrary'),\n    requestAddToHomeScreen: () => call('requestAddToHomeScreen'),\n    requestPinShortcut: (id) => call('requestPinShortcut', { id }),\n    getLastAppId: () => call('getLastAppId'),\n  }\n}\n\nconst host = createPocketHostClient()\nconst toast = document.getElementById('toast')\nlet toastTimer = null\nfunction showToast(msg) {\n  toast.textContent = msg\n  toast.hidden = false\n  clearTimeout(toastTimer)\n  toastTimer = setTimeout(() => { toast.hidden = true }, 2600)\n}\n\nfunction wire(id, fn) {\n  const el = document.getElementById(id)\n  if (el) el.onclick = () => fn().catch((e) => showToast(String(e.message || e)))\n}\n\nwire('btn-settings', () => host.openSettings())\nwire('btn-library', () => host.openLibrary())\nwire('btn-new', () => host.openStudio('new'))\nwire('btn-edit-home', () => host.openStudio('home'))\n\ndocument.getElementById('btn-install-wb').onclick = async () => {\n  try {\n    const a = await host.installPreset('today-workbench')\n    showToast('已安装「今日工作台」')\n    if (a && a.id) await host.openApp(a.id)\n  } catch (e) { showToast(String(e.message || e)) }\n}\n\nasync function refresh() {\n  try {\n    const apps = await host.listApps()\n    const el = document.getElementById('app-list')\n    el.innerHTML = ''\n    for (const app of apps) {\n      const b = document.createElement('button')\n      b.type = 'button'\n      b.className = 'app-item'\n      b.innerHTML = '<span>' + (app.name || '未命名') + '</span><span class=\"dot\"></span>'\n      b.onclick = () => host.openApp(app.id).catch((e) => showToast(String(e.message || e)))\n      el.appendChild(b)\n    }\n  } catch (e) { showToast(String(e.message || e)) }\n}\n\nwindow.addEventListener('pocket-apps-changed', () => { void refresh() })\nvoid refresh()\n"
+      },
+      "messages": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-lTuChwRC.js";var t=e();function n({children:e,className:n=``}){return(0,t.jsx)(`div`,{className:`settings-group-item${n?` ${n}`:``}`,children:e})}export{n as t};

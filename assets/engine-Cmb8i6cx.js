@@ -1,0 +1,1 @@
+import{d as e,i as t}from"./pocketPackHost-DH6WRLZf.js";function n(n,r){return e(t,n,r)}var r=`image-engine-ondevice`,i=`pocket-image-be0e34480dad-p4-arm64.tar.bz2`,a=18557625,o=n(r,i);function s(e=a){return Math.max(1,Math.round(e/1048576))}function c(e){return e===r}export{c as a,s as i,r as n,o as r,a as t};

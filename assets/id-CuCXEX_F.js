@@ -1,0 +1,1 @@
+function e(e=`id`){return globalThis.crypto!==void 0&&typeof globalThis.crypto.randomUUID==`function`?globalThis.crypto.randomUUID():`${e}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}export{e as t};

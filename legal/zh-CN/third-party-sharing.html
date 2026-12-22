@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>第三方信息共享清单</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;line-height:1.55;margin:16px;color:#111;max-width:44rem}
+h1{font-size:1.25rem} h2{font-size:1.05rem;margin-top:1.4em}
+.meta{color:#666;font-size:.85rem} table{border-collapse:collapse;width:100%;font-size:.82rem}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+a{color:#1a5fb4} .note{font-size:.9rem;color:#444;margin:.8em 0}
+</style>
+</head>
+<body>
+<p class="meta">更新日期：2026年12月15日 · 生效日期：2026年12月15日 · 适用于中国大陆版随造（Sepzok）应用及随造官方线上服务</p>
+<h1>第三方信息共享清单</h1>
+<p>我们仅在实现功能所必需的范围内向第三方提供个人信息。<strong>未经您单独同意，我们不会为第三方的营销目的共享您的个人信息。</strong>接收方按其隐私政策处理数据；我们与其约定安全义务。详见<a href="/legal/zh-CN/privacy-policy.html">《隐私政策》</a>第 4 章。</p>
+
+<h2>已接入的共享</h2>
+<table>
+<thead><tr><th>接收方 / SDK</th><th>运营方</th><th>目的</th><th>涉及信息</th><th>方式</th><th>所在地</th><th>官方隐私说明</th></tr></thead>
+<tbody>
+<tr><td>腾讯云 CloudBase 及关联云能力</td><td>腾讯云计算（北京）有限责任公司</td><td>账号、数据库、对象存储、云函数、日志等官方线上托管</td><td>账号标识、会话、订单、备份文件、诊断与反馈、AI 请求中的必要字段、安全审计日志、用量统计</td><td>HTTPS / SDK</td><td>中国境内</td><td><a href="https://cloud.tencent.com/document/product/301/11470">腾讯云隐私保护声明</a></td></tr>
+<tr><td>阿里云百炼大模型服务</td><td>阿里云计算有限公司</td><td>官方 AI 模型推理与输入/输出内容安全审核</td><td>您当次请求中的提示词、附件、生成所需参数与输入/输出文本</td><td>HTTPS（经随造云转发）</td><td>中国境内（以服务商网络为准）</td><td><a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud201902141711_54837.html">阿里云法律声明及隐私权政策</a></td></tr>
+<tr><td>阿里云号码认证（融合认证）SDK</td><td>阿里云计算有限公司；集成中国移动、中国联通、中国电信认证能力</td><td>本机号码校验、短信验证码登录</td><td>手机号码、网络类型、IP 地址、设备制造商、设备型号、操作系统、SIM 状态、运营商类型等（以官方列举为准）</td><td>SDK</td><td>中国境内</td><td><a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202112211045_86198.html">号码认证服务隐私权政策</a></td></tr>
+<tr><td>友盟 SDK（common / asms，号码认证依赖组件）</td><td>友盟同欣（北京）科技有限公司</td><td>号码认证 SDK 基础能力与合规组件</td><td>设备标识（含广告标识 AD_ID）、网络信息等（以您启用的 SDK 模块及官方说明为准）</td><td>SDK</td><td>中国境内</td><td><a href="https://www.umeng.com/page/policy">友盟+隐私政策</a></td></tr>
+<tr><td>支付宝 SDK</td><td>支付宝（中国）网络技术有限公司</td><td>人民币在线支付</td><td>订单号、金额、商品描述、设备与网络信息（以支付宝规则为准）</td><td>SDK / 跳转</td><td>中国境内</td><td><a href="https://opendocs.alipay.com/common/02kiq3">支付宝隐私权政策</a></td></tr>
+<!-- sepzok-legal-slot:sharing-table-rows -->
+</tbody>
+</table>
+<p class="note">号码认证场景还涉及运营商（中国移动、中国联通、中国电信）在其网关侧处理本机号码与网络信息，详见阿里云隐私政策中的运营商链接。</p>
+
+<h2>当前版本未集成的类别</h2>
+<p>下列能力在中国大陆版当前发布渠道中<strong>未集成</strong>相应第三方 SDK，因此不向以下类别共享您的个人信息：</p>
+<ul>
+<!-- sepzok-legal-slot:not-integrated-extra -->
+<li>第三方统计分析（独立统计 SDK）</li>
+<li>第三方消息推送（未向任何推送服务商共享可识别信息）</li>
+<li>地图与精确定位</li>
+</ul>
+<p>若日后接入，我们将更新本清单并在使用前依法告知、必要时取得同意。</p>
+
+<h2>共享原则摘要</h2>
+<ul>
+<li>向第三方提供个人信息时，我们仅传输实现该功能所必需的信息。</li>
+<li>需您单独同意的场景（例如可选的共享诊断），在您同意前不向第三方发送相应内容。</li>
+<li>未经您授权，我们不会将您的个人信息用于本清单未列明的目的。</li>
+</ul>
+<p>问询：contact@sepzok.com</p>
+<p class="meta">更新日期：2026年12月15日 · 生效日期：2026年12月15日</p>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{t as e}from"./dist-DWgbCHiC.js";function t(t){return e(t,{boostEcc:!0,border:2,pixelSize:4})}export{t};

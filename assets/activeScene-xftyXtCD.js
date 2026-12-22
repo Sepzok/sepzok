@@ -1,0 +1,1 @@
+import{a as e,i as t,r as n}from"./hostStorage-B4VB8ZDi.js";var r=`sepzok.activeSceneId.v1`;function i(){try{let e=n(r);return e&&e.trim()?e.trim():null}catch{return null}}function a(n){try{n?e(r,n):t(r)}catch{}window.dispatchEvent(new CustomEvent(`sepzap-active-scene-changed`,{detail:{id:n}}))}export{a as n,i as t};

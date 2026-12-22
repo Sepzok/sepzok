@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>个人信息收集清单</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;line-height:1.55;margin:16px;color:#111;max-width:44rem}
+h1{font-size:1.25rem} h2{font-size:1.05rem;margin-top:1.4em}
+.meta{color:#666;font-size:.85rem} table{border-collapse:collapse;width:100%;font-size:.85rem}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+a{color:#1a5fb4} .note{font-size:.9rem;color:#444;margin-top:1em}
+</style>
+</head>
+<body>
+<p class="meta">更新日期：2026年12月15日 · 生效日期：2026年12月15日 · 适用于中国大陆版随造（Sepzok）应用及随造官方线上服务</p>
+<h1>个人信息收集清单</h1>
+<p>下列清单与<a href="/legal/zh-CN/privacy-policy.html">《隐私政策》</a>一致。详细共享对象见<a href="/legal/zh-CN/third-party-sharing.html">《第三方信息共享清单》</a>。</p>
+
+<h2>表 1 · 按业务功能</h2>
+<table>
+<thead><tr><th>功能</th><th>信息</th><th>目的</th><th>必要或可选</th><th>是否敏感</th><th>保存期限</th><th>触发时机</th></tr></thead>
+<tbody>
+<tr><td>手机号登录</td><td>手机号码、短信验证过程产生的令牌；号码认证 SDK 可能采集的设备与网络信息（见第三方清单）</td><td>注册、登录、风控与运营商网关校验</td><td>使用官方线上服务时必要</td><td>手机号属个人信息；以运营商与 SDK 规则为准</td><td>账号存续期间</td><td>您发起登录或验证时</td></tr>
+<tr><td>账号资料</td><td>显示名（可选）、套餐与额度状态、会话令牌</td><td>展示账号、维持登录、计量额度</td><td>显示名可选；其余在登录后必要</td><td>否</td><td>账号存续期间</td><td>登录后、修改资料时</td></tr>
+<tr><td>官方 AI</td><td>您发送的提示词与附件；模型通道、token 数、额度、请求次数、时间（随造云不落库完整对话正文）</td><td>生成回复、计量额度</td><td>使用该功能时必要</td><td>您自行输入的内容可能含敏感信息</td><td>用量：账号存续期间；对话正文：随当次请求处理，不在随造云库中长期保存</td><td>您发起官方 AI 请求时</td></tr>
+<tr><td>付费与订单</td><td>下单手机号、订单号、金额、支付渠道（支付宝）、时间</td><td>收款、交付套餐与额度、退款与客服</td><td>购买时必要</td><td>否</td><td>自交易完成起不少于三年</td><td>您在付费页完成下单与支付时</td></tr>
+<tr><td>云备份</td><td>您选择上传的应用库备份（轻应用及其数据，压缩格式）</td><td>云端副本与恢复</td><td>可选</td><td>备份内容可能含您自行输入的敏感信息</td><td>至您删除备份或注销账号</td><td>您手动上传时</td></tr>
+<tr><td>共享诊断</td><td>脱敏的崩溃、报错、设备与应用版本、用量与模型信息；在您开启「共享会话内容」且已授权时的脱敏对话与思考过程</td><td>故障排查与产品改进</td><td>可选</td><td>对话正文可能含敏感内容</td><td>一般 90 天（处理中工单除外）</td><td>您在设置中开启「共享诊断」后发送用量与故障信息；「自动发送」仅含崩溃和报错；对话正文须另行开启「共享会话内容」</td></tr>
+<tr><td>反馈 / 举报 / 送修</td><td>您填写的文字与类别；可选运行记录、会话、经过滤的应用源码</td><td>问题复现、违法违规处理、官方修复</td><td>可选</td><td>视您填写内容而定</td><td>一般 180 天（处理中工单除外）</td><td>您提交反馈或举报并确认发送时</td></tr>
+<tr><td>运行记录</td><td>应用版本、设备类型、系统版本、脱敏错误摘要（在授权或反馈场景下）</td><td>兼容与故障分析</td><td>可选</td><td>否</td><td>随诊断规则，一般 90 天</td><td>与诊断或反馈一并上传时</td></tr>
+<tr><td>设备与应用版本</td><td>操作系统版本、应用版本号、设备型号类别（脱敏）</td><td>登录排查、功能兼容</td><td>登录与线上服务多为必要；详细诊断为可选</td><td>否</td><td>账号存续或 90 天（视场景）</td><td>使用线上服务或上传诊断时</td></tr>
+<tr><td>安全与审计日志</td><td>账号标识、操作时间与类型、接口与目标域名、来源 IP、设备标识哈希、User-Agent、操作结果</td><td>网络安全、账号安全、异常与滥用排查、依法配合监管</td><td>使用官方线上服务时必要</td><td>否（IP、设备标识属个人信息）</td><td>不少于 6 个月（180 天）</td><td>使用官方线上服务时由服务端自动记录；不含完整对话正文</td></tr>
+<tr><td>轻应用体感</td><td>加速度传感器、陀螺仪与姿态传感器的实时数值</td><td>实现轻应用的摇一摇、体感控制</td><td>可选，仅在使用相关轻应用时</td><td>否</td><td>不保存，只在本机内存中实时处理，不上传</td><td>您打开的轻应用调用摇一摇或体感功能时；离开该轻应用即停止，频率不超过每秒 60 次</td></tr>
+<tr><td>官方应用目录与更新</td><td>设备与应用版本、网络状态、查询的目录条目标识</td><td>提供可安装内容与更新</td><td>使用该功能时必要</td><td>否</td><td>请求日志按安全与审计日志规则留存不少于 6 个月</td><td>您浏览或安装官方目录条目时</td></tr>
+<tr><td>官网访问（sepzok.com）</td><td>打开时间、页面路径、界面语言、来源主机名、区域码、短哈希访客标识</td><td>页面统计与安全</td><td>访问官网时自动产生</td><td>否</td><td>90 天</td><td>您打开官网页面时；GPC/DNT 时不记录</td></tr>
+</tbody>
+</table>
+
+<h2>表 2 · 设备权限</h2>
+<h3>Android</h3>
+<table>
+<thead><tr><th>权限</th><th>对应功能</th><th>触发时机</th><th>拒绝后的影响</th></tr></thead>
+<tbody>
+<tr><td>INTERNET、ACCESS_NETWORK_STATE、ACCESS_WIFI_STATE</td><td>联网、检查网络状态</td><td>安装时声明</td><td>无法使用官方线上服务</td></tr>
+<tr><td>FOREGROUND_SERVICE、FOREGROUND_SERVICE_DATA_SYNC、WAKE_LOCK</td><td>创作任务后台保活</td><td>安装时声明</td><td>长时创作任务可能被系统中断</td></tr>
+<tr><td>VIBRATE</td><td>触觉反馈</td><td>安装时声明</td><td>无振动提示，其它功能可用</td></tr>
+<tr><td>DETECT_SCREEN_CAPTURE</td><td>检测截屏以支持截屏反馈（Android 14+）</td><td>安装时声明</td><td>截屏反馈体验可能受限</td></tr>
+<tr><td>READ_PHONE_STATE</td><td>运营商网关校验读取设备与网络状态（供号码认证使用）</td><td>安装时声明；号码认证 SDK 在登录时读取</td><td>无法使用一键登录；短信登录是否可用以运营商校验结果为准</td></tr>
+<tr><td>AD_ID</td><td>号码认证 SDK 读取广告标识用于风控与反作弊（不用于投放广告）</td><td>安装时声明；号码认证 SDK 在登录时读取</td><td>无法使用一键登录；短信登录不受影响</td></tr>
+<tr><td>CHANGE_WIFI_STATE、CHANGE_NETWORK_STATE</td><td>网络切换监听，支持运营商网关校验与联网状态判断</td><td>安装时声明</td><td>网络切换时运营商校验可能失败，改用短信登录</td></tr>
+<tr><td>RECEIVE_USER_PRESENT</td><td>用户解锁后恢复送达轻应用提醒</td><td>安装时声明</td><td>解锁后的提醒可能延迟，其它功能可用</td></tr>
+<tr><td>POST_NOTIFICATIONS</td><td>任务完成、账号与系统通知</td><td>Android 13+，首次需要时</td><td>不显示通知，应用内仍可查看状态</td></tr>
+<tr><td>CAMERA</td><td>扫一扫、应用内拍照</td><td>打开相关功能时</td><td>无法使用需相机的功能</td></tr>
+</tbody>
+</table>
+<!-- sepzok-legal-slot:personal-info-sideload-section:begin -->
+<!-- sepzok-legal-slot:personal-info-sideload-section:end -->
+<h3>iOS（中国大陆商店版）</h3>
+<table>
+<thead><tr><th>权限</th><th>对应功能</th><th>触发时机</th><th>拒绝后的影响</th></tr></thead>
+<tbody>
+<tr><td>相册写入（NSPhotoLibraryAddUsageDescription）</td><td>保存图片到系统相册</td><td>您选择保存到相册时</td><td>无法保存到相册，可仍在本应用内查看</td></tr>
+</tbody>
+</table>
+<p>相册读取通过系统照片选择器完成，不申请读取相册权限。本中国大陆版<strong>不申请麦克风权限</strong>，不提供录音听写。</p>
+
+<h2>表 3 · 我们不收集</h2>
+<ul>
+<li>支付密码、银行卡完整号</li>
+<li>短信验证码内容本身（仅用于当次校验，不作为内容存档）</li>
+<li>通讯录</li>
+<li>精确位置信息（不申请定位权限）</li>
+<li>麦克风录音</li>
+<li>已脱离官方线上服务、仅保留在本机的轻应用正文与文件（除非您主动云备份、反馈附档或开启共享诊断）</li>
+</ul>
+
+<p class="note">应用升级导致权限或收集范围变化时，我们将同步更新本清单与《隐私政策》，并在需要时征求您的同意。</p>
+<p>联系：contact@sepzok.com</p>
+<p class="meta">更新日期：2026年12月15日 · 生效日期：2026年12月15日</p>
+</body>
+</html>

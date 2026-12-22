@@ -1,0 +1,1 @@
+var e=``;function t(t){e=String(t||``).trim()}function n(){let t=e;return e=``,t}export{t as n,n as t};
