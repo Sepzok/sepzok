@@ -1,36 +1,55 @@
 # 随造社区版
 
-用自然语言制作计时器、购物清单、记账工具等轻应用。仓库包含网页端、Android 宿主、插件和渠道清单。[English](README.md)
+[English](README.md) · **简体中文**
 
-[![四个按键，一支乐队 · 播放 22 秒短片](https://sepzok.com/promo/tap-band/cover-zh.jpg)](https://sepzok.com/projects.html?lang=zh#tap-band)
+用自己的模型制作轻应用。说出你的需求，在本机沙箱中预览生成的应用，再通过对话调整细节，或直接编辑代码。
 
-[看短片 · 22 秒](https://sepzok.com/projects.html?lang=zh#tap-band) · [亲手试试这支乐队](https://sepzok.com/promo/tap-band/play.html?lang=zh)
+**[在线试用](https://sepzok.github.io/sepzok/?lang=zh)** · [下载社区版](https://github.com/Sepzok/sepzok/releases/latest) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
 
-**[两卷缎带，剪得出这五段吗？](https://sepzok.com/community/start.html)** 做挂饰要三段 165 厘米、两段 50 厘米的缎带，不能拼接，先不计损耗。把每卷长度从 330 厘米改成 329 厘米，看看哪一段放不下。试玩无需密钥。再用随造做个自己的裁剪工具，拿同一张清单验一验。
+## 试试语音账本
 
-## 不编译，直接试用
+在网页版首页选择「语音账本」→「打开我的账本」。直接输入文字即可试用，无需密钥或麦克风。
 
-1. 在[下载页](https://github.com/Sepzok/sepzok/releases/latest)选择 `sepzok-web.zip`，解压到本地。
-2. 直接打开 `counter.html`，试试加一和清零。这是一个独立示例，不需要模型或网络。
-3. 要启动随造，在解压目录打开终端，使用 Python 3 执行下方命令。Windows 可将 `python3` 换成 `py -3`。
+1. 在账本中输入 **早饭八块，午饭二十三，打车十八，晚上买菜四十六**。
+2. 核对四笔支出，合计应为 **95 元**。
+3. 把草稿里的打车费改为 **16 元**，合计应变为 **93 元**。核对无误后再确认记账。
+
+### 再试两个小应用
+
+- **[缎带裁剪题](https://sepzok.com/community/start.html)**。两卷缎带，每卷长 330 厘米。要剪出三段 165 厘米和两段 50 厘米，不能拼接，先不计损耗。为什么每卷只短 1 厘米，就要多买一卷？
+- **[四个按键，一支乐队](https://sepzok.com/promo/tap-band/play.html?lang=zh)**。在浏览器里演奏四种乐器，也可以先[看一段 22 秒的短片](https://sepzok.com/projects.html?lang=zh#tap-band)。
+
+[![四个按键，一支乐队，点击播放短片](https://sepzok.com/promo/tap-band/cover-zh.jpg)](https://sepzok.com/projects.html?lang=zh#tap-band)
+
+## 在本机运行网页版
+
+从[下载页](https://github.com/Sepzok/sepzok/releases/latest)获取 `sepzok-web.zip`，页面还提供 SHA-256 校验值。解压后在解压目录打开终端，使用 Python 3 执行以下命令。Windows 上可以将 `python3` 换成 `py -3`。
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 ```
 
-打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。按 Ctrl+C 停止。请勿直接双击网页端的 index.html。
+浏览器打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。按 Ctrl+C 停止服务。如果只想试试独立示例，直接打开与 `site` 文件夹同级的 `counter.html` 即可。这个计数器无需启动服务、联网或接入模型。[查看计数器源码](pocket-system/vendor/sepzok-samples/hello-official.sepzok.json)。
 
-**试用对象库无需模型密钥。** 选择「去发现」→「新建随手记示例」，写一条便笺，附上一个小文本文件，保存后刷新页面，再打开「随手记」。每次新建的随手记都有独立数据。下载版把数据保存在当前浏览器的 IndexedDB 中，重新访问时请沿用原来的网址和端口。
+### 不用模型也能试用对象库
 
-[用 records.js 开发轻应用](pocket-system/docs/records.zh-CN.md) · [示例源码](pocket-system/examples/notes.sepzok.json)
+在下载版中选择「去发现」→「新建随手记示例」。写一条便笺，附上一个小文本文件并保存。刷新页面，重新打开刚才的随手记，看看附件是否还在。再新建一份随手记，里面应该是空的。
 
-**用模型创作**
+下载版通过 IndexedDB 在本机保存数据。再次访问时，请使用同一浏览器和用户配置，并保持地址和端口不变。在线版与本机运行的版本各自保存数据。重要内容请另行备份。
 
-从底栏菜单进入设置，填入允许浏览器访问的 OpenAI 兼容接口、支持工具调用的模型和你自己的密钥。回到首页，试试输入“做一个购物清单，能勾选并计算总价”。模型服务商会收到请求内容和相关应用上下文，可能产生费用。请勿在源码、前端构建变量、截图或反馈中包含密钥。
+[记录与附件指南](pocket-system/docs/records.zh-CN.md) · [随手记源码](pocket-system/examples/notes.sepzok.json)
 
-## 开发和贡献
+## 用自己的模型创作
 
-准备 Git、Bash、Node.js 22 和 npm。推荐 macOS、Linux 或 WSL，需要支持符号链接。开发检查依赖 Git 索引，请使用克隆方式获取源码。
+在设置中填入允许浏览器访问的 OpenAI 兼容接口、支持工具调用的模型和自己的密钥。试着输入下面这句话。
+
+> 做一个购物清单，每件商品可以填数量和单价。勾选商品时，自动计算已选商品的总价。
+
+模型服务商会收到你的请求和相关应用上下文，可能会收费。不要把密钥写入源码、前端构建变量或分享包。截图时也请遮盖密钥。
+
+## 从源码构建
+
+在 macOS、Linux 或 WSL 中准备 Git、Bash、Node.js 22 和 npm，确保系统支持符号链接。克隆一次即可取得宿主、插件和渠道清单。开发检查需要 Git 索引，直接下载源码压缩包会缺少该索引。
 
 ```sh
 git clone https://github.com/Sepzok/sepzok.git
@@ -42,8 +61,26 @@ npm run build:oss-x
 npm run dev:oss-x
 ```
 
-浏览器打开终端打印的本机地址。构建网页端用 `npm run build:oss-x`。网页版用于试用，请勿依赖它长期保存数据。导入文件、设备权限和分享等能力与安装版有差异。需要服务提供者编码的导出功能由运营者配置自己的 `VITE_AIGC_PROVIDER_CODE`。社区版未预置运营身份。
+打开终端显示的本机地址。网页版与 [Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)在文件导入、设备权限和分享功能上有所不同。仓库不提供托管账号、线上后端服务或正式签名密钥。需要服务提供者编码的导出功能由运营者自行配置 `VITE_AIGC_PROVIDER_CODE`。
 
-[Android 构建](pocket-system/README.md#android-debug-build) · [插件开发](pocket-system/docs/plugin-contract/README.md) · [报告问题](https://github.com/Sepzok/sepzok/issues/new/choose) · [提交提案](CONTRIBUTING.md) · [私密报告安全问题](SECURITY.md)
+## 阅读源码
 
-代码采用 [MIT 许可](LICENSE)，[第三方内容](THIRD_PARTY_NOTICES.txt)按各自许可使用。[商标](TRADEMARK.md)单独保留。
+| 方向 | 从这里开始 |
+| --- | --- |
+| 创作工具 | [模型工具调用、文件编辑与预览](pocket-system/src/lib/agent/) |
+| 运行环境 | [应用沙箱与宿主接口](pocket-system/src/lib/runtime/) · [威胁模型](pocket-system/docs/THREAT_MODEL.md) |
+| Android | [网页容器与原生能力](pocket-system/apps/mobile-shell/) |
+| 扩展开发 | [插件开发](pocket-system/docs/PLUGIN_AUTHORING.md) · [插件接口约定](pocket-system/docs/plugin-contract/README.md) · [插件目录](sepzok-plugins/plugins/) · [渠道清单](sepzok-channels/channels/) |
+| 测试 | [运行检查](pocket-system/README.zh-CN.md#运行检查) |
+
+## 参与贡献
+
+遇到问题可以[提交缺陷报告](https://github.com/Sepzok/sepzok/issues/new/choose)，有新功能建议可以[撰写提案](proposals/README.md)。仓库只接受书面提案形式的合并请求。安全问题请[私下报告](SECURITY.md)。
+
+[贡献指南](CONTRIBUTING.md) · [项目治理](GOVERNANCE.md) · [行为准则](CODE_OF_CONDUCT.md) · [更新记录](CHANGELOG.md)
+
+## 许可
+
+项目自有代码采用 [MIT 许可](LICENSE)，包括[绘图工具](pocket-system/vendor/sepzok-draw/)和[示例应用](pocket-system/vendor/sepzok-samples/)。社区版保留体素引擎的接入代码，不包含引擎本身。llama.cpp、stable-diffusion.cpp、npm 软件包和 Android 库等第三方组件均按各自的许可使用。
+
+[第三方声明](THIRD_PARTY_NOTICES.txt) · [许可详情](pocket-system/LICENSES.md) · [商标说明](TRADEMARK.md)

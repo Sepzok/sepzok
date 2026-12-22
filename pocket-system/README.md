@@ -1,19 +1,20 @@
-# Sepzok host · 随造宿主
+# Sepzok host
 
-[Setup and web download](../README.md) · [中文上手](../README.zh-CN.md) · [Security](../SECURITY.md) · [Contributing](../CONTRIBUTING.md)
+**English** · [简体中文](README.zh-CN.md)
+
+[Try Sepzok](https://sepzok.github.io/sepzok/?lang=en) · [Setup and web download](../README.md) · [Security](../SECURITY.md) · [Contributing](../CONTRIBUTING.md)
 
 Run the commands below in `pocket-system/` after cloning the complete repository. Use Node.js 22. The sibling channel lock refers to the Git tree of `sepzok-plugins/`. For separate external repositories, the lock continues to use their commit IDs.
 
 ## Records and attachments
 
-[English guide](docs/records.md) · [中文指南](docs/records.zh-CN.md) · [Notebook example](examples/notes.sepzok.json)
+[Records guide](docs/records.md) · [Notebook example](examples/notes.sepzok.json)
 
 Run `npm run test:records` after `npm ci`. For the IndexedDB integration test, install Google Chrome and run `npm ci --prefix e2e` followed by `node --test e2e/indexed-db-vfs.test.mjs`. Run `npm run build:oss-x` for a static site in `dist/`. Serve that directory over HTTP on loopback. The static and development builds use different storage backends.
 
 ## Android debug build
 
-The Android app is the primary delivery surface; the desktop browser is for
-development and trial.
+Use a desktop browser for development. Test device features in the Android app.
 
 Prerequisites: Node 22, JDK 21 (set `JAVA_HOME`), the Android SDK (`ANDROID_HOME`), and a local
 Gradle.
@@ -67,7 +68,7 @@ Browser tests are described in [docs/WEB_E2E.md](docs/WEB_E2E.md).
 
 | Path | What lives there |
 | --- | --- |
-| `src/` | Web host: library, Studio agent harness, settings, capability kernel |
+| `src/` | App library, Studio agent, settings and capability kernel |
 | `plugins/` | Host capability plugins (one directory each, with `plugin.json`) |
 | `packages/plugin-tools/` | Plugin generator, contract checks and guards |
 | `apps/mobile-shell/` | Android app (Kotlin, WebView host, native bridge) |
@@ -75,7 +76,7 @@ Browser tests are described in [docs/WEB_E2E.md](docs/WEB_E2E.md).
 | `gateway/` | Invoke gateway contract and the desktop development implementation |
 | `docs/` | Architecture and contracts, e.g. [capability kernel](docs/CAPABILITY_KERNEL.md), [plugin authoring](docs/PLUGIN_AUTHORING.md), [product surface](docs/PRODUCT_SURFACE.md) |
 | `vendor/` | First-party asset and world packages, plus on-device engine mount points |
-| `e2e/` | Playwright tests ([docs/WEB_E2E.md](docs/WEB_E2E.md)) |
+| `e2e/` | [Playwright tests](docs/WEB_E2E.md) |
 
 ## Offline assets and examples
 
