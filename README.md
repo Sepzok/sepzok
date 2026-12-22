@@ -1,12 +1,21 @@
-# Sepzok
-
 **English** · [简体中文](README.zh-CN.md)
 
-Build small web apps in plain language with your own AI model. Preview each app in a sandbox on your device, then refine it in chat or edit the code.
+[![Sepzok — Build apps in plain language with your own AI model. Preview, edit and run them locally.](.github/sepzok-en.png)](https://sepzok.github.io/sepzok/?lang=en)
 
 **[Try Sepzok online](https://sepzok.github.io/sepzok/?lang=en)** · [Download](https://github.com/Sepzok/sepzok/releases/latest) · [Build from source](#build-from-source) · [Android](pocket-system/README.md#android-debug-build)
 
-## Try Voice Ledger
+# Sepzok
+
+Sepzok is an open-source studio for building small web apps. Describe what you want, try the result and keep refining it in chat or in the code.
+
+- **Choose your model.** Connect an OpenAI-compatible provider that supports tool calling.
+- **Run apps on your device.** Preview changes in a sandbox and keep each app’s records and attachments separate.
+- **Keep the source.** Inspect the generated files and share an app as a single `.sepzok.json` package on supported builds.
+
+<details>
+<summary>Try three examples without an API key</summary>
+
+### Try Voice Ledger
 
 On the home screen, choose **Voice Ledger → Open my ledger**. You can type expenses without an API key or microphone.
 
@@ -19,7 +28,7 @@ On the home screen, choose **Voice Ledger → Open my ledger**. You can type exp
 - **[Solve the ribbon puzzle](https://en.sepzok.com/community/start-en).** Cut three 165 cm pieces and two 50 cm pieces from two rolls. Each roll is 330 cm long. No joins, no cutting loss. Shorten each roll by just 1 cm. Why do you need a third roll?
 - **[Play Tap Band](https://en.sepzok.com/promo/tap-band/play.html?lang=en).** Play four instruments in your browser or [watch the 22-second film](https://en.sepzok.com/projects.html?lang=en#tap-band).
 
-[![Four buttons. One band. Watch Tap Band](https://en.sepzok.com/promo/tap-band/cover-en.jpg)](https://en.sepzok.com/projects.html?lang=en#tap-band)
+</details>
 
 ## Try it without building
 

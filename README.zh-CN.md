@@ -1,12 +1,21 @@
-# 随造社区版
-
 [English](README.md) · **简体中文**
 
-用自己的模型制作轻应用。说出你的需求，在本机沙箱中预览生成的应用，再通过对话调整细节，或直接编辑代码。
+[![随造 · 用自然语言制作轻应用。接入自己的 AI 模型，在本机预览、编辑和运行。](.github/sepzok-zh-CN.png)](https://sepzok.github.io/sepzok/?lang=zh)
 
 **[在线试用](https://sepzok.github.io/sepzok/?lang=zh)** · [下载社区版](https://github.com/Sepzok/sepzok/releases/latest) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
 
-## 试试语音账本
+# 随造社区版
+
+随造是一款开源的轻应用创作工具。说出需求，试用生成的应用，再通过对话调整细节，也可以直接编辑代码。
+
+- **自选模型**。接入兼容 OpenAI 接口、支持工具调用的模型。
+- **本机运行**。在沙箱里预览每次修改。每个应用的记录和附件独立保存。
+- **保留源码**。随时查看生成的文件。在支持导出的版本中，可以把应用打包成一个 `.sepzok.json` 文件分享给别人。
+
+<details>
+<summary>无需密钥，试试三个示例</summary>
+
+### 试试语音账本
 
 在网页版首页选择「语音账本」→「打开我的账本」。直接输入文字即可试用，无需密钥或麦克风。
 
@@ -19,7 +28,7 @@
 - **[缎带裁剪题](https://sepzok.com/community/start.html)**。两卷缎带，每卷长 330 厘米。要剪出三段 165 厘米和两段 50 厘米，不能拼接，先不计损耗。为什么每卷只短 1 厘米，就要多买一卷？
 - **[四个按键，一支乐队](https://sepzok.com/promo/tap-band/play.html?lang=zh)**。在浏览器里演奏四种乐器，也可以先[看一段 22 秒的短片](https://sepzok.com/projects.html?lang=zh#tap-band)。
 
-[![四个按键，一支乐队，点击播放短片](https://sepzok.com/promo/tap-band/cover-zh.jpg)](https://sepzok.com/projects.html?lang=zh#tap-band)
+</details>
 
 ## 在本机运行网页版
 
