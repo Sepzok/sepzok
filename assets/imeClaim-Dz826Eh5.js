@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";import{t}from"./runtime-ChpTel9f.js";var n=e({buildImeKeyboardDocument:()=>r});function r(e){let n=e.entry||`index.html`;return t(e.files,n,{imeBridge:!0,imePinyinBridge:!0,capabilityBridge:!0,clipboardBridge:!0,connectionsBridge:!1,deviceBridge:!1}).srcdoc}export{n,r as t};

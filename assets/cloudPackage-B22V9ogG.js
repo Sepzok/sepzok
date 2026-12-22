@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";import{l as t}from"./runtime-y32wPTMz.js";import"./parse-DfEE8sGO.js";var n=e({officialAppOpenFileError:()=>r});function r(){return Error(t(`errors.cloud.officialAppOpenFile`))}function i(e){return e.source===`cloud`&&(e.kind===`app`||e.kind===`domain`)}async function a(e){return e}export{a as i,i as n,r,n as t};

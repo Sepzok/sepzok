@@ -1,0 +1,1 @@
+import{n as e}from"./slots-BBn7oHbd.js";import{t}from"./slotRouter-DEhe1eGA.js";async function n(n,r){let i=n===`edit`||n===`video_edit`?`edit`:n;return t(e.videoEdit,i,r,{preferredProviderId:`video-edit-media3`})}export{n as invokePocketVideoCapability};

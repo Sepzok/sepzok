@@ -1,0 +1,1 @@
+import{t as e}from"./react-DiG9puNi.js";var t=e(),n=(0,t.createContext)(!1);function r(){return(0,t.useContext)(n)}var i=(0,t.createContext)(null),a=(0,t.createContext)(null),o=!1;function s(){o=!0}function c(){let e=o;return o=!1,e}export{c as a,s as i,i as n,r as o,n as r,a as t};
