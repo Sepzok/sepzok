@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.366 · Android downloads
+
+- Download signed Android APKs for the Open Source and Experimental editions. Both can be installed on the same phone.
+- Use the Experimental edition to package a standalone app or add on-device AI. Compatible engines and models are downloaded separately.
+- The release number now follows the Android version. The app source and web ZIP are unchanged from v0.1.2. SHA256SUMS covers both APKs and the web ZIP.
+
 ## v0.1.2 · Records and attachments
 
 - Build new apps with records.js v2. Save records, drafts, settings and files under each app’s own permissions. Keep existing v1 projects working.

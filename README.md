@@ -1,24 +1,24 @@
 **English** · [简体中文](README.zh-CN.md)
 
-**[Open-source demo →](https://sepzok.github.io/) No sign-in required**
+Explore the open-source demo on GitHub Pages at **[https://sepzok.github.io/](https://sepzok.github.io/)** without signing in.
 
-GitHub Pages · [https://sepzok.github.io/](https://sepzok.github.io/)
+**Android 1.0.366** · [Open Source APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss.apk) · [Experimental APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss-x.apk) · [SHA-256](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/SHA256SUMS)
 
-[![Sepzok — Made on your phone. Made for you. Build apps that fit your routine. Add on-device AI that works offline.](.github/sepzok-en.png)](https://sepzok.github.io/)
+![Sepzok — Your apps. Your call. Build custom apps on your phone. Add on-device AI that works offline.](.github/sepzok-en.png)
 
-<a href="https://sepzok.github.io/"><img align="right" width="128" alt="Open the demo. The home screen has ready-to-use examples." src=".github/screenshots/en-demo.png"></a>
+<img align="right" width="128" alt="Ready-to-use examples on the demo home screen" src=".github/screenshots/en-demo.png">
 
 # Sepzok
 
 Build an app on the phone you’ll use it on. Describe what you need, preview the result, then change the details that make it yours. You can edit the code, too.
 
-**[Open the online demo without an account](https://sepzok.github.io/)** or tap the screenshot. Open Voice Ledger and type a few expenses without an API key. To generate or edit an app with AI, [connect your own model](#create-an-app-with-your-own-model). Your provider may charge for requests.
+In the demo, open **Voice Ledger** and type a few expenses without an API key. To generate or edit an app with AI, [connect your own model](#create-an-app-with-your-own-model). Your provider may charge for requests.
 
-The link opens `open.sepzok.com`, the [custom domain](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME) for this repository’s [GitHub Pages deployment](https://github.com/Sepzok/sepzok/tree/gh-pages).
+GitHub Pages serves the demo at `open.sepzok.com`, the [custom domain](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME) for the [gh-pages branch](https://github.com/Sepzok/sepzok/tree/gh-pages).
 
 <br clear="right">
 
-[Download](https://github.com/Sepzok/sepzok/releases/latest) · [Build from source](#build-from-source) · [Android](pocket-system/README.md#android-debug-build)
+[Web ZIP](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-web.zip) · [Build from source](#build-from-source) · [Build for Android](pocket-system/README.md#android-debug-build)
 
 ## From idea to working app
 
@@ -34,9 +34,9 @@ One cup and three bottles add up to **1,300 ml**. Undo takes off the last drink,
 
 ## Take it beyond the browser
 
-With the [extended Android build](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload), you can build a standalone APK on your phone. Friends can install your app without installing Sepzok.
+Choose **Open Source** to create and run apps on your phone. Choose **[Experimental](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload)** to also package an app as a standalone APK. Friends can install it without installing Sepzok. You can keep both editions on one phone.
 
-Your app can also use **on-device AI** for tasks such as offline speech recognition or text generation. This experimental feature needs a compatible engine and model on each device. The browser walkthrough above uses a connected model for creation.
+In the experimental edition, your app can use **on-device AI** for tasks such as offline speech recognition or text generation. First download a compatible engine and model on each device. The browser walkthrough above uses a connected model for creation.
 
 You keep the source. Supported builds can export an editable app as a single `.sepzok.json` file.
 

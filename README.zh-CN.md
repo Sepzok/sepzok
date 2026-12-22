@@ -1,24 +1,24 @@
 [English](README.md) · **简体中文**
 
-**[打开开源在线演示 →](https://sepzok.github.io/?lang=zh) 免登录，无需注册**
+在 GitHub Pages 打开 **[https://sepzok.github.io/](https://sepzok.github.io/?lang=zh)**，免登录体验随造开源版。
 
-GitHub Pages · [https://sepzok.github.io/](https://sepzok.github.io/?lang=zh)
+**Android 1.0.366** · [开源版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss.apk) · [开源实验版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss-x.apk) · [校验值](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/SHA256SUMS)
 
-[![随造 · 一部手机，做自己的应用。按你的习惯，边用边改。给应用加上离线也能用的 AI。](.github/sepzok-zh-CN.png)](https://sepzok.github.io/?lang=zh)
+![随造 · 你的应用，你说了算。一部手机，做出合你心意的应用。加上端侧 AI，离线也能用。](.github/sepzok-zh-CN.png)
 
-<a href="https://sepzok.github.io/?lang=zh"><img align="right" width="128" alt="点击进入开源演示，首页有可以直接使用的示例" src=".github/screenshots/zh-CN-demo.png"></a>
+<img align="right" width="128" alt="开源演示首页的应用示例" src=".github/screenshots/zh-CN-demo.png">
 
 # 随造社区版
 
 随造让你用一部手机做出自己想用的应用。说出需求，预览第一版，再把不顺手的地方改成你习惯的样子。你也可以直接编辑代码。
 
-**[免登录进入演示](https://sepzok.github.io/?lang=zh)**，或点右图。打开「语音账本」，用文字记几笔账，无需密钥。用 AI 生成或修改应用时，需[接入自己的模型](#用自己的模型创作)，服务商可能收费。
+在演示首页打开「语音账本」，用文字记几笔账，无需密钥。用 AI 生成或修改应用时，需[接入自己的模型](#用自己的模型创作)，服务商可能收费。
 
-链接会打开 `open.sepzok.com`，这是本仓库 [GitHub Pages](https://github.com/Sepzok/sepzok/tree/gh-pages) 绑定的[自定义域名](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME)。
+演示页面使用 `open.sepzok.com`，这是本仓库 [GitHub Pages](https://github.com/Sepzok/sepzok/tree/gh-pages) 绑定的[自定义域名](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME)。
 
 <br clear="right">
 
-[下载社区版](https://github.com/Sepzok/sepzok/releases/latest) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
+[下载网页版](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-web.zip) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
 
 ## 从一句需求到用上自己的应用
 
@@ -34,9 +34,9 @@ GitHub Pages · [https://sepzok.github.io/](https://sepzok.github.io/?lang=zh)
 
 ## 手机打包与端侧 AI
 
-使用 [Android 增强版](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload)，可以在手机上生成独立 APK。把安装包发给朋友，对方无需安装随造就能使用。
+用**开源版**就能在手机上创作和运行应用。想把应用打包发给朋友，可以用[开源实验版](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload)生成独立 APK，朋友无需安装随造就能使用。两个版本可以在同一部手机上共存。
 
-做好的应用还可以调用**端侧 AI**，离线识别语音或生成文字。这项实验功能需要在每台运行应用的设备上先安装兼容的引擎和模型。上面的网页演示在创作时使用了在线模型。
+在开源实验版里，做好的应用还可以调用**端侧 AI**，离线识别语音或生成文字。这项实验功能需要在每台运行应用的设备上先安装兼容的引擎和模型。上面的网页演示在创作时使用了在线模型。
 
 源码由你保留。支持导出的版本还可以把应用保存为单个 `.sepzok.json` 文件，方便分享和继续修改。
 
