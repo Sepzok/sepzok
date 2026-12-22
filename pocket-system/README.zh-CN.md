@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[在线试用](https://sepzok.github.io/sepzok/?lang=zh) · [下载与上手](../README.zh-CN.md) · [安全问题](../SECURITY.md) · [参与贡献](../CONTRIBUTING.md)
+[GitHub Pages 开源在线演示 · 免登录](https://sepzok.github.io/?lang=zh) · [下载与上手](../README.zh-CN.md) · [安全问题](../SECURITY.md) · [参与贡献](../CONTRIBUTING.md)
 
 克隆完整仓库，使用 Node.js 22，在 `pocket-system/` 目录下执行以下命令。仓库内的渠道清单通过 `sepzok-plugins/` 的 Git 目录树标识锁定插件版本。单独检出的外部插件仓库仍使用提交标识。
 

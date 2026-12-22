@@ -1,16 +1,44 @@
 [English](README.md) · **简体中文**
 
-[![随造 · 用自然语言制作轻应用。接入自己的 AI 模型，在本机预览、编辑和运行。](.github/sepzok-zh-CN.png)](https://sepzok.github.io/sepzok/?lang=zh)
+**[打开开源在线演示 →](https://sepzok.github.io/?lang=zh) 免登录，无需注册**
 
-**[在线试用](https://sepzok.github.io/sepzok/?lang=zh)** · [下载社区版](https://github.com/Sepzok/sepzok/releases/latest) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
+GitHub Pages · [https://sepzok.github.io/](https://sepzok.github.io/?lang=zh)
+
+[![随造 · 一部手机，做自己的应用。按你的习惯，边用边改。给应用加上离线也能用的 AI。](.github/sepzok-zh-CN.png)](https://sepzok.github.io/?lang=zh)
+
+<a href="https://sepzok.github.io/?lang=zh"><img align="right" width="128" alt="点击进入开源演示，首页有可以直接使用的示例" src=".github/screenshots/zh-CN-demo.png"></a>
 
 # 随造社区版
 
-随造是一款开源的轻应用创作工具。说出需求，试用生成的应用，再通过对话调整细节，也可以直接编辑代码。
+随造让你用一部手机做出自己想用的应用。说出需求，预览第一版，再把不顺手的地方改成你习惯的样子。你也可以直接编辑代码。
 
-- **自选模型**。接入兼容 OpenAI 接口、支持工具调用的模型。
-- **本机运行**。在沙箱里预览每次修改。每个应用的记录和附件独立保存。
-- **保留源码**。随时查看生成的文件。在支持导出的版本中，可以把应用打包成一个 `.sepzok.json` 文件分享给别人。
+**[免登录进入演示](https://sepzok.github.io/?lang=zh)**，或点右图。打开「语音账本」，用文字记几笔账，无需密钥。用 AI 生成或修改应用时，需[接入自己的模型](#用自己的模型创作)，服务商可能收费。
+
+链接会打开 `open.sepzok.com`，这是本仓库 [GitHub Pages](https://github.com/Sepzok/sepzok/tree/gh-pages) 绑定的[自定义域名](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME)。
+
+<br clear="right">
+
+[下载社区版](https://github.com/Sepzok/sepzok/releases/latest) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
+
+## 从一句需求到用上自己的应用
+
+下面四张图来自开源演示的手机网页，记录了同一个应用从创作到运行的过程。点图可以放大。
+
+| 第一步 · 说出需求 | 第二步 · 预览 |
+| :---: | :---: |
+| [<img src=".github/screenshots/zh-CN-create.png" width="237" alt="做一个徒步喝水计数器，目标是两升">](.github/screenshots/zh-CN-create.png) | [<img src=".github/screenshots/zh-CN-preview.png" width="237" alt="第一版有每杯 250 毫升和撤销两个按钮">](.github/screenshots/zh-CN-preview.png) |
+| **第三步 · 对话修改** | **第四步 · 运行** |
+| [<img src=".github/screenshots/zh-CN-edit.png" width="237" alt="请随造在杯子旁加一个 350 毫升的水壶按钮">](.github/screenshots/zh-CN-edit.png) | [<img src=".github/screenshots/zh-CN-run.png" width="237" alt="运行第二版，两种容量都能选，已喝 1300 毫升">](.github/screenshots/zh-CN-run.png) |
+
+一杯加三壶，一共 **1300 毫升**。点「撤销」，减掉的就是最后一次喝的量。这个计数器只记一次徒步，每次打开从零开始。
+
+## 手机打包与端侧 AI
+
+使用 [Android 增强版](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload)，可以在手机上生成独立 APK。把安装包发给朋友，对方无需安装随造就能使用。
+
+做好的应用还可以调用**端侧 AI**，离线识别语音或生成文字。这项实验功能需要在每台运行应用的设备上先安装兼容的引擎和模型。上面的网页演示在创作时使用了在线模型。
+
+源码由你保留。支持导出的版本还可以把应用保存为单个 `.sepzok.json` 文件，方便分享和继续修改。
 
 <details>
 <summary>无需密钥，试试三个示例</summary>

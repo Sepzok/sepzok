@@ -1,16 +1,44 @@
 **English** · [简体中文](README.zh-CN.md)
 
-[![Sepzok — Build apps in plain language with your own AI model. Preview, edit and run them locally.](.github/sepzok-en.png)](https://sepzok.github.io/sepzok/?lang=en)
+**[Open-source demo →](https://sepzok.github.io/) No sign-in required**
 
-**[Try Sepzok online](https://sepzok.github.io/sepzok/?lang=en)** · [Download](https://github.com/Sepzok/sepzok/releases/latest) · [Build from source](#build-from-source) · [Android](pocket-system/README.md#android-debug-build)
+GitHub Pages · [https://sepzok.github.io/](https://sepzok.github.io/)
+
+[![Sepzok — Made on your phone. Made for you. Build apps that fit your routine. Add on-device AI that works offline.](.github/sepzok-en.png)](https://sepzok.github.io/)
+
+<a href="https://sepzok.github.io/"><img align="right" width="128" alt="Open the demo. The home screen has ready-to-use examples." src=".github/screenshots/en-demo.png"></a>
 
 # Sepzok
 
-Sepzok is an open-source studio for building small web apps. Describe what you want, try the result and keep refining it in chat or in the code.
+Build an app on the phone you’ll use it on. Describe what you need, preview the result, then change the details that make it yours. You can edit the code, too.
 
-- **Choose your model.** Connect an OpenAI-compatible provider that supports tool calling.
-- **Run apps on your device.** Preview changes in a sandbox and keep each app’s records and attachments separate.
-- **Keep the source.** Inspect the generated files and share an app as a single `.sepzok.json` package on supported builds.
+**[Open the online demo without an account](https://sepzok.github.io/)** or tap the screenshot. Open Voice Ledger and type a few expenses without an API key. To generate or edit an app with AI, [connect your own model](#create-an-app-with-your-own-model). Your provider may charge for requests.
+
+The link opens `open.sepzok.com`, the [custom domain](https://github.com/Sepzok/sepzok/blob/gh-pages/CNAME) for this repository’s [GitHub Pages deployment](https://github.com/Sepzok/sepzok/tree/gh-pages).
+
+<br clear="right">
+
+[Download](https://github.com/Sepzok/sepzok/releases/latest) · [Build from source](#build-from-source) · [Android](pocket-system/README.md#android-debug-build)
+
+## From idea to working app
+
+These screenshots show one app in the mobile web demo. Tap any image to enlarge it.
+
+| 1. Describe | 2. Preview |
+| :---: | :---: |
+| [<img src=".github/screenshots/en-create.png" width="237" alt="Request a water tracker for a hike with a 2 L goal">](.github/screenshots/en-create.png) | [<img src=".github/screenshots/en-preview.png" width="237" alt="Preview the first version with a 250 ml button and Undo">](.github/screenshots/en-preview.png) |
+| **3. Edit in chat** | **4. Run** |
+| [<img src=".github/screenshots/en-edit.png" width="237" alt="Ask for a 350 ml bottle button alongside the cup">](.github/screenshots/en-edit.png) | [<img src=".github/screenshots/en-run.png" width="237" alt="The updated app shows both sizes and a total of 1,300 ml">](.github/screenshots/en-run.png) |
+
+One cup and three bottles add up to **1,300 ml**. Undo takes off the last drink, whichever size you chose. This one-hike counter starts at zero each time you open it.
+
+## Take it beyond the browser
+
+With the [extended Android build](pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload), you can build a standalone APK on your phone. Friends can install your app without installing Sepzok.
+
+Your app can also use **on-device AI** for tasks such as offline speech recognition or text generation. This experimental feature needs a compatible engine and model on each device. The browser walkthrough above uses a connected model for creation.
+
+You keep the source. Supported builds can export an editable app as a single `.sepzok.json` file.
 
 <details>
 <summary>Try three examples without an API key</summary>

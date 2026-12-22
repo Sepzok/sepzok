@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Try Sepzok](https://sepzok.github.io/sepzok/?lang=en) · [Setup and web download](../README.md) · [Security](../SECURITY.md) · [Contributing](../CONTRIBUTING.md)
+[Open-source demo on GitHub Pages · No sign-in](https://sepzok.github.io/) · [Setup and web download](../README.md) · [Security](../SECURITY.md) · [Contributing](../CONTRIBUTING.md)
 
 Run the commands below in `pocket-system/` after cloning the complete repository. Use Node.js 22. The sibling channel lock refers to the Git tree of `sepzok-plugins/`. For separate external repositories, the lock continues to use their commit IDs.
 
