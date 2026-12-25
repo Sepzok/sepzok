@@ -1,0 +1,130 @@
+name: Public release smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: public-smoke
+  cancel-in-progress: true
+jobs:
+  web:
+    if: github.repository == 'Sepzok/sepzok' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build community web app and check browser startup
+        working-directory: pocket-system
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build:oss-x
+          cd e2e
+          npm ci
+          npx --no-install playwright install --with-deps chromium firefox webkit
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory ../dist &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4173/ >/dev/null
+          node --input-type=module <<'JS'
+          import {chromium, firefox, webkit} from 'playwright'
+          import assert from 'node:assert/strict'
+          for (const engine of [chromium, firefox, webkit]) {
+            const browser = await engine.launch()
+            try {
+              const page = await browser.newPage({locale:'en-US'})
+              await page.goto('http://127.0.0.1:4173/')
+              await page.locator('#root button:visible').first().waitFor()
+              await page.reload()
+              await page.locator('#root button:visible').first().waitFor()
+              for (const host of ['sepzok.com','en.sepzok.com']) {
+                const response = await page.goto('https://' + host + '/download/index.html')
+                assert(response.ok())
+                assert.match(await page.locator('#windows-download').getAttribute('href'), /^https:\/\/sepzok\.com\/desktop\/windows\/[a-f0-9]{12}\/Sepzok-Windows-x64-Setup\.exe$/)
+              }
+              console.log('PASS', engine.name())
+            } finally { await browser.close() }
+          }
+          JS
+  windows:
+    if: github.repository == 'Sepzok/sepzok' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify pinned public installer, accessible home, restart and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sha = 'bc4c8e1df9e109b512064f4a9f82e557a4d3a1f5b8c1102fdc64a3cb530bced5'
+          $url = "https://sepzok.com/desktop/windows/$($sha.Substring(0,12))/Sepzok-Windows-x64-Setup.exe"
+          $page = Invoke-WebRequest 'https://sepzok.com/download/index.html'
+          if (!$page.Content.Contains('href="' + $url + '"')) { throw 'Review and update installer pin' }
+          Invoke-WebRequest $url -OutFile setup.exe
+          if ((Get-FileHash setup.exe).Hash -ne $sha) { throw 'Installer hash mismatch' }
+          $dir = "$env:LOCALAPPDATA\Programs\SepzokWindows"
+          if ((Start-Process .\setup.exe /S -Wait -PassThru).ExitCode -ne 0) { throw 'Install failed' }
+          Add-Type -AssemblyName UIAutomationClient
+          foreach ($attempt in 1,2) {
+            $app = Start-Process "$dir\Sepzok.exe" -PassThru
+            $ready = $false
+            foreach ($tick in 1..30) {
+              Start-Sleep 1
+              $app.Refresh()
+              if ($app.HasExited) { throw 'Early exit' }
+              if (!$app.MainWindowHandle) { continue }
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+              $names = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }
+              if ($names -contains 'My apps' -or $names -contains '我的应用') { $ready = $true; break }
+            }
+            if (!$ready -or !$app.CloseMainWindow() -or !$app.WaitForExit(15000) -or $app.ExitCode -ne 0) { throw "Startup or exit failed on $attempt" }
+          }
+          if ((Start-Process "$dir\Uninstall.exe" /S -Wait -PassThru).ExitCode -ne 0 -or (Test-Path "$dir\Sepzok.exe")) { throw 'Uninstall failed' }
+  android:
+    if: github.repository == 'Sepzok/sepzok' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Install and reopen both published editions on Android 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=$(curl -fsSL https://api.github.com/repos/Sepzok/sepzok/releases/latest | jq -er '.tag_name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$"))')
+          for file in SHA256SUMS sepzok-android-oss.apk sepzok-android-oss-x.apk; do
+            curl -fsSL --retry 2 "https://github.com/Sepzok/sepzok/releases/download/$base/$file" -o "$file"
+          done
+          for apk in sepzok-android-oss.apk sepzok-android-oss-x.apk; do
+            expected=$(awk -v name="$apk" '$2 == name {print $1}' SHA256SUMS)
+            [[ $expected =~ ^[a-f0-9]{64}$ ]]
+            printf '%s  %s\n' "$expected" "$apk" | sha256sum -c -
+          done
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          image='system-images;android-35;google_apis;x86_64'
+          sdkmanager emulator platform-tools "$image"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          if ! command -v setfacl >/dev/null; then sudo apt-get update && sudo apt-get install -y acl; fi
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          emulator -avd smoke -no-window -no-audio -no-snapshot -gpu swiftshader_indirect >emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 300 bash -c 'adb wait-for-device; until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          for apk in sepzok-android-oss.apk sepzok-android-oss-x.apk; do
+            id=$(apkanalyzer manifest application-id "$apk")
+            adb install "$apk"
+            for pass in 1 2; do
+              adb shell am force-stop "$id"
+              adb shell monkey -p "$id" -c android.intent.category.LAUNCHER 1
+              sleep 8
+              adb shell pidof "$id"
+              adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | grep -F "$id/"
+            done
+            adb uninstall "$id"
+          done
