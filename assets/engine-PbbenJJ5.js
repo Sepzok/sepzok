@@ -1,0 +1,1 @@
+import"./aiProviders-COHfbV5K.js";var e=`ocr-engine-ondevice`,t=27867924,n=`https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.20.0/onnxruntime-android-1.20.0.aar`;function r(e=t){return Math.max(1,Math.round(e/1048576))}function i(t){return t===e}export{i as a,r as i,e as n,n as r,t};

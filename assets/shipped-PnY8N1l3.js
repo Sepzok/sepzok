@@ -1,0 +1,1 @@
+import{S as e}from"./runtime-DIFY18xI.js";var t=`当前安装包未包含联网搜索`;function n(){return e(`web.search`)}export{n,t};

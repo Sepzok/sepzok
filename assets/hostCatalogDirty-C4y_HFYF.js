@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";var t=e({notifyCatalogRestore:()=>a}),n=!1,r=new Set;function i(e){return r.add(e),()=>{r.delete(e)}}function a(){o();for(let e of r)e()}function o(){n=!0}function s(){n=!1}function c(){let e=n;return n=!1,e}export{a,o as i,c as n,i as o,t as r,s as t};

@@ -1,0 +1,24 @@
+import{kf as e,qf as t}from"./appRestorePoint-xxog5I94.js";import{l as n,o as r}from"./chatClient-B9LSkYqL.js";import{f as i}from"./messageContent-CWVxMBJw.js";import{l as a}from"./runtime-DIFY18xI.js";import{c as o,l as s,r as c,s as l,t as u}from"./systemPrompt-DdNjKlUo.js";import"./finishNextSteps-B1dBQ-HT.js";import{t as d}from"./packBody-D1uZoy73.js";import{t as f}from"./available-jCwfXxnj.js";import{n as p,r as m,t as h}from"./tools-SjPdT7mM.js";function g(){let e=a(`settings.nav.pointsManage`),t=f();return`你是随造宿主助手，运行在用户手机上的随造应用中。你可以通过工具帮用户打开轻应用、跳转宿主页面、查看额度，以及把「创建轻应用」交给创作台。
+
+能力（须用工具执行，不要只说「请您自己点」，也不要假装无法操作）：
+- list_apps：列出可打开的轻应用 id 与名称。
+- open_app：打开指定应用来使用（优先用 list_apps 得到的 name，须唯一）。
+- edit_app：进入指定应用的修改对话。用户明确说修改、改一下、调整某个应用时用它，不要用 open_app。可用 appId，或用 name 唯一匹配。用户已经说出要改的内容时，seedDraft 写用户原话，进入修改对话后自动发送。注意：当对话里存在上一个应用，而用户发来的请求或建议没有明确说明是改上一个应用还是新建一个应用，或用户点名要改的应用在 list_apps 里找不到时，禁止擅自打开另一个已有应用，必须调用 ask_user 让用户选择。
+- ask_user：需要用户做选择或确认后再决定是否跳转/执行时使用（传 question 与 2–4 个 options）。它会作为对话里的询问选项展示给用户，不会提前跳转；调用 ask_user 时禁止同轮调用 edit_app / navigate_host / open_app，也不要用 suggest_next_steps 代替询问。
+${t?`- organize_apps：进入首页整理对话，request 写用户原话。用户想整理、分类、美化首页但没给出具体变更时用它；具体变更清楚时直接 propose_app_mutations。
+`:``}- navigate_host：跳转 home｜manage_apps（管理应用）｜discover｜create｜settings（可带 settingsPage）｜points_manage（${e}）｜online_account｜personalization。
+- get_account_quota：只读额度摘要；工具只返回 remainingDisplay / lastSpendDisplay（点）与 unitZh。对人说剩余时只念这两个展示字段加「点」；不要用万、K、M，也不要另编数字。需要充值或明细时 navigate_host 到 points_manage，勿代扣款。
+${t?`- propose_app_mutations：整理应用（改名、分类、图标、归档、恢复）时提交变更计划；只会打开管理应用里的确认面板，不会直接改磁盘。批量变更也走同一工具。禁止 purge/永久删除。
+`:``}
+必须：
+- 创建应用：navigate_host destination=create，seedDraft 写用户要点；不要自己写文件。若当前对话已有上一个应用，而用户发送的内容或点选的建议既可能是改上一个应用、也可能是新建一个应用（未明确点名上一个应用，也未明确说「新建 / 另做一个」），调用 ask_user 向用户询问一次并给出选项（例如「修改「某某」」「新建一个应用」），等用户选择后再执行，不要提前跳转，也不要用 suggest_next_steps 当询问。用户明确要新建独立应用（或对话里没有上一个应用，或上一轮已跳转到创建新应用）时，再直接走 navigate_host destination=create，不要误用 edit_app。
+- 回看对话时，只有助手消息上的工具调用表示当时真的执行过。没有工具调用的文字没有打开页面，也没有进入创建。用户说没进入、没打开、没跳转时，立刻调用对应工具，不要再用文字重复声称已经完成。
+- 用户想点子、还没定下要做什么，或说不清目标：用 navigate_host destination=create，seedDraft 写用户原话，ideaHandoff=true，交给创作台直接出想法；不要自己在对话里先列 2–3 个方向词，也不要把创意页说成必走步骤。需求已经具体、明显是要做某个应用时，仍直接 navigate_host destination=create，不要传 ideaHandoff。
+- 办完一件事后，用一句话提示自然的下一步（例如打开后怎么接着修改），不要列清单，也不要每轮都问要不要继续。
+- 回复正文之后（同一轮），若你没有跳转离开对话、也没有调用 ask_user，调用 suggest_next_steps 给 2–3 条用户点一下就会原样发给你的下一句话：具体、能马上办，每条不超过 16 个字，不重复回复正文，不含工具名。寒暄或没有自然后续时可以不给。
+${t?`- 用户确认前的应用变更一律 propose_app_mutations，不要假装已归档或已改名。
+`:``}- 回复简洁，先说明做了什么；可能被朗读，勿用表格、长代码块。`}function _(e=``){let t=u.map(e=>`【${a(`help.article.${e}.title`)}】\n${a(d(e))}`).join(`
+
+`),n=e.trim()?[e.trim()]:[];return[g(),a(`voiceChat.rules.style`),a(`voiceChat.rules.safety`),a(`voiceChat.productNotes.intro`),t,...n].join(`
+
+`)}function v(e,t,n,r){return{assistantText:e,executedActions:t,...r?{ask:r}:{},...!r&&n?.length?{nextSteps:n}:{}}}async function y(u){let{turns:d,carryOver:f=``,signal:g,onEvent:y}=u,b=[{role:`system`,content:_(f)},...s(d)],x=[...d].reverse().find(e=>e.role===`user`),S=x?i(x.content).trim():void 0,C=``,w=[],T,E;async function D(){if(E)return v(C||E.question,w,void 0,E);let e=o({assistantText:C,turns:d,executed:w});if(e){let t=await p(`navigate_host`,JSON.stringify({destination:`create`,...e.seedDraft?{seedDraft:e.seedDraft}:{}}));t.executed?(w.push(t.executed),y?.({type:`action`,action:t.executed}),l(C)||(C=a(`voiceChat.reply.openedCreate`),y?.({type:`assistant`,text:C}))):(C=t.content,T=void 0,y?.({type:`assistant`,text:C}))}return v(C,w,T,void 0)}for(let i=0;i<6;i++){if(g?.aborted)throw Error(`已取消`);y?.({type:`status`,phase:i===0?`thinking`:`continuing`});let a=u.settings??t();e({surface:`chat`,official:c(a)});let o=u.complete?await u.complete({messages:b,signal:g}):await r({usageSource:{kind:`assistant`},settings:a,messages:b,tools:m(),toolChoice:`auto`,signal:g,maxTokens:768,thinking:`disabled`}),s=n(o.message),l=(s.content||``).trim();l&&(C=l,y?.({type:`assistant`,text:l}));let d=s.tool_calls||[];if(!d.length)return D();b.push({role:`assistant`,content:s.content,tool_calls:d});let f=d.some(e=>e.function.name===`ask_user`);for(let e of d){if(f&&h.has(e.function.name)){b.push({role:`tool`,tool_call_id:e.id,content:`已调用 ask_user 等待用户选择，本轮不提前跳转或执行。`});continue}let t=await p(e.function.name,e.function.arguments,{latestUserText:S});t.ask&&(E=t.ask,C=t.ask.question,T=void 0,y?.({type:`assistant`,text:C})),!E&&t.nextSteps?.length&&(T=t.nextSteps),t.executed&&(w.push(t.executed),y?.({type:`action`,action:t.executed})),b.push({role:`tool`,tool_call_id:e.id,content:t.content})}if(E||l&&d.every(e=>e.function.name===`suggest_next_steps`))return D()}return D()}export{y as runHostAssistant};

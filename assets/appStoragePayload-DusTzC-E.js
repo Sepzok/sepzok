@@ -1,0 +1,1 @@
+import{l as e}from"./runtime-DIFY18xI.js";var t=/data:[^;,\s]{1,120};base64,[A-Za-z0-9+/]{8,}/i;function n(e){return t.test(String(e??``))}function r(t){if(n(t))throw Error(e(`errors.storage.fileInAppStorage`))}function i(e){if(e)for(let t of Object.values(e))typeof t==`string`&&r(t)}export{r as n,i as t};

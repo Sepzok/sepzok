@@ -1,0 +1,1 @@
+import{d as e,f as t}from"./taxonomyCore-CwBdgFBR.js";function n(n){if(!t(n.categoryId)&&!t(n.topicId))return null;let r=n.categoryCustom.trim(),i=n.topicCustom.trim();return!r&&!i?null:{categoryTitle:r||i,topicTitle:i||r,categoryId:n.categoryId&&e(n.categoryId)?n.categoryId:void 0}}export{n as t};

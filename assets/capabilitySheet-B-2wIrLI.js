@@ -1,0 +1,1 @@
+import"./appRestorePoint-xxog5I94.js";import{a as e}from"./hostStorage-KKr4wtvj.js";var t=`sepzok.capabilitySheet.dismissed`,n=null;function r(e){n=e}function i(){e(t,`1`)}function a(e=`asr`){n?.(!0,e)}function o(){i(),n?.(!1,`asr`)}export{o as n,a as r,r as t};

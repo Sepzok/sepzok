@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}function n(t,n=`presend`){return new Promise(r=>{e?e({draft:t,source:n,resolve:r}):r({saved:!1,reason:`no_ui`})})}export{t as n,n as t};

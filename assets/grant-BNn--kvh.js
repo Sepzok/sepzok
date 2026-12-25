@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./hostStorage-KKr4wtvj.js";var n=`sepzok.draw.granted`;function r(){try{return t(n)===`1`}catch{return!1}}function i(){e(n,`1`)}function a(){if(!r())throw Error(`未授权画素材。请先打开「画素材」并完成一次授权。`)}export{i as n,r,a as t};

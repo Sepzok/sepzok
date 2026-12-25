@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./hostStorage-KKr4wtvj.js";var n=`sepzok.cloud.deviceId`;function r(){let e=new Uint8Array(16);return crypto.getRandomValues(e),[...e].map(e=>e.toString(16).padStart(2,`0`)).join(``)}function i(){try{let i=t(n);if(i&&i.length>=8)return i;let a=r();return e(n,a),a}catch{return r()}}export{i as t};

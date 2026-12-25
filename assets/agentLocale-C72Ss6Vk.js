@@ -1,0 +1,1 @@
+import{i as e}from"./runtime-DIFY18xI.js";function t(t=e()){return t===`en`?`en`:`zh-CN`}function n(n=e()){return t(n)===`en`}export{n,t};
