@@ -2,7 +2,7 @@
 
 Explore the open-source demo on GitHub Pages at **[https://sepzok.github.io/](https://sepzok.github.io/)** without signing in.
 
-**Android 1.0.375** · [Open Source APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-android-oss.apk) · [Experimental APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-android-oss-x.apk) · [SHA-256](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/SHA256SUMS)
+**Android 1.0.366** · [Open Source APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss.apk) · [Experimental APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss-x.apk) · [SHA-256](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/SHA256SUMS)
 
 ![Sepzok — Your apps. Your call. Build custom apps on your phone. Add on-device AI that works offline.](.github/sepzok-en.png)
 
@@ -18,7 +18,7 @@ GitHub Pages serves the demo at `open.sepzok.com`, the [custom domain](https://g
 
 <br clear="right">
 
-[Web ZIP](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-web.zip) · [Build from source](#build-from-source) · [Build for Android](pocket-system/README.md#android-debug-build)
+[Web ZIP](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-web.zip) · [Build from source](#build-from-source) · [Build for Android](pocket-system/README.md#android-debug-build)
 
 ## From idea to working app
 
