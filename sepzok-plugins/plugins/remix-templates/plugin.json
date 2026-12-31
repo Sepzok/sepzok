@@ -1,0 +1,18 @@
+{
+  "id": "remix-templates",
+  "apiVersion": "1",
+  "distribution": "open",
+  "status": "active",
+  "delivery": "compiled",
+  "storeSafe": true,
+  "license": "MIT",
+  "provides": [],
+  "guards": ["guards/channel.mjs"],
+  "channelRegistrars": [
+    {
+      "module": "./web/register.ts",
+      "export": "registerRemixTemplates",
+      "order": 90
+    }
+  ]
+}

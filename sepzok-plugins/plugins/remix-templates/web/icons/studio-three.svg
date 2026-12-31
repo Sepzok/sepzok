@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <mask id="three-page">
+    <rect width="32" height="32" fill="white"/>
+    <g stroke="black" fill="none" stroke-width="2">
+      <path d="M11 4v3m10-3v3" stroke-width="4"/>
+      <path d="m9 12 1.55 1.55 3-3.3M16.7 12h6M16.7 17.7h6M16.7 23.4h3.7"/>
+      <path d="M11 17.7h.05M11 23.4h.05" stroke-width="2.95"/>
+    </g>
+  </mask>
+  <rect x="5" y="5" width="22" height="23" rx="3.7" fill="currentColor" mask="url(#three-page)"/>
+  <path stroke="currentColor" stroke-width="2.2" d="M11 3.5V7m10-3.5V7"/>
+</svg>

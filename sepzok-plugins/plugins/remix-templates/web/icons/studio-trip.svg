@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" aria-hidden="true" fill="currentColor">
+  <g transform="rotate(-13 16 16)">
+    <path d="M10 10V5q0-1 1-1h7q1 0 1 1v5M8 24v2.5m13-2.5v2.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path fill-rule="evenodd" d="
+      M6.1 8.4h17.3A3.6 3.6 0 0 1 27 12v9.8a3.6 3.6 0 0 1-3.6 3.6H6.1a3.6 3.6 0 0 1-3.6-3.6V12a3.6 3.6 0 0 1 3.6-3.6Z
+      M4.2 12.4h21.1v1.9l-1 .4q-.4 4-4.5 4-4 0-4.4-4.3h-1.3q-.4 4.3-4.4 4.3-4.1 0-4.5-4l-1-.4Z
+      M19 13.8h2.3l-2.6 3.4q-1-.3-1.6-1.1Z
+      M11 21.4a.95 .95 0 0 1 1.2-1.45q2.6 2.25 5.4-.55a.95 .95 0 0 1 1.4 1.3q-4.1 4.4-8 .7Z"/>
+  </g>
+  <path d="M26.5 1.5Q27.5 5.7 31.7 6.8 27.5 7.8 26.5 12 25.5 7.8 21.3 6.8 25.5 5.7 26.5 1.5Z"/>
+</svg>
