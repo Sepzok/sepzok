@@ -1,0 +1,1 @@
+import{l as e}from"./appObjectStore-C71gcyIG.js";function t(){throw e(`store_capability_denied`,`此应用当前没有这项数据权限`)}export{t};

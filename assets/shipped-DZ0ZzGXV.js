@@ -1,0 +1,1 @@
+import{T as e}from"./runtime-CJfo_g41.js";var t=`当前安装包未包含联网搜索`;function n(){return e(`web.search`)}export{n,t};

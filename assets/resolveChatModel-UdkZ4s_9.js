@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";import{l as t}from"./catalog-BrUKS9PX.js";var n=e({resolveOnDeviceChatModelId:()=>r});function r(e){let n=e.loadedModelId?.trim()||``;if(n&&!t(n))return n;let r=e.activeModelId.trim();return r&&!t(r)&&e.installedModelIds.includes(r)?r:``}export{r as n,n as t};

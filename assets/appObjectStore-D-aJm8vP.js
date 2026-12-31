@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";import{o as t,r as n}from"./appObjectStore-C71gcyIG.js";var r=e({parseDbSchemaManifest:()=>n,requireDbSchema:()=>t});export{r as t};

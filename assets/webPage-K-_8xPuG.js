@@ -1,0 +1,1 @@
+import{f as e}from"./api-client-Dbs9bQgD.js";import"./webPage-jb2lFaK9.js";async function t(t){return e(`web_search`,`/v1/web-page`,{method:`POST`,body:JSON.stringify({url:t})})}export{t as fetchSharedPage};

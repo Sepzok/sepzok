@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BWaJ3C7D.js";import{o as t,r as n}from"./vfs-DJzmH692.js";var r=e({readText:()=>n,writeText:()=>t});export{r as t};
