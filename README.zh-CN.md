@@ -2,7 +2,7 @@
 
 在 GitHub Pages 打开 **[https://sepzok.github.io/](https://sepzok.github.io/?lang=zh)**，免登录体验随造开源版。
 
-**Android 1.0.366** · [开源版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss.apk) · [开源实验版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-android-oss-x.apk) · [校验值](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/SHA256SUMS)
+**Android 1.0.375** · [开源版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-android-oss.apk) · [开源实验版 APK](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-android-oss-x.apk) · [校验值](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/SHA256SUMS)
 
 ![随造 · 你的应用，你说了算。一部手机，做出合你心意的应用。加上端侧 AI，离线也能用。](.github/sepzok-zh-CN.png)
 
@@ -18,7 +18,7 @@
 
 <br clear="right">
 
-[下载网页版](https://github.com/Sepzok/sepzok/releases/download/v1.0.366/sepzok-web.zip) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
+[下载网页版](https://github.com/Sepzok/sepzok/releases/download/v1.0.375/sepzok-web.zip) · [从源码构建](#从源码构建) · [构建 Android 版](pocket-system/README.zh-CN.md#构建-android-调试版)
 
 ## 从一句需求到用上自己的应用
 
