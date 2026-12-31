@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BWaJ3C7D.js";import{eu as t}from"./index-8XBdCgCd.js";import{vf as n,yp as r}from"./index-DTE8Vpeo.js";async function i(e){return r(`web_search`,`/v1/web-page`,{method:`POST`,body:JSON.stringify({url:e})})}function a(){return(a=e((()=>{n(),t()})))()}a();export{i as fetchSharedPage};

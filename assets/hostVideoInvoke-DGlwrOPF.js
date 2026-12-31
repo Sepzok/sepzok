@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BWaJ3C7D.js";import{Bx as t,Es as n,Ts as r,zx as i}from"./index-DTE8Vpeo.js";async function a(e,t){let r=e===`edit`||e===`video_edit`?`edit`:e;return n(i.videoEdit,r,t,{preferredProviderId:`video-edit-media3`})}function o(){return(o=e((()=>{t(),r()})))()}o();export{a as invokePocketVideoCapability};
