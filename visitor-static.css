@@ -1,0 +1,26 @@
+html:has(#public-home),body:has(#public-home),#root:has(#public-home){overflow:auto!important;height:auto!important;max-height:none!important;background:#edf5ff}
+#public-home{box-sizing:border-box;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:normal;color:#172e53;text-align:left;margin:auto;padding:16px clamp(16px,2.4vw,40px) 32px;max-height:100vh;overflow:auto;min-height:100vh;background:linear-gradient(130deg,#e4f2fa,#d4e5fc 60%,#edeff6)}
+#public-home header{display:flex;align-items:center;gap:8px;height:44px;margin-bottom:22px}
+#public-home header b{font-size:21px;margin-right:auto}
+#public-home h1{font-size:clamp(38px,4vw,64px);line-height:1.14;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+#public-home h2{font-size:19px;line-height:1.4;margin:0 0 8px}
+#public-home p{margin:0;color:#425e84}
+#public-home .public-intro>p{font-size:clamp(16px,1.35vw,22px);max-width:33em}
+#public-home .public-layout{display:grid;gap:18px;grid-template-columns:clamp(324px, min(31vw,46vh),398px) minmax(0,1fr)}
+#public-home .public-layout>div,#public-home aside{box-sizing:border-box;background:#ffffffb5;border:1px solid #fff;border-radius:22px;box-shadow:0 10px 32px #28446e15;padding:24px}
+#public-home .public-layout>.public-intro{padding:clamp(24px,3.6vw,56px);grid-area:1/2;background:linear-gradient(140deg,#f9fbff,#e3efff)}
+#public-home .public-features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px;padding-top:32px;border-top:1px solid #99b7da66}
+#public-home .public-features p{font-size:15px}
+#public-home a{color:#1657ae;display:inline-block;padding:8px 0;font-weight:550}
+#public-home nav{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;padding-top:16px;border-top:1px solid #99b7da66}
+#public-home ul{margin:18px 0 0;padding:0;list-style:none}
+#public-home li{margin-bottom:14px;color:#425e84}
+@media(max-width:959px){#public-home .public-layout,#public-home .public-features{grid-template-columns:1fr;gap:16px}#public-home .public-layout>.public-intro{grid-area:auto}#public-home .public-features{margin-top:24px;padding-top:22px}#public-home h1{font-size:clamp(26px,7vw,40px);margin-bottom:14px}#public-home h2{font-size:16px;margin-bottom:4px}#public-home header{margin-bottom:12px}}
+
+#public-home .public-features .ai-note{grid-column:1/-1;font-size:14px}
+#public-home .public-action{margin-top:18px;display:inline-block;padding:11px 19px;border-radius:12px;background:#1e5ed8;color:white}
+#public-home footer{margin:16px auto 0;max-width:62em;font-size:12px;text-align:center;color:#526482}
+#public-home .site-owner{display:flex;justify-content:center;flex-wrap:wrap;column-gap:12px}
+#public-home .site-owner a{font-size:12px;white-space:nowrap;color:inherit;padding:5px 0}
+
+html[data-wechat] #public-home{display:none}

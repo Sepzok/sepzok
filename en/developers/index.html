@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build an app on your phone. Run AI on it, too. | Sepzok Community Edition</title>
+<meta name="description" content="Sepzok Community Edition lets you build, test, package and install your app on one Android phone. Your app can use on-device speech and language models for dictation, narration and summaries."><link rel="canonical" href="https://en.sepzok.com/en/developers/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sepzok.com/developers/index.html"><link rel="alternate" hreflang="en" href="https://en.sepzok.com/en/developers/index.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Build an app on your phone. Run AI on it, too."><meta property="og:description" content="Sepzok Community Edition lets you build, test, package and install your app on one Android phone. Your app can use on-device speech and language models for dictation, narration and summaries."><meta property="og:url" content="https://en.sepzok.com/en/developers/index.html">
+<link rel="icon" href="/icons/icon-192.png"><link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build an app on your phone. Run AI on it, too.", "headline": "Build an app on your phone. Run AI on it, too.", "description": "Sepzok Community Edition lets you build, test, package and install your app on one Android phone. Your app can use on-device speech and language models for dictation, narration and summaries.", "url": "https://en.sepzok.com/en/developers/index.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Sepzok"}}</script>
+<script defer src="/visit.js?v=20261112a"></script></head><body>
+<header><a class="brand" href="/en/index.html"><img alt="" src="/icons/icon-192.png">Sepzok</a><a href="/developers/index.html">中文</a><a href="https://open.sepzok.com/?lang=en">Open source</a></header>
+<main><article>
+<div class="intro"><span class="tag">Developer notes　/　MIT</span>
+<h1>Build an app on your phone. Run AI on it, too.</h1>
+<p>Sepzok Community Edition is an open-source app builder. AI can write the first version of your app. It can also be a feature of the finished app, turning speech into notes, summarizing them and reading them back.</p></div>
+<div class="columns">
+<div class="copy">
+<section><h2>From your first request to an installed app</h2>
+<p>Set up your own API key (BYOK) in the extended Android build of Sepzok Community Edition. You can build, test, revise, package and install the app on the same phone.</p>
+<blockquote>Make a camping checklist. Remember what I’ve packed. For the next trip, let me clear all the checkmarks without deleting any items.</blockquote>
+<p>Check off two items, then ask for a section for your dog. Close the app and reopen it. Are both items still checked? When you’re ready, package and install the app on your phone. Next time you pack, tap its icon on your home screen.</p>
+<a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload">Check which builds support packaging ↗</a></section>
+<section><h2>Add on-device speech to your app</h2>
+<p>Take a voice ledger. A speech model transcribes your words through <code>sepzok.speech</code>. App code splits the text into expenses and adds up integer amounts in cents. On-device text-to-speech can read the total back to you.</p>
+<p class="transcript">“Eight yuan for breakfast, twenty-three for lunch, eighteen for a taxi, forty-six for groceries.”</p>
+<p>These four entries total ¥95. Change the taxi fare to ¥16. The total drops to ¥93, with the other three entries untouched.</p></section>
+<section><h2>Generate summaries with a local language model</h2>
+<p>Want a weekly recap? Have your app calculate spending by category, then pass the totals to a local language model through <code>sepzok.reply.chat</code>. Ask it for a sentence or two. The app does the math. The model writes the summary.</p>
+<p>On-device AI is experimental in the extended Android build. Install the required engines and models on each phone and grant the app the necessary permissions. Those features can then run offline.</p></section>
+</div>
+<aside>
+<div class="receipt"><h2>Check the totals</h2><small>Voice ledger · Sample data in CNY</small>
+<input type="checkbox" id="fare"><label for="fare">Change taxi fare to ¥16</label>
+<dl><dt>Breakfast</dt><dd>¥8</dd><dt>Lunch</dt><dd>¥23</dd><dt>Taxi</dt><dd><span class="before">¥18</span><span class="after">¥16</span></dd><dt>Groceries</dt><dd>¥46</dd></dl>
+<strong><span>Total</span><span class="before">¥95</span><span class="after">¥93</span></strong></div>
+<nav><h2>Code and docs</h2><a href="https://github.com/Sepzok/sepzok">GitHub <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/README.md">Getting started <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload">Android builds <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/src/lib/agent/platform-examples/speech-asr.js">Speech API <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/src/lib/agent/platform-examples/reply-chat-oneshot.js">Text API <span>↗</span></a></nav>
+</aside></div>
+</article></main><footer><a href="/en/index.html">← Back to Sepzok</a><a href="https://github.com/Sepzok/sepzok/blob/main/LICENSE">MIT License</a></footer><footer><a class="footer-beian" href="https://beian.miit.gov.cn/">粤ICP备2026149263号-1</a><a class="footer-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018052" rel="noreferrer" target="_blank">粤公网安备44030002018052号</a></footer></body></html>

@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
+  <head><script>if(/MicroMessenger|WeChat/i.test(navigator.userAgent)){
+    document.documentElement.dataset.wechat='1'
+  }else if(!location.pathname.endsWith('/projects.html')){
+    const trialLink=()=>/^#try=(night-shift|badminton|family-quiz|moms-map|our-weekend|recipe|dinner|tea|wedding|garden|find|plants|camping)$/.test(location.hash)
+    if(trialLink()){
+      document.documentElement.dataset.trial=location.hash
+      history.replaceState(history.state,'',location.pathname+location.search)
+    }
+    addEventListener('hashchange',()=>{if(trialLink())location.reload()})
+  }</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
@@ -157,356 +166,35 @@
       })()
     </script>
     <meta
-      name="description"
-      content="随造 — 本地优先的 AI 轻应用运行时。用自然语言生成，数据只留在你的设备上。"
+      name="description" content="随造是一款 AI 应用创作工具。用随造社区版的 Android 增强版，一部手机就能完成应用的创作、调试、打包和安装。你做的应用还可以调用本地语音模型和本地文本模型。"
     />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    
-    
-    
-    <title>随造</title>
-    <script type="module" crossorigin src="/assets/index-DEZBJlhF.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
-    <link rel="modulepreload" crossorigin href="/assets/preload-helper-7y9sWmk5.js">
-    <link rel="modulepreload" crossorigin href="/assets/backupAvailability-CC4xjGX-.js">
-    <link rel="modulepreload" crossorigin href="/assets/interpolate-DDmivRYW.js">
-    <link rel="modulepreload" crossorigin href="/assets/platformShell-CwYs0rnO.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostStorage-KKr4wtvj.js">
-    <link rel="modulepreload" crossorigin href="/assets/runtime-CJfo_g41.js">
-    <link rel="modulepreload" crossorigin href="/assets/a2hsTarget-DnpiUybl.js">
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-lTuChwRC.js">
-    <link rel="modulepreload" crossorigin href="/assets/WebInstall-D-T_b3l6.js">
-    <link rel="modulepreload" crossorigin href="/assets/personalWeb-njtKzw46.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-DiG9puNi.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-dom-CFxBdYhR.js">
-    <link rel="modulepreload" crossorigin href="/assets/client-CmqWw0Zn.js">
-    <link rel="modulepreload" crossorigin href="/assets/protocolWireRegistry-B7JvgTX4.js">
-    <link rel="modulepreload" crossorigin href="/assets/engIdLeftovers-uzNxbd88.js">
-    <link rel="modulepreload" crossorigin href="/assets/id-CuCXEX_F.js">
-    <link rel="modulepreload" crossorigin href="/assets/sessionKeys-BBe18BFH.js">
-    <link rel="modulepreload" crossorigin href="/assets/redact-CcO6zbe5.js">
-    <link rel="modulepreload" crossorigin href="/assets/issueJournal-sdF0i98b.js">
-    <link rel="modulepreload" crossorigin href="/assets/a2hs-B7suW2wI.js">
-    <link rel="modulepreload" crossorigin href="/assets/ondeviceEngines.generated-DxCJmDGW.js">
-    <link rel="modulepreload" crossorigin href="/assets/nativeHostBridge-BRq-RoMi.js">
-    <link rel="modulepreload" crossorigin href="/assets/slots-QgVq8kbN.js">
-    <link rel="modulepreload" crossorigin href="/assets/officialNetwork-BnqEZDuL.js">
-    <link rel="modulepreload" crossorigin href="/assets/pocketPackHost-DH6WRLZf.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalog-BrUKS9PX.js">
-    <link rel="modulepreload" crossorigin href="/assets/aiProviders-BvEyI6xb.js">
-    <link rel="modulepreload" crossorigin href="/assets/nativeRpc-BgcFq7UU.js">
-    <link rel="modulepreload" crossorigin href="/assets/docs-D8FPMifE.js">
-    <link rel="modulepreload" crossorigin href="/assets/storageKeys-BAajjC4D.js">
-    <link rel="modulepreload" crossorigin href="/assets/prefs-169aakxc.js">
-    <link rel="modulepreload" crossorigin href="/assets/mode-Cb-GLHSv.js">
-    <link rel="modulepreload" crossorigin href="/assets/serviceProfile-Dw3PNZlC.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalogPresence-CRASjSXu.js">
-    <link rel="modulepreload" crossorigin href="/assets/officialCatalog-NIXM7SCM.js">
-    <link rel="modulepreload" crossorigin href="/assets/resolveEffortModel-DxjX61zn.js">
-    <link rel="modulepreload" crossorigin href="/assets/cloud-BBvvfxAu.js">
-    <link rel="modulepreload" crossorigin href="/assets/byokUi-DhSHPvoK.js">
-    <link rel="modulepreload" crossorigin href="/assets/commercial-core-Do3miNd4.js">
-    <link rel="modulepreload" crossorigin href="/assets/dataCompatibility-Bn-IXSRN.js">
-    <link rel="modulepreload" crossorigin href="/assets/paths-C69USh7o.js">
-    <link rel="modulepreload" crossorigin href="/assets/vfs-DJzmH692.js">
-    <link rel="modulepreload" crossorigin href="/assets/bytes-BMbbgXhC.js">
-    <link rel="modulepreload" crossorigin href="/assets/appObjectStore-C71gcyIG.js">
-    <link rel="modulepreload" crossorigin href="/assets/deny-CB0Nc4-p.js">
-    <link rel="modulepreload" crossorigin href="/assets/vfs-BVsqXaYq.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostDataPolicy-DhT_dGZp.js">
-    <link rel="modulepreload" crossorigin href="/assets/build-CF8lsmsI.js">
-    <link rel="modulepreload" crossorigin href="/assets/runtime-D_TOYEGv.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostWork-BZYyfmyv.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostLoadTrace-DSK71MPX.js">
-    <link rel="modulepreload" crossorigin href="/assets/schema-qR0VQSEz.js">
-    <link rel="modulepreload" crossorigin href="/assets/officialConnectionIds-CB1aBB7U.js">
-    <link rel="modulepreload" crossorigin href="/assets/planFiles-CYtDS0hp.js">
-    <link rel="modulepreload" crossorigin href="/assets/emptyStarter-Ccv9Zx2u.js">
-    <link rel="modulepreload" crossorigin href="/assets/appStoragePayload-BVfTlSDS.js">
-    <link rel="modulepreload" crossorigin href="/assets/emptyApp-qVV49ZqA.js">
-    <link rel="modulepreload" crossorigin href="/assets/replayChatRegistry-CsBZhFk9.js">
-    <link rel="modulepreload" crossorigin href="/assets/db-B7pwG73k.js">
-    <link rel="modulepreload" crossorigin href="/assets/store-Cm5iAT_O.js">
-    <link rel="modulepreload" crossorigin href="/assets/officialAppIds-FWrfc6Bc.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalog-Ckt1UVN_.js">
-    <link rel="modulepreload" crossorigin href="/assets/resolve-CDda7Msy.js">
-    <link rel="modulepreload" crossorigin href="/assets/parse-B7yJHMyP.js">
-    <link rel="modulepreload" crossorigin href="/assets/persistChat-DyyLCGIg.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalog-Bqqu6h8P.js">
-    <link rel="modulepreload" crossorigin href="/assets/bridgeChannel-8Qi_HMmH.js">
-    <link rel="modulepreload" crossorigin href="/assets/cloudUploadLedger-ou5yzqI_.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostPermissions-UdGcxkKE.js">
-    <link rel="modulepreload" crossorigin href="/assets/client-y39SPm3_.js">
-    <link rel="modulepreload" crossorigin href="/assets/mandarin-Cd5CVdlK.js">
-    <link rel="modulepreload" crossorigin href="/assets/browserHost-CxFFP4DT.js">
-    <link rel="modulepreload" crossorigin href="/assets/syncSpeech-BnPypDm_.js">
-    <link rel="modulepreload" crossorigin href="/assets/lucideLocal-spMksoxz.js">
-    <link rel="modulepreload" crossorigin href="/assets/homeSnapshot-BdHJ2uvK.js">
-    <link rel="modulepreload" crossorigin href="/assets/recentApps-DZV1nkYa.js">
-    <link rel="modulepreload" crossorigin href="/assets/edition-BAri10TQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/toOpenApp-zY7RRvmA.js">
-    <link rel="modulepreload" crossorigin href="/assets/reconsent-FEaWtVfS.js">
-    <link rel="modulepreload" crossorigin href="/assets/settings-BE2w0IR4.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostHome-B_lR9ITP.js">
-    <link rel="modulepreload" crossorigin href="/assets/grant-BNn--kvh.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostPluginPrefs-CF33aDz7.js">
-    <link rel="modulepreload" crossorigin href="/assets/syncLlm-Df1Ie29v.js">
-    <link rel="modulepreload" crossorigin href="/assets/engineRegistry-CBRfjmI-.js">
-    <link rel="modulepreload" crossorigin href="/assets/input-CjyDjpVO.js">
-    <link rel="modulepreload" crossorigin href="/assets/secrets-Cmo3ZKjI.js">
-    <link rel="modulepreload" crossorigin href="/assets/activeScene-DhYcKks8.js">
-    <link rel="modulepreload" crossorigin href="/assets/changeLocale-DFacyq0p.js">
-    <link rel="modulepreload" crossorigin href="/assets/sha2-BZjYFXwy.js">
-    <link rel="modulepreload" crossorigin href="/assets/request-DQL8ubUD.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordFiles-BtQkMd_m.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordTransaction-DCFrbQbE.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostEditor-DkJfv4uo.js">
-    <link rel="modulepreload" crossorigin href="/assets/snapshot-BbLl77aq.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordsV2-BVa9N-Ue.js">
-    <link rel="modulepreload" crossorigin href="/assets/appDbTree-BqWiYQ1K.js">
-    <link rel="modulepreload" crossorigin href="/assets/appObjectStore-D-aJm8vP.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordTransaction-D0RUPsXu.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordRestore-DrVi512y.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostArchive-Dc7Ql3SV.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostCatalogDirty-C4y_HFYF.js">
-    <link rel="modulepreload" crossorigin href="/assets/userBackup-BGdyXWkH.js">
-    <link rel="modulepreload" crossorigin href="/assets/messageContent-CWVxMBJw.js">
-    <link rel="modulepreload" crossorigin href="/assets/agentOfficial-C3P7MbY3.js">
-    <link rel="modulepreload" crossorigin href="/assets/holdReady-CRBFB3Ou.js">
-    <link rel="modulepreload" crossorigin href="/assets/downscaleImageDataUrl--Ks3eQLu.js">
-    <link rel="modulepreload" crossorigin href="/assets/agentLocale-Sgbxuq-g.js">
-    <link rel="modulepreload" crossorigin href="/assets/paths-DBNuVeyz.js">
-    <link rel="modulepreload" crossorigin href="/assets/chatClient-Y2tcsH-R.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostDialog-Y8RYKzc-.js">
-    <link rel="modulepreload" crossorigin href="/assets/oauthTransport-B5ztmo-m.js">
-    <link rel="modulepreload" crossorigin href="/assets/deviceId-CAN7BWYm.js">
-    <link rel="modulepreload" crossorigin href="/assets/webEntry-DB4ZMZxa.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostUiKind-CeaXegig.js">
-    <link rel="modulepreload" crossorigin href="/assets/privateLaunch-BIrCCh18.js">
-    <link rel="modulepreload" crossorigin href="/assets/browserJourney-B8YkzJti.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostPluginMeta-CfssD6CR.js">
-    <link rel="modulepreload" crossorigin href="/assets/settingsNav-DRIEM0Jr.js">
-    <link rel="modulepreload" crossorigin href="/assets/navHistory-Codwl8ds.js">
-    <link rel="modulepreload" crossorigin href="/assets/parse-Cj5EPbIN.js">
-    <link rel="modulepreload" crossorigin href="/assets/lastSession-BUKFHLIt.js">
-    <link rel="modulepreload" crossorigin href="/assets/loginDebug-DqDLS3wx.js">
-    <link rel="modulepreload" crossorigin href="/assets/api-client-Dbs9bQgD.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-DKjcXClm.js">
-    <link rel="modulepreload" crossorigin href="/assets/auth-EQpy0hnK.js">
-    <link rel="modulepreload" crossorigin href="/assets/shipped-DZ0ZzGXV.js">
-    <link rel="modulepreload" crossorigin href="/assets/types-lgOyug8a.js">
-    <link rel="modulepreload" crossorigin href="/assets/store-Kqz-l7Sd.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostGrants-Br-Ge-RX.js">
-    <link rel="modulepreload" crossorigin href="/assets/search-BiFHapON.js">
-    <link rel="modulepreload" crossorigin href="/assets/sessionOps-CPeJ3OLZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/agent-BRDK5I1E.js">
-    <link rel="modulepreload" crossorigin href="/assets/speechChoice-B9Y09gsJ.js">
-    <link rel="modulepreload" crossorigin href="/assets/runtime-DoQF2P77.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostDataChanges-DXwQo6Gn.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordFiles-CMLD8ZDi.js">
-    <link rel="modulepreload" crossorigin href="/assets/recordsV2-DvEkQ3nK.js">
-    <link rel="modulepreload" crossorigin href="/assets/previewInteract-D3Lu8yKi.js">
-    <link rel="modulepreload" crossorigin href="/assets/appVersions-DteQ2shd.js">
-    <link rel="modulepreload" crossorigin href="/assets/httpVfs-DwFrMaBW.js">
-    <link rel="modulepreload" crossorigin href="/assets/alertNative-yQlYbXYl.js">
-    <link rel="modulepreload" crossorigin href="/assets/remindNative-3ehfs1yU.js">
-    <link rel="modulepreload" crossorigin href="/assets/userFacingError-CiQOM2iw.js">
-    <link rel="modulepreload" crossorigin href="/assets/packBody-BRFRE6uR.js">
-    <link rel="modulepreload" crossorigin href="/assets/systemPrompt-CWHXlu-s.js">
-    <link rel="modulepreload" crossorigin href="/assets/resolveChatModel-UdkZ4s_9.js">
-    <link rel="modulepreload" crossorigin href="/assets/route-BPOVoee2.js">
-    <link rel="modulepreload" crossorigin href="/assets/heapCompact-DuSB82OT.js">
-    <link rel="modulepreload" crossorigin href="/assets/reply-B021B7Jw.js">
-    <link rel="modulepreload" crossorigin href="/assets/workspace-CS8tXWHB.js">
-    <link rel="modulepreload" crossorigin href="/assets/unknownTool-CbLwTDkN.js">
-    <link rel="modulepreload" crossorigin href="/assets/dockHoldHeard-BJsX0JWW.js">
-    <link rel="modulepreload" crossorigin href="/assets/runtime-Bcm5Z09u.js">
-    <link rel="modulepreload" crossorigin href="/assets/llmTransportBackends.generated-186_5bz1.js">
-    <link rel="modulepreload" crossorigin href="/assets/engine-Cmb8i6cx.js">
-    <link rel="modulepreload" crossorigin href="/assets/infer-C69eltK2.js">
-    <link rel="modulepreload" crossorigin href="/assets/engine-CInJVT0L.js">
-    <link rel="modulepreload" crossorigin href="/assets/setupQueue-DWx2JSAT.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-Df75yZce.js">
-    <link rel="modulepreload" crossorigin href="/assets/PackSourceLinks-DJa_2PTJ.js">
-    <link rel="modulepreload" crossorigin href="/assets/recommend-BrYGVOtV.js">
-    <link rel="modulepreload" crossorigin href="/assets/defaultStack-BM6Vzg8d.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsGroupItem-C_AtaPvC.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsActionRow-WEnvUpHH.js">
-    <link rel="modulepreload" crossorigin href="/assets/OnDeviceRuntimeRow-BWcYpzMZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/Button-fWjkd2tj.js">
-    <link rel="modulepreload" crossorigin href="/assets/overlayBack-BCHm4rfD.js">
-    <link rel="modulepreload" crossorigin href="/assets/HostModalBackdrop-BVga9G6o.js">
-    <link rel="modulepreload" crossorigin href="/assets/Modal-Dlv0VS_W.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsGroup-C1HftRdb.js">
-    <link rel="modulepreload" crossorigin href="/assets/OnDeviceRuntimeLogPanel-e9ANfaTo.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsNavRow-CHhUmzVo.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsToggleRow-DF8qKbT1.js">
-    <link rel="modulepreload" crossorigin href="/assets/Field-CM20c43S.js">
-    <link rel="modulepreload" crossorigin href="/assets/SpeechSettingsPanel-CYziwQi2.js">
-    <link rel="modulepreload" crossorigin href="/assets/imeClaim-CJLD1Wfj.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsChoiceRow-MOZYYZ0T.js">
-    <link rel="modulepreload" crossorigin href="/assets/Notice-CjZiKTUg.js">
-    <link rel="modulepreload" crossorigin href="/assets/HostToast-CcELH7BQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/appScreenPager-8CeLc5JS.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostWallpaper-DMgc3dVZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/AppIconBadge-DBDpOnzK.js">
-    <link rel="modulepreload" crossorigin href="/assets/icons-XBKO0kTE.js">
-    <link rel="modulepreload" crossorigin href="/assets/LibraryAppsIconCell-BlmaBgRW.js">
-    <link rel="modulepreload" crossorigin href="/assets/AppPickOverlay-eEcT2ou3.js">
-    <link rel="modulepreload" crossorigin href="/assets/syncWebSearch-CpvK-3je.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostNodeSurfaces-DfaIgwvd.js">
-    <link rel="modulepreload" crossorigin href="/assets/replicaBridge-CB4LB-Js.js">
-    <link rel="modulepreload" crossorigin href="/assets/DeviceRenameModal-jxy7-E51.js">
-    <link rel="modulepreload" crossorigin href="/assets/linkedBridge-xbOHfCHO.js">
-    <link rel="modulepreload" crossorigin href="/assets/DeviceRemoveConfirm-C-lapXW1.js">
-    <link rel="modulepreload" crossorigin href="/assets/discoverMode-DXSy1rvE.js">
-    <link rel="modulepreload" crossorigin href="/assets/nativeBridge-DgjkA6Sw.js">
-    <link rel="modulepreload" crossorigin href="/assets/useVisiblePoll-RlcYviba.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostUiMotion-DHEoJtNZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/spaceMenuScope-C3bkrss4.js">
-    <link rel="modulepreload" crossorigin href="/assets/MineDevicesPanel-CqWs5a81.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-DWgbCHiC.js">
-    <link rel="modulepreload" crossorigin href="/assets/joinQr-CfK3kqbq.js">
-    <link rel="modulepreload" crossorigin href="/assets/capabilityKernel-DiZmh8rM.js">
-    <link rel="modulepreload" crossorigin href="/assets/extraExamples-AsJrx-r1.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostedBridge-ZpZy0bKA.js">
-    <link rel="modulepreload" crossorigin href="/assets/linkedSetup-BWtkPCRt.js">
-    <link rel="modulepreload" crossorigin href="/assets/codes-Ca7wHtPY.js">
-    <link rel="modulepreload" crossorigin href="/assets/intent-DoVDeOoq.js">
-    <link rel="modulepreload" crossorigin href="/assets/inventory-2ELWHHql.js">
-    <link rel="modulepreload" crossorigin href="/assets/PageBackButton-C8R3am-U.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostPlugins.assembled-Dqab_k3f.js">
-    <link rel="modulepreload" crossorigin href="/assets/nodeScopeChat-hZ1CNOAy.js">
-    <link rel="modulepreload" crossorigin href="/assets/desktopSlots-BahbmRGk.js">
-    <link rel="modulepreload" crossorigin href="/assets/invoke-En3cxUEA.js">
-    <link rel="modulepreload" crossorigin href="/assets/environment-YgBdZUGH.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostPlugins-DB3h8lry.js">
-    <link rel="modulepreload" crossorigin href="/assets/agentEventLog-DVoVgNd4.js">
-    <link rel="modulepreload" crossorigin href="/assets/userFeedback-BudJ4PD7.js">
-    <link rel="modulepreload" crossorigin href="/assets/repairTranscriptKind-BzZKsHvi.js">
-    <link rel="modulepreload" crossorigin href="/assets/sentFeedback-2m7nhZdp.js">
-    <link rel="modulepreload" crossorigin href="/assets/shareOutbound-WTx9WGks.js">
-    <link rel="modulepreload" crossorigin href="/assets/taxonomyCore-CwBdgFBR.js">
-    <link rel="modulepreload" crossorigin href="/assets/pickImageFiles-Cq1viaql.js">
-    <link rel="modulepreload" crossorigin href="/assets/remixCatalog-CQFEwIpW.js">
-    <link rel="modulepreload" crossorigin href="/assets/aiGuidance-8QZTpky3.js">
-    <link rel="modulepreload" crossorigin href="/assets/LoginConsentDialog-BPsCT8N2.js">
-    <link rel="modulepreload" crossorigin href="/assets/openExternalUrl-BpstSSuq.js">
-    <link rel="modulepreload" crossorigin href="/assets/effortTier-CDSUPtDD.js">
-    <link rel="modulepreload" crossorigin href="/assets/createOffline-CIVphwGa.js">
-    <link rel="modulepreload" crossorigin href="/assets/afterLogin-Bj1Q-3qX.js">
-    <link rel="modulepreload" crossorigin href="/assets/OnlineAccountPage-Clfv47Gw.js">
-    <link rel="modulepreload" crossorigin href="/assets/capabilitySheet-CD4vmt49.js">
-    <link rel="modulepreload" crossorigin href="/assets/capabilityFit-DPL8pCQE.js">
-    <link rel="modulepreload" crossorigin href="/assets/mobileHandoff--PKqek0j.js">
-    <link rel="modulepreload" crossorigin href="/assets/homeInfoNotices-D6qxidIc.js">
-    <link rel="modulepreload" crossorigin href="/assets/focusMenuItem-CCwO6BKV.js">
-    <link rel="modulepreload" crossorigin href="/assets/host-module-empty-7fW_GQop.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalogGuards-C1HhbEvp.js">
-    <link rel="modulepreload" crossorigin href="/assets/cloudPackage-Bt2u7JpE.js">
-    <link rel="modulepreload" crossorigin href="/assets/copy-DX6-a5Sr.js">
-    <link rel="modulepreload" crossorigin href="/assets/officialTemplates-CQx51tN_.js">
-    <link rel="modulepreload" crossorigin href="/assets/iconOrder-DBI857r_.js">
-    <link rel="modulepreload" crossorigin href="/assets/OpenWebActions-FQjsdciQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/available-RedSlPQE.js">
-    <link rel="modulepreload" crossorigin href="/assets/BaseChatPage-voxqgcAw.js">
-    <link rel="modulepreload" crossorigin href="/assets/history-BPrc9nML.js">
-    <link rel="modulepreload" crossorigin href="/assets/favoriteApps-eT2k24ut.js">
-    <link rel="modulepreload" crossorigin href="/assets/taxonomyBrowse-BOpIa805.js">
-    <link rel="modulepreload" crossorigin href="/assets/homeBrowseMode-D9hR5OMd.js">
-    <link rel="modulepreload" crossorigin href="/assets/homeScope-DKFMmJ-y.js">
-    <link rel="modulepreload" crossorigin href="/assets/dshHomeBridge-CvxVtQZE.js">
-    <link rel="modulepreload" crossorigin href="/assets/runnerRecordWrites-B0mL6E8C.js">
-    <link rel="modulepreload" crossorigin href="/assets/finishNextSteps-B1dBQ-HT.js">
-    <link rel="modulepreload" crossorigin href="/assets/tools-T9S0NGJ0.js">
-    <link rel="modulepreload" crossorigin href="/assets/clipboardHost-C6ii7Rxv.js">
-    <link rel="modulepreload" crossorigin href="/assets/replyFeedback-C1a8tJRv.js">
-    <link rel="modulepreload" crossorigin href="/assets/gap-MhY1ViHq.js">
-    <link rel="modulepreload" crossorigin href="/assets/askResume-DzYgRZA7.js">
-    <link rel="modulepreload" crossorigin href="/assets/createSessionCompletions-BNKCKWTI.js">
-    <link rel="modulepreload" crossorigin href="/assets/sidecarClassify-DAD1UVGy.js">
-    <link rel="modulepreload" crossorigin href="/assets/StudioAskHud-kCaI-dK-.js">
-    <link rel="modulepreload" crossorigin href="/assets/HostChatContextSheet-Be8_dOUI.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostCameraGeometry-DSDmIX6L.js">
-    <link rel="modulepreload" crossorigin href="/assets/sceneDb-HQLf1ym-.js">
-    <link rel="modulepreload" crossorigin href="/assets/portRequest-B5O3ElnM.js">
-    <link rel="modulepreload" crossorigin href="/assets/sync-Jx99BVFh.js">
-    <link rel="modulepreload" crossorigin href="/assets/constraints-ZZNkb16b.js">
-    <link rel="modulepreload" crossorigin href="/assets/createImIdeaHistory-DqXmzPSZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/history-Ccv7g_iN.js">
-    <link rel="modulepreload" crossorigin href="/assets/userVisibleLang-dHI9p2Me.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalog-BZ9qUayR.js">
-    <link rel="modulepreload" crossorigin href="/assets/guideConstraints-ILcE0q7r.js">
-    <link rel="modulepreload" crossorigin href="/assets/tools-MjfaRFdo.js">
-    <link rel="modulepreload" crossorigin href="/assets/studioAgentNative-ZF92hIVW.js">
-    <link rel="modulepreload" crossorigin href="/assets/previewProbe-BuAiKv7W.js">
-    <link rel="modulepreload" crossorigin href="/assets/lightAppRuntimeBridges-CQM1Lr6k.js">
-    <link rel="modulepreload" crossorigin href="/assets/syncSlm-ZRDxReHj.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostSlmPrefs-9cJLWzud.js">
-    <link rel="modulepreload" crossorigin href="/assets/grantAppRequested-djxXyAiZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/reminders-CV8w68hc.js">
-    <link rel="modulepreload" crossorigin href="/assets/alerts-CY9SXjTn.js">
-    <link rel="modulepreload" crossorigin href="/assets/browserSession-ClfPrWnH.js">
-    <link rel="modulepreload" crossorigin href="/assets/ledgerDraft-BrcmF8P2.js">
-    <link rel="modulepreload" crossorigin href="/assets/privateDocument-BycwCjbi.js">
-    <link rel="modulepreload" crossorigin href="/assets/filesSave-HI4uVVU9.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostQrScan-HqwrOPyc.js">
-    <link rel="modulepreload" crossorigin href="/assets/imageGeneration-D2k_W8gn.js">
-    <link rel="modulepreload" crossorigin href="/assets/bridgeHost-BdR_u3jt.js">
-    <link rel="modulepreload" crossorigin href="/assets/RunnerFrame-DBzjA4N3.js">
-    <link rel="modulepreload" crossorigin href="/assets/migrateHostCapabilityRequests-s2vIVGvm.js">
-    <link rel="modulepreload" crossorigin href="/assets/lightAppInstance-Br0J3V3F.js">
-    <link rel="modulepreload" crossorigin href="/assets/completedRunFiles-f85xxfyi.js">
-    <link rel="modulepreload" crossorigin href="/assets/RunView-ChXGjDJj.js">
-    <link rel="modulepreload" crossorigin href="/assets/webPage-jb2lFaK9.js">
-    <link rel="modulepreload" crossorigin href="/assets/technicalChatDisplay-qydPEetd.js">
-    <link rel="modulepreload" crossorigin href="/assets/slotRouter-jhDRbUha.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostedWork-Bi6PC-aW.js">
-    <link rel="modulepreload" crossorigin href="/assets/backupBundle-VICX8l6O.js">
-    <link rel="modulepreload" crossorigin href="/assets/summarizer-DWw8NfPl.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostModulePreview-CN7XL3Mc.js">
-    <link rel="modulepreload" crossorigin href="/assets/toolCall-Wmi7jcIU.js">
-    <link rel="modulepreload" crossorigin href="/assets/harnessPacks-BrlfMHhM.js">
-    <link rel="modulepreload" crossorigin href="/assets/catalog-C2P2GcQz.js">
-    <link rel="modulepreload" crossorigin href="/assets/attach-O-Txin43.js">
-    <link rel="modulepreload" crossorigin href="/assets/audioCodecHost-CvXPQkgR.js">
-    <link rel="modulepreload" crossorigin href="/assets/collection-DL07AiKN.js">
-    <link rel="modulepreload" crossorigin href="/assets/kernel-CQdKN87U.js">
-    <link rel="modulepreload" crossorigin href="/assets/capability-BH4bRhIo.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostProbe-BfUnTDiT.js">
-    <link rel="modulepreload" crossorigin href="/assets/idleWork-ByGEcD8r.js">
-    <link rel="modulepreload" crossorigin href="/assets/activateSkin-BHSTuo8e.js">
-    <link rel="modulepreload" crossorigin href="/assets/run-CKyimqZq.js">
-    <link rel="modulepreload" crossorigin href="/assets/VoiceLedgerOffer-BWxkyNf-.js">
-    <link rel="modulepreload" crossorigin href="/assets/OnDeviceLlmPanel-xL1s5Yws.js">
-    <link rel="modulepreload" crossorigin href="/assets/httpGatewaySetupHost-rSYoq1H7.js">
-    <link rel="modulepreload" crossorigin href="/assets/studioSurfaceTransition-DWAKW5aA.js">
-    <link rel="modulepreload" crossorigin href="/assets/loop-BJzfU2SW.js">
-    <link rel="modulepreload" crossorigin href="/assets/core-Bw0_Ccip.js">
-    <link rel="modulepreload" crossorigin href="/assets/SettingsSubPage-BELe7VtP.js">
-    <link rel="modulepreload" crossorigin href="/assets/appVersionHost-BQ7CMSgs.js">
-    <link rel="modulepreload" crossorigin href="/assets/createPrefs-1D9fiKq3.js">
-    <link rel="modulepreload" crossorigin href="/assets/hostedMine-DiXQ0kJV.js">
-    <link rel="modulepreload" crossorigin href="/assets/HostedPairOfferHostBridge-ClcBvtWw.js">
-    <link rel="modulepreload" crossorigin href="/assets/trialDraft-DREmud8n.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaComposer-CDSbI1tC.js">
-    <link rel="modulepreload" crossorigin href="/assets/dshDesktopBoot-CYwXI66J.js">
-    <link rel="stylesheet" crossorigin href="/assets/AppPickOverlay-BsKvEPi0.css">
-    <link rel="stylesheet" crossorigin href="/assets/hostPlugins-DwwHOp12.css">
-    <link rel="stylesheet" crossorigin href="/assets/OnlineAccountPage-Bspp32Y1.css">
-    <link rel="stylesheet" crossorigin href="/assets/focusMenuItem-BWGh3u5i.css">
-    <link rel="stylesheet" crossorigin href="/assets/OpenWebActions-Do-mKgut.css">
-    <link rel="stylesheet" crossorigin href="/assets/BaseChatPage-vFhCsAC2.css">
-    <link rel="stylesheet" crossorigin href="/assets/dshHomeBridge-DaDQOd1u.css">
-    <link rel="stylesheet" crossorigin href="/assets/in-use-home-entry-DEmByEVj.css">
-    <link rel="stylesheet" crossorigin href="/assets/StudioAskHud-Bi66Uth1.css">
-    <link rel="stylesheet" crossorigin href="/assets/HostChatContextSheet-C2AqydHn.css">
-    <link rel="stylesheet" crossorigin href="/assets/RunnerFrame-CcU3cLwK.css">
-    <link rel="stylesheet" crossorigin href="/assets/browser-studio-CkZksfVF.css">
-    <link rel="stylesheet" crossorigin href="/assets/intl-first-setup-DUupJwdK.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-DAASlN6E.css">
-  <link rel="manifest" href="/manifest.webmanifest"></head>
+    <title>随造 Sepzok｜用一部手机做出自己的 AI 应用</title>
+  <link rel="canonical" href="https://sepzok.com/">
+  <link rel="alternate" hreflang="en" href="https://en.sepzok.com/en/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://sepzok.com/">
+  <meta property="og:title" content="随造 Sepzok｜用一部手机做出自己的 AI 应用">
+  <meta property="og:url" content="https://sepzok.com/">
+  <meta property="og:description" content="随造是一款 AI 应用创作工具。用随造社区版的 Android 增强版，一部手机就能完成应用的创作、调试、打包和安装。你做的应用还可以调用本地语音模型和本地文本模型。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "随造", "url": "https://sepzok.com/", "inLanguage": "zh-CN", "description": "随造是一款 AI 应用创作工具。用随造社区版的 Android 增强版，一部手机就能完成应用的创作、调试、打包和安装。你做的应用还可以调用本地语音模型和本地文本模型。"}</script>
+  <link rel="stylesheet" href="/visitor-static.css">
+  <script defer src="/visit.js?v=20261112a"></script>  <script type="module" crossorigin src="/assets/index-DawrSdEm.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-BmQE6lRI.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-COF4dGlI.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-DBVSAmbe.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-DXh-vmva.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-BXEOZdLF.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-Djz5Jtit.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-D8LlU8FH.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BXBVXpSa.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-D8NpXCuK.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-urox3zxu.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-vFhCsAC2.css">
+<link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
-    <div id="root"></div>
+    <div id="root"><main id="public-home"><header><img width="34" height="34" src="/icons/icon-192.png" alt=""><b>随造</b><a href="/en/index.html">English</a></header><div class="public-layout"><div class="public-intro"><h1>你的应用，你说了算。</h1><p>随造是一款 AI 应用创作工具。用随造社区版的 Android 增强版，一部手机就能完成应用的创作、调试、打包和安装。你做的应用还可以调用本地语音模型和本地文本模型。</p><a class="public-action" href="https://sepzok.com/account/?lang=zh">创建我的应用</a><div class="public-features"><section><h2>手机上创作</h2><p>说出想法，做出第一版，边试边改。</p></section><section><h2>本地 AI</h2><p>听写、朗读，用文本模型写摘要。</p></section><section><h2>独立安装</h2><p>装在自己手机上，点图标就能用。</p></section><p class="ai-note">本地 AI 为实验功能，需另装引擎和模型。</p></div></div><aside><h2>试试轻应用</h2><ul><li>语音账本可以一次记录多笔支出。</li><li>一颗番茄帮你安排专注和休息时间。</li><li>2048 支持滑动和键盘操作。</li></ul><nav><a href="https://sepzok.com/pay/pricing">价格</a><a href="https://open.sepzok.com/?lang=zh">开源版</a><a href="/developers/index.html">开发者</a><a href="https://sepzok.com/stories/index.html">作品精选</a><a href="https://sepzok.com/download/index.html?lang=zh">下载中心</a><a href="https://sepzok.com/legal/zh-CN/privacy-policy.html">隐私政策</a><a href="https://sepzok.com/contact.html">联系我们</a></nav><footer>Shenzhen Keluosaisi Intelligent Technology Co., Ltd.<div class="site-owner"><a class="footer-beian" href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">粤ICP备2026149263号-1</a><a class="footer-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018052" rel="noopener noreferrer" target="_blank">粤公网安备44030002018052号</a></div></footer></aside></div></main></div>
   </body>
 </html>

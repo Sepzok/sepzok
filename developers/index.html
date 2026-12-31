@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用一部手机，做出能在本地运行 AI 的 App | 随造社区版</title>
+<meta name="description" content="随造社区版让你用一部 Android 手机开发、调试、打包和安装独立 App。应用可以调用本地语音模型听写和朗读，也可以用本地文本模型生成摘要。"><link rel="canonical" href="https://sepzok.com/developers/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sepzok.com/developers/index.html"><link rel="alternate" hreflang="en" href="https://en.sepzok.com/en/developers/index.html">
+<meta property="og:type" content="article"><meta property="og:title" content="用一部手机，做出能在本地运行 AI 的 App"><meta property="og:description" content="随造社区版让你用一部 Android 手机开发、调试、打包和安装独立 App。应用可以调用本地语音模型听写和朗读，也可以用本地文本模型生成摘要。"><meta property="og:url" content="https://sepzok.com/developers/index.html">
+<link rel="icon" href="/icons/icon-192.png"><link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "用一部手机，做出能在本地运行 AI 的 App", "headline": "用一部手机，做出能在本地运行 AI 的 App", "description": "随造社区版让你用一部 Android 手机开发、调试、打包和安装独立 App。应用可以调用本地语音模型听写和朗读，也可以用本地文本模型生成摘要。", "url": "https://sepzok.com/developers/index.html", "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": "Sepzok"}}</script>
+<script defer src="/visit.js?v=20261112a"></script></head><body>
+<header><a class="brand" href="/"><img alt="" src="/icons/icon-192.png">随造</a><a href="/en/developers/index.html">English</a><a href="https://open.sepzok.com/?lang=zh">开源版</a></header>
+<main><article>
+<div class="intro"><span class="tag">开发者手记　/　MIT</span>
+<h1>用一部手机，做出能在本地运行 AI 的 App</h1>
+<p>随造社区版是开源的 AI 应用创作工具。AI 可以帮你写出第一版，也可以成为你做的 App 里的一项功能。比如把你说的话记下来，整理成一段摘要，再读给你听。</p></div>
+<div class="columns">
+<div class="copy">
+<section><h2>从第一句话到独立安装</h2>
+<p>打开随造社区版的 Android 增强版，在设置里配置自己的 API 密钥（BYOK）。创作、试用、修改、打包和安装，都能在同一部手机上完成。</p>
+<blockquote>做一张露营清单，勾选后要记住。下次出发前，我想一键清空勾选，保留所有物品。</blockquote>
+<p>先勾选两件物品，再说“这次带狗，给它单列一组用品”。试试退出重开，原来的两个勾还在吗？满意后点「生成安装包」，按提示在自己的手机上安装。下次出发前，点一下桌面图标就能打开清单。</p>
+<a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload">查看支持打包的版本 ↗</a></section>
+<section><h2>在自己的 App 里使用本地语音模型</h2>
+<p>以语音账本为例。通过 <code>sepzok.speech</code> 调用本地语音识别，账本拿到转写文字后，按规则拆分支出，以分为单位求和。还可以用本地语音合成读出金额，方便核对。</p>
+<p class="transcript">“早饭八块，午饭二十三，打车十八，晚上买菜四十六。”</p>
+<p>这四笔合计 95 元。试着把打车费改成 16 元，总额变成 93 元，另外三笔原样保留。</p></section>
+<section><h2>让本地文本模型生成摘要</h2>
+<p>想给 App 加个“本周小结”？先由应用算好各类支出，再通过 <code>sepzok.reply.chat</code> 把这些数字交给本地文本模型，请它用一两句话概括。金额由代码计算，怎么表达交给模型。</p>
+<p>本地 AI 目前是 Android 增强版的实验功能。使用 App 的每部手机都要先安装所需的引擎和模型，并授予相应权限。准备好后，这些功能可以离线使用。</p></section>
+</div>
+<aside>
+<div class="receipt"><h2>核对计算结果</h2><small>语音账本 · 示例数据</small>
+<input type="checkbox" id="fare"><label for="fare">打车改成 16 元</label>
+<dl><dt>早饭</dt><dd>¥8</dd><dt>午饭</dt><dd>¥23</dd><dt>打车</dt><dd><span class="before">¥18</span><span class="after">¥16</span></dd><dt>买菜</dt><dd>¥46</dd></dl>
+<strong><span>合计</span><span class="before">¥95</span><span class="after">¥93</span></strong></div>
+<nav><h2>源码与文档</h2><a href="https://github.com/Sepzok/sepzok">GitHub <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/README.zh-CN.md">上手指南 <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/docs/DISTRIBUTION.md#android-oss-x-sideload">Android 增强版 <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/src/lib/agent/platform-examples/speech-asr.js">语音识别示例 <span>↗</span></a><a href="https://github.com/Sepzok/sepzok/blob/main/pocket-system/src/lib/agent/platform-examples/reply-chat-oneshot.js">文本模型示例 <span>↗</span></a></nav>
+</aside></div>
+</article></main><footer><a href="/">← 回到随造</a><a href="https://github.com/Sepzok/sepzok/blob/main/LICENSE">MIT License</a></footer><footer><a class="footer-beian" href="https://beian.miit.gov.cn/">粤ICP备2026149263号-1</a><a class="footer-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018052" rel="noreferrer" target="_blank">粤公网安备44030002018052号</a></footer></body></html>

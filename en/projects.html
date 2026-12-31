@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<title>Sepzok Community Edition | Build apps with your own API key</title><link rel="canonical" href="https://open.sepzok.com/?lang=en">
+<link rel="manifest" href="/community-en.webmanifest">
+</head><body>
+<div id="root"><a id="destination" href="https://open.sepzok.com/?lang=en">Sepzok Community Edition | Build apps with your own API key</a><div class="site-owner"><a class="footer-beian" href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">粤ICP备2026149263号-1</a><a class="footer-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018052" rel="noopener noreferrer" target="_blank">粤公网安备44030002018052号</a></div></div>
+<script>
+(async () => {
+  const target = new URL(document.querySelector('#destination').href)
+  const params = new URLSearchParams(location.search)
+  if (!['zh','en'].includes(params.get('lang'))) params.set('lang',target.searchParams.get('lang'))
+  target.search = params
+  target.hash = location.hash
+  document.querySelector('#destination').href = target.href
+  if (location.hash === '#tap-band') {
+    location.replace('/promo/tap-band/play.html?lang='+target.searchParams.get('lang'))
+    return
+  }
+
+  // Only check the presence of files. No account data or workspace contents
+  // are copied to the other origin. An unavailable database is not empty.
+  function hasFiles() {
+    return new Promise((resolve,reject) => {
+      const request = indexedDB.open('sepzok.pwa.local')
+      request.onupgradeneeded = () => {
+        request.transaction.abort()
+        resolve(false)
+      }
+      request.onerror = request.onblocked = reject
+      request.onsuccess = () => {
+        const db = request.result
+        try {
+          const count = db.transaction('files').objectStore('files').count()
+          count.onsuccess = () => resolve(count.result > 0)
+          count.onerror = reject
+        } catch (error) { reject(error) }
+        finally { db.close() }
+      }
+    })
+  }
+  let local = !navigator.onLine || navigator.standalone || matchMedia('(display-mode: standalone)').matches
+  try {
+    if (!local) local = await hasFiles()
+  } catch {
+    console.warn('Could not check local workspace')
+    local = true
+  }
+  if (!local) {
+    location.replace(target.href)
+    return
+  }
+  // CloudBase also serves this document at the extensionless address.
+  // The frozen client identifies its storage mode by the .html suffix.
+  if (location.pathname.endsWith('/projects')) {
+    history.replaceState(history.state,'',location.pathname+'.html'+location.search+location.hash)
+  }
+  // The frozen client chooses its install link from the path, even on the
+  // English host. Retain this origin, query and hash for existing workspaces.
+  if (document.documentElement.lang === 'en' && location.pathname === '/projects.html') {
+    history.replaceState(history.state,'','/en/projects.html'+location.search+location.hash)
+  }
+  // Older install dialogs offered the Android release in WeChat and on iOS.
+  // Leave the workspace and the copy-to-browser action intact.
+  const embedded = /MicroMessenger|WeChat/i.test(navigator.userAgent)
+  if (embedded || /iPhone|iPod|iPad/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent))) {
+    const release = 'dialog.vi-install a[href="https://github.com/Sepzok/sepzok/releases/latest"]'
+    const filter = node => {
+      if (node.nodeType !== 1) return
+      const link = node.matches(release) ? node : node.querySelector(release)
+      if (!link) return
+      const dialog = link.closest('dialog.vi-install')
+      if (embedded) {
+        // Keep the browser steps and copy action. Only the old panel includes
+        // a second Android heading and comparison with no available action.
+        for (const el of dialog.querySelectorAll('.vi-inner > h3, .vi-inner > h3 + p, .vi-inner > details')) {
+          el.style.display = 'none'
+        }
+      }
+      link.remove()
+    }
+    const observer = new MutationObserver(records => {
+      for (const record of records) record.addedNodes.forEach(filter)
+    })
+    observer.observe(document.body, {childList:true, subtree:true})
+  }
+  // Load only the last deployed client on its original origin.
+  for (const href of ["/assets/index-vFhCsAC2.css", "/assets/index-ITWQyG-_.css", "/assets/index-4_erawpd.css"]) {
+    const sheet = document.createElement('link')
+    sheet.rel='stylesheet'
+    sheet.href=href
+    document.head.append(sheet)
+  }
+  await import('/assets/ossEn-B6Q_Z3nm.js')
+})()
+</script>
+<script defer src="/visit.js?v=20261112a"></script>
+</body></html>

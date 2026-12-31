@@ -1,0 +1,1 @@
+import{Or as e,kr as t}from"./index-BmQE6lRI.js";t();export{e as activateSkin};

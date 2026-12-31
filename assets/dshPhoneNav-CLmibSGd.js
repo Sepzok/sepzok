@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BWaJ3C7D.js";function t(e){if(!e||typeof e!=`object`)return!1;let t=e;return t.source!==`sepzok-dsh-phone-nav`||t.type!==`phone-nav`?!1:t.action===`back`||t.action===`home`||t.action===`recent`||t.action===`reload`}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

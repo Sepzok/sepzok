@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BWaJ3C7D.js";function t(e){return null}function n(){return(n=e((()=>{})))()}n();export{t as VoxelView};
